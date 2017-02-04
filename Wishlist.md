@@ -1,1 +1,1 @@
-* https://github.com/netdisco/netdisco/issues/1
+* [Device Domains](#1)
