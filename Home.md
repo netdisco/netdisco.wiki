@@ -1,3 +1,3 @@
 Welcome to the netdisco wiki!
 
-See the [wishlist page](../Wishlist) for feature requests.
+See the [wishlist page](../wiki/Wishlist) for feature requests.
