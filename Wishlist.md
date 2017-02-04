@@ -1,4 +1,4 @@
-We suggest you [create an issue](../../issues/new) describing the feature request. You can close the issue (maintainers will still get an email announcing it). Then make a link to the closed issue, below:
+We suggest you [create an issue](../issues/new) describing the feature request. You can close the issue (maintainers will still get an email announcing it). Then make a link to the closed issue, below:
 
 * [Device Domains](../../issues/1)
 * [Role Based Access Control](../../issues/2)
