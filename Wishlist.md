@@ -18,4 +18,6 @@
 * [EoL, EoS info for devices](../../issues/39)
 * [way to run netdisco-deploy unattended](../../issues/40)
 * [Spanning Tree Map identifying port states](../../issues/41)
+* [Commit switch changes to NVRAM](../../issues/16)
+* [Patch-Bay System Integration](../../issues/3)
 
