@@ -1,0 +1,31 @@
+# Database tips
+Netdisco's database uses PostgreSQL.
+It has multiple table but are not connected each others with foreign key constraints. Therefore there is duplicated information.
+
+## Connection
+```bash
+# log to database user
+sudo su - postgres
+
+# launch postgres 
+psql
+
+# connect to netdisco DB
+\c netdisco
+```
+##
+Some useful queries
+
+```sql
+# Show all tables for the netdisco user
+SELECT * FROM pg_catalog.pg_tables where tableowner = 'netdisco';
+
+# Get topology with no redundancy 
+select distinct least(n.switch, p.ip) AS ip_src, d1.dns, greatest(n.switch, p.ip) AS ip_dst, d2.dns from node n
+join device_port p on (n.mac = p.mac)
+join device d1 on (d1.ip = least(n.switch, p.ip) )
+join device d2 on (d2.ip = greatest(n.switch, p.ip));
+```
+
+
+
