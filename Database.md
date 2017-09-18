@@ -13,8 +13,7 @@ psql
 # connect to netdisco DB
 \c netdisco
 ```
-##
-Some useful queries
+## Some useful queries
 
 ```sql
 # Show all tables for the netdisco user
@@ -25,7 +24,40 @@ select distinct least(n.switch, p.ip) AS ip_src, d1.dns, greatest(n.switch, p.ip
 join device_port p on (n.mac = p.mac)
 join device d1 on (d1.ip = least(n.switch, p.ip) )
 join device d2 on (d2.ip = greatest(n.switch, p.ip));
+
+# Get all nodes from a device, i.e: port_mac_table
+select * from node
+where switch = '192.168.0.1';
 ```
 
+## Reinitialize database
+### Deleteing data from one or more table
+```sql
+truncate device;
+truncate device_ip;
+truncate device_module;
+```
+https://www.postgresql.org/docs/9.1/static/sql-truncate.html
 
+### Delete data from the GUI
+You can delete one device at a time using the GUI.
+To do so, you will need the click on "inventory" then "device-name", at the bottom of the page you should find a "delete" button
 
+### Complete reinitialization
+```sql
+# First stop netdisco
+netdisco$ ~/bin/netdisco-web stop
+netdisco$ ~/bin/netdisco-daemon stop
+
+# Connect as postgres
+netdisco$ sudo su - postgres
+
+# Delete DB
+postgres$ dropdb netdisco
+# Create DB
+postgres$ createdb netdisco
+
+# Disconnect <Ctrl><D>
+#Init DB
+netdisco$ ~/bin/netdisco-deploy
+```
