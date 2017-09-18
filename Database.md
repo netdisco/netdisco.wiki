@@ -44,7 +44,7 @@ You can delete one device at a time using the GUI.
 To do so, you will need the click on "inventory" then "device-name", at the bottom of the page you should find a "delete" button
 
 ### Complete reinitialization
-```sql
+```bash
 # First stop netdisco
 netdisco$ ~/bin/netdisco-web stop
 netdisco$ ~/bin/netdisco-daemon stop
