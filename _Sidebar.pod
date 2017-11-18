@@ -3,4 +3,4 @@ The sidebar.
 =item * foo
 =item * bar
 =back
-=cut
+end.
