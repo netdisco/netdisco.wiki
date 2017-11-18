@@ -4,7 +4,6 @@ ifdef::env-github[]
 :important-caption: :heavy_exclamation_mark:
 :caution-caption: :fire:
 :warning-caption: :warning:
-:icons: font
 endif::[]
 
 :toc: macro
