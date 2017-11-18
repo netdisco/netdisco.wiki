@@ -1,6 +1,0 @@
-The sidebar.
-=over 4
-=item * foo
-=item * bar
-=back
-end.
