@@ -1,6 +1,6 @@
 :toc: macro
 :toc-title:
-:toclevels: 99
+:toclevels: 2
 
 toc::[]
 
