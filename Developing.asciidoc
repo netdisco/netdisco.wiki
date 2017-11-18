@@ -12,7 +12,7 @@ endif::[]
 
 toc::[]
 
-= DEVELOPER NOTES
+= Introduction
 
 This document aims to help developers understand the intent and design of the
 code within Netdisco. Patches and feedback are always welcome :-)
