@@ -1,4 +1,4 @@
-[[[https://raw.githubusercontent.com/netdisco/upstream-sources/master/flickr/464520552_4f786b6889_q.jpg|alt="Netdisco Logo"|height=210px|width=210px]]](http://netdisco.org)
+[[[https://raw.githubusercontent.com/netdisco/upstream-sources/master/flickr/464520552_4f786b6889_m.jpg|alt="Netdisco Logo"|width=210px]]](http://netdisco.org)
 
 Netdisco
 ========
@@ -6,19 +6,19 @@ Netdisco
 - [[Home]]
 - [Installation](https://metacpan.org/pod/App::Netdisco)
 - [[Configuration]]
-- [[Troubleshoot]]
+- [[Troubleshooting]]
 - [[Install Tips]]
 - [[Vendor Tips]]
 - [[Release Notes]]
 
-### Other Manuals
+### Other Documentation
 - [[BSD Install]]
 - [[SystemD]]
 - [[Developing]]
 - [[Web Plugins]]
 - [[Backend Plugins]]
 
-### External Links
+### External Links
 - [Demo](https://netdisco2-demo.herokuapp.com/)
 - [Mail List](https://lists.sourceforge.net/lists/listinfo/netdisco-users)
 - [IRC Chat](https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco)
