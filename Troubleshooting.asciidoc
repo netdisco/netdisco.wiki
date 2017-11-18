@@ -69,7 +69,7 @@ Gather MAC to IP mappings from known Devices reporting layer 3 capability.
 nbtstat::
 Poll a Node to obtain its NetBIOS name.
 
-The actions as named above will operate on one device only. Complimentary job
+The actions as named above will operate on one device only. Complementary job
 types `discoverall`, `macwalk`, `arpwalk`, and `nbtwalk` will enqueue one
 corresponding single-device job for each known device. The Netdisco backend
 daemon will then process the queue (in a random order).
