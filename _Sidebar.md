@@ -1,16 +1,25 @@
-[[[https://raw.githubusercontent.com/netdisco/upstream-sources/master/flickr/464520552_4f786b6889_q.jpg|alt="Netdisco Logo"|height=150px|width=150px]]](http://netdisco.org)
+[[[https://raw.githubusercontent.com/netdisco/upstream-sources/master/flickr/464520552_4f786b6889_q.jpg|alt="Netdisco Logo"|height=210px|width=210px]]](http://netdisco.org)
 
 Netdisco
 ========
 
 - [[Home]]
-- [[Gallery]]
-- [Examples](https://bl.ocks.org/mbostock)
-- [[Tutorials]]
-- [[Plugins]]
+- [Installation](https://metacpan.org/pod/App::Netdisco)
+- [[Configuration]]
+- [[Troubleshoot]]
+- [[Install Tips]]
+- [[Vendor Tips]]
+- [[Release Notes]]
 
-### Help
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/d3.js)
-- [Slack](https://d3js.slack.com)
-- [Google Group](https://groups.google.com/group/d3-js)
-- [Gitter](https://gitter.im/d3/d3)
+### Other Manuals
+- [[BSD Install]]
+- [[SystemD]]
+- [[Developing]]
+- [[Web Plugins]]
+- [[Backend Plugins]]
+
+### External Links
+- [Demo](https://netdisco2-demo.herokuapp.com/)
+- [Mail List](https://lists.sourceforge.net/lists/listinfo/netdisco-users)
+- [IRC Chat](https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco)
+- [netdisco-do](https://metacpan.org/pod/netdisco-do)

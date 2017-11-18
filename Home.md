@@ -1,4 +1,6 @@
-Welcome to the netdisco wiki!
+**Netdisco** is a web-based network management tool suitable for small to very large networks. IP and MAC address data is collected into a PostgreSQL database using SNMP, CLI, or device APIs.
+
+## Resources
 
 See the [wishlist page](../wiki/Wishlist) for feature requests.
 
