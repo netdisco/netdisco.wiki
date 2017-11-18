@@ -221,8 +221,8 @@ Enable this if Netdisco is running within another web server such as Apache,
 and you want that server to handle user authentication. Normally the
 authenticated username will automatically be set in the `REMOTE_USER`
 environment variable. See
-link:++https://metacpan.org/pod/Dancer::Deployment#Running from
-Apache++[Dancer::Deployment] for further details.
+https://metacpan.org/pod/Dancer::Deployment#Running-from-Apache[Dancer::Deployment]
+for further details.
 
 === `trust_x_remote_user`
 
@@ -314,8 +314,9 @@ Security (TLS) which provides an encrypted connection. TLS is the preferred
 method of encryption, ldaps (port 636) is not supported.
 
 This is only possible if using LDAPv3 and the server supports it. These are
-the options for the TLS connection. See the << Net::LDAP >> documentation under
-start_tls for options, but the defaults should work in most cases.
+the options for the TLS connection. See the
+https://metacpan.org/pod/Net::LDAP[Net::LDAP] documentation under start_tls
+for options, but the defaults should work in most cases.
 
 === `path`
 
@@ -327,7 +328,9 @@ As an alternative you can use the `--path` option to `netdisco-web`.
 
 === `web_plugins`
 
-Value: List of Modules. Default: List of bundled << App::Netdisco::Web::Plugin >> names.
+Value: List of Modules. Default: List of bundled
+https://metacpan.org/pod/App::Netdisco::Web::Plugin[App::Netdisco::Web::Plugin]
+names.
 
 Netdisco's plugin system allows the user more control over the user interface.
 Plugins can be distributed independently from Netdisco and are a better
@@ -347,8 +350,9 @@ alternate `App::NetdiscoX::Web::Plugin::` namepsace.
 
 Value: List of Modules. Default: Empty List.
 
-List of additional << App::Netdisco::Web::Plugin >> names to load. See also the
-`web_plugins` setting.
+List of additional
+https://metacpan.org/pod/App::Netdisco::Web::Plugin[App::Netdisco::Web::Plugin]
+names to load. See also the `web_plugins` setting.
 
 === `reports`
 
@@ -404,8 +408,8 @@ indenting the query text.
 ==== `category` (optional)
 
 Section of the Reports menu where this report will appear. See
-<< App::Netdisco::Manual::WritingWebPlugins,WritingWebPlugins >> for the full list.
-If not supplied, reports appear in a _My Reports_' category.
+https://github.com/netdisco/netdisco/wiki/Web-Plugins[Writing Web Plugins] for
+the full list. If not supplied, reports appear in a "My Reports" category.
 
 ==== `hidden` (optional)
 
@@ -558,10 +562,11 @@ In` form.
 
 Value: Dictionary of Access Control Lists. Default: None.
 
-Several configuration settings in Netdisco make use of << /"ACCESS CONTROL >> to identify lists of devices or hosts. Examples are the `*_no`
-settings such as `discover_no`, the `*_only` settings such as `macsuck_no`,
-and some "`only`" settings which appear in `device_auth` and `dns`
-configuration.
+Several configuration settings in Netdisco make use of
+<<access-control-lists>> to identify lists of devices or hosts. Examples are
+the `*_no` settings such as `discover_no`, the `*_only` settings such as
+`macsuck_no`, and some "`only`" settings which appear in `device_auth` and
+`dns` configuration.
 
 The `host_groups` setting allows for naming of groups which are then
 referenced in settings or even within other groups, to include the values.
@@ -582,7 +587,7 @@ for its value. Note that ACLs may be single items, or lists. For example:
 As you can see, a host group is referenced by prefixing its name with
 "`group:`" and enclosing in quotes (because the colon character is part of
 YAML syntax too). Host groups may be used in any setting that mentions support
-for << /"ACCESS CONTROL LISTS" >>.
+for <<access-control-lists>>.
 
 === `device_identity`
 
@@ -596,7 +601,7 @@ The `device_identity` setting is a dictionary where each key is an Access
 Control List matching a device and the corresponding value is another Access
 Control List matching one of the device's interfaces to use as the device
 canonical identity. The format of Access Control Lists is described in
-<< /"ACCESS CONTROL LISTS" >>.
+<<access-control-lists>>.
 
 In general, because the key of a dictionary must be a simple text string, you
 can use hostname, IP prefix, device properties, and group references to match
@@ -622,7 +627,7 @@ against the entry's _value_'. If any interface matches, then the device is
 renumbered to use that interface as its new identity and the process stops.
 
 When using an Access Control List for the value (interface selection), as well
-as the options described in << /"ACCESS CONTROL LISTS" >> you can use
+as the options described in <<access-control-lists>> you can use
 "`port:regexp`" to match an interface's port name. For example to renumber
 any device to the IP and host name of its Mgmt1 interface (if it has one), you
 could use:
@@ -634,7 +639,7 @@ Once a device is renumbered, its new identity is "sticky". That is, you could
 remove the `device_identity` configuration and the next "discover" job will
 not revert any device's identity.
 
-Remember that all << /"ACCESS CONTROL LISTS" >> have an implicit "OR" condition -
+Remember that all <<access-control-lists>> have an implicit "OR" condition -
 any of their entries matching will cause the whole list to match.  If you need
 very specific matching on devices, use a host group of several properties
 together with the "`op:and`" modifier to require that all items in the list
@@ -752,14 +757,14 @@ community, as in the examples above and below.
 
 For any sanza you can add `read` and/or `write` booleans to control whether
 it is used for get and/or set operations, and IP restrictions using `only`
-and `no` (see << /"ACCESS CONTROL LISTS" >> for what you can use here).
+and `no` (see <<access-control-lists>> for what you can use here).
 
 For SNMPv3 the `tag` and `user` keys are required. Providing an `auth`
 section enables the authentication security level, providing a `priv` section
 enables the message encryption security level. When configuring multiple
-SNMPv3 stanza please use `only` and/or `no` ACLs for each, otherwise only
-the first stanza is ever used (this is a limitation in the underlying << SNMP >>
-library).
+SNMPv3 stanza please use `only` and/or `no` ACLs for each, otherwise only the
+first stanza is ever used (this is a limitation in the underlying
+https://metacpan.org/pod/SNMP[SNMP] library).
 
 The default SNMPv3 authentication security method is MD5, and the default
 encryption protocol is DES, with AES or AES256 being common alternatives. Note
@@ -849,14 +854,14 @@ Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
 
 IP addresses in the list will use `GETNEXT` (and not `BULKWALK`).  See
-<< /"ACCESS CONTROL LISTS" >> for what you can use here.
+<<access-control-lists>> for what you can use here.
 
 === `bulkwalk_repeaters`
 
 Value: Number. Default: 20.
 
 Sets the Net-SNMP `MaxRepeaters` value, which is used on `BULKWALK`
-operations. See << SNMP >> for more info.
+operations. See https://metacpan.org/pod/SNMP[SNMP] for more info.
 
 === `nonincreasing`
 
@@ -897,8 +902,9 @@ Forces matching devices to use SNMPv3.
 
 Value: Number. Default: 1000000.
 
-Micro-seconds before connection retry in << SNMP::Session >>. 1000000
-micro-seconds = 1 second.
+Micro-seconds before connection retry in
+https://metacpan.org/pod/SNMP::Session[SNMP::Session]. 1000000 micro-seconds =
+1 second.
 
 === `snmpretries`
 
@@ -913,7 +919,7 @@ Default: Empty List.
 
 The value will be copied into `discover_no`, `macsuck_no`, `arpnip_no`, and
 `nbtstat_no`, so is a shorthand way to restrict backend workers to avoid
-these device targets. See << /"ACCESS CONTROL LISTS" >> for what you can use
+these device targets. See <<access-control-lists>> for what you can use
 here.
 
 === `devices_only`
@@ -923,7 +929,7 @@ Default: Empty List.
 
 The value will be copied into `discover_only`, `macsuck_only`,
 `arpnip_only`, and `nbtstat_only`, so is a shorthand way to restrict backend
-workers to only specified device targets. See << /"ACCESS CONTROL LISTS" >> for
+workers to only specified device targets. See <<access-control-lists>> for
 what you can use here.
 
 === `discover_no`
@@ -932,7 +938,7 @@ Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
 
 IP addresses in the list will not be visited during device discovery.  See
-<< /"ACCESS CONTROL LISTS" >> for what you can use here.
+<<access-control-lists>> for what you can use here.
 
 
 === `discover_only`
@@ -941,7 +947,7 @@ Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
 
 If present, device discovery will be limited to IP addresses matching entries
-in this list. See << /"ACCESS CONTROL LISTS" >> for what you can use here.
+in this list. See <<access-control-lists>> for what you can use here.
 
 === `discover_no_type`
 
@@ -967,7 +973,8 @@ discover jobs for a device.
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
 
-IP addresses in the list will not be visited for macsuck. See << /"ACCESS >> for what you can use here.
+IP addresses in the list will not be visited for macsuck. See
+<<access-control-lists>> for what you can use here.
 
 === `macsuck_only`
 
@@ -975,7 +982,7 @@ Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
 
 If present, macsuck will be limited to IP addresses matching entries in this
-list.  See << /"ACCESS CONTROL LISTS" >> for what you can use here.
+list.  See <<access-control-lists>> for what you can use here.
 
 === `macsuck_all_vlans`
 
@@ -1016,7 +1023,7 @@ Default: Empty List.
 Similar to `macsuck_no`, but instead of skipping nodes on this device, they
 are allowed to gather on the upstream device port. Useful for devices which
 can be discovered by Netdisco but do not provide a MAC address table via SNMP.
-See << /"ACCESS CONTROL LISTS" >> for what you can use here.
+See <<access-control-lists>> for what you can use here.
 
 === `macsuck_unsupported_type`
 
@@ -1050,7 +1057,8 @@ macsuck jobs for a device.
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
 
-IP addresses in the list will not be visited for arpnip.  See << /"ACCESS >> for what you can use here.
+IP addresses in the list will not be visited for arpnip.  See
+<<access-control-lists>> for what you can use here.
 
 === `arpnip_only`
 
@@ -1058,7 +1066,7 @@ Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
 
 If present, arpnip will be limited to IP addresses matching entries in this
-list.  See << /"ACCESS CONTROL LISTS" >> for what you can use here.
+list.  See <<access-control-lists>> for what you can use here.
 
 === `arpnip_min_age`
 
@@ -1071,14 +1079,15 @@ arpnip jobs for a device.
 
 Value: List of Network Identifiers. Default: Empty List.
 
-IP addresses in the list will not be visited for nbtstat.  See << /"ACCESS >> for what you can use here.
+IP addresses in the list will not be visited for nbtstat.  See
+<<access-control-lists>> for what you can use here.
 
 === `nbtstat_only`
 
 Value: Single item or list of Network Identifiers. Default: Empty List.
 
 If present, nbtstat will be limited to IP addresses matching entries in this
-list.  See << /"ACCESS CONTROL LISTS" >> for what you can use here.
+list.  See <<access-control-lists>> for what you can use here.
 
 === `nbtstat_max_age`
 
@@ -1167,7 +1176,7 @@ Similarly, the location of the Hosts file can be overridden in this config, or
 using the `PERL_ANYEVENT_HOSTS` environment variable.
 
 `no` is a single item or list of IP addresses or CIDR ranges to excluded from
-DNS resolution (see << /"ACCESS CONTROL LISTS" >>). Link local addresses are
+DNS resolution (see <<access-control-lists>>). Link local addresses are
 excluded as in the defaults shown above.
 
 === `store_wireless_clients`
@@ -1357,7 +1366,8 @@ hour fields (which accept same types as `cron` notation). For example:
      when: '20 23 * * *'
 
 Note that the "`when`" fields default to "all" (i.e. "`*`") when not
-specified. See << Algorithm::Cron >> for further details.
+specified. See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for
+further details.
 
 == Dancer Internal
 
@@ -1365,7 +1375,7 @@ specified. See << Algorithm::Cron >> for further details.
 
 Value: String. Default: `UTF-8`.
 
-See << Dancer::Config#"charset-string" >>.
+See https://metacpan.org/pod/Dancer::Config#charset-string[Dancer::Config].
 
 === `warnings`
 
