@@ -71,29 +71,29 @@ device DNS name (using a fresh DNS lookup, so works on new discovery), e.g.:
 
  - `!!perl/regexp ^sep0.*$`
 
-* "`property:regexp`" to match against a device property, such as `model` or
+* "```property:regexp```" to match against a device property, such as `model` or
 `vendor` (with enforced begin/end regexp anchors). When matching a device's
-interface, "`port:regexp`" is also an option (see `device_identity`).
+interface, "```port:regexp```" is also an option (see `device_identity`).
 
  - `'vendor:cisco'`
 
-* "`group:groupname`" to reference the "`groupname`" group from the
+* "```group:groupname```" to reference the "```groupname```" group from the
 `host_groups` setting. This is a way to either include ACLs in other ACLs, or
 re-use ACLs.
 
-* "`op:and`" to require all items to match (or not match) the provided IP or
+* "```op:and```" to require all items to match (or not match) the provided IP or
 device. Note that this includes IP address version mismatches (v4-v6).
 
-To negate any item in an ACL (except YAML regexp), prefix with "`!`", for
-example "`!192.0.2.0/29`". In that case the test will be that the ACL entry
+To negate any item in an ACL (except YAML regexp), prefix with "```!```", for
+example "```!192.0.2.0/29```". In that case the test will be that the ACL entry
 does _not_' match the device or IP being assessed. Note, however, that the
 first match in an ACL wins (because the default mode is "OR"), so take care
-with the order of items or include "`op:and`" in the ACL if appropriate.
+with the order of items or include "```op:and```" in the ACL if appropriate.
 
-To match any device, use "`any`". To match no devices use "`!any`".
+To match any device, use "```any```". To match no devices use "```!any```".
 
 Configuration settings in Netdisco that take an Access Control List (most of
-the "`*_no`" and "`*_only`" settings, and "`only`" settings) can accept
+the "```*_no```" and "```*_only```" settings, and "```only```" settings) can accept
 either a YAML list of the above items, or merely a single item. This is useful
 if you create a `host_groups` entry and wish to reference that as the ACL.
 
@@ -128,7 +128,7 @@ Value: List. Default: Empty List.
 
 Additional library paths for the application (both web frontend and backend
 poller daemons). You can also use a colon-separated list in the
-"`NETDISCO_INC`" environment variable which makes code available even earlier
+"```NETDISCO_INC```" environment variable which makes code available even earlier
 in the app startup sequence.
 
 === `template_paths`
@@ -142,7 +142,7 @@ built in to Netdisco.
 
 If you want to copy and override a built in web template, then create the
 directories necessary (such as "ajax" or "sidebar") in this path.  Note that
-templates may need to have a further "`views`" subdirectory created.
+templates may need to have a further "```views```" subdirectory created.
 
 === `site_local_files`
 
@@ -154,7 +154,7 @@ settings, respectively. You can then put Perl code in `/lib` and templates in
 `/share` within the `nd-site-local` directory.
 
 Note that you still need to create the directories yourself, and templates may
-need to have a further "`views`" subdirectory created within "`share`".
+need to have a further "```views```" subdirectory created within "```share```".
 
 === `external_databases`
 
@@ -236,7 +236,7 @@ to Netdisco in the `X-REMOTE_USER` HTTP Header. For example with Apache:
  RequestHeader unset X-REMOTE_USER
  RequestHeader set X-REMOTE_USER "%{REMOTE_USER}e" env=REMOTE_USER
 
-When running securely (https), replace `"%{REMOTE_USER}e"` with `"%{REMOTE_USER}s"`.
+When running securely (https), replace ```"%{REMOTE_USER}e"``` with ```"%{REMOTE_USER}s"```.
 
 === `validate_remote_user`
 
@@ -378,7 +378,7 @@ The `tag` of each item in the `reports` configuration is an alias for the
 report, and becomes part of the web path.
 
 You can munge the data retrieved from the database by placing a Perl script
-with the same name as the `reports` key into the "`site_plugins`" directory
+with the same name as the `reports` key into the "```site_plugins```" directory
 of Netdisco's home area. The script can access `$config` for its
 configuration and `@data` for the retrieved data. It should return a list of
 munged data.
@@ -430,7 +430,7 @@ report.
 
 ==== `bind_params` (optional)
 
-You can use placeholders in the SQL `query` (that is, "`?`") to bind
+You can use placeholders in the SQL `query` (that is, "```?```") to bind
 user-supplied parameters. This setting should be a list of the parameters to
 pick out of the URL query string and match to the placeholders in the same
 order. For example:
@@ -452,8 +452,8 @@ Number of seconds between reloads of the Job Queue panel in the web interface.
 
 Value: Boolean. Default: true.
 
-Set to "`false`" if you MUST maintain backwards compatibility with the Netdisco
-1.x web interface. Strongly recommended that you leave this set to "`true`".
+Set to "```false```" if you MUST maintain backwards compatibility with the Netdisco
+1.x web interface. Strongly recommended that you leave this set to "```true```".
 
 === `table_pagesize`
 
@@ -471,7 +471,7 @@ Value: Number. Default:
 
 The choices available to users for selecting the number of rows per page. The
 format is two lists: one of the values and one of the labels in the web
-interface. You can see in the default that a value of "`-1`" means Show All
+interface. You can see in the default that a value of "```-1```" means Show All
 Records.
 
 === `vlanctl`
@@ -565,7 +565,7 @@ Value: Dictionary of Access Control Lists. Default: None.
 Several configuration settings in Netdisco make use of
 <<access-control-lists>> to identify lists of devices or hosts. Examples are
 the `*_no` settings such as `discover_no`, the `*_only` settings such as
-`macsuck_no`, and some "`only`" settings which appear in `device_auth` and
+`macsuck_no`, and some "```only```" settings which appear in `device_auth` and
 `dns` configuration.
 
 The `host_groups` setting allows for naming of groups which are then
@@ -585,7 +585,7 @@ for its value. Note that ACLs may be single items, or lists. For example:
    - '2001:db8::/32'
 
 As you can see, a host group is referenced by prefixing its name with
-"`group:`" and enclosing in quotes (because the colon character is part of
+"```group:```" and enclosing in quotes (because the colon character is part of
 YAML syntax too). Host groups may be used in any setting that mentions support
 for <<access-control-lists>>.
 
@@ -628,7 +628,7 @@ renumbered to use that interface as its new identity and the process stops.
 
 When using an Access Control List for the value (interface selection), as well
 as the options described in <<access-control-lists>> you can use
-"`port:regexp`" to match an interface's port name. For example to renumber
+"```port:regexp```" to match an interface's port name. For example to renumber
 any device to the IP and host name of its Mgmt1 interface (if it has one), you
 could use:
 
@@ -642,7 +642,7 @@ not revert any device's identity.
 Remember that all <<access-control-lists>> have an implicit "OR" condition -
 any of their entries matching will cause the whole list to match.  If you need
 very specific matching on devices, use a host group of several properties
-together with the "`op:and`" modifier to require that all items in the list
+together with the "```op:and```" modifier to require that all items in the list
 match the device (as in the example above).
 
 Note also that whatever interface you select as canonical for the device must
@@ -717,7 +717,7 @@ Value: List of Settings Trees. Default: Empty List.
 
 This setting configures authenticaiton for all polling, and provides an
 alternative fine-grained control for SNMPv1 and SNMPv2 community strings. You
-provide a list of authentication "_stanza_'", and Netdisco will try each in
+provide a list of authentication "stanza", and Netdisco will try each in
 turn, then cache the one which works for a device.
 
 Each stanza can be restricted for use only on specific devices, and also
@@ -772,7 +772,7 @@ that you cannot have `priv` without `auth`.
 
 On some device platforms SNMPv3 contexts are used to macsuck each VLAN. For
 this you usually configure a common context "prefix", with Netdisco's default
-being "`vlan-`" (i.e. `vlan-1`, `vlan-2`, etc). Add the `context_prefix`
+being "```vlan-```" (i.e. `vlan-1`, `vlan-2`, etc). Add the `context_prefix`
 key to a stanza to override this default.
 
 For other authentication mechanisms (HTTP, SSH, etc), `tag` is also required.
@@ -805,7 +805,7 @@ the `max_deferrals` setting, below.
 
 Finally, a reminder that multiple SNMPv2 community strings need to be in
 separate named stanza, as below. However for simple v2 configurations you can
-revert to the "`community`" setting, instead:
+revert to the "```community```" setting, instead:
 
  device_auth:
    - tag: 'default_v2_readonly1'
@@ -825,7 +825,7 @@ This is useful if, for example, you have you devices already configured in
 another NMS and you want to use that information instead of configuring
 `device_auth`.
 
-The strings "`%IP%`" and "`%HOST%`" are replaced by the IP address and the
+The strings "```%IP%```" and "```%HOST%```" are replaced by the IP address and the
 hostname (or IP address if no hostname is known) of the system being
 contacted. For example:
 
@@ -1118,7 +1118,7 @@ Controls the behaviour of Netdisco when a node (workstation, printer, etc) has
 disappeared from the network (device MAC address tables).
 
 If set to 0, the default, nodes will remain on the last-seen switch port until
-"`expire_nodes`" days have passed (when they'll be deleted if you run the
+"```expire_nodes```" days have passed (when they'll be deleted if you run the
 Expire job). This is the same behaviour as Netdisco 1.
 
 Set to a number of minutes to enforce some kind of ageing on this data. For
@@ -1316,7 +1316,7 @@ Control the activity of the backend daemon with this configuration setting.
 control) and polling jobs (discover, macsuck, arpnip) on this node. Other
 nodes can have different settings.
 
-"`AUTO`" is the number of CPU cores.  Set `tasks` to "`0`" to disable all
+"```AUTO```" is the number of CPU cores.  Set `tasks` to "```0```" to disable all
 workers (which allows you to have a scheduler-only node).
 
 `sleep_time` is the number of seconds between polling the database to find
@@ -1365,7 +1365,7 @@ hour fields (which accept same types as `cron` notation). For example:
    expire:
      when: '20 23 * * *'
 
-Note that the "`when`" fields default to "all" (i.e. "`*`") when not
+Note that the "```when```" fields default to "all" (i.e. "```*```") when not
 specified. See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for
 further details.
 
