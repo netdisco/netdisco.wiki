@@ -1,3 +1,11 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
 :toc: macro
 :toc-title:
 :toclevels: 2
@@ -500,8 +508,7 @@ Value: Boolean. Default: `false`.
 
 Set to true to allow Netdisco to be able to disable VLAN trunk interfaces.
 
-*EXTREMELY VERY DANGEROUS*: Turning off a VLAN trunk link could take out most
-of your network.
+CAUTION: Turning off a VLAN trunk link could take out most of your network.
 
 === `portctl_uplinks`
 
@@ -510,8 +517,7 @@ Value: Boolean. Default: `false`.
 Set to true to allow Netdisco to be able to disable Uplinks. (Router
 Interfaces too)
 
-*EXTREMELY VERY DANGEROUS*: Turning off uplinks will take out chunks of your
-network.
+CAUTION: Turning off uplinks will take out chunks of your network.
 
 === `port_control_reasons`
 
