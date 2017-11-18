@@ -77,13 +77,9 @@ local values. Note the separator character is a semicolon.
 The `netdisco-deploy` script asks for Internet access but it is possible to
 install off-line. You should download the following two files:
 
-* *
+* https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/oui.txt
 
-https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/oui.txt
-
-* *
-
-https://github.com/netdisco/netdisco-mibs/releases/latest (download link is on the page)
+* https://github.com/netdisco/netdisco-mibs/releases/latest (download link is on the page)
 
 Run the `netdisco-deploy` script but pass the OUI file name as a parameter on
 the command line, for example:
