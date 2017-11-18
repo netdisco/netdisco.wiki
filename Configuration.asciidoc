@@ -118,7 +118,8 @@ backend poller, as this can highlight broken topology.
 
 Value: Format String. Default: `'[%P] %U %L %m'`.
 
-Structure of the log messages. See << Dancer::Logger::Abstract#"logger_format" >>
+Structure of the log messages. See
+https://metacpan.org/pod/Dancer::Logger::Abstract#logger_format[Dancer::Logger::Abstract]
 for details.
 
 === `include_paths`
@@ -134,8 +135,10 @@ in the app startup sequence.
 
 Value: List. Default: Empty List.
 
-Additional paths for << Template::Toolkit >> templates. Files in these paths will
-be loaded before (and hence override) any templates built in to Netdisco.
+Additional paths for
+https://metacpan.org/pod/Template::Toolkit[Template::Toolkit] templates.
+Files in these paths will be loaded before (and hence override) any templates
+built in to Netdisco.
 
 If you want to copy and override a built in web template, then create the
 directories necessary (such as "ajax" or "sidebar") in this path.  Note that
@@ -171,7 +174,7 @@ example:
        pg_enable_utf8: true
 
 Note that `tag` is _required_' and maps to the `database` key if you use the
-Generic Reports feature (see "<< /reports >>", below), or becomes the Dancer
+Generic Reports feature (see "<<reports>>", below), or becomes the Dancer
 database schema name if you program the Plugin directly.
 
 == Web Frontend
@@ -217,8 +220,9 @@ Value: Boolean. Default: `false`.
 Enable this if Netdisco is running within another web server such as Apache,
 and you want that server to handle user authentication. Normally the
 authenticated username will automatically be set in the `REMOTE_USER`
-environment variable. See << Dancer::Deployment#Running from Apache >> for
-further details.
+environment variable. See
+link:++https://metacpan.org/pod/Dancer::Deployment#Running from
+Apache++[Dancer::Deployment] for further details.
 
 === `trust_x_remote_user`
 
