@@ -364,18 +364,20 @@ As an alternative you can use the `--path` option to `netdisco-web`.
 
 ==== `web_plugins`
 
-Value: List of Modules. Default: List of bundled
-https://metacpan.org/pod/App::Netdisco::Web::Plugin[App::Netdisco::Web::Plugin]
-names.
+Value: List of Modules. Default: List of bundled plugin names.
 
-Netdisco's plugin system allows the user more control over the user interface.
-Plugins can be distributed independently from Netdisco and are a better
-alternative to source code patches. This setting is the list of Plugins which
-are used in the default Netdisco distribution.
+Netdisco's plugin system allows you to alter, add, or remove, components of
+the web user interface. Plugins can be distributed independently from Netdisco
+and are an alternative to source code patches. This setting is the list of
+Plugins which are used in the default Netdisco distribution.
 
-You can override this to set your own list. If you only want to add to the
-default list then use `extra_web_plugins`, which allows the Netdisco
-developers to update default `web_plugins` in a future release.
+If you only want to add to the default list then use the `extra_web_plugins`
+setting, below, which allows the Netdisco developers to update default
+`web_plugins` in a future release.
+
+Any change should go into your local `deployment.yml` configuration file. If
+you want to view the default settings, see the `share/config.yml` file in the
+App::Netdisco distribution.
 
 Entries in the list will by default omit the leading
 `App::Netdisco::Web::Plugin::` from the name. To override this for one entry,
@@ -388,9 +390,27 @@ alternate `App::NetdiscoX::Web::Plugin::` namepsace.
 
 Value: List of Modules. Default: Empty List.
 
-List of additional
-https://metacpan.org/pod/App::Netdisco::Web::Plugin[App::Netdisco::Web::Plugin]
-names to load. See also the `web_plugins` setting.
+This setting is used if you want to add new plugins but not change the set
+enabled by default. If you wish to change the built-in default plugins set,
+then create a version of `web_plugins` instead.
+
+The order of the entries is significant. Unsurprisingly, the modules are
+loaded in order. Therefore Navigation Bar items appear in the order listed,
+and Tabs appear on the Search and Device pages in the order listed, and so on.
+
+Netdisco will prepend "App::Netdisco::Web::Plugin::" to any entry in the list.
+For example, "Inventory" will load the App::Netdisco::Web::Plugin::Inventory
+module. Netdisco uses the standard Perl @INC path searching mechanism to load
+plugin modules.
+
+If an entry in the list starts with a "+" (plus) sign then Netdisco attemps to
+load the module as-is, without prepending anything to the name. This allows
+you to have App::Netdiso web UI plugins in other namespaces.
+
+For your own plugins, use the "Netdisco extension" namespace `App::NetdiscoX'.
+You can prefix module names with "X::", and Netdisco will prepend
+"App::NetdiscoX::Web::Plugin::" to the entry. For example, "X::Observium" will
+load the App::NetdiscoX::Web::Plugin::Observium module.
 
 ---
 
