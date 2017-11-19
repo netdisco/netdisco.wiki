@@ -371,6 +371,9 @@ the web user interface. Plugins can be distributed independently from Netdisco
 and are an alternative to source code patches. This setting is the list of
 Plugins which are used in the default Netdisco distribution.
 
+TIP: See the https://github.com/netdisco/netdisco/wiki/Web-Plugins[Web
+Plugins] documentation for how to write and isntall web UI components.
+
 If you only want to add to the default list then use the `extra_web_plugins`
 setting, below, which allows the Netdisco developers to update default
 `web_plugins` in a future release.
@@ -394,6 +397,9 @@ This setting is used if you want to add new plugins but not change the set
 enabled by default. If you wish to change the built-in default plugins set,
 then create a version of `web_plugins` instead.
 
+TIP: See the https://github.com/netdisco/netdisco/wiki/Web-Plugins[Web
+Plugins] documentation for how to write and isntall web UI components.
+
 The order of the entries is significant. Unsurprisingly, the modules are
 loaded in order. Therefore Navigation Bar items appear in the order listed,
 and Tabs appear on the Search and Device pages in the order listed, and so on.
@@ -407,7 +413,7 @@ If an entry in the list starts with a "+" (plus) sign then Netdisco attemps to
 load the module as-is, without prepending anything to the name. This allows
 you to have App::Netdiso web UI plugins in other namespaces.
 
-For your own plugins, use the "Netdisco extension" namespace `App::NetdiscoX'.
+For your own plugins, use the "Netdisco extension" namespace `App::NetdiscoX`.
 You can prefix module names with "X::", and Netdisco will prepend
 "App::NetdiscoX::Web::Plugin::" to the entry. For example, "X::Observium" will
 load the App::NetdiscoX::Web::Plugin::Observium module.
@@ -1566,6 +1572,63 @@ hour fields (which accept same types as `cron` notation). For example:
 Note that the "```when```" fields default to "all" (i.e. "```*```") when not
 specified. See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for
 further details.
+
+---
+
+==== `worker_plugins`
+
+Value: List of Modules. Default: List of bundled plugin names.
+
+Netdisco's worker plugin system allows you to alter, add to, remove, or
+override, stages of the backend daemon's activity.  Plugins can be distributed
+independently from Netdisco and are an alternative to source code patches.
+This setting is the list of Plugins which are used in the default Netdisco
+distribution.
+
+TIP: See the https://github.com/netdisco/netdisco/wiki/Backend-Plugins[Backend
+Plugins] documentation for how to write and manage backend worker actions.
+
+If you only want to add to the default list then use the
+`extra_worker_plugins` setting, below, which allows the Netdisco developers to
+update default `worker_plugins` in a future release.
+
+Any change should go into your local `deployment.yml` configuration file. If
+you want to view the default settings, see the `share/config.yml` file in the
+App::Netdisco distribution.
+
+Entries in the list will by default omit the leading
+`App::Netdisco::Worker::Plugin::` from the name. To override this for one
+entry, prefix it with a `+` sign. You can also prefix with `X::` to signify
+the alternate `App::NetdiscoX::Worker::Plugin::` namepsace.
+
+---
+
+==== `extra_worker_plugins`
+
+Value: List of Modules. Default: Empty List.
+
+This setting is used if you want to add new plugins but not change the set
+enabled by default. If you wish to change the built-in default plugins set,
+then create a version of `worker_plugins` instead. The order of the entries is
+_not_ significant.
+
+TIP: See the https://github.com/netdisco/netdisco/wiki/Backend-Plugins[Backend
+Plugins] documentation for how to write and manage backend worker actions.
+
+Netdisco will prepend "App::Netdisco::Worker::Plugin::" to any entry in the
+list.  For example, "Expire" will load the
+App::Netdisco::Worker::Plugin::Expire module. Netdisco uses the standard Perl
+@INC path searching mechanism to load plugin modules.
+
+If an entry in the list starts with a "+" (plus) sign then Netdisco attemps to
+load the module as-is, without prepending anything to the name. This allows
+you to have App::Netdiso worker plugins in other namespaces.
+
+For your own plugins, use the "Netdisco extension" namespace `App::NetdiscoX`.
+You can prefix module names with "X::", and Netdisco will prepend
+"App::NetdiscoX::Worker::Plugin::" to the entry. For example,
+"X::ConfigBackup" will load the App::NetdiscoX::Worker::Plugin::ConfigBackup
+module.
 
 === Dancer Internal
 
