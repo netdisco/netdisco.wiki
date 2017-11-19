@@ -12,15 +12,15 @@ endif::[]
 
 toc::[]
 
-^== Introduction
+= Introduction
 
 This page documents Netdisco running under systemd. Thanks to Aurelien Guerson
 and Stuart Kendrick for offering this solution. Please check these
 instructions apply to your local installation and use at your own risk.
 
-^== Files
+= Files
 
-^=== `/etc/systemd/system/netdisco-backend.service`
+== `/etc/systemd/system/netdisco-backend.service`
 
 This should be set mode 644 and owned by user and group `root`.
 
@@ -41,7 +41,7 @@ This should be set mode 644 and owned by user and group `root`.
   [Install]
   WantedBy=multi-user.target
 
-^=== `/etc/systemd/system/netdisco-web.service`
+== `/etc/systemd/system/netdisco-web.service`
 
 This should be set mode 644 and owned by user and group `root`.
 
@@ -62,7 +62,7 @@ This should be set mode 644 and owned by user and group `root`.
   [Install]
   WantedBy=multi-user.target
 
-^== Commands
+= Commands
 
 To enable Netdisco in systemd:
 
