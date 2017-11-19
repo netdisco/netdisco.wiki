@@ -299,12 +299,12 @@ authentication will be used for their login.
 
 There are several options within this setting:
 
-==== `servers`
+===== `servers`
 
 This must be a list of one or more LDAP servers. If using Active Directory
 these would be your Domain Controllers.
 
-==== `user_string`
+===== `user_string`
 
 String to construct the user portion of the DN. `%USER%` is a variable which
 will be replaced at runtime with the logon name entered on the logon page of
@@ -316,30 +316,30 @@ the full distinguished name.
 
 Examples: `cn=%USER%` or `uid=%USER%`.
 
-==== `base`
+===== `base`
 
 Indicates where in the hierarchy to begin searches. If a proxy user is not
 defined and anonymous binds are not enabled this value will be appended to the
 `user_string` to construct the distinguished name for authentication.
 
-==== `proxy_user`
+===== `proxy_user`
 
 User to bind with to perform searches. If defined as `anonymous`, then
 anonymous binds will be performed and `proxy_pass` will be ignored. For
 organizations with users in multiple OUs this option can be used to search for
 the user and construct the DN based upon the result.
 
-==== `proxy_pass`
+===== `proxy_pass`
 
 Proxy user password. Ignored if proxy user defined as anonymous.
 
-==== `opts`
+===== `opts`
 
 Dictionary of options to add to the connect string. Normally only needed if
 server does not support LDAPv3, or to enable debugging as in the example
 above.
 
-==== `tls_opts`
+===== `tls_opts`
 
 A hash which, when defined, causes the connection tol use Transport Layer
 Security (TLS) which provides an encrypted connection. TLS is the preferred
@@ -425,50 +425,50 @@ munged data.
 
 Within the tree you can provide each of the keys below:
 
-==== `tag`
+===== `tag`
 
 Alias for the Report, which must be usable in a web path.
 
-==== `label`
+===== `label`
 
 Title for the Report.
 
-==== `columns`
+===== `columns`
 
 List of single-key dictionaries which map database column (field) name to
 table heading.
 
-==== `query`
+===== `query`
 
 SQL which returns the data. Make sure that the columns are named the same as
 the keys of the `columns` or `query_columns` configuration. Note the way the
 SQL is specified in the example above, using the pipe symbol and then
 indenting the query text.
 
-==== `category` (optional)
+===== `category` (optional)
 
 Section of the Reports menu where this report will appear. See
 https://github.com/netdisco/netdisco/wiki/Web-Plugins[Writing Web Plugins] for
 the full list. If not supplied, reports appear in a "My Reports" category.
 
-==== `hidden` (optional)
+===== `hidden` (optional)
 
 Set to true to skip inclusion of this report from the Reports menu.
 
-==== `database` (optional)
+===== `database` (optional)
 
 The database "tag" used in `external_databases` so that you can query another
 database (even in another database server) and display the results in a
 Netdisco report.
 
-==== `query_columns` (optional)
+===== `query_columns` (optional)
 
 If supplying code to munge the data, the columns returned from your database
 `query` may not be the same as those in the web report. Set this to a list of
 the columns in `query`. The `columns` setting will then be used for the web
 report.
 
-==== `bind_params` (optional)
+===== `bind_params` (optional)
 
 You can use placeholders in the SQL `query` (that is, "```?```") to bind
 user-supplied parameters. This setting should be a list of the parameters to
