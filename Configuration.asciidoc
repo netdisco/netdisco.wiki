@@ -404,19 +404,19 @@ The order of the entries is significant. Unsurprisingly, the modules are
 loaded in order. Therefore Navigation Bar items appear in the order listed,
 and Tabs appear on the Search and Device pages in the order listed, and so on.
 
-Netdisco will prepend "App::Netdisco::Web::Plugin::" to any entry in the list.
-For example, "Inventory" will load the App::Netdisco::Web::Plugin::Inventory
-module. Netdisco uses the standard Perl @INC path searching mechanism to load
-plugin modules.
+Netdisco will prepend `App::Netdisco::Web::Plugin::` to any entry in the list.
+For example, "Inventory" will load the `App::Netdisco::Web::Plugin::Inventory`
+module. Netdisco uses the standard Perl `@INC` path searching mechanism to
+load plugin modules.
 
-If an entry in the list starts with a "+" (plus) sign then Netdisco attemps to
-load the module as-is, without prepending anything to the name. This allows
-you to have App::Netdiso web UI plugins in other namespaces.
+If an entry in the list starts with a "```+```" (plus) sign then Netdisco
+attemps to load the module as-is, without prepending anything to the name.
+This allows you to have App::Netdiso web UI plugins in other namespaces.
 
 For your own plugins, use the "Netdisco extension" namespace `App::NetdiscoX`.
 You can prefix module names with "X::", and Netdisco will prepend
-"App::NetdiscoX::Web::Plugin::" to the entry. For example, "X::Observium" will
-load the App::NetdiscoX::Web::Plugin::Observium module.
+`App::NetdiscoX::Web::Plugin::` to the entry. For example, `X::Observium` will
+load the `App::NetdiscoX::Web::Plugin::Observium` module.
 
 ---
 
@@ -1615,19 +1615,19 @@ _not_ significant.
 TIP: See the https://github.com/netdisco/netdisco/wiki/Backend-Plugins[Backend
 Plugins] documentation for how to write and manage backend worker actions.
 
-Netdisco will prepend "App::Netdisco::Worker::Plugin::" to any entry in the
-list.  For example, "Expire" will load the
-App::Netdisco::Worker::Plugin::Expire module. Netdisco uses the standard Perl
-@INC path searching mechanism to load plugin modules.
+Netdisco will prepend `App::Netdisco::Worker::Plugin::` to any entry in the
+list.  For example, `Expire` will load the
+`App::Netdisco::Worker::Plugin::Expire` module. Netdisco uses the standard
+Perl `@INC` path searching mechanism to load plugin modules.
 
-If an entry in the list starts with a "+" (plus) sign then Netdisco attemps to
-load the module as-is, without prepending anything to the name. This allows
-you to have App::Netdiso worker plugins in other namespaces.
+If an entry in the list starts with a "```+```" (plus) sign then Netdisco
+attemps to load the module as-is, without prepending anything to the name.
+This allows you to have App::Netdiso worker plugins in other namespaces.
 
 For your own plugins, use the "Netdisco extension" namespace `App::NetdiscoX`.
-You can prefix module names with "X::", and Netdisco will prepend
-"App::NetdiscoX::Worker::Plugin::" to the entry. For example,
-"X::ConfigBackup" will load the App::NetdiscoX::Worker::Plugin::ConfigBackup
+You can prefix module names with `X::`, and Netdisco will prepend
+`App::NetdiscoX::Worker::Plugin::` to the entry. For example,
+`X::ConfigBackup` will load the `App::NetdiscoX::Worker::Plugin::ConfigBackup`
 module.
 
 === Dancer Internal
