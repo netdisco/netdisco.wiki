@@ -63,6 +63,7 @@ Inventory link.
 
 To register an item for display in the navigation bar, use the following code:
 
+[source,perl,indent=0]
  register_navbar_item({
    tag   => 'newfeature',
    path  => '/mynewfeature',
@@ -85,6 +86,7 @@ namespace.
 To register a handler for display as a Search page Tab, use the following
 code:
 
+[source,perl,indent=0]
  register_search_tab({tag => 'newfeature', label => 'My New Feature'});
 
 This causes a tab to appear with the label "My New Feature". So how does
