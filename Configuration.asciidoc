@@ -372,7 +372,7 @@ and are an alternative to source code patches. This setting is the list of
 Plugins which are used in the default Netdisco distribution.
 
 TIP: See the https://github.com/netdisco/netdisco/wiki/Web-Plugins[Web
-Plugins] documentation for how to write and isntall web UI components.
+Plugins] documentation for how to write and install web UI components.
 
 If you only want to add to the default list then use the `extra_web_plugins`
 setting, below, which allows the Netdisco developers to update default
@@ -398,7 +398,7 @@ enabled by default. If you wish to change the built-in default plugins set,
 then create a version of `web_plugins` instead.
 
 TIP: See the https://github.com/netdisco/netdisco/wiki/Web-Plugins[Web
-Plugins] documentation for how to write and isntall web UI components.
+Plugins] documentation for how to write and install web UI components.
 
 The order of the entries is significant. Unsurprisingly, the modules are
 loaded in order. Therefore Navigation Bar items appear in the order listed,
