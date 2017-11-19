@@ -327,7 +327,7 @@ Finally in case you need it, the other role a user can have is
     # etc .....
 
 Take care over the subtle differences in syntax, especially the placement of
-the fat comma ("```=>```").
+the fat comma ("```\=>```").
 
 == Database Connections
 
