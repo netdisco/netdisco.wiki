@@ -299,14 +299,10 @@ authentication will be used for their login.
 
 There are several options within this setting:
 
-=---
-
 ==== `servers`
 
 This must be a list of one or more LDAP servers. If using Active Directory
 these would be your Domain Controllers.
-
-=---
 
 ==== `user_string`
 
@@ -320,15 +316,11 @@ the full distinguished name.
 
 Examples: `cn=%USER%` or `uid=%USER%`.
 
-=---
-
 ==== `base`
 
 Indicates where in the hierarchy to begin searches. If a proxy user is not
 defined and anonymous binds are not enabled this value will be appended to the
 `user_string` to construct the distinguished name for authentication.
-
-=---
 
 ==== `proxy_user`
 
@@ -337,21 +329,15 @@ anonymous binds will be performed and `proxy_pass` will be ignored. For
 organizations with users in multiple OUs this option can be used to search for
 the user and construct the DN based upon the result.
 
-=---
-
 ==== `proxy_pass`
 
 Proxy user password. Ignored if proxy user defined as anonymous.
-
-=---
 
 ==== `opts`
 
 Dictionary of options to add to the connect string. Normally only needed if
 server does not support LDAPv3, or to enable debugging as in the example
 above.
-
-=---
 
 ==== `tls_opts`
 
@@ -439,26 +425,18 @@ munged data.
 
 Within the tree you can provide each of the keys below:
 
-=---
-
 ==== `tag`
 
 Alias for the Report, which must be usable in a web path.
-
-=---
 
 ==== `label`
 
 Title for the Report.
 
-=---
-
 ==== `columns`
 
 List of single-key dictionaries which map database column (field) name to
 table heading.
-
-=---
 
 ==== `query`
 
@@ -467,21 +445,15 @@ the keys of the `columns` or `query_columns` configuration. Note the way the
 SQL is specified in the example above, using the pipe symbol and then
 indenting the query text.
 
-=---
-
 ==== `category` (optional)
 
 Section of the Reports menu where this report will appear. See
 https://github.com/netdisco/netdisco/wiki/Web-Plugins[Writing Web Plugins] for
 the full list. If not supplied, reports appear in a "My Reports" category.
 
-=---
-
 ==== `hidden` (optional)
 
 Set to true to skip inclusion of this report from the Reports menu.
-
-=---
 
 ==== `database` (optional)
 
@@ -489,16 +461,12 @@ The database "tag" used in `external_databases` so that you can query another
 database (even in another database server) and display the results in a
 Netdisco report.
 
-=---
-
 ==== `query_columns` (optional)
 
 If supplying code to munge the data, the columns returned from your database
 `query` may not be the same as those in the web report. Set this to a list of
 the columns in `query`. The `columns` setting will then be used for the web
 report.
-
-=---
 
 ==== `bind_params` (optional)
 
