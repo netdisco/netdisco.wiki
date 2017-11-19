@@ -35,6 +35,8 @@ https://metacpan.org/pod/App::Netdisco::Web::Plugin[App::Netdisco::Web::Plugin]
 module. This exports a set of helper subroutines to register the new UI
 components. Here's the boilerplate code for our example plugin module:
 
+[source,perl,indent=0]
+----
  package App::Netdisco::Web::Plugin::MyNewFeature;
  
  use Dancer ':syntax';
@@ -51,6 +53,7 @@ components. Here's the boilerplate code for our example plugin module:
  };
  
  true;
+----
 
 == Navigation Bar items
 
