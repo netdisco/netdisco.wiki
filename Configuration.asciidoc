@@ -34,20 +34,25 @@ supports several data types:
 * Boolean - True/False value, using `1` and `0` or `true` and `false`
 respectively, e.g.:
 
+[source,yaml,indent=0]
  check_userlog: true
 
 * List - Set of things using `[a, b, c]` on one line or `-` on separate lines,
 e.g.:
 
+[source,yaml,indent=0]
+----
  community: ['public', 'another']
  
  discover_no:
    - 192.0.2.0/24
    - '2001:db8::/32'
+----
 
 * Dictionary - Key/Value pairs (like Perl Hash) using `{key1: val1, key2:
 val2}` on one line or `key: value` on separate lines, e.g.:
 
+[source,yaml,indent=0]
  port_control_reasons:
    address:   'Address Allocation Abuse'
    copyright: 'Copyright Violation'
@@ -55,6 +60,7 @@ val2}` on one line or `key: value` on separate lines, e.g.:
 * String - Optionally quoted, just like in Perl (quotes required if the item
 contains a colon character). For example:
 
+[source,yaml,indent=0]
  log: 'debug'
  expire_devices: 15
 
@@ -66,23 +72,27 @@ single item or YAML list of items, which can contain:
 
 * Hostname, IP address, IP prefix (i.e. subnet), such as:
 
+[source,yaml,indent=0]
  - `hostname.example.com`
  - `192.0.2.1`
  - `'2001:db8::/32'`
 
 * IP address range, using a hyphen on the last octet/hextet, and no whitespace:
 
+[source,yaml,indent=0]
  - `192.0.2.1-10`
 
 * Regular expression in YAML format (no enforced anchors) which will match the
 device DNS name (using a fresh DNS lookup, so works on new discovery), e.g.:
 
+[source,yaml,indent=0]
  - `!!perl/regexp ^sep0.*$`
 
 * "```property:regexp```" to match against a device property, such as `model` or
 `vendor` (with enforced begin/end regexp anchors). When matching a device's
 interface, "```port:regexp```" is also an option (see `device_identity`).
 
+[source,yaml,indent=0]
  - `'vendor:cisco'`
 
 * "```group:groupname```" to reference the "```groupname```" group from the
@@ -183,6 +193,7 @@ external databases. You need to install the Perl database driver for the
 target database platform, and configure this setting appropriately. For
 example:
 
+[source,yaml,indent=0]
  external_databases:
    - tag: externaldb
      dsn: 'dbi:Pg:dbname=myexternaldb;host=192.0.2.1'
@@ -216,6 +227,7 @@ will be set to `guest` so if you want to allow extended permissions (`admin`
 or `port_control`), create a dummy user with the appropriate flag in the
 database:
 
+[source,sql,indent=0]
  netdisco=> insert into users (username) values ('guest');
  netdisco=> update users set port_control = true where username = 'guest';
  netdisco=> update users set admin = true where username = 'guest';
@@ -290,6 +302,7 @@ Value: Settings Tree. Default: None.
 If set, and a user has the `ldap` flag also set on their account, then LDAP
 authentication will be used for their login.
 
+[source,yaml,indent=0]
  ldap:
    servers:
      - 'ad.example.com'
@@ -427,6 +440,7 @@ Value: List of Reports dictionaries. Default: None.
 Use this configuration to add reports to Netdisco without writing any Perl
 code or HTML templates. For example:
 
+[source,yaml,indent=0]
  reports:
    - tag: power_inventory
      label: 'Power Supply Inventory'
@@ -501,10 +515,11 @@ user-supplied parameters. This setting should be a list of the parameters to
 pick out of the URL query string and match to the placeholders in the same
 order. For example:
 
+[source,yaml,indent=0]
  query: |
    SELECT ... FROM ... WHERE device = ? AND port = ?
  bind-params: ['device', 'port']
- 
+
  # then
  http://localhost:5000/report/my_special_report?device=192.0.2.1&port=Vlan142
 
@@ -539,6 +554,7 @@ The default number of rows in a table page.
 
 Value: Number. Default:
 
+[source,yaml,indent=0]
  table_showrecordsmenu:
    - [10, 25, 50, 100, '-1']
    - [10, 25, 50, 100, 'All']
@@ -601,6 +617,7 @@ CAUTION: Turning off uplinks will take out chunks of your network.
 
 Value: Dictionary of Strings. Default:
 
+[source,yaml,indent=0]
  port_control_reasons:
    address:     'Address Allocation Abuse'
    copyright:   'Copyright Violation'
@@ -663,6 +680,8 @@ referenced in settings or even within other groups, to include the values.
 Each item in the dictionary has the name of the group for the key, and the ACL
 for its value. Note that ACLs may be single items, or lists. For example:
 
+[source,yaml,indent=0]
+----
  host_groups:
    problem_switches: badhost.example.com
    friendly_devices:
@@ -673,6 +692,7 @@ for its value. Note that ACLs may be single items, or lists. For example:
  discover_only:
    - 'group:friendly_devices'
    - '2001:db8::/32'
+----
 
 As you can see, a host group is referenced by prefixing its name with
 "```group:```" and enclosing in quotes (because the colon character is part of
@@ -700,6 +720,8 @@ can use hostname, IP prefix, device properties, and group references to match
 devices. Regular expressions and combinations of device attributes should be
 placed in a `host_groups` entry and referenced by name. For example:
 
+[source,yaml,indent=0]
+----
  host_groups:
    backbone_devices:
      - 'op:and'
@@ -711,6 +733,7 @@ placed in a `host_groups` entry and referenced by name. For example:
      - !!perl/regexp ^.*\.backbone\.example\.com$
      - '172.16.20.0/24'
    'vendor:cisco': '192.0.2.0/24'
+----
 
 During "discover" jobs, Netdisco will find all entries in `device_identity`
 where the _key_ matches the device in some way. For those entries, the
@@ -724,6 +747,7 @@ as the options described in <<access-control-lists>> you can use
 any device to the IP and host name of its Mgmt1 interface (if it has one), you
 could use:
 
+[source,yaml,indent=0]
  device_identity:
    'any': 'port:(?i)mgmt1'
 
@@ -745,6 +769,7 @@ specified. If you need to control the sequence, pass a _list_ of single-key
 dictionaries instead of one multi-key dictionary. The above example could then
 become:
 
+[source,yaml,indent=0]
  device_identity:
    - 'group:backbone_devices':
        - !!perl/regexp ^.*\.backbone\.example\.com$
@@ -769,6 +794,7 @@ Value: List of Directories. Default: All subdirectories of `mibhome`.
 A list of subdirectories of `mibhome` from which to load MIB files. You
 should always include `rfc`. For example:
 
+[source,yaml,indent=0]
  mibdirs:
    - rfc
    - cisco
@@ -784,6 +810,7 @@ A list of read-only SNMP community strings to try on each device. This is the
 simplest way to configure your SNMPv1 or SNMPv2 community strings. For
 example:
 
+[source,yaml,indent=0]
  community:
    - public
    - anotherstring
@@ -827,6 +854,7 @@ limited to read (get) and/or write (set) operations. By default, a stanza is
 enabled for all device IPs, for read access only. The "tag" of a stanza is
 simply a friendly name used by Netdisco when referring to the configuration.
 
+[source,yaml,indent=0]
  device_auth:
    - community: public
    - community: publictwo
@@ -882,6 +910,7 @@ Each transport will have different settings, but usually a `username` and
 `password` are required, and optionally some other settings. See the
 transport or driver documentation pages for further details. For example:
 
+[source,yaml,indent=0]
  device_auth:
    - tag: ye_olde_snmp
      community: public
@@ -909,6 +938,8 @@ Finally, a reminder that multiple SNMPv2 community strings need to be in
 separate named stanza, as below. However for simple v2 configurations you can
 revert to the "```community```" setting, instead:
 
+[source,yaml,indent=0]
+----
  device_auth:
    - tag: 'default_v2_readonly1'
      community: 'read1'
@@ -917,6 +948,7 @@ revert to the "```community```" setting, instead:
   
  # or...
  community: ['read1', 'read2']
+----
 
 ---
 
@@ -933,6 +965,7 @@ The strings "```%IP%```" and "```%HOST%```" are replaced by the IP address and t
 hostname (or IP address if no hostname is known) of the system being
 contacted. For example:
 
+[source,yaml,indent=0]
  get_community: '/path/to/my/program %IP%'
 
 The command must return output in the following form:
@@ -1092,6 +1125,7 @@ devices based on the CDP/LLDP device type information. Good for excluding a
 whole device class like lightweight access points or IP phones that have CDP
 but don't talk SNMP. For example:
 
+[source,yaml,indent=0]
  discover_no_type:
    - 'cisco\s+AIR-LAP'
    - '(?i)Cisco\s+IP\s+Phone'
@@ -1186,6 +1220,7 @@ based on the CDP/LLDP device type information they advertise. MAC addresses
 will be allowed to gather on the upstream device port, as in the
 `macscuk_unsupported` setting. For example:
 
+[source,yaml,indent=0]
  macsuck_unsupported_type:
    - 'cisco\s+AIR-LAP'
    - '(?i)Cisco\s+IP\s+Phone'
@@ -1343,6 +1378,7 @@ were ever run).
 
 Value: Settings Tree. Default:
 
+[source,yaml,indent=0]
  dns:
    max_outstanding: 50
    hosts_file: '/etc/hosts'
@@ -1388,6 +1424,7 @@ platforms this can double the discovery time.
 
 Value: List of Strings. Default:
 
+[source,yaml,indent=0]
  ignore_interfaces:
    - 'EOBC'
    - 'unrouted VLAN'
@@ -1435,6 +1472,7 @@ field to use as the management IP address for a device.
 
 Value: List of Strings. Default:
 
+[source,yaml,indent=0]
  phone_capabilities:
    - '(?i:phone)'
 
@@ -1444,6 +1482,7 @@ discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
 
 To find the received Capabilities on an upstream device, run this command:
 
+[source,bash,indent=0]
  ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_cap
 
 ---
@@ -1452,6 +1491,7 @@ To find the received Capabilities on an upstream device, run this command:
 
 Value: List of Strings. Default:
 
+[source,yaml,indent=0]
  phone_platforms:
    - '(?i:mitel.5\d{3})'
 
@@ -1461,6 +1501,7 @@ discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
 
 To find the received Platforms on an upstream device, run this command:
 
+[source,bash,indent=0]
  ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_platform
 
 ---
@@ -1469,6 +1510,7 @@ To find the received Platforms on an upstream device, run this command:
 
 Value: List of Strings. Default:
 
+[source,yaml,indent=0]
  wap_capabilities:
    - 'wlanAccessPoint'
 
@@ -1478,6 +1520,7 @@ discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
 
 To find the received Capabilities on an upstream device, run this command:
 
+[source,bash,indent=0]
  ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_cap
 
 ---
@@ -1486,6 +1529,7 @@ To find the received Capabilities on an upstream device, run this command:
 
 Value: List of Strings. Default:
 
+[source,yaml,indent=0]
  wap_platforms:
    - '(?i:\bw?ap\b)'
    - 'cisco\s+AIR-[L|C]?AP'
@@ -1497,6 +1541,7 @@ discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
 
 To find the received Platforms on an upstream device, run this command:
 
+[source,bash,indent=0]
  ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_platform
 
 === Backend Daemon
@@ -1505,6 +1550,7 @@ To find the received Platforms on an upstream device, run this command:
 
 Value: Settings Tree. Default:
 
+[source,yaml,indent=0]
  workers:
    tasks: 'AUTO * 2'
    sleep_time: 1
@@ -1553,6 +1599,7 @@ itself (`tasks: 0`).
 Work can be scheduled using `cron` style notation, or a simple weekday and
 hour fields (which accept same types as `cron` notation). For example:
 
+[source,yaml,indent=0]
  schedule:
    discoverall:
      when: '0 9 * * *'
