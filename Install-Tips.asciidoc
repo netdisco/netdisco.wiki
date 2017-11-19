@@ -12,7 +12,7 @@ endif::[]
 
 toc::[]
 
-= Init and Run Control Scripts
+== Init and Run Control Scripts
 
 The Netdisco applications will generate RC scripts suitable for Linux systems:
 
@@ -27,7 +27,7 @@ https://github.com/netdisco/netdisco/wiki/BSD-Install[our BSD tips], and
 submit patches against the
 https://metacpan.org/pod/Daemon::Control[Daemon::Control] distribution.
 
-= Enable MD5 authentication to PostgreSQL
+== Enable MD5 authentication to PostgreSQL
 
 Some installations of PostgreSQL don't have MD5 authentication enabled by
 default, which blocks database connections with the default Netdisco
@@ -43,7 +43,7 @@ the database service):
  # TYPE  DATABASE  USER  ADDRESS       METHOD
  host    all       all   127.0.0.1/32  md5
 
-= Run multiple poller daemons
+== Run multiple poller daemons
 
 A common scenario is that the network is split into security domains (or
 zones) and one Netdisco poller daemon cannot see all devices.
@@ -56,7 +56,7 @@ each poller's configuration.
 
 Of course you will also need to start the web server somewhere, as well.
 
-= Connect to PostgreSQL database on non-standard port
+== Connect to PostgreSQL database on non-standard port
 
 The standard port for PostgreSQL is 5432. To connect on a different port you
 need to use the `host` option under `database:` config in your
@@ -72,7 +72,7 @@ on the local server:
 Obviously, substitute the `user`, `pass`, and actual port number for your
 local values. Note the separator character is a semicolon.
 
-= Deploy without Internet access
+== Deploy without Internet access
 
 The `netdisco-deploy` script asks for Internet access but it is possible to
 install off-line. You should download the following two files:
@@ -93,7 +93,7 @@ For the MIBs you can simply extract the downloaded archive to the home
 directory of Netdisco, and change the name of the directory to
 `netdisco-mibs`.
 
-= Relocating the Installation
+== Relocating the Installation
 
 The installation process installs Netdisco self-contained to your home
 directory. The target directory can easily be changed by setting the
@@ -105,12 +105,12 @@ Obviously, you'll need to substitute this wherever you see "`~`" in the
 installation instructions. The Netdisco application will use this setting
 itself to locate files and configuration.
 
-= Pass Options to the Web Frontend Daemon
+== Pass Options to the Web Frontend Daemon
 
 Simply add any options after the "`start`" command. See other sections of
 this document for some examples.
 
-= Non-root Hosting
+== Non-root Hosting
 
 Netdisco will assume its web site is hosted at the apex of your server - that
 is, the document root. To relocate the web application, pass the `--path`
@@ -123,19 +123,19 @@ Alternatively, can set the `path` configuration option in your
 
  path: '/netdisco2'
 
-= Listening Port for the Web Frontend
+== Listening Port for the Web Frontend
 
 Pass the `--port` parameter to any of the web scripts. For example:
 
  ~/bin/netdisco-web start --port=8080
 
-= Listening Address for the Web Frontend
+== Listening Address for the Web Frontend
 
 Pass the `--host` parameter to any of the web scripts. For example:
 
  ~/bin/netdisco-web start --host=127.0.0.1
 
-= Behind a Proxy
+== Behind a Proxy
 
 By default the web application daemon starts listening on port 5000 and goes 
 into the background. This is ideal for hosting behind a web proxy (e.g. Apache
@@ -166,7 +166,7 @@ To delegate user authentication to Apache, use the `trust_remote_user` or
 https://github.com/netdisco/netdisco/wiki/Configuration[the configuration
 documentation] for more details.
 
-= SSL Support
+== SSL Support
 
 There is no SSL support in the built-in web server. This is because it's not
 straightforward to support all the SSL options, and using port 443 requires
@@ -176,7 +176,7 @@ You are instead recommended to run `netdisco-web` behind a reverse proxy as
 described elsewhere in this document. Apache can easily act as an SSL reverse
 proxy.
 
-= Database Backups
+== Database Backups
 
 We recommend you backup the Netdisco database regularly. You could put the
 following commands into a shell script and call it nightly from `cron`:
@@ -189,13 +189,13 @@ following commands into a shell script and call it nightly from `cron`:
 This will keep 30 days of backups. You don't need to stop Netdisco during the
 backup.
 
-= Display all Table Rows as Default
+== Display all Table Rows as Default
 
 Add the following to your configuration:
 
  table_pagesize: -1
 
-= Further Reading...
+== Further Reading...
 
 Other ways to run and host the web application can be found in the
 https://metacpan.org/pod/Dancer::Deployment[Dancer::Deployment] page. See also

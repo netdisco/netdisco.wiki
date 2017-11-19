@@ -12,7 +12,7 @@ endif::[]
 
 toc::[]
 
-= Introduction
+== Introduction
 
 The configuration files for Netdisco come with all options set to sensible
 default values, and just a few that you must initially set yourself.
@@ -25,7 +25,7 @@ alone.  Any time you want to set an option, use only the `deployment.yml`
 file. The two are merged when Netdisco starts, with your settings in
 `deployment.yml` overriding the defaults from `config.yml`.
 
-== YAML Guidance
+=== YAML Guidance
 
 The configuration file format for Netdisco is YAML. This is easy for humans to
 edit, but you should take care with whitespace and avoid TAB characters. YAML
@@ -58,7 +58,7 @@ contains a colon character). For example:
  log: 'debug'
  expire_devices: 15
 
-== Access Control Lists
+=== Access Control Lists
 
 Access Control Lists (ACLs) appear in many places in the configuration file,
 used to select or exclude devices or hosts for certain settings. ACLs are a
@@ -105,24 +105,24 @@ the "```*_no```" and "```*_only```" settings, and "```only```" settings) can acc
 either a YAML list of the above items, or merely a single item. This is useful
 if you create a `host_groups` entry and wish to reference that as the ACL.
 
-= Supported Settings
+== Supported Settings
 
-== Essential Settings
+=== Essential Settings
 
 If you followed the installation instructions, then you should have set the
 database connection parameters to match those of your local system. That is,
 the database `name`, `host`, `user` and `pass`.
 
-== General Settings
+=== General Settings
 
-=== `log`
+==== `log`
 
 Value: `debug|warning|error`. Default: `warning`.
 
 The log level used by Netdisco. It's useful to see warning messages from the
 backend poller, as this can highlight broken topology.
 
-=== `logger_format`
+==== `logger_format`
 
 Value: Format String. Default: `'[%P] %U %L %m'`.
 
@@ -130,7 +130,7 @@ Structure of the log messages. See
 https://metacpan.org/pod/Dancer::Logger::Abstract#logger_format[Dancer::Logger::Abstract]
 for details.
 
-=== `include_paths`
+==== `include_paths`
 
 Value: List. Default: Empty List.
 
@@ -139,7 +139,7 @@ poller daemons). You can also use a colon-separated list in the
 "```NETDISCO_INC```" environment variable which makes code available even earlier
 in the app startup sequence.
 
-=== `template_paths`
+==== `template_paths`
 
 Value: List. Default: Empty List.
 
@@ -152,7 +152,7 @@ If you want to copy and override a built in web template, then create the
 directories necessary (such as "ajax" or "sidebar") in this path.  Note that
 templates may need to have a further "```views```" subdirectory created.
 
-=== `site_local_files`
+==== `site_local_files`
 
 Value: Boolean. Default: false.
 
@@ -164,7 +164,7 @@ settings, respectively. You can then put Perl code in `/lib` and templates in
 Note that you still need to create the directories yourself, and templates may
 need to have a further "```views```" subdirectory created within "```share```".
 
-=== `external_databases`
+==== `external_databases`
 
 Value: List of Database Configuration dictionaries. Default: None.
 
@@ -185,9 +185,9 @@ Note that `tag` is _required_' and maps to the `database` key if you use the
 Generic Reports feature (see "<<reports>>", below), or becomes the Dancer
 database schema name if you program the Plugin directly.
 
-== Web Frontend
+=== Web Frontend
 
-=== `domain_suffix`
+==== `domain_suffix`
 
 Value: String. Default: None.
 
@@ -195,7 +195,7 @@ Set this to your local site's domain name. This is usually removed from node
 names in the web interface to make things more readable. Make sure to include
 the leading dot character.
 
-=== `no_auth`
+==== `no_auth`
 
 Value: Boolean. Default: `false`.
 
@@ -208,20 +208,20 @@ database:
  netdisco=> update users set port_control = true where username = 'guest';
  netdisco=> update users set admin = true where username = 'guest';
 
-=== `navbar_autocomplete`
+==== `navbar_autocomplete`
 
 Value: Boolean. Default: `true`.
 
 Set this to `false` to disable the device autocomplete in the main navbar.
 
-=== `suggest_guest`
+==== `suggest_guest`
 
 Value: Boolean. Default: `false`.
 
 Enable this to display a banner suggesting to log in with a guest account.
 The username and password of this account must both be "guest".
 
-=== `trust_remote_user`
+==== `trust_remote_user`
 
 Value: Boolean. Default: `false`.
 
@@ -232,7 +232,7 @@ environment variable. See
 https://metacpan.org/pod/Dancer::Deployment#Running-from-Apache[Dancer::Deployment]
 for further details.
 
-=== `trust_x_remote_user`
+==== `trust_x_remote_user`
 
 Value: Boolean. Default: `false`.
 
@@ -246,7 +246,7 @@ to Netdisco in the `X-REMOTE_USER` HTTP Header. For example with Apache:
 
 When running securely (https), replace ```"%{REMOTE_USER}e"``` with ```"%{REMOTE_USER}s"```.
 
-=== `validate_remote_user`
+==== `validate_remote_user`
 
 Value: Boolean. Default: `false`.
 
@@ -259,7 +259,7 @@ web server, but also want to limit to a set of known users in Netdisco. You
 can still load those users into the database in Netdisco and enable this
 setting to check any proxied access can be mapped to a known user.
 
-=== `ldap`
+==== `ldap`
 
 Value: Settings Tree. Default: None.
 
@@ -275,12 +275,12 @@ authentication will be used for their login.
 
 There are several options within this setting:
 
-==== `servers`
+===== `servers`
 
 This must be a list of one or more LDAP servers. If using Active Directory
 these would be your Domain Controllers.
 
-==== `user_string`
+===== `user_string`
 
 String to construct the user portion of the DN. `%USER%` is a variable which
 will be replaced at runtime with the logon name entered on the logon page of
@@ -292,30 +292,30 @@ the full distinguished name.
 
 Examples: `cn=%USER%` or `uid=%USER%`.
 
-==== `base`
+===== `base`
 
 Indicates where in the hierarchy to begin searches. If a proxy user is not
 defined and anonymous binds are not enabled this value will be appended to the
 `user_string` to construct the distinguished name for authentication.
 
-==== `proxy_user`
+===== `proxy_user`
 
 User to bind with to perform searches. If defined as `anonymous`, then
 anonymous binds will be performed and `proxy_pass` will be ignored. For
 organizations with users in multiple OUs this option can be used to search for
 the user and construct the DN based upon the result.
 
-==== `proxy_pass`
+===== `proxy_pass`
 
 Proxy user password. Ignored if proxy user defined as anonymous.
 
-==== `opts`
+===== `opts`
 
 Dictionary of options to add to the connect string. Normally only needed if
 server does not support LDAPv3, or to enable debugging as in the example
 above.
 
-==== `tls_opts`
+===== `tls_opts`
 
 A hash which, when defined, causes the connection tol use Transport Layer
 Security (TLS) which provides an encrypted connection. TLS is the preferred
@@ -326,7 +326,7 @@ the options for the TLS connection. See the
 https://metacpan.org/pod/Net::LDAP[Net::LDAP] documentation under start_tls
 for options, but the defaults should work in most cases.
 
-=== `path`
+==== `path`
 
 Value: String. Default: None.
 
@@ -334,7 +334,7 @@ Mount point for the Netdisco web frontend. This is usually the root of the web
 server. Set this to the path under which all pages live, e.g. `/netdisco2`.
 As an alternative you can use the `--path` option to `netdisco-web`.
 
-=== `web_plugins`
+==== `web_plugins`
 
 Value: List of Modules. Default: List of bundled
 https://metacpan.org/pod/App::Netdisco::Web::Plugin[App::Netdisco::Web::Plugin]
@@ -354,7 +354,7 @@ Entries in the list will by default omit the leading
 prefix it with a `+` sign. You can also prefix with `X::` to signify the
 alternate `App::NetdiscoX::Web::Plugin::` namepsace.
 
-=== `extra_web_plugins`
+==== `extra_web_plugins`
 
 Value: List of Modules. Default: Empty List.
 
@@ -362,7 +362,7 @@ List of additional
 https://metacpan.org/pod/App::Netdisco::Web::Plugin[App::Netdisco::Web::Plugin]
 names to load. See also the `web_plugins` setting.
 
-=== `reports`
+==== `reports`
 
 Value: List of Reports dictionaries. Default: None.
 
@@ -393,50 +393,50 @@ munged data.
 
 Within the tree you can provide each of the keys below:
 
-==== `tag`
+===== `tag`
 
 Alias for the Report, which must be usable in a web path.
 
-==== `label`
+===== `label`
 
 Title for the Report.
 
-==== `columns`
+===== `columns`
 
 List of single-key dictionaries which map database column (field) name to
 table heading.
 
-==== `query`
+===== `query`
 
 SQL which returns the data. Make sure that the columns are named the same as
 the keys of the `columns` or `query_columns` configuration. Note the way the
 SQL is specified in the example above, using the pipe symbol and then
 indenting the query text.
 
-==== `category` (optional)
+===== `category` (optional)
 
 Section of the Reports menu where this report will appear. See
 https://github.com/netdisco/netdisco/wiki/Web-Plugins[Writing Web Plugins] for
 the full list. If not supplied, reports appear in a "My Reports" category.
 
-==== `hidden` (optional)
+===== `hidden` (optional)
 
 Set to true to skip inclusion of this report from the Reports menu.
 
-==== `database` (optional)
+===== `database` (optional)
 
 The database "tag" used in `external_databases` so that you can query another
 database (even in another database server) and display the results in a
 Netdisco report.
 
-==== `query_columns` (optional)
+===== `query_columns` (optional)
 
 If supplying code to munge the data, the columns returned from your database
 `query` may not be the same as those in the web report. Set this to a list of
 the columns in `query`. The `columns` setting will then be used for the web
 report.
 
-==== `bind_params` (optional)
+===== `bind_params` (optional)
 
 You can use placeholders in the SQL `query` (that is, "```?```") to bind
 user-supplied parameters. This setting should be a list of the parameters to
@@ -450,26 +450,26 @@ order. For example:
  # then
  http://localhost:5000/report/my_special_report?device=192.0.2.1&port=Vlan142
 
-=== `jobqueue_refresh`
+==== `jobqueue_refresh`
 
 Value: Integer Number. Default: 5.
 
 Number of seconds between reloads of the Job Queue panel in the web interface.
 
-=== `safe_password_store`
+==== `safe_password_store`
 
 Value: Boolean. Default: true.
 
 Set to "```false```" if you MUST maintain backwards compatibility with the Netdisco
 1.x web interface. Strongly recommended that you leave this set to "```true```".
 
-=== `table_pagesize`
+==== `table_pagesize`
 
 Value: Number. Default: 10.
 
 The default number of rows in a table page.
 
-=== `table_showrecordsmenu`
+==== `table_showrecordsmenu`
 
 Value: Number. Default:
 
@@ -482,27 +482,27 @@ format is two lists: one of the values and one of the labels in the web
 interface. You can see in the default that a value of "```-1```" means Show All
 Records.
 
-=== `vlanctl`
+==== `vlanctl`
 
 Value: Boolean. Default: `true`.
 
 Set to false to prevent users from changing the default VLAN on an interface.
 This setting has no effect when `portctl_nameonly` below is set to true.
 
-=== `portctl_nameonly`
+==== `portctl_nameonly`
 
 Value: Boolean. Default: `false`.
 
 Set to true to limit port control action to only changing the interface name
 (description).
 
-=== `portctl_nophones`
+==== `portctl_nophones`
 
 Value: Boolean. Default: `false`.
 
 Set to true to make sure an IP Phone port never can be turned off/on.
 
-=== `portctl_vlans`
+==== `portctl_vlans`
 
 Value: Boolean. Default: `false`.
 
@@ -510,7 +510,7 @@ Set to true to allow Netdisco to be able to disable VLAN trunk interfaces.
 
 CAUTION: Turning off a VLAN trunk link could take out most of your network.
 
-=== `portctl_uplinks`
+==== `portctl_uplinks`
 
 Value: Boolean. Default: `false`.
 
@@ -519,7 +519,7 @@ Interfaces too)
 
 CAUTION: Turning off uplinks will take out chunks of your network.
 
-=== `port_control_reasons`
+==== `port_control_reasons`
 
 Value: Dictionary of Strings. Default:
 
@@ -539,7 +539,7 @@ When a user has Port Control rights and shuts down a port, they are asked for
 a reason. This configuration lists those reasons, and can be overridden to add
 or remove any entries.
 
-=== `check_userlog`
+==== `check_userlog`
 
 Value: Boolean. Default: `true`.
 
@@ -547,7 +547,7 @@ Set to false to disable the periodic AJAX check for completed entries in the
 job queue for this user. Mainly useful for development to suppress noisy web
 frontend activity.
 
-=== `devport_vlan_limit`
+==== `devport_vlan_limit`
 
 Value: Number. Default: `150`.
 
@@ -555,16 +555,16 @@ When showing Device Ports, Netdisco calculates first an average number of
 VLANs across all device ports. If this is above this configurable threshold,
 the VLAN Membership is _not_' shown (regardless of Display Columns setting.
 
-=== `login_logo`
+==== `login_logo`
 
 Value: String. Default: none.
 
 Set to the URL of an image file which will be displayed alongside the `Log
 In` form.
 
-== Netdisco Core
+=== Netdisco Core
 
-=== `host_groups`
+==== `host_groups`
 
 Value: Dictionary of Access Control Lists. Default: None.
 
@@ -595,7 +595,7 @@ As you can see, a host group is referenced by prefixing its name with
 YAML syntax too). Host groups may be used in any setting that mentions support
 for <<access-control-lists>>.
 
-=== `device_identity`
+==== `device_identity`
 
 Value: Dictionary of Access Control List mappings. Default: None.
 
@@ -665,14 +665,14 @@ become:
        - '172.16.20.0/24'
    - 'vendor:cisco': '192.0.2.0/24'
 
-=== `mibhome`
+==== `mibhome`
 
 Value: Directory. Default: `${HOME}/netdisco-mibs`.
 
 Base directory in which to find `mibdirs`. This is where `netdisco-deploy`
 will drop MIB files.
 
-=== `mibdirs`
+==== `mibdirs`
 
 Value: List of Directories. Default: All subdirectories of `mibhome`.
 
@@ -684,7 +684,7 @@ should always include `rfc`. For example:
    - cisco
    - foundry
 
-=== `community`
+==== `community`
 
 Value: List of Strings. Default: `public`.
 
@@ -703,7 +703,7 @@ string will be cached in the database.
 For fine-grained control over which communities are tried for which devices,
 or to set SNMPv3 authentication, see `device_auth`, below.
 
-=== `community_rw`
+==== `community_rw`
 
 Value: List of Strings. Default: `private`.
 
@@ -717,7 +717,7 @@ string will be cached in the database.
 For fine-grained control over which communities are tried for which devices,
 or to set SNMPv3 authentication, see `device_auth`, below.
 
-=== `device_auth`
+==== `device_auth`
 
 Value: List of Settings Trees. Default: Empty List.
 
@@ -822,7 +822,7 @@ revert to the "```community```" setting, instead:
  # or...
  community: ['read1', 'read2']
 
-=== `get_community`
+==== `get_community`
 
 Value: String. Default none.
 
@@ -846,7 +846,7 @@ If the community string is not known for the given system, the command should
 return no output and the community strings configured in `device_auth`,
 `community`, and `community_rw` will be used instead.
 
-=== `bulkwalk_off`
+==== `bulkwalk_off`
 
 Value: Boolean. Default `false`.
 
@@ -854,7 +854,7 @@ Set to `true` to use `GETNEXT` instead of the standard `BULKWALK` for every
 device. This will slow things down, but might be necessary for problem
 devices. For more fine-grained control see the `bulkwalk_no` setting.
 
-=== `bulkwalk_no`
+==== `bulkwalk_no`
 
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
@@ -862,14 +862,14 @@ Default: Empty List.
 IP addresses in the list will use `GETNEXT` (and not `BULKWALK`).  See
 <<access-control-lists>> for what you can use here.
 
-=== `bulkwalk_repeaters`
+==== `bulkwalk_repeaters`
 
 Value: Number. Default: 20.
 
 Sets the Net-SNMP `MaxRepeaters` value, which is used on `BULKWALK`
 operations. See https://metacpan.org/pod/SNMP[SNMP] for more info.
 
-=== `nonincreasing`
+==== `nonincreasing`
 
 Value: Boolean. Default: `false`.
 
@@ -879,32 +879,32 @@ The default is to allow non-increasing OIDs during bulkwalk (which may, in
 very badly performing SNMP agents, result in a never-ending loop).  Requires
 Net-SNMP 5.3 or higher.
 
-=== `snmpver`
+==== `snmpver`
 
 Value: `1|2|3`. Default: 3.
 
 Highest version of the SNMP protocol used when connecting to devices. Use this
 setting to disable SNMP v3 globally. Usually you don't need to configure this.
 
-=== `snmpforce_v1`
+==== `snmpforce_v1`
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
 
 Forces matching devices to use SNMPv1.
 
-=== `snmpforce_v2`
+==== `snmpforce_v2`
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
 
 Forces matching devices to use SNMPv2c.
 
-=== `snmpforce_v3`
+==== `snmpforce_v3`
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
 
 Forces matching devices to use SNMPv3.
 
-=== `snmptimeout`
+==== `snmptimeout`
 
 Value: Number. Default: 1000000.
 
@@ -912,13 +912,13 @@ Micro-seconds before connection retry in
 https://metacpan.org/pod/SNMP::Session[SNMP::Session]. 1000000 micro-seconds =
 1 second.
 
-=== `snmpretries`
+==== `snmpretries`
 
 Value: Number. Default: 2.
 
 Number of times to retry connecting to a device before giving up.
 
-=== `devices_no`
+==== `devices_no`
 
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
@@ -928,7 +928,7 @@ The value will be copied into `discover_no`, `macsuck_no`, `arpnip_no`, and
 these device targets. See <<access-control-lists>> for what you can use
 here.
 
-=== `devices_only`
+==== `devices_only`
 
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
@@ -938,7 +938,7 @@ The value will be copied into `discover_only`, `macsuck_only`,
 workers to only specified device targets. See <<access-control-lists>> for
 what you can use here.
 
-=== `discover_no`
+==== `discover_no`
 
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
@@ -947,7 +947,7 @@ IP addresses in the list will not be visited during device discovery.  See
 <<access-control-lists>> for what you can use here.
 
 
-=== `discover_only`
+==== `discover_only`
 
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
@@ -955,7 +955,7 @@ Default: Empty List.
 If present, device discovery will be limited to IP addresses matching entries
 in this list. See <<access-control-lists>> for what you can use here.
 
-=== `discover_no_type`
+==== `discover_no_type`
 
 Value: List of Strings. Default: None.
 
@@ -968,21 +968,21 @@ but don't talk SNMP. For example:
    - 'cisco\s+AIR-LAP'
    - '(?i)Cisco\s+IP\s+Phone'
 
-=== `discover_min_age`
+==== `discover_min_age`
 
 Value: Number. Default: 0.
 
 Sets the minimum amount of time in seconds which must elapse between any two
 discover jobs for a device.
 
-=== `macsuck_no`
+==== `macsuck_no`
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
 
 IP addresses in the list will not be visited for macsuck. See
 <<access-control-lists>> for what you can use here.
 
-=== `macsuck_only`
+==== `macsuck_only`
 
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
@@ -990,7 +990,7 @@ Default: Empty List.
 If present, macsuck will be limited to IP addresses matching entries in this
 list.  See <<access-control-lists>> for what you can use here.
 
-=== `macsuck_all_vlans`
+==== `macsuck_all_vlans`
 
 Value: Boolean. Default: `false`.
 
@@ -998,7 +998,7 @@ Set to macsuck all VLANs, not just the ones that are being used on ports.
 This is a debug option. Set this if you think that the option of not
 macsucking VLANs that aren't in use on device ports is some how interfering.
 
-=== `macsuck_no_unnamed`
+==== `macsuck_no_unnamed`
 
 Value: Boolean. Default: `false`.
 
@@ -1006,7 +1006,7 @@ Set to true to skip macsuck-ing on VLANs which have no name set. This option
 may be useful on Cisco Catalyst family devices where ports are a member of a
 VLAN which is not defined in the VLAN database.
 
-=== `macsuck_no_vlan`
+==== `macsuck_no_vlan`
 
 Value: List of VLAN names or numbers. Default: fddi-default,
 token-ring-default,fddinet-default,trnet-default.
@@ -1014,14 +1014,14 @@ token-ring-default,fddinet-default,trnet-default.
 On some devices, per-VLAN macsuck will timeout with specific VLAN numbers. You
 can put those numbers (or their names) into this list to have them skipped.
 
-=== `macsuck_no_devicevlan`
+==== `macsuck_no_devicevlan`
 
 Value: List of "IP:vlan-number" or "IP:vlan-name". Default: Empty List.
 
 Similar to `macsuck_no_vlan`, but allows specifying the device root
 (canonical) IP, in order to restrict VLAN skipping only to some devices.
 
-=== `macsuck_unsupported`
+==== `macsuck_unsupported`
 
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
@@ -1031,7 +1031,7 @@ are allowed to gather on the upstream device port. Useful for devices which
 can be discovered by Netdisco but do not provide a MAC address table via SNMP.
 See <<access-control-lists>> for what you can use here.
 
-=== `macsuck_unsupported_type`
+==== `macsuck_unsupported_type`
 
 Value: List of Strings. Default: None.
 
@@ -1044,7 +1044,7 @@ will be allowed to gather on the upstream device port, as in the
    - 'cisco\s+AIR-LAP'
    - '(?i)Cisco\s+IP\s+Phone'
 
-=== `macsuck_bleed`
+==== `macsuck_bleed`
 
 Value: Boolean. Default: `false`.
 
@@ -1052,21 +1052,21 @@ Set to true will let nodes accumulate on uplink ports without topology
 information. This is a debug option to help you figure out your topology and
 generally should not be set.
 
-=== `macsuck_min_age`
+==== `macsuck_min_age`
 
 Value: Number. Default: 0.
 
 Sets the minimum amount of time in seconds which must elapse between any two
 macsuck jobs for a device.
 
-=== `arpnip_no`
+==== `arpnip_no`
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
 
 IP addresses in the list will not be visited for arpnip.  See
 <<access-control-lists>> for what you can use here.
 
-=== `arpnip_only`
+==== `arpnip_only`
 
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
@@ -1074,49 +1074,49 @@ Default: Empty List.
 If present, arpnip will be limited to IP addresses matching entries in this
 list.  See <<access-control-lists>> for what you can use here.
 
-=== `arpnip_min_age`
+==== `arpnip_min_age`
 
 Value: Number. Default: 0.
 
 Sets the minimum amount of time in seconds which must elapse between any two
 arpnip jobs for a device.
 
-=== `nbtstat_no`
+==== `nbtstat_no`
 
 Value: List of Network Identifiers. Default: Empty List.
 
 IP addresses in the list will not be visited for nbtstat.  See
 <<access-control-lists>> for what you can use here.
 
-=== `nbtstat_only`
+==== `nbtstat_only`
 
 Value: Single item or list of Network Identifiers. Default: Empty List.
 
 If present, nbtstat will be limited to IP addresses matching entries in this
 list.  See <<access-control-lists>> for what you can use here.
 
-=== `nbtstat_max_age`
+==== `nbtstat_max_age`
 
 Value: Number. Default: 7.
 
 The maximum age of a node in days for it to be checked for NetBIOS
 information.
 
-=== `nbtstat_interval`
+==== `nbtstat_interval`
 
 Value: Number. Default: 0.02.
 
 Interval between nbtstat requests in each poller. Defaults to 0.02 seconds,
 equating to 50 requests per second per poller.
 
-=== `nbtstat_timeout`
+==== `nbtstat_timeout`
 
 Value: Number. Default: 1.
 
 Seconds nbtstat will wait for a response before time out.  Accepts fractional
 seconds as well as integers.
 
-=== `node_freshness`
+==== `node_freshness`
 
 Value: Number of Minutes. Default: 0
 
@@ -1131,14 +1131,14 @@ Set to a number of minutes to enforce some kind of ageing on this data. For
 example you could set to 60 to match the default macsuck schedule, meaning
 nodes are archived if they're not in the device tables at the time of polling.
 
-=== `expire_devices`
+==== `expire_devices`
 
 Value: Number of Days. Default: 60
 
 Devices that have not been refreshed in this number of days will be removed.
 All nodes connected to this device will be removed as well.
 
-=== `expire_nodes`
+==== `expire_nodes`
 
 Value: Number of Days. Default: 90
 
@@ -1146,14 +1146,14 @@ Nodes that have not been refreshed in this number of days will be removed from
 the database. Archived and non-archived nodes are removed. This includes
 SwitchPort/MAC and MAC/IP mappings.
 
-=== `expire_nodes_archive`
+==== `expire_nodes_archive`
 
 Value: Number of Days. Default: 60
 
 Archived data for switch-port/MAC and MAC/IP mappings older than this number
 of days will be removed.
 
-=== `expire_jobs`
+==== `expire_jobs`
 
 Value: Number of Days. Default: 14
 
@@ -1161,7 +1161,7 @@ Jobs which entered the job queue more than this many days ago will be removed
 from the queue during the scheduled expiry process (regardless of whether they
 were ever run).
 
-=== `dns`
+==== `dns`
 
 Value: Settings Tree. Default:
 
@@ -1185,7 +1185,7 @@ using the `PERL_ANYEVENT_HOSTS` environment variable.
 DNS resolution (see <<access-control-lists>>). Link local addresses are
 excluded as in the defaults shown above.
 
-=== `store_wireless_clients`
+==== `store_wireless_clients`
 
 Value: Boolean. Default: `true`.
 
@@ -1193,14 +1193,14 @@ Set to false to skip the wireless client information gathering. This is
 captured at macsuck time, so if you aren't using the information you can skip
 it.
 
-=== `store_modules`
+==== `store_modules`
 
 Value: Boolean. Default: `true`.
 
 Set to false to skip the module inventory on device discovery. On some
 platforms this can double the discovery time.
 
-=== `ignore_interfaces`
+==== `ignore_interfaces`
 
 Value: List of Strings. Default:
 
@@ -1227,21 +1227,21 @@ will be ignored by the discovery process.
 Note this may have side effects - connected devices and nodes on those ports
 will in turn also not be discovered.
 
-=== `ignore_private_nets`
+==== `ignore_private_nets`
 
 Value: Boolean. Default: `false`.
 
 Set to true to ignore device interfaces that are part of private nets (RFC
 1918).
 
-=== `reverse_sysname`
+==== `reverse_sysname`
 
 Value: Boolean. Default: `false`.
 
 Turn this on to have Netdisco do a reverse lookup of the device `sysName.0`
 field to use as the management IP address for a device.
 
-=== `phone_capabilities`
+==== `phone_capabilities`
 
 Value: List of Strings. Default:
 
@@ -1256,7 +1256,7 @@ To find the received Capabilities on an upstream device, run this command:
 
  ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_cap
 
-=== `phone_platforms`
+==== `phone_platforms`
 
 Value: List of Strings. Default:
 
@@ -1271,7 +1271,7 @@ To find the received Platforms on an upstream device, run this command:
 
  ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_platform
 
-=== `wap_capabilities`
+==== `wap_capabilities`
 
 Value: List of Strings. Default:
 
@@ -1286,7 +1286,7 @@ To find the received Capabilities on an upstream device, run this command:
 
  ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_cap
 
-=== `wap_platforms`
+==== `wap_platforms`
 
 Value: List of Strings. Default:
 
@@ -1303,9 +1303,9 @@ To find the received Platforms on an upstream device, run this command:
 
  ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_platform
 
-== Backend Daemon
+=== Backend Daemon
 
-=== `workers`
+==== `workers`
 
 Value: Settings Tree. Default:
 
@@ -1340,7 +1340,7 @@ disable this feature configure the setting with a value of zero.
 `retry_after` is the time when each job is retried once, even when
 permanently deferred. The default is each job retried once per week.
 
-=== `schedule`
+==== `schedule`
 
 Value: Settings Tree. Default: None.
 
@@ -1375,27 +1375,27 @@ Note that the "```when```" fields default to "all" (i.e. "```*```") when not
 specified. See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for
 further details.
 
-== Dancer Internal
+=== Dancer Internal
 
-=== `charset`
+==== `charset`
 
 Value: String. Default: `UTF-8`.
 
 See https://metacpan.org/pod/Dancer::Config#charset-string[Dancer::Config].
 
-=== `warnings`
+==== `warnings`
 
 Value: Boolean. Default: `false`.
 
 Should warnings be considered as critical errors?
 
-=== `show_errors`
+==== `show_errors`
 
 Value: Boolean. Default: `false`.
 
 Whether to show a stack trace when an error is caught in the web frontend.
 
-=== `logger`
+==== `logger`
 
 Value: `console|file`. Default: `console`.
 
@@ -1404,57 +1404,57 @@ right thing when running foreground apps, and is also captured to
 `${HOME}/logs` when running daemonized. Only change this if you know what
 you're doing.
 
-=== `engines`
+==== `engines`
 
 Value: Settings Tree.
 
 Useful for overriding the Template Toolkit settings, if you want.
 
-=== `layout`
+==== `layout`
 
 Value: String. Default: `main`.
 
 Don't touch this.
 
-=== `plugins`
+==== `plugins`
 
 Value: Settings Tree.
 
 Useful for overriding the Database configuration, but only if you know what
 you're doing.
 
-=== `session`
+==== `session`
 
 Value: String. Default: `cookie`.
 
 How to handle web sessions. Default is to store in an encrypted cookie
 using a key stored in the database by `netdisco-deploy`.
 
-=== `template`
+==== `template`
 
 Value: String. Default: `template_toolkit`.
 
 Which engine to use for templating in the web frontend. Don't touch this.
 
-=== `route_cache`
+==== `route_cache`
 
 Value: Boolean. Default: `true`.
 
 Whether to build a route cache for web requests, for better performance.
 
-=== `appname`
+==== `appname`
 
 Value: String. Default: `Netdisco`.
 
 Don't touch this.
 
-=== `behind_proxy`
+==== `behind_proxy`
 
 Value: Boolean. Default: `false`.
 
 There's no need to touch this. See deployment documentation for how to proxy.
 
-= Unsupported (so far)
+== Unsupported (so far)
 
 These settings are from Netdisco 1.x but are yet to be supported in Netdisco
 2. If you really need the feature, please let the developers know.

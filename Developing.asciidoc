@@ -12,12 +12,12 @@ endif::[]
 
 toc::[]
 
-= Introduction
+== Introduction
 
 This document aims to help developers understand the intent and design of the
 code within Netdisco. Patches and feedback are always welcome :-)
 
-= TLDR; I want to clone git and run the web server.
+== TLDR; I want to clone git and run the web server.
 
 First do a normal App::Netdisco install into a dedicated user's home, as per
 the https://metacpan.org/pod/App::Netdisco[App::Netdisco documentation]. Then:
@@ -69,7 +69,7 @@ itself:
 
 Happy hacking!
 
-= Introduction
+== Introduction
 
 This release of Netdisco is built as a https://metacpan.org/pod/Dancer[Dancer]
 application, and uses many modern technologies and techniques. Hopefully this
@@ -94,7 +94,7 @@ re-use the same complex queries in different parts of Netdisco.
 The rest of this document discusses each "interesting" area of the Netdisco
 codebase, hopefully in enough detail that you can get hacking yourself :-)
 
-= Versioning
+== Versioning
 
 This is Netdisco major version 2. The minor version has six digits, which are
 split into two components of three digits each. It's unlikely that the major
@@ -113,7 +113,7 @@ indexing the distribution. Some examples:
 
 The words "significant" and "trivial" are entirely subjective, of course.
 
-= Global Configuration
+== Global Configuration
 
 Dancer uses YAML as its standard configuration file format, which is flexible
 enough for our needs, yet still simple to edit for the user. We no longer need
@@ -160,7 +160,7 @@ need to do to access the Netdisco database, with no additional setup, is:
 
  schema('netdisco')->resultset(...)->search({...});
 
-= DBIx::Class Layer
+== DBIx::Class Layer
 
 DBIx::Class, or DBIC for short, is an Object-Relational Mapper. This means it
 abstracts away the SQL of database calls, presenting a Perl object for each
@@ -179,7 +179,7 @@ are also `ResultSet` classes which provide additional "pre-canned" queries.
 Netdisco's DBIx::Class layer has excellent documentation which you are
 encouraged to read, particularly if you find it difficult to sleep.
 
-== Results and ResultSets
+=== Results and ResultSets
 
 In DBIC a `Result` is a table and a `ResultSet` is a set of rows retrieved
 from the table as a result of a query (which might be all the rows, of
@@ -198,7 +198,7 @@ class. DBIC merges the two:
 
  schema('netdisco')->resultset('Device')->get_models;
 
-== Virtual Tables (VIEWs)
+=== Virtual Tables (VIEWs)
 
 Where we want to simplify our application code even further we can either
 install a VIEW in PostgreSQL, or use DBIx::Class to synthesize the view
@@ -215,7 +215,7 @@ namespace, and so you access them like so (for the `ActiveNode` example):
 
  schema('netdisco')->resultset('Virtual::ActiveNode')->count;
 
-== Versioning and Deployment
+=== Versioning and Deployment
 
 To manage the Netdisco schema in PostgreSQL we use DBIx::Class's deployment
 feature. This attaches a version to the schema and provides all the code to
@@ -239,14 +239,14 @@ The files used for the upgrades are shipped with this distribution and stored
 in the `.../App/Netdisco/DB/schema_versions` directory. They are generated
 using the `nd-dbic-versions` script which also ships with the distribution.
 
-== Foreign Key Constraints
+=== Foreign Key Constraints
 
 We have not deployed any FK constraints into the Netdisco schema. This is
 partly because the current poller inserts and deletes entries from the
 database in an order which would violate such constraints, but also because
 some of the archiving features of Netdisco might not be compatible anyway.
 
-= Web Application
+== Web Application
 
 The Netdisco web app is a "classic" Dancer app, using most of the bundled
 features which make development really easy. Dancer is based on Ruby's Sinatra
@@ -288,7 +288,7 @@ separate Plugin modules. For more information see thea
 https://github.com/netdisco/netdisco/wiki/Web-Plugins[Web Plugins] manual
 page.
 
-== Running the Web App
+=== Running the Web App
 
 Dancer apps conform to the "PSGI" standard interface for web applications,
 which makes for easy deployment under many stacks such as Apache, FCGI, etc.
@@ -303,7 +303,7 @@ simple web server so you can fire-and-forget the Netdisco web app without much
 trouble at all. This script in turn calls `netdisco-web-fg` which is the real
 Dancer application, that runs in the foreground if called on its own.
 
-== Authentication
+=== Authentication
 
 Session and authentication code lives in
 https://metacpan.org/pod/App::Netdisco::Web::AuthN[App::Netdisco::Web::AuthN].
@@ -315,7 +315,7 @@ if you have some kind of external authentication, or simply trust everyone).
 See https://github.com/netdisco/netdisco/wiki/Configuration[the
 configuration documentation] for further details.
 
-== Authorization
+=== Authorization
 
 Every Dancer route handler must have proper role based access control enabled,
 to prevent unauthorized access to Netdisco's data, or admin features. This is
@@ -326,7 +326,7 @@ protects each route handler. See
 https://github.com/netdisco/netdisco/wiki/Web-Plugins[Web Plugins] for
 details.
 
-== Templates
+=== Templates
 
 In the `share/views` folder of this distribution you'll find all the
 Template::Toolkit template files, with `.tt` extensions. Dancer first loads
@@ -361,7 +361,7 @@ its static furniture. AJAX can, of course, return any MIME type, not only JSON
 but also HTML content as in this case. The templates for the tabs are
 organised below `share/views/ajax/...` in the distribution.
 
-== Stylesheets
+=== Stylesheets
 
 The main style for Netdisco uses Twitter Bootstrap, which is a modern library
 of CSS and javascript used on many websites. It does a lot of heavy lifting,
@@ -382,7 +382,7 @@ Although Twitter Bootstrap ships with its own set of icons, we use an
 alternative library called Fontawesome. This plugs in easily to Bootstrap and
 provides a wider range of scaleable vectored icons which are easy to use.
 
-== Javascript
+=== Javascript
 
 Of course many parts of the Netdisco site use Javascript, beginning with
 retrieving the page tab content itself. The standard library in use is jQuery,
@@ -401,7 +401,7 @@ they're loaded within the page body by the templates. These files contain a
 function `inner_view_processing` which is called each time AJAX delivers new
 content into a tab in the page (think of it like a callback, perhaps).
 
-= Job Daemon
+== Job Daemon
 
 The old Netdisco has a job control daemon which processes "port control"
 actions and also manual requests for device polling. The new Netdisco also has
@@ -414,7 +414,7 @@ requests table. All code for the job daemon lives under the
 https://metacpan.org/pod/App::Netdisco::Backend[App::Netdisco::Backend]
 namespace and like the rest of Netdisco is broken down into manageable chunks.
 
-== Running the Job Daemon
+=== Running the Job Daemon
 
 Like the web application, the job daemon is fully self contained and runs via
 two simple scripts shipped with the distribution - one for foreground and one
@@ -426,7 +426,7 @@ can fire-and-forget the Netdisco job daemon without much trouble at all. This
 script in turn calls `netdisco-backend-fg` which is the real application, that
 runs in the foreground if called on its own.
 
-== Daemon Engineering
+=== Daemon Engineering
 
 The job daemon is based on the https://metacpan.org/pod/MCE[MCE] library,
 which handles the forking and management of child processes doing the actual
@@ -459,7 +459,7 @@ handled by the Poller worker). This worker is automatically started only if
 the user has enabled the "```schedule```" section of their
 `deployment.yml` site config.
 
-== SNMP::Info
+=== SNMP::Info
 
 The daemon obviously needs to use
 https://metacpan.org/pod/SNMP::Info[SNMP::Info] for device control. All the
@@ -478,9 +478,9 @@ Configuration for SNMP::Info comes from the YAML files, of course. This means
 that our `mibhome` and `mibdirs` settings are now in YAML format. In
 particular, the `mibdirs` list is a real list within the configuration.
 
-= Other Noteable Technology
+== Other Noteable Technology
 
-== `local::lib`
+=== `local::lib`
 
 This is the system used to install Netdisco and all its Perl dependencies into
 a folder independent of the system's Perl libraries. It means Netdisco can be
@@ -488,13 +488,13 @@ self-contaned and at the same time relocated anywhere. The
 https://metacpan.org/pod/local::lib[local::lib] module is responsible for
 re-setting Perl's environment to point at the new library.
 
-== `App::cpanminus`
+=== `App::cpanminus`
 
 This is simply a sane replacement for the CPAN shell. Don't ever bother with
 the CPAN shell again, just use the https://metacpan.org/pod/cpanm[cpanm]
 client which comes with this distribution. We install Netdisco using `cpanm`.
 
-== `App::local::lib::helper`
+=== `App::local::lib::helper`
 
 This is a companion to `local::lib` which provides the `localenv` script you
 see referenced in the documentation. It's run automatically by Netdisco to
@@ -502,7 +502,7 @@ locate its `local::lib` folder (that is, works around the bootstrapping
 problem where the shipped app doesn't know to where it is relocated). We can
 help things along by setting the `NETDISCO_HOME` environment variable.
 
-== `Try::Tiny`
+=== `Try::Tiny`
 
 A replacement for `eval` which provides proper `try/catch` semantics. You
 have to take a bit of care unfortunately over things like `return` statements
@@ -510,7 +510,7 @@ though. However it's a lot cleaner than `eval` in many cases. See the
 https://metacpan.org/pod/Try::Tiny[Try::Tiny] documentation for further
 details.
 
-== `Role::Tiny`
+=== `Role::Tiny`
 
 Anyone familiar with the concept of an _interface_' from other programming
 languages might understand what a role is. It's class functionality, often
