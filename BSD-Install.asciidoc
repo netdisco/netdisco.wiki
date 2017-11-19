@@ -8,7 +8,7 @@ endif::[]
 
 :toc: macro
 :toc-title:
-:toclevels: 2
+:toclevels: 3
 
 toc::[]
 
