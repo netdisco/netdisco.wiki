@@ -12,6 +12,8 @@ endif::[]
 
 toc::[]
 
+WARNING: This feature is work-in-progress and this documentation is out of date.
+
 == Introduction
 
 App::Netdisco's plugin system allows users to write _workers_ to gather
