@@ -101,6 +101,8 @@ For example:
 
 Therefore your plugin module should look like the following:
 
+[source,perl,indent=0]
+----
  package App::Netdisco::Web::Plugin::Search::MyNewFeature
  
  use Dancer ':syntax';
@@ -118,6 +120,7 @@ Therefore your plugin module should look like the following:
  };
  
  true;
+----
 
 If this all sounds a bit daunting, take a look at the
 https://metacpan.org/pod/App::Netdisco::Web::Plugin::Search::Port[Search::Port]
@@ -126,6 +129,7 @@ plugin which is fairly straightforward.
 To register a handler for display as a Device page Tab, the only difference is
 the name of the registration helper sub:
 
+[source,perl,indent=0]
  register_device_tab({tag => 'newfeature', label => 'My New Feature'});
 
 == Reports
@@ -159,6 +163,7 @@ _category_ of the report. Here are the pre-defined categories:
 
 Once your category is selected, use the following registration code:
 
+[source,perl,indent=0]
  register_report({
    category => 'Port', # pick one from the list
    tag => 'newreport',
@@ -183,6 +188,7 @@ An additional feature allows you to create Reports which do not appear in the
 Navbar menu. This is useful if the page is only linked directly from another
 (for example Port Log). To enable this feature add the `hidden` key:
 
+[source,perl,indent=0]
  register_report({
    tag   => 'newfeature',
    label => 'My New Feature',
@@ -196,11 +202,14 @@ application add a link to download a CSV version of the same data. To do this,
 include the following option in your call to `register_search_tab`,
 `register_device_tab`, or `register_report`:
 
+[source,perl,indent=0]
  provides_csv => 1
 
 The other thing you need to do is adjust your Dancer route handler to return
 either HTML or CSV data. Here's the typical way to do it:
 
+[source,perl,indent=0]
+----
  get '/ajax/content/search/newfeature' => require_login sub {
    # build some kind of dataset here (e.g. a DBIx::Class query)
 
@@ -212,6 +221,7 @@ either HTML or CSV data. Here's the typical way to do it:
      template 'mytemplate_csv', { data => $mydataset }, { layout => undef };
    }
  };
+----
 
 Note that the `is_ajax` call is part of the standard Dancer featureset.
 
@@ -222,6 +232,7 @@ only if the logged in user has Administrator rights in Netdisco.
 
 To register an item for display in the Admin menu, use the following code:
 
+[source,perl,indent=0]
  register_admin_task({
    tag   => 'newfeature',
    label => 'My New Feature',
@@ -237,6 +248,7 @@ An additional feature allows you to create Admin Tasks which do not appear in
 the Navbar menu. This is useful if the page is only linked directly from
 another. To enable this feature add the `hidden` key:
 
+[source,perl,indent=0]
  register_admin_task({
    tag   => 'newfeature',
    label => 'My New Feature',
@@ -257,6 +269,7 @@ is displayed by default.
 
 To register the column call the following helper routine:
 
+[source,perl,indent=0]
  register_device_port_column({
    name  => 'myportcolumnplugin',
    label => 'My Port Column Heading',
@@ -288,6 +301,7 @@ label (the heading for the row in the table).
 
 To register the column call the following helper routine:
 
+[source,perl,indent=0]
  register_device_details({
    name  => 'mydevicedetailsplugin',
    label => 'My Device Details Heading',
@@ -317,17 +331,20 @@ that the user is an administrator.
 
 To require a logged in user, include the `require_login` wrapper:
 
+[source,perl,indent=0]
  get '/ajax/content/search/newfeature' => require_login sub {
     # etc .....
 
 To require an administrator, specify their role:
 
+[source,perl,indent=0]
  get '/ajax/control/admin/newfeature' => require_role admin => sub {
     # etc .....
 
 Finally in case you need it, the other role a user can have is
 `port_control`:
 
+[source,perl,indent=0]
  ajax '/ajax/portcontrol' => require_role port_control => sub {
     # etc .....
 
@@ -340,9 +357,11 @@ The Netdisco database is available via the `netdisco` schema key, as below.
 You can also use the `external_databases` configuration item to set up
 connections to other databases.
 
+[source,bash,indent=0]
  # possibly install another database driver
  ~netdisco/bin/localenv cpanm --notest DBD::mysql
  
+[source,yaml,indent=0]
  # deployment.yml
  external_databases:
    - tag: externaldb
@@ -350,11 +369,14 @@ connections to other databases.
      user: oliver
      password: letmein
  
+[source,perl,indent=0]
+----
  # plugin code
  use Dancer::Plugin::DBIC;
  
  schema('netdisco')->resultset('Devices')->search({vendor => 'cisco'});
  schema('externaldb')->resultset('MyTable')->search({field => 'foobar'});
+----
 
 You'll need to install a https://metacpan.org/pod/DBIx::Class[DBIx::Class]
 Schema and also set `schema_class` to its name within the `external_databases`
@@ -377,11 +399,14 @@ location. You will need to create these directories.
 Alternatively, shipping templates within a CPAN distribution, the following
 code would be appropriate:
 
+[source,perl,indent=0]
+----
  package App::Netdisco::Web::Plugin::Search::MyNewFeature
   
  use File::ShareDir 'dist_dir';
  register_template_path(
    dist_dir( 'App-Netdisco-Web-Plugin-Search-MyNewFeature' ));
+----
 
 The "```views```" subdirectory of the registered path will be searched before the
 built-in `App::Netdisco` path. We recommend use of the << File::ShareDir >>
@@ -447,6 +472,7 @@ Javascript and/or CSS files must then be named "```mynewfeature.js```" and
 Tell App::Netdisco that you wish to load one or the other using the following
 helper routines:
 
+[source,perl,indent=0]
   register_javascript('mynewfeature');
   register_css('mynewfeature');
 
@@ -475,11 +501,14 @@ content such as javascript and images.
 
 Configuring the "```site_local_files```" to be "true" enables:
 
+[source,perl,indent=0]
+----
  # perl code
  $ENV{NETDISCO_HOME}/nd-site-local/lib
  
  # templates and static content
  $ENV{NETDISCO_HOME}/nd-site-local/share
+----
 
 Note that you still need to create the directories yourself, and templates may
 need to have a further "```views```" subdirectory created within "```share```".
@@ -487,6 +516,7 @@ need to have a further "```views```" subdirectory created within "```share```".
 As an example, if your plugin is called
 `App::NetdiscoX::Web::Plugin::MyPluginName` then it could live at:
 
+[source,perl,indent=0]
  ~netdisco/nd-site-local/lib/App/NetdiscoX/Web/Plugin/MyPluginName.pm
 
 == Plugin Configuration
@@ -496,15 +526,18 @@ You can support new configuration items which the user should add to their
 named "```plugin_mypluginname```" (if your plugin's called `mypluginname`). For
 example:
 
+[source,yaml,indent=0]
  plugin_observium:
    webhost: "web-server.example.com"
    open_in_new_window: true
 
 You can then refer to this configuration in your plugin module:
 
+[source,perl,indent=0]
  my $webhost = setting('plugin_observium')->{'webhost'};
 
 Or in templates via Dancer's `settings` key:
 
+[source,html,indent=0]
  <a href="http://[% settings.plugin_observium.webhost | uri %]/>Observium</a>
 
