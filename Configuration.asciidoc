@@ -73,27 +73,27 @@ single item or YAML list of items, which can contain:
 * Hostname, IP address, IP prefix (i.e. subnet), such as:
 
 [source,yaml,indent=0]
- - `hostname.example.com`
- - `192.0.2.1`
- - `'2001:db8::/32'`
+ - hostname.example.com
+ - 192.0.2.1
+ - '2001:db8::/32'
 
 * IP address range, using a hyphen on the last octet/hextet, and no whitespace:
 
 [source,yaml,indent=0]
- - `192.0.2.1-10`
+ - 192.0.2.1-10
 
 * Regular expression in YAML format (no enforced anchors) which will match the
 device DNS name (using a fresh DNS lookup, so works on new discovery), e.g.:
 
 [source,yaml,indent=0]
- - `!!perl/regexp ^sep0.*$`
+ - !!perl/regexp ^sep0.*$
 
 * "```property:regexp```" to match against a device property, such as `model` or
 `vendor` (with enforced begin/end regexp anchors). When matching a device's
 interface, "```port:regexp```" is also an option (see `device_identity`).
 
 [source,yaml,indent=0]
- - `'vendor:cisco'`
+ - 'vendor:cisco'
 
 * "```group:groupname```" to reference the "```groupname```" group from the
 `host_groups` setting. This is a way to either include ACLs in other ACLs, or
