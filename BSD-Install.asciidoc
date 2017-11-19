@@ -12,7 +12,7 @@ endif::[]
 
 toc::[]
 
-= Introduction
+^== Introduction
 
 This document is compiled from suggestions and comments on the Netdisco mail
 lists. We're grateful for the help, and if you have any additions please do
@@ -20,7 +20,7 @@ let the project staff know.
 
 You could also look at the following guide for FreeBSD 11: http://www.davidbolton.com/?p=681
 
-= Ports Installs
+^== Ports Installs
 
 * Perl (if not already installed)
 
@@ -32,13 +32,13 @@ You could also look at the following guide for FreeBSD 11: http://www.davidbolto
 
 * `openssl`
 
-= Additional Steps
+^== Additional Steps
 
-== Netdisco User
+^=== Netdisco User
 
  pw useradd netdisco -N -m -s /bin/sh -w no
 
-== PostgreSQL Setup
+^=== PostgreSQL Setup
 
  /usr/local/etc/rc.d/postgresql initdb
  /usr/local/etc/rc.d/postgresql start
@@ -57,7 +57,7 @@ main instructions.
 will break, but it just means the server probably isn't tuned to your system's
 hardware (RAM, etc).
 
-= Run Control Script
+^== Run Control Script
 
  # PROVIDE: netdiscoweb
  # REQUIRE: DAEMON
