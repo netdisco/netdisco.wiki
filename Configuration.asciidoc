@@ -420,7 +420,8 @@ and Tabs appear on the Search and Device pages in the order listed, and so on.
 Netdisco will prepend `App::Netdisco::Web::Plugin::` to any entry in the list.
 For example, "Inventory" will load the `App::Netdisco::Web::Plugin::Inventory`
 module. Netdisco uses the standard Perl `@INC` path searching mechanism to
-load plugin modules.
+load plugin modules. See the `include_paths` and `site_local_files` settings
+in order to modify `@INC` for loading local plugins.
 
 If an entry in the list starts with a "```+```" (plus) sign then Netdisco
 attemps to load the module as-is, without prepending anything to the name.
@@ -1671,7 +1672,9 @@ Plugins] documentation for how to write and manage backend worker actions.
 Netdisco will prepend `App::Netdisco::Worker::Plugin::` to any entry in the
 list.  For example, `Expire` will load the
 `App::Netdisco::Worker::Plugin::Expire` module. Netdisco uses the standard
-Perl `@INC` path searching mechanism to load plugin modules.
+Perl `@INC` path searching mechanism to load plugin modules.  See the
+`include_paths` and `site_local_files` settings in order to modify `@INC` for
+loading local plugins.
 
 If an entry in the list starts with a "```+```" (plus) sign then Netdisco
 attemps to load the module as-is, without prepending anything to the name.
