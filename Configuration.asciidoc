@@ -1425,22 +1425,28 @@ platforms this can double the discovery time.
 Value: List of Strings. Default:
 
 [source,yaml,indent=0]
- ignore_interfaces:
-   - 'EOBC'
-   - 'unrouted VLAN'
-   - 'StackPort'
-   - 'Control Plane Interface'
-   - 'SPAN (S|R)P Interface'
-   - 'StackSub'
-   - 'netflow'
-   - 'Vlan\d+-mpls layer'
-   - 'BRI\S+-Bearer Channel'
-   - 'BRI\S+-Physical'
-   - 'BRI\S+-Signalling'
-   - 'Embedded-Service-Engine\d+\/\d+'
-   - 'Virtual-Template\d+'
-   - 'Virtual-Access\d+'
-   - '(E|T)\d \d\/\d\/\d'
+ignore_interfaces:
+  - 'EOBC'
+  - 'unrouted VLAN(?: \d+)?'
+  - 'StackPort'
+  - 'Control Plane Interface'
+  - 'SPAN (S|R)P Interface'
+  - 'StackSub-.*'
+  - 'StackPort\d+'
+  - 'netflow'
+  - 'Vlan\d+-mpls layer'
+  - 'BRI\S+-Bearer Channel'
+  - 'BRI\S+-Physical'
+  - 'BRI\S+-Signalling'
+  - 'Embedded-Service-Engine\d+\/\d+'
+  - 'Virtual-Template\d+'
+  - 'Virtual-Access\d+'
+  - '(E|T)\d \d\/\d\/\d'
+  - 'InLoopback0'
+  - 'NULL\d'
+  - 'Register-Tunnel\d'
+  - 'Blade-Aggregation\d'
+  - 'M-GigabitEthernet\d/\d/\d'
 
 If present, device ports whose names match fully any of the items in this list
 will be ignored by the discovery process.
