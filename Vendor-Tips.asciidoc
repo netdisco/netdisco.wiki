@@ -50,7 +50,7 @@ Add this to your device config:
 
 == SNMP Support on Huawei Quidway and CloudEngine
 
-Where `mycommunity` is your community string. Note `iso` means _everything_'
+Where `mycommunity` is your community string. Note `iso` means _everything_
 is visible to readers!
 
  snmp-agent mib-view included all iso
@@ -60,7 +60,7 @@ is visible to readers!
 
 == SNMP Support on Linksys and Cisco Linksys
 
-Where `mycommunity` is your community string. Note this results in _everything_'
+Where `mycommunity` is your community string. Note this results in _everything_
 being visible to readers!
 
  snmp-server view test iso included

@@ -160,7 +160,7 @@ set node archive mode (previously it was a hack on `-e`). For example:
 
 === Health Advice
 
-This release will _once again_' remove from the database spurious Node
+This release will _once again_ remove from the database spurious Node
 (workstation, printer, etc) entries on vlan 0, which were causing dupliate
 entries in the web interface. We advise that you back up the database prior to
 upgrade:
@@ -317,7 +317,7 @@ something like 50 or 100:
 === Incompatible Changes
 
 SNMP community strings provided in the `community_rw` configuration setting
-will _no longer_' be used for _read_' actions on a device (despite having
+will _no longer_ be used for _read_ actions on a device (despite having
 "```rw```" in the setting name).
 
 If you have the same community string for read and write access, then you must

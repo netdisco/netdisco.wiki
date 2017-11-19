@@ -512,7 +512,7 @@ details.
 
 === `Role::Tiny`
 
-Anyone familiar with the concept of an _interface_' from other programming
+Anyone familiar with the concept of an _interface_ from other programming
 languages might understand what a role is. It's class functionality, often
 also called a "trait", which is composed into a class at run-time. This module
 allows the Daemon workers to dynamically assume different roles according to

@@ -94,7 +94,7 @@ device. Note that this includes IP address version mismatches (v4-v6).
 
 To negate any item in an ACL (except YAML regexp), prefix with "```!```", for
 example "```!192.0.2.0/29```". In that case the test will be that the ACL entry
-does _not_' match the device or IP being assessed. Note, however, that the
+does _not_ match the device or IP being assessed. Note, however, that the
 first match in an ACL wins (because the default mode is "OR"), so take care
 with the order of items or include "```op:and```" in the ACL if appropriate.
 
@@ -191,7 +191,7 @@ example:
      options:
        pg_enable_utf8: true
 
-Note that `tag` is _required_' and maps to the `database` key if you use the
+Note that `tag` is _required_ and maps to the `database` key if you use the
 Generic Reports feature (see "<<reports>>", below), or becomes the Dancer
 database schema name if you program the Plugin directly.
 
@@ -635,7 +635,7 @@ Value: Number. Default: `150`.
 
 When showing Device Ports, Netdisco calculates first an average number of
 VLANs across all device ports. If this is above this configurable threshold,
-the VLAN Membership is _not_' shown (regardless of Display Columns setting.
+the VLAN Membership is _not_ shown (regardless of Display Columns setting.
 
 ---
 
@@ -713,9 +713,9 @@ placed in a `host_groups` entry and referenced by name. For example:
    'vendor:cisco': '192.0.2.0/24'
 
 During "discover" jobs, Netdisco will find all entries in `device_identity`
-where the _key_' matches the device in some way. For those entries, the
+where the _key_ matches the device in some way. For those entries, the
 device's interface IPs are put in ascending order, and then tested in turn
-against the entry's _value_'. If any interface matches, then the device is
+against the entry's _value_. If any interface matches, then the device is
 renumbered to use that interface as its new identity and the process stops.
 
 When using an Access Control List for the value (interface selection), as well
@@ -741,7 +741,7 @@ Note also that whatever interface you select as canonical for the device must
 be reachable by SNMP. Interfaces where an SNMP connection fails are ignored.
 
 The order in which Netdisco evaluates clauses in `device_identity` is not
-specified. If you need to control the sequence, pass a _list_' of single-key
+specified. If you need to control the sequence, pass a _list_ of single-key
 dictionaries instead of one multi-key dictionary. The above example could then
 become:
 
