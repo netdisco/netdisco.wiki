@@ -31,6 +31,9 @@ where switch = '192.168.0.1';
 ```
 
 ## Reinitialize database
+### Deleting all tables and indexes
+`drop owned by netdisco;`
+
 ### Deleteing data from one or more table
 ```sql
 truncate device;
