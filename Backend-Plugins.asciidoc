@@ -35,7 +35,7 @@ When a Netdisco _action_ is run (discover, macsuck, etc), all the relevant
 plugins are loaded and their workers registered, and then run in a particular
 order according to simple conventions.
 
-== Developing Workers
+== Writing Workers
 
 A worker is Perl code that is registered to Netdisco from within a plugin
 package. The worker can do anything you like, and will be run when its parent
@@ -125,9 +125,10 @@ abort the whole action if certain conditions are not met (such as user
 configuration blocking the action for the target device), or for very simple
 single-stage actions such as `psql` or `expire`.
 
-=== `%workerconf` Options
+=== `%workerconf` Settings
 
-Along with your worker `$coderef` can be a `%workerconf` HASH reference:
+Along with your worker `$coderef` can be a `%workerconf` HASH reference. All
+settings are optional:
 
 * ACL Options
 
@@ -139,24 +140,8 @@ worker to a given device platform or operating system. For example:
 
 [source,perl,indent=0]
  register_worker({
-   only => ['vendor:cisco', 'os:ios-xr'], # Cisco IOS CR
+   only => ['vendor:cisco', 'os:ios-xr'], # Cisco IOS-XR
  }, sub { "worker code here" });
-
-* `driver` (string)
-
-The driver is a label associated with a group of workers and typically refers
-to the combination of transport and application protocol. Examples include
-`snmp`, `netconf`, `restconf`, `eapi`, and `cli`. The convention is for
-driver names to be lowercase.
-
-[source,perl,indent=0]
- register_worker({
-   driver => 'snmp',
- }, sub { "worker code here" });
-
-Users will bind authentication configuration settings to drivers in their
-configuration. If no driver is specified when registering a worker, it will be
-run for every device (such as during Expire jobs).
 
 * `phase` (string)
 
@@ -174,11 +159,28 @@ user configuration. The `early` phase allows initial setup and data gathering,
 followed by most work taking place in the `main` phase. The `user` phase is
 not used by Netdisco and is reserved for your own post-processing workers.
 
-* `priority` (string)
+* `driver` (string)
 
-Workers also get assigned a priority so that worker code with the same action,
-stage (package name), driver, and phsae, can be overridden or added to. The
-priority is also used to pick the best driver if more than one is available.
+The driver is a label associated with a group of workers and typically refers
+to the combination of transport and application protocol. Examples include
+`snmp`, `netconf`, `restconf`, `eapi`, and `cli`. The convention is for
+driver names to be lowercase.
+
+[source,perl,indent=0]
+ register_worker({
+   driver => 'snmp',
+ }, sub { "worker code here" });
+
+Users will bind authentication configuration settings to drivers in their
+configuration. If no driver is specified when registering a worker, it will be
+run for every device (such as during Expire jobs).
+
+* `priority` (integer)
+
+Workers get assigned a priority value so that worker code with the same
+action, stage (package name), driver, and phase, can be overridden or added
+to. The priority is also used to pick the best driver if more than one is
+available.
 
 [source,perl,indent=0]
  register_worker({
@@ -191,7 +193,31 @@ https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker Cookbook]
 gives examples of how to use the priority to add, chain, or override Netdisco
 actions.
 
-== Worker Execution and Return Code
+== Worker Execution Order
+
+Given all of the above (action, stage, phase, driver, and priority), Netdisco
+builds an ordered list of workers to be run.
+
+The first step is, given the action name, to load matching plugins (that is,
+Perl Packages). Plugins are loaded in asciibetical order from the
+`extra_worker_plugins` setting that the user may configure, and the
+`worker_plugins` setting within Netdisco.
+
+Any workers registered as a result of that step are further split into phase
+(`check`, `early`, `main`, and `user`), and then further sorted by priority.
+The priority is either given in the worker's configuration or determined from
+the driver (each driver maps to a priority value), or is zero.
+
+In this way Netdisco builds its execution order. All workers are run, with the
+following exceptions:
+
+* if there are `check` phase workers but none of them returns a `done()`
+status, then the whole action is aborted;
+
+* workers are run in descending order of priority (high to low) within a
+stage, stopping when one priority level has a worker returning `done()`
+
+== Worker Return Status
 
 Workers are configured as an ordered list. They are grouped by `action` and
 `phase` (as in Package Naming Convention, above).
