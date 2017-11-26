@@ -193,6 +193,55 @@ https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker Cookbook]
 gives examples of how to use the priority to add, chain, or override Netdisco
 actions.
 
+== Worker Return Status
+
+The return value of the worker is significant, as it indicates to Netdisco
+whether to continue, branch, or abort the running of an action. You should
+either return _nothing_, or an instance of the
+https://metacpan.org/pod/aliased[aliased]
+https://metacpan.org/pod/App::Netdisco::Worker::Status[App::Netdisco::Worker::Status]
+helper (as in the boilerplate code above), such as:
+
+[source,perl,indent=0]
+ return Status->done('a success that represents the complete action');
+ # or
+ return Status->info('a success but not the main goal of the action');
+ # or
+ return Status->defer('could not connect to device for any reason');
+ # or
+ return Status->error('something went wrong');
+
+All actions are run, with only two exceptions:
+
+* if there are `check` phase workers but none of them returns a `done()`
+status, then the _whole_ action is aborted;
+
+* workers are run in descending order of priority (high to low) within a
+stage, stopping when one priority level has any worker returning `done()`
+
+== Accessing Transports
+
+From your worker you will want to connect to a device to gather data. This is
+done using a transport protocol session (SNMP, SSH, etc). Transports are
+singleton objects instantiated on demand, so they can be shared among a set of
+workers that are accessing the same device.
+
+See the documentation for each transport to find out how to access it:
+
+* https://metacpan.org/pod/App::Netdisco::Transport::SNMP[App::Netdisco::Transport::SNMP]
+
+== Database Connections
+
+The Netdisco database is available via the `netdisco` schema key, as below.
+You can also use the `external_databases` configuration item to set up
+connections to other databases.
+
+[source,perl,indent=0]
+ # plugin package
+ use Dancer::Plugin::DBIC;
+ my $set = schema('netdisco')->resultset('Devices')
+                             ->search({vendor => 'cisco'});
+
 == Worker Execution Order
 
 Given all of the above (action, stage, phase, driver, and priority), Netdisco
@@ -215,97 +264,5 @@ following exceptions:
 status, then the whole action is aborted;
 
 * workers are run in descending order of priority (high to low) within a
-stage, stopping when one priority level has a worker returning `done()`
-
-== Worker Return Status
-
-Workers are configured as an ordered list. They are grouped by `action` and
-`phase` (as in Package Naming Convention, above).
-
-Workers defined in `extra_worker_plugins` are run before those in
-`worker_plugins` so you have an opportunity to override built-in workers by
-adding them to `extra_worker_plugins` and setting `primary` to `true` in
-the worker configuration.
-
-The return code of the worker is significant for those configured with
-`primary` as `true`: when the worker returns true, no other `primary` hooks
-are run for that phase. You should always use the
-https://metacpan.org/pod/aliased[aliased]
-https://metacpan.org/pod/App::Netdisco::Worker::Status[App::Netdisco::Worker::Status]
-helper (loaded as in the boilerplate code above) when returning a value, such
-as:
-
-[source,perl,indent=0]
- return Status->done('everything is good');
- # or
- return Status->error('something went wrong');
- # or
- return Status->defer('this device cannot be processed right now');
-
-Remember that a worker is only run if it matches the hardware platform of the
-target device and the user's configuration, and is not also excluded by the
-user's configuration. This filtering takes place before inspecting `primary`.
-
-== Accessing Transports
-
-From your worker you will want to connect to a device to gather data. This is
-done using a transport protocol session (SNMP, SSH, etc). Transports are
-singleton objects instantiated on demand, so they can be shared among a set of
-workers that are accessing the same device.
-
-See the documentation for each transport to find out how to access it:
-
-* https://metacpan.org/pod/App::Netdisco::Transport::SNMP[App::Netdisco::Transport::SNMP]
-
-== Database Connections
-
-The Netdisco database is available via the `netdisco` schema key, as below.
-You can also use the `external_databases` configuration item to set up
-connections to other databases.
-
-[source,perl,indent=0]
- # plugin package
- use Dancer::Plugin::DBIC;
- my $set =
-   schema('netdisco')->resultset('Devices')
-                     ->search({vendor => 'cisco'});
-
-== Review of Terminology
-
-In summary, Worker code is defined in a package namespace specifying the
-Action and Phase, and registered as a plugin with configuration which may
-specify the Driver and whether it is in the Primary slot. Access Control Lists
-determine which Workers are permitted to run, and when. Here are more complete
-definitions:
-
-* `action`
-
-The highest level grouping of workers, corresponding to a Netdisco command
-such as `discover` or `macsuck`. Workers can be registered at this level to
-do really early bootstrapping work.
-
-* `phase`
-
-The next level down from `action` for grouping workers. Phases have arbitrary
-names and are visited in the order defined in the `extra_worker_plugins`
-setting list, followed by the `worker_plugins` setting list. Workers are
-usually registered at this level.
-
-* `worker`
-
-A lump of code you write which does a single clearly defined task. The package
-namespace of the worker identifies the action and optionally the phase.
-Workers are typically registered with some configuration settings.
-
-* `driver`
-
-A label associated with a group of workers which refers to a combination of
-transport and application protocol used to connect to and communicate with the
-target device. Users attach authentication configuration to specific drivers.
-
-* `primary` (defaults to `false`)
-
-Indicates that the worker will only be run if no other `primary` worker for
-this phase has already succeeded. In this way, you can override Netdisco code
-by setting this option and returning true from your worker.
+stage, stopping when one priority level has any worker returning `done()`
 
