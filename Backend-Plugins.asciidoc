@@ -12,33 +12,40 @@ endif::[]
 
 toc::[]
 
-WARNING: This feature is work-in-progress and this documentation is out of date.
+WARNING: This feature is work-in-progress and this documentation may be incorrect.
 
 == Introduction
 
-App::Netdisco's plugin system allows users to write _workers_ to gather
-information from network devices using different _transports_ and store
-results in the database.
+Netdisco’s plugin system allows you to alter, add to, remove, or override,
+components of the backend daemon’s activity. Plugins can be distributed
+independently from Netdisco to add local functionality. They also integrate
+fully with the scheduler and command-line `netdisco-do` app.
 
-For example, transports might be SNMP, SSH, or HTTPS. Workers might be
-combining those transports with application protocols such as SNMP, NETCONF
-(OpenConfig with XML), RESTCONF (OpenConfig with JSON), eAPI, or even CLI
-scraping. The combination of transport and protocol is known as a _driver_.
+Typically, plugin _workers_ gather information from network devices using
+_transports_ (such as SNMP, SSH, or HTTPS) and store results in the database.
+Workers combine transports with relevant application protocols such as SNMP,
+NETCONF (OpenConfig with XML), RESTCONF (OpenConfig with JSON), eAPI, or even
+CLI scraping.
 
-Workers can be restricted to certain vendor platforms using familiar ACL
-syntax. They are also attached to specific actions in Netdisco's backend
-operation (discover, macsuck, etc).
+The combination of transport and protocol is known as a _driver_.  With
+familar ACL syntax, workers can be restricted to certain vendor platforms,
+particular drivers, and specific actions in Netdisco's backend operation.
+
+When a Netdisco _action_ is run (discover, macsuck, etc), all the relevant
+plugins are loaded and their workers registered, and then run in a particular
+order according to simple conventions.
 
 == Developing Workers
 
-A worker is Perl code which is run. Therefore it can do anything you like, but
-typically it will make a connection to a device, gather some data, and store
-it in Netdisco's database.
+A worker is Perl code that is registered to Netdisco from within a plugin
+package. The worker can do anything you like, and will be run when its parent
+action (determined by the package namespace) is invoked by Netdisco's
+scheduler or the `netdisco-do` command-line app.
 
 App::Netdisco plugins must load the
 https://metacpan.org/pod/App::Netdisco::Worker::Plugin[App::Netdisco::Worker::Plugin]
-module. This exports a helper subroutine to register the worker. Here's the
-boilerplate code for our example plugin module:
+module. This exports a helper subroutine to register your worker(s). Here's
+the boilerplate code for our example plugin module:
 
 [source,perl,indent=0]
 ----
@@ -70,20 +77,21 @@ For example (using the second form):
    driver => 'unifiapi',
  }, sub { "worker code here" });
 
-The `%workerconf` hashref is optional, and described below. The `$coderef`
-is the main body of your worker. Your worker is run in a
-https://metacpan.org/pod/Try::Tiny[Try::Tiny] statement to catch errors, and
-passed the following arguments:
+The `%workerconf` hashref is optional, and described below. The `$coderef` is
+the main body of your worker. You can register more than one worker in the
+packge, each being run in a https://metacpan.org/pod/Try::Tiny[Try::Tiny]
+statement to catch errors, and passed the following arguments:
 
 [source,perl,indent=0]
  $coderef->($job, \%workerconf);
 
 The `$job` is an instance of
 https://metacpan.org/pod/App::Netdisco::Backend::Job[App::Netdisco::Backend::Job].
-Note that this class has a `device` slot which may be filled, depending on the
-action, and if the device is not yet discovered then the row will not yet be
-in storage.  The `\%workerconf` hashref is the set of configuration parameters
-you used to declare the worker (documented below).
+Note that this class has a `device` slot which _may_ be filled, depending on
+the action, and if the device is not yet discovered then the row will not yet
+be in storage. The `\%workerconf` hashref is what was passed in the
+registration of the worker (if anything), plus some other useful data, and is
+documented below.
 
 === Package Naming Convention
 
@@ -99,16 +107,18 @@ will be run during the _discover_ backend action (that is, during a
 `discover` job). You can replace `Discover` with other actions such as
 `Macsuck`, `Arpnip`, `Expire`, and `Nbtstat`, or create your own.
 
-The component after the action is known as the _phase_ (`Wireless` in this
-example), and is the way to override a Netdisco built-in worker, by using the
-same name (plus an entry in `%workerconf`, see below). Otherwise you can use
-any valid Perl bareword for the phase.
+The package namespace component after the action (`Wireless` in this example)
+is one stage of the action. The worker sub is registered within this stage,
+and you can override, or add to, any of the core stages in Netdisco. Another
+example are stages in the `arpnip` action, where we have the `nodes` stage
+(for gathering ARP tables) and the `subnets` stage (gathers directly connected
+prefixes on the router).
 
-Workers may also be registered directly to the action (`Discover`, in this
-example), without any phase. This is used for very early bootstrapping code
-(such as first inserting a device into the database so it can be used by
-subsequent phases) or for very simple, generic actions (such as `netdisco-do
-psql`).
+Workers may also be registered directly to the parent action (`Discover`, in
+this example). This stage is typically reserved for "checking" code that will
+abort the whole action if certain conditions are not met (independent of
+driver, such as user configuration blocking the action for the target device),
+or for very simple single-stage actions such as `psql` or `expire`.
 
 === `%workerconf` Options
 
