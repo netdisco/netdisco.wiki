@@ -110,18 +110,21 @@ own.
 The package namespace component following the action (`Wireless` in this
 example) is one _stage_ of the action. The worker's code is registered within
 this stage, and you can override, or add to, any of the core stages in
-Netdisco. Looking at the core `arpnip` action, we have two stages: `nodes` for
-gathering ARP tables and `subnets` to gather directly connected prefixes on
-the router:
+Netdisco.
+
+Looking at the core `arpnip` action, we have two stages: `nodes` for gathering
+ARP tables and `subnets` to gather directly connected prefixes on the router:
 
 [source,perl,indent=0]
- App::Netdisco::Worker::Plugin::Arpnip;
+----
+ App::Netdisco::Worker::Plugin::Arpnip; # <1>
  App::Netdisco::Worker::Plugin::Arpnip::Nodes;
  App::Netdisco::Worker::Plugin::Arpnip::Subnets;
+----
+<1> Workers may also be registered directly to the parent action.
 
-Workers may also be registered directly to the parent action (`Arpnip`, in
-this example). This stage is typically reserved for "checking" code that will
-abort the whole action if certain conditions are not met (such as user
+The parent action namespace is typically reserved for "checking" code that
+will abort the whole action if certain conditions are not met (such as user
 configuration blocking the action for the target device), or for very simple
 single-stage actions such as `psql` or `expire`.
 
