@@ -193,7 +193,7 @@ https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker Cookbook]
 gives examples of how to use the priority to add, chain, or override Netdisco
 actions.
 
-== Worker Return Status
+=== Worker Return Status
 
 The return value of the worker is significant, as it indicates to Netdisco
 whether to continue, branch, or abort the running of an action. You should
