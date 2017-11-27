@@ -17,6 +17,7 @@ Netdisco
 - [[Developing]]
 - [[Web Plugins]]
 - [[Backend Plugins]]
+  - [[Worker Cookbook]]
 - [[Wishlist]]
 - [[Database Tips]]
 
