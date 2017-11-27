@@ -1,0 +1,59 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== Simple Plugin Example
+
+In your `deployment.yml`:
+
+[source,yaml,indent=0]
+site_local_files: true
+
+The following file would live at:
+
+[source,bash,indent=0]
+/home/netdisco/nd-site-local/lib/App/Netdisco/Worker/Plugin/Demo.pm
+
+[source,perl,indent=0]
+----
+package App::Netdisco::Worker::Plugin::Demo;
+ 
+use Dancer ':syntax';
+use App::Netdisco::Worker::Plugin;
+use aliased 'App::Netdisco::Worker::Status';
+
+register_worker(sub {
+  print "I am a worker.\n";
+  return Status->done("I have completed my work!");
+});
+
+true;
+----
+
+Then you can run:
+
+[source,bash,indent=0]
+$ \~netdisco/bin/netdisco-do demo -D
+
+== Override one Stage of an Action
+
+== Add to one Stage of an Action
+
+== Run code at the end of an Action
+
+== Run code at the start of an Action
+
+== How does Worker Priority work?
+
+== The Execution Order of Plugin Workers
+
