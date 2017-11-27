@@ -18,21 +18,22 @@ In your `deployment.yml`:
 
 [source,yaml,indent=0]
 site_local_files: true
+extra_worker_plguins: ['X::Demo']
 
 The following file would live at:
 
 [source,bash,indent=0]
-/home/netdisco/nd-site-local/lib/App/Netdisco/Worker/Plugin/Demo.pm
+/home/netdisco/nd-site-local/lib/App/NetdiscoX/Worker/Plugin/Demo.pm
 
 [source,perl,indent=0]
 ----
-package App::Netdisco::Worker::Plugin::Demo;
+package App::NetdiscoX::Worker::Plugin::Demo;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
 use aliased 'App::Netdisco::Worker::Status';
 
-register_worker(sub {
+register_worker({ phase => 'main' }, sub {
   print "I am a worker.\n";
   return Status->done("I have completed my work!");
 });
@@ -45,11 +46,92 @@ Then you can run:
 [source,bash,indent=0]
 $ \~netdisco/bin/netdisco-do demo -D
 
+Which results in something like:
+
+[source,bash,indent=0]
+----
+[31298] info App::Netdisco version 2.040000 loaded.
+[31298] info demo:  started at Mon Nov 27 22:03:52 2017
+[31298] debug => running workers for phase: main
+I am a worker.
+[31298] info demo: finished at Mon Nov 27 22:03:52 2017
+[31298] info demo: status done: I have completed my work!
+----
+
 == Override one Stage of an Action
+
+You need to:
+
+* Use the same stage namespace
+* Set a higher priority
+* Return Status `done()`
+
+So for example to override the `Arpnip::Nodes` stage, your package must be
+named `App::Netdisco::Worker::Plugin::Arpnip::Nodes`. Your worker config hash
+must have a higher priority, either using the `priority` key or a `driver` key
+mapping to a higher priority. You return `Status->done()` from your worker.
+
+[source,perl,indent=0]
+----
+package App::Netdisco::Worker::Plugin::Arpnip::Nodes;
+ 
+use Dancer ':syntax';
+use App::Netdisco::Worker::Plugin;
+use aliased 'App::Netdisco::Worker::Status';
+
+register_worker({ phase => 'main', priority => 1000 }, sub {
+  return Status->done("I have completed my work!");
+});
+
+true;
+----
 
 == Add to one Stage of an Action
 
+You need to:
+
+* Use the same stage namespace
+* Use higher or the same priority
+* Return any Status (probably `info()`)
+
+[source,perl,indent=0]
+----
+package App::Netdisco::Worker::Plugin::Arpnip::Nodes;
+ 
+use Dancer ':syntax';
+use App::Netdisco::Worker::Plugin;
+use aliased 'App::Netdisco::Worker::Status';
+
+register_worker({ phase => 'main', driver => 'snmp' }, sub {
+  return Status->info("I have completed my work!");
+});
+
+true;
+----
+
 == Run code at the end of an Action
+
+You need to:
+
+* Use the same stage namespace
+* Set the `user` phase
+* Use any priority
+* Return any Status (probably `info()`)
+
+[source,perl,indent=0]
+----
+package App::Netdisco::Worker::Plugin::Arpnip::Nodes;
+ 
+use Dancer ':syntax';
+use App::Netdisco::Worker::Plugin;
+use aliased 'App::Netdisco::Worker::Status';
+
+register_worker({ phase => 'user' }, sub {
+  return Status->info("I have completed my work!");
+});
+
+true;
+----
 
 == Run code at the start of an Action
 
