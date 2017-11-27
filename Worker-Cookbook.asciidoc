@@ -18,7 +18,7 @@ In your `deployment.yml`:
 
 [source,yaml,indent=0]
 site_local_files: true
-extra_worker_plguins: ['X::Demo']
+extra_worker_plugins: ['X::Demo']
 
 The following file would live at:
 
