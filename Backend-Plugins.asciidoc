@@ -12,9 +12,17 @@ endif::[]
 
 toc::[]
 
-WARNING: This feature is work-in-progress and this documentation may be incorrect.
-
 == Introduction
+
+This document is a technical description of the operation and design of
+Netdisco's backend plugin system. As there are new terms to learn, and
+subtleties in the logic, we have a
+https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Cookbook], and you
+can also look at
+https://github.com/netdisco/netdisco/tree/master/lib/App/Netdisco/Worker/Plugin[Netdisco's
+core plugins] themselves.
+
+== Overview
 
 Netdisco’s plugin system allows you to alter, add to, remove, or override,
 components of the backend daemon’s activity. Plugins can be distributed
@@ -212,7 +220,7 @@ helper (loaded as in the boilerplate above):
  # or
  return Status->error('something went wrong');
 
-== Accessing Transports
+=== Accessing Transports
 
 From your worker you will want to connect to a device to gather data. This is
 done using a transport protocol session (SNMP, SSH, etc). Transports are
@@ -223,7 +231,7 @@ See the documentation for each transport to find out how to access it:
 
 * https://metacpan.org/pod/App::Netdisco::Transport::SNMP[App::Netdisco::Transport::SNMP]
 
-== Database Connections
+=== Database Connections
 
 The Netdisco database is available via the `netdisco` schema key, as below.
 You can also use the `external_databases` configuration item to set up
@@ -240,21 +248,22 @@ connections to other databases.
 Given all of the above (action, stage, phase, driver, and priority), Netdisco
 builds an ordered list of workers to be run.
 
-Given the action name, matching Perl Packages in the `extra_worker_plugins`
-setting and then the `worker_plugins` setting are loaded. The order does not
-affect stages, which are sorted alphabetically, but does affect workers of
-equal priority within a stage. This is a useful subtlety which is described
-more in the https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker
+Perl Packages matching the action name in the `extra_worker_plugins` setting
+and then the `worker_plugins` setting are loaded. The order does not affect
+stages, which are sorted alphabetically, but does affect workers of equal
+priority within a stage. This is a useful subtlety which is described more in
+the https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker
 Cookbook].
 
 The four phases (`check`, `early`, `main`, and `user`) are run in turn, with
-workers from each namespace and descending order of priority. The priority is
+workers from each stage and in descending order of priority. The priority is
 either given in the worker's configuration or determined from the driver (each
 driver maps to a priority value), or is zero.
 
 If there are `check` phase workers but none of them returns a `done()` status,
-then the whole action is aborted. The outcome of the action overall is the
-best return value
+then the whole action is aborted. Similarly, if higher priority workers return
+`done()`, then lower ones are not run. The outcome of the action overall is
+then the best return value
 (https://metacpan.org/pod/App::Netdisco::Worker::Status[Status] instance) from
-any worker.
+all the workers that have run.
 
