@@ -196,9 +196,19 @@ Workers are run in descending order of priority from highest to lowest.
 
 Here is the pseudocode runtime order:
 
-. For each Phase in order: `check`, `early`, `main`, or `user`
-. Abort here if there are `check` workers but none has returned Status `done()`
-.. For each Stage in asciibetical order, starting with the "root" action namespace
-... Run workers from highest priority to lowest
-... Stop running when the previous higher priority level had a worker return Status `done()`
+* For each Phase in order: `check`, `early`, `main`, or `user`
+** For each Stage in asciibetical order, starting with the "root" action namespace
+*** Run workers from highest priority to lowest
+**** Abort if there are `check` workers but none has returned Status `done()`
+**** Stop running when the previous higher priority level had a worker return Status `done()`
+
+This last line can be a little tricky to understand. Let's say there are
+workers available for each of the netconf, cli, and snmp drivers; that would
+be priorities 400, 200, and 100 in practice. If the user has configured
+`device_auth` settings for all drivers then Netdisco runs the priority 400
+workers (netconf) first, and if none has returned `done()` runs the priority
+200 workers (cli) next, and if none has returned `done()` runs the priority
+100 workers (snmp). The result of the job overall is the best status across
+all workers, which may be `done`, `info`, `defer`, or `error`.
+
 
