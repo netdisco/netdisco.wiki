@@ -116,24 +116,22 @@ Looking at the core `arpnip` action, we have two stages: `nodes` for gathering
 ARP tables and `subnets` to gather directly connected prefixes on the router:
 
 [source,perl,indent=0]
-----
- App::Netdisco::Worker::Plugin::Arpnip; # <1>
+ App::Netdisco::Worker::Plugin::Arpnip;
  App::Netdisco::Worker::Plugin::Arpnip::Nodes;
  App::Netdisco::Worker::Plugin::Arpnip::Subnets;
-----
-<1> Workers may also be registered directly to the parent action.
 
-The parent action namespace is typically reserved for "checking" code that
-will abort the whole action if certain conditions are not met (such as user
-configuration blocking the action for the target device), or for very simple
-single-stage actions such as `psql` or `expire`.
+Workers may also be registered directly to the parent action. This namespace
+is typically reserved for "checking" code that will abort the whole action if
+certain conditions are not met (such as user configuration blocking the action
+for the target device), or for very simple single-stage actions such as `psql`
+or `expire`.
 
 === `%workerconf` Settings
 
 Along with your worker `$coderef` can be a `%workerconf` HASH reference. All
 settings are optional:
 
-* ACL Options
+* Access Control Lists
 
 Workers may have `only` and `no` parameters configured which use the standard
 ACL syntax described in
@@ -203,24 +201,16 @@ whether to continue, branch, or abort the running of an action. You should
 either return _nothing_, or an instance of the
 https://metacpan.org/pod/aliased[aliased]
 https://metacpan.org/pod/App::Netdisco::Worker::Status[App::Netdisco::Worker::Status]
-helper (as in the boilerplate code above), such as:
+helper (loaded as in the boilerplate above):
 
 [source,perl,indent=0]
  return Status->done('a success that represents the complete action');
  # or
- return Status->info('a success but not the main goal of the action');
+ return Status->info('a success but not the primary goal of the action');
  # or
  return Status->defer('could not connect to device for any reason');
  # or
  return Status->error('something went wrong');
-
-All actions are run, with only two exceptions:
-
-* if there are `check` phase workers but none of them returns a `done()`
-status, then the _whole_ action is aborted;
-
-* workers are run in descending order of priority (high to low) within a
-stage, stopping when one priority level has any worker returning `done()`
 
 == Accessing Transports
 
@@ -250,22 +240,21 @@ connections to other databases.
 Given all of the above (action, stage, phase, driver, and priority), Netdisco
 builds an ordered list of workers to be run.
 
-The first step is, given the action name, to load matching plugins (that is,
-Perl Packages). Plugins are loaded in asciibetical order from the
-`extra_worker_plugins` setting that the user may configure, and the
-`worker_plugins` setting within Netdisco.
+Given the action name, matching Perl Packages in the `extra_worker_plugins`
+setting and then the `worker_plugins` setting are loaded. The order does not
+affect stages, which are sorted alphabetically, but does affect workers of
+equal priority within a stage. This is a useful subtlety which is described
+more in the https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker
+Cookbook].
 
-Any workers registered as a result of that step are further split into phase
-(`check`, `early`, `main`, and `user`), and then further sorted by priority.
-The priority is either given in the worker's configuration or determined from
-the driver (each driver maps to a priority value), or is zero.
+The four phases (`check`, `early`, `main`, and `user`) are run in turn, with
+workers from each namespace and descending order of priority. The priority is
+either given in the worker's configuration or determined from the driver (each
+driver maps to a priority value), or is zero.
 
-In this way Netdisco builds its execution order. All workers are run, with the
-following exceptions:
-
-* if there are `check` phase workers but none of them returns a `done()`
-status, then the whole action is aborted;
-
-* workers are run in descending order of priority (high to low) within a
-stage, stopping when one priority level has any worker returning `done()`
+If there are `check` phase workers but none of them returns a `done()` status,
+then the whole action is aborted. The outcome of the action overall is the
+best return value
+(https://metacpan.org/pod/App::Netdisco::Worker::Status[Status] instance) from
+any worker.
 
