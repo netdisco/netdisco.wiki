@@ -43,7 +43,7 @@ When a Netdisco _action_ is run (discover, macsuck, etc), all the relevant
 plugins are loaded and their workers registered, and then run in a particular
 order according to simple conventions.
 
-== Writing Workers
+== Registering a Worker
 
 A worker is Perl code that is registered to Netdisco from within a plugin
 package. The worker can do anything you like, and will be run when its parent
@@ -67,8 +67,6 @@ the boilerplate code for our example plugin module:
  
  true;
 ----
-
-== Registering a Worker
 
 Use the `register_worker` helper from App::Netdisco::Worker::Plugin to
 register a worker:
@@ -201,6 +199,12 @@ are), or else defaults to zero. The
 https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker Cookbook]
 gives examples of how to use the priority to add, chain, or override Netdisco
 actions.
+
+== Writing Workers
+
+You can register more than one worker subroutine in a packge, and each is run
+within a https://metacpan.org/pod/Try::Tiny[Try::Tiny] statement to catch
+errors.
 
 === Worker Return Status
 
