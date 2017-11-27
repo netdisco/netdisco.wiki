@@ -67,13 +67,13 @@ You need to:
 * Return Status `done()`
 
 So for example to override the `Arpnip::Nodes` stage, your package must be
-named `App::Netdisco::Worker::Plugin::Arpnip::Nodes`. Your worker config hash
+named `App::NetdiscoX::Worker::Plugin::Arpnip::Nodes`. Your worker config hash
 must have a higher priority, either using the `priority` key or a `driver` key
 mapping to a higher priority. You return `Status->done()` from your worker.
 
 [source,perl,indent=0]
 ----
-package App::Netdisco::Worker::Plugin::Arpnip::Nodes;
+package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
@@ -91,12 +91,12 @@ true;
 You need to:
 
 * Use the same stage namespace
-* Use higher or the same priority
+* Use the same or higher priority
 * Return any Status (probably `info()`)
 
 [source,perl,indent=0]
 ----
-package App::Netdisco::Worker::Plugin::Arpnip::Nodes;
+package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
@@ -115,12 +115,11 @@ You need to:
 
 * Use the same stage namespace
 * Set the `user` phase
-* Use any priority
 * Return any Status (probably `info()`)
 
 [source,perl,indent=0]
 ----
-package App::Netdisco::Worker::Plugin::Arpnip::Nodes;
+package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
@@ -133,9 +132,73 @@ register_worker({ phase => 'user' }, sub {
 true;
 ----
 
-== Run code at the start of an Action
+== Run code before an Action
+
+You need to:
+
+* Use the same stage namespace
+* Set the `early` phase
+* Return any Status (probably `info()`)
+
+[source,perl,indent=0]
+----
+package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes;
+ 
+use Dancer ':syntax';
+use App::Netdisco::Worker::Plugin;
+use aliased 'App::Netdisco::Worker::Status';
+
+register_worker({ phase => 'early' }, sub {
+  return Status->info("I have completed my work!");
+});
+
+true;
+----
 
 == How does Worker Priority work?
 
+As you can see in the examples in this document, priority may be set
+explicitly using the `priority` key or implicitly using the `driver` key, or
+not at all (which is actually zero). Workers are run in order from highest to
+lowest priority and stop running when one priority level happens to return
+Status `done()`.
+
+The mapping of `driver` to priority level is:
+
+[source,yaml,indent=0]
+restconf: 500
+netconf:  400
+eapi:     300
+cli:      200
+snmp:     100
+
+Therefore setting a priority such as 1000 would cause a worker to override any
+built-in driver.
+
 == The Execution Order of Plugin Workers
+
+There are several dimensions to this: action, stage, phase, driver, and
+priority.
+
+[.underline]#Action# is the scheduled job or `netdisco-do` command, and is
+taken from the Perl Package namespace in which the worker is registered, being
+the component following `Plugin::` in the namespace.
+
+[.underline]#Stage# is the Perl Package namespace component following the
+Action. For example the `Arpnip::Nodes` worker is in stage `nodes`.
+
+[.underline]#Phase# is one of `check`, `early`, `main`, or `user` (in that
+order).
+
+[.underline]#Driver# and [.underline]#Priority# are effectively the same - the
+driver being a shorthand for a given priority number (as documented above).
+Workers are run in descending order of priority from highest to lowest.
+
+Here is the pseudocode runtime order:
+
+. For each Phase in order: `check`, `early`, `main`, or `user`
+. Abort here if there are `check` workers but none has returned Status `done()`
+.. For each Stage in asciibetical order, starting with the "root" action namespace
+... Run workers from highest priority to lowest
+... Stop running when the previous higher priority level had a worker return Status `done()`
 
