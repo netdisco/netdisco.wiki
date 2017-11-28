@@ -1593,39 +1593,49 @@ permanently deferred. The default is each job retried once per week.
 
 ==== `schedule`
 
-Value: Settings Tree. Default: None.
-
-If set, then this node's backend daemon will schedule polling jobs (discover,
-macsuck, arpnip, etc) in the central database. It's fine to have multiple
-nodes scheduling work for redundancy (but make sure they all have good NTP).
-
-Note that this is independent of the Tasks configured in `workers`. It's
-okay to have this node schedule schedule but not do any of the polling
-itself (`tasks: 0`).
-
-Work can be scheduled using `cron` style notation, or a simple weekday and
-hour fields (which accept same types as `cron` notation). For example:
+Value: Settings Tree. Default:
 
 [source,yaml,indent=0]
  schedule:
    discoverall:
-     when: '0 9 * * *'
+     when: '5 7 * * *'
    arpwalk:
      when:
-       min: 30
+       min: 20
    macwalk:
      when:
-       min: 15
-       hour: '*/2'
-       wday: 'mon-fri'
+       min: 50
    nbtwalk:
      when: '0 8,13,21 * * *'
    expire:
-     when: '20 23 * * *'
+     when: '30 23 * * *'
 
-Note that the "```when```" fields default to "all" (i.e. "```*```") when not
-specified. See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for
-further details.
+This is the schedule for jobs in the backend daemon when it is running. The
+keys are any valid action name (see `netdisco-do`) and the values are an
+https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] specification. This
+means if you add your own actions through
+https://github.com/netdisco/netdisco/wiki/Backend-Plugins[Backend Plugins],
+they can also be scheduled for periodic execution.
+
+You can run more than one scheduler for redundancy (on different servers), but
+make sure they all have good NTP. You can also run scheduler-only nodes (by
+setting worker `tasks: 0`) or worker-only nodes (by unsetting this
+configuration with `schedule: null`).
+
+Work can be scheduled using `cron` style notation (as shown above), or a set
+of weekday and hour fields (which accept same types as `cron` notation). For
+example:
+
+[source,yaml,indent=0]
+ macwalk:
+   when:
+     min: 50
+     hour: '*/2'
+     wday: 'mon-fri'
+
+Note that unpecified "```when```" fields default to "all" (i.e. "```*```").
+See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for further
+details.
 
 '''
 
