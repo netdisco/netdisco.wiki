@@ -1686,6 +1686,22 @@ You can prefix module names with `X::`, and Netdisco will prepend
 `X::ConfigBackup` will load the `App::NetdiscoX::Worker::Plugin::ConfigBackup`
 module.
 
+==== `driver_priority`
+
+Value: Dictionary of driver names and priorities. Default:
+
+[source,yaml,indent=0]
+restconf: 500
+netconf:  400
+eapi:     300
+cli:      200
+snmp:     100
+
+The mapping of driver names to worker priority. When assigning a worker priority
+yourself, you can choose to make it relative to one of these values. See the
+https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker Cookbook] for
+further details.
+
 === Dancer Internal
 
 ==== `charset`
