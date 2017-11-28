@@ -44,7 +44,7 @@ true;
 Then you can run:
 
 [source,bash,indent=0]
-$ \~netdisco/bin/netdisco-do demo -D
+$ ~netdisco/bin/netdisco-do demo -D
 
 Which results in something like:
 
