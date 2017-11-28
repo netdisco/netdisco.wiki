@@ -918,7 +918,7 @@ transport or driver documentation pages for further details. For example:
    - tag: sshcollector
      only: 'group:sshcollectordevices'
      driver: cli
-     method: arpnip_nodes
+     action: 'arpnip::nodes'
      username: foo
      password: bar
    - tag: netconf_devices
@@ -926,6 +926,11 @@ transport or driver documentation pages for further details. For example:
      driver: netconf
      username: oliver
      password: letmein
+
+The `driver` key shown above is used to associate some authentication
+credentials with certain authentication mechanisms. The `action` key allows
+you to restrict credentials to certain actions or even stages of actions on
+the remote device, such as ARP table gathering in the above example.
 
 Netdisco caches both the successful SNMPv2 read and write community strings,
 as well as the `tag` names if available. This allows for faster operations
