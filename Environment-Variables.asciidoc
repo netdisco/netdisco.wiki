@@ -1,0 +1,64 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+==== `NETDISCO_HOME`
+
+Default: `$ENV{HOME}` for the current user.
+
+The location of Netdisco (in `perl5`), the MIBs (in `netdisco-mibs`), log
+files (in `logs`).
+
+'''
+
+==== `NETDISCO_INC`
+
+Default: none.
+
+Colon-separated list of additional library paths for the application (both web
+frontend and backend poller daemon), where plugins can be loaded.
+
+'''
+
+==== `NETDISCO_DBNAME`
+
+Default: as configured in `deployment.yml`.
+
+Name of the database to connect to in PostgreSQL.
+
+'''
+
+==== `SHOW_COMMUNITY`
+
+Default: `false`.
+
+Whether to show the SNMP v2 community string or v3 username and protocols in
+the debug-level log output of Netdisco.
+
+'''
+
+==== `ND2_LOG_PLUGINS`
+
+Default: `false`.
+
+Whether to show loading of plugin modules and worker execution in the
+debug-level log output of Netdisco.
+
+'''
+
+==== `ND2_SINGLE_WORKER`
+
+Default: `false`.
+
+Only run one backend worker process (the `tasks` setting), and no scheduler.
+

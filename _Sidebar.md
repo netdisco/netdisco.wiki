@@ -7,6 +7,7 @@ Netdisco
 - [Installation](https://metacpan.org/pod/App::Netdisco)
 - **[[Configuration]]** ⚙
 - [[Troubleshooting]]
+  - [[Environment Variables]]
 - [[Install Tips]]
 - [[Vendor Tips]]
 - [[Release Notes]]
