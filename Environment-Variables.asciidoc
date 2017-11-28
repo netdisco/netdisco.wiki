@@ -16,8 +16,8 @@ toc::[]
 
 Default: `$ENV{HOME}` for the current user.
 
-The location of Netdisco (in `perl5`), the MIBs (in `netdisco-mibs`), log
-files (in `logs`).
+The location of Netdisco (in `perl5`), the MIBs (in `netdisco-mibs`),
+configuration (in `environments`), and log files (in `logs`).
 
 '''
 
