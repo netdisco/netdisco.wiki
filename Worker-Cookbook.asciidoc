@@ -65,9 +65,7 @@ I am a worker.
 [source,perl,indent=0]
 ----
 package App::NetdiscoX::Worker::Plugin::Discover::Neighbors::BGP;
-
 use Dancer ':syntax';
-use Dancer::Plugin::DBIC;
 
 use App::Netdisco::Worker::Plugin;
 use App::Netdisco::Transport::SNMP;
