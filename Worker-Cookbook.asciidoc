@@ -12,7 +12,7 @@ endif::[]
 
 toc::[]
 
-== Simple Plugin Example
+== A Simple Plugin Example
 
 In your `deployment.yml`:
 
@@ -58,6 +58,51 @@ Which results in something like:
 I am a worker.
 [33131] 2017-11-30 11:05:37  info demo: finished at Thu Nov 30 11:05:37 2017
 [33131] 2017-11-30 11:05:37  info demo: status done: I have completed my work!
+----
+
+== A More Realistic Plugin Example
+
+[source,perl,indent=0]
+----
+package App::NetdiscoX::Worker::Plugin::Discover::Neighbors::BGP;
+
+use Dancer ':syntax';
+use Dancer::Plugin::DBIC;
+
+use App::Netdisco::Worker::Plugin;
+use App::Netdisco::Transport::SNMP;
+use aliased 'App::Netdisco::Worker::Status';
+
+use App::Netdisco::Util::Device qw/get_device is_discoverable/;
+use App::Netdisco::JobQueue 'jq_insert';
+
+register_worker({ phase => 'main', driver => 'snmp' }, sub {
+  my ($job, $workerconf) = @_; 
+
+  my $device = $job->device;
+  return unless $device->in_storage;
+  my $snmp = App::Netdisco::Transport::SNMP->reader_for($device)
+    or return Status->defer("discover failed: could not SNMP connect to $device");
+
+  my %bgpRemoteAddr = $snmp->bgpRemoteAddr;
+  return Status->info("device $device has no BGP neighbors")
+    unless scalar values %bgpRemoteAddr;
+
+  foreach my $ip (values %bgpRemoteAddr) {
+    next if get_device($ip)->in_storage;
+    next unless is_discoverable($device);
+
+    jq_insert({
+      device => $ip,
+      action => 'discover',
+      subaction => 'with-nodes',
+    }); 
+  }
+
+  return Status->done("BGP peers of device $device added to discover queue.");
+});
+
+true;
 ----
 
 == Override one Stage of an Action
