@@ -44,18 +44,20 @@ true;
 Then you can run:
 
 [source,bash,indent=0]
-$ ~netdisco/bin/netdisco-do demo -D
+$ ND2_LOG_PLUGINS=1 ~netdisco/bin/netdisco-do demo -D
 
 Which results in something like:
 
 [source,bash,indent=0]
 ----
-[31298] info App::Netdisco version 2.040000 loaded.
-[31298] info demo:  started at Mon Nov 27 22:03:52 2017
-[31298] debug => running workers for phase: main
+[33131] 2017-11-30 11:05:37  info App::Netdisco version 2.036012_003 loaded.
+[33131] 2017-11-30 11:05:37  info demo:  started at Thu Nov 30 11:05:37 2017
+[33131] 2017-11-30 11:05:37 debug loading worker plugin App::NetdiscoX::Worker::Plugin::Demo
+[33131] 2017-11-30 11:05:37 debug => running workers for phase: main
+[33131] 2017-11-30 11:05:37 debug -> run worker main/_base_/0
 I am a worker.
-[31298] info demo: finished at Mon Nov 27 22:03:52 2017
-[31298] info demo: status done: I have completed my work!
+[33131] 2017-11-30 11:05:37  info demo: finished at Thu Nov 30 11:05:37 2017
+[33131] 2017-11-30 11:05:37  info demo: status done: I have completed my work!
 ----
 
 == Override one Stage of an Action
