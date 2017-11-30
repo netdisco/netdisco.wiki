@@ -88,7 +88,7 @@ register_worker({ phase => 'main', driver => 'snmp' }, sub {
 
   foreach my $ip (values %bgpRemoteAddr) {
     next if get_device($ip)->in_storage;
-    next unless is_discoverable($device);
+    next unless is_discoverable($ip);
 
     jq_insert({
       device => $ip,
