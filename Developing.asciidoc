@@ -17,57 +17,51 @@ toc::[]
 This document aims to help developers understand the intent and design of the
 code within Netdisco. Patches and feedback are always welcome :-)
 
-== TLDR; I want to clone git and run the web server.
+== TLDR; I just want to clone the repo and get started
 
-First do a normal App::Netdisco install into a dedicated user's home, as per
-the https://metacpan.org/pod/App::Netdisco[App::Netdisco documentation]. Then:
+Get yourself an account on GitHub and clone the repository:
 
- su - netdisco && cd $HOME
- mkdir git && cd git
+[source,bash,indent=0]
+git clone git@github.com:netdisco/netdisco.git
+cd netdisco
+curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 --installdeps .
 
- git clone git://git.code.sf.net/p/netdisco/netdisco-ng netdisco-ng
- cd netdisco-ng/Netdisco
+This will install the dependencies of Netdisco including
+https://metacpan.org/pod/SNMP::Info[SNMP::Info]. When running commands you
+should change into the localenv which can access the dependencies:
 
- DBIC_TRACE=1 ~/bin/localenv plackup -R share,lib -p 5001 bin/netdisco-web-fg
+[source,bash,indent=0]
+~/perl5/bin/localenv bash
 
-The above creates you a git clone (change the URL if you're a Netdisco
-Developer) and runs the web server:
+The web server or backend daemon can be run from the git repository:
 
-* In the foreground
+[source,bash,indent=0]
+DBIC_TRACE=1 plackup -R share,lib,~/environments bin/netdisco-web-fg
+DBIC_TRACE=1 ND2_SINGLE_WORKER=1 bin/netdisco-backend-fg
 
-* Using a single process only (no forking)
+You might also want to set `check_userlog: false` in your config to quieten
+some of the web client callbacks.
 
-* With https://metacpan.org/pod/DBIx::Class[DBIx::Class] tracing
+The web server can be run on a different port:
 
-* On port 5001 so it won't conflict with any already-running web frontend
+[source,bash,indent=0]
+DBIC_TRACE=1 plackup -R share,lib,~/environments -p 5001 bin/netdisco-web-fg
 
-* Restarts the web server when you save a file in the `share` or `lib`
-directory
+Either process can also access a different database name in PostgreSQL:
 
-You might also want to set `check_userlog` to `false` in your config to
-quieten some of the web client callbacks.
+[source,bash,indent=0]
+NETDISCO_DBNAME=testdb DBIC_TRACE=1 ND2_SINGLE_WORKER=1 bin/netdisco-backend-fg
 
-For the backend daemon, it's very similar:
+To develop https://metacpan.org/pod/SNMP::Info[SNMP::Info] as well, you'll
+need to clone its repository and remove the insalled version in `~/perl5/lib`:
 
- DBIC_TRACE=1 ~/bin/localenv bin/netdisco-backend-fg
+[source,bash,indent=0]
+git clone git@github.com:netdisco/snmp-info.git
+rm -rf ~/perl5/lib/perl5/SNMP/Info*
+ln -s snmp-info/lib/SNMP/{Info,Info.pm} ~/perl5/lib/perl5/SNMP/
 
-You can point at a different database without editing `deployment.yml`:
-
- NETDISCO_DBNAME=testdb DBIC_TRACE=1 ~/bin/localenv plackup -R share,lib -p 5001 bin/netdisco-web-fg
- NETDISCO_DBNAME=testdb DBIC_TRACE=1 ~/bin/localenv bin/netdisco-backend-fg
-
-It's recommended to delete the "```\~/perl5/lib/perl5/App/Netdisco```"
-directory to avoid accidentally picking up old Netdisco code. For working on
-https://metacpan.org/pod/SNMP::Info[SNMP::Info] you can similarly delete
-"```\~/perl5/lib/perl5/SNMP/Info*```" and then symlink from "```Info.pm```"
-and "```Info```" to your git repo. If you pull from upstream and the
-dependencies have changed, you can install them without re-installing Netdisco
-itself:
-
- cd netdisco-ng/Netdisco
- ~/bin/localenv cpanm --installdeps .
-
-Happy hacking!
+Finally, let the developers know your GitHub account name we will give access
+to the repo for commits. Happy hacking!
 
 == Introduction
 
