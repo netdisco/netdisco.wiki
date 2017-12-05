@@ -97,7 +97,7 @@ register_worker({ phase => 'main', driver => 'snmp' }, sub {
     }); 
   }
 
-  return Status->done("BGP peers of device $device added to discover queue.");
+  return Status->info("BGP peers of device $device added to discover queue.");
 });
 
 true;
