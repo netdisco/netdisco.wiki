@@ -40,7 +40,7 @@ DBIC_TRACE=1 plackup -R share,lib,~/environments bin/netdisco-web-fg
 DBIC_TRACE=1 ND2_SINGLE_WORKER=1 bin/netdisco-backend-fg
 
 You might also want to set `check_userlog: false` in your config to quieten
-some of the web client callbacks.
+some of the web client callbacks, and `log: debug` to get more logging.
 
 The web server can be run on a different port:
 
@@ -60,8 +60,8 @@ git clone git@github.com:netdisco/snmp-info.git
 rm -rf ~/perl5/lib/perl5/SNMP/Info*
 ln -s snmp-info/lib/SNMP/{Info,Info.pm} ~/perl5/lib/perl5/SNMP/
 
-Finally, let the developers know your GitHub account name we will give access
-to the repo for commits. Happy hacking!
+Finally, let the developers know your GitHub account name, and we will give
+access to the repo for commits. Happy hacking!
 
 == Introduction
 
