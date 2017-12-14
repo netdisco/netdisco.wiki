@@ -36,6 +36,26 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.037000
+
+This is a major point release bringing a rewrite of the core of the backend
+poller daemon. The only action you may wish to take as a result, is to comment
+out the `schedule` configuration in your `deployment.yml` configuration file,
+if you are using the default settings. This will ensure you always get the
+"best" schedule configuration including new features/actions.
+
+To disable job scheduling but still run a backend poller (to handle jobs
+queued by another daemon, or from the web user interface), then use this
+configuration:
+
+[source,yaml,indent=0]
+ schedule: null
+
+Other improvements in this release include rewriting the sidebar settings
+handling in the web front end, so they are remembered properly (in the Device
+Ports page). Also we have rewritten the job queue to further eliminate race
+conditions and duplicate devices leaking into your setup.
+
 == 2.036002
 
 This is a bug fix release since 2.036000. Please also read the 2.036000
