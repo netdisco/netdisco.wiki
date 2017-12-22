@@ -36,6 +36,19 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.037004
+
+This is a bug fix release, and includes better support for customising the job
+schedule configuration. As mentioned below, you can disable the scheduler by
+setting `schedule: null` in your configuration. Your own configuration is
+merged with Netdisco's default, so you always get `discoverall`, `macwalk`,
+`arpwalk`, and `nbtwalk` jobs. If you wish to disable any of these, assign
+them the null value, for example:
+
+[source,yaml,indent=0]
+ schedule:
+   nbtwalk: null
+
 == 2.037000
 
 This is a major point release bringing a rewrite of the core of the backend
