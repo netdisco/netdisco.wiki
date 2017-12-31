@@ -19,11 +19,10 @@ neighbor report. It will help you understand the limitations of network
 mapping while hopefully producing attractive pictures of your network.
 
 Feedback is always welcome in the
-[`#netdisco@freenode`](https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco)
-IRC channel, or on our [community email
-list](https://lists.sourceforge.net/lists/listinfo/netdisco-users).
-
-'''
+https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco[`#netdisco@freenode`]
+IRC channel, or on our
+https://lists.sourceforge.net/lists/listinfo/netdisco-users[community email
+list].
 
 == Basic Operation
 
@@ -32,10 +31,7 @@ list](https://lists.sourceforge.net/lists/listinfo/netdisco-users).
 * Hover over a link or a device to see more information
 * Double click a device to load its details/ports/map/interfaces
 
-There is an icon in the top-right corner of the map to make it fullscreen (as
-much as is possible).
-
-'''
+There is an icon in the top-right corner of the map to make it fullscreen.
 
 == Moving and Pinning Devices
 
@@ -53,8 +49,6 @@ When viewing all devices, or specific groups of devices, you can move nodes
 around and then save positions to Netdisco's database (click "Save
 Positions"). The layout will be restored if you revisit the page another time.
 
-'''
-
 == Choosing which Devices to Show
 
 When the map first loads it will display only the parent device (for this set
@@ -70,8 +64,9 @@ Displaying specific groups of devices is only available if you have configured
 the `host_groups` and `host_group_displaynames` settings in your
 `deployment.yml` file.
 
-First set up your groups of devices using standard Access Control List syntax
-in the `host_groups` setting. For example:
+First set up your groups of devices using standard
+https://github.com/netdisco/netdisco/wiki/Configuration#access-control-lists[Access
+Control List syntax] in the `host_groups` setting. For example:
 
 [source,yaml,indent=0]
 ----
@@ -99,8 +94,6 @@ Once this is done, the network map will offer group names to be used to filter
 the devices shown (if "Host Groups" is selected) and/or colour the devices (if
 the "Color Groups" option is enabled).
 
-'''
-
 == Other Options
 
 === Filter by VLAN
@@ -112,13 +105,13 @@ same group of devices but filtered by different VLANs.
 
 === Color Groups
 
-Any devices matching selected groups will be assigned colors (from the [d3
-categorical color
-sets](https://github.com/d3/d3-3.x-api-reference/blob/master/Ordinal-Scales.md#categorical-colors).
+Any devices matching selected groups will be assigned colors (from the
+https://github.com/d3/d3-3.x-api-reference/blob/master/Ordinal-Scales.md#categorical-colors[d3
+categorical color sets]).
 
-_Coloring of selected host groups works regardless of which devices are
-displayed_ (that is, for "All Devices" and "Neighbors Only" as well as "Host
-Groups"), so long as the "Color Groups" checkbox is enabled.
+_Coloring of selected host groups is independent of which devices are
+displayed_ (that is, it works for "All Devices" and "Neighbors Only" as well
+as "Host Groups"), so long as the "Color Groups" checkbox is enabled.
 
 If a device matches more than one of your named host groups, the first match
 in the list of defined and named host groups will be used.
@@ -130,8 +123,6 @@ throughput bandwidth. Netdisco takes into account the bandwidth of all
 Ethernet ports (regardless of up/down state). This is a somewhat approximate
 calculation and there can be only about six node sizes in the map anyway;
 however it can be very handy when displaying large networks.
-
-'''
 
 == Tips and Tricks
 
@@ -150,3 +141,19 @@ works for aggregates as well).
 * A small icon in the bottom-right of the network map shows whether Netdisco
 is still calculating the map layout (yellow arc) or has completed (green
 circle).
+
+== Limitations of Network Mapping
+
+A network topology map has two main limitations:
+
+* it does not show the actual path that packets or traffic will take in your
+network; and
+
+* it only shows the neighbor relations reported by devices to Netdisco or
+configured manually by yourself.
+
+In particular, it is a layer1/layer2 map, so does not take into account
+routing protocols that might steer packets down alternate paths in the
+network.
+
+
