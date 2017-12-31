@@ -702,6 +702,26 @@ for <<access-control-lists>>.
 
 '''
 
+=== `host_group_displaynames`
+
+Value: Dictionary of host group to alias name mappings. Default: None.
+
+Some web frontend features of Netdisco can make use of predefined host groups
+that are configured with the `host_groups` setting (above). Use this setting
+to assign the groups friendly names which will be used in the web interface.
+
+The dictionary maps from host group name to friendly alias. For example:
+
+[source,yaml,indent=0]
+ host_group_displaynames:
+   backbone_switches: 'Backbone Core'
+   backbone_distribution: 'Backbone Edge Routers'
+   cpe_devices: 'Customer Premises'
+
+A useful side effect of this configuration setting is that not all host groups
+configured in the `host_groups` setting are used by the web frontend. Only
+those given aliases in `host_group_displaynames` will be offered to the user.
+
 ==== `device_identity`
 
 Value: Dictionary of Access Control List mappings. Default: None.
