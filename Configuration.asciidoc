@@ -722,6 +722,8 @@ A useful side effect of this configuration setting is that not all host groups
 configured in the `host_groups` setting are used by the web frontend. Only
 those given aliases in `host_group_displaynames` will be offered to the user.
 
+'''
+
 ==== `device_identity`
 
 Value: Dictionary of Access Control List mappings. Default: None.
