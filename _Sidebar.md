@@ -15,7 +15,7 @@ Netdisco
 ### Other Documentation
 - [[BSD Install]]
 - [[SystemD]]
-- [Network Map](/netdisco/netdisco/wiki/NetworkMap)
+- [[Network Map]]
 - [[Developing]]
 - [[Web Plugins]]
 - [[Backend Plugins]]
