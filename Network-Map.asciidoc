@@ -33,6 +33,25 @@ list].
 
 There is an icon in the top-right corner of the map to make it fullscreen.
 
+== Making Great Network Maps
+
+. Define groups of devices in your `deployment.yml` file using the
+`host_groups` and `host_group_displaynames` settings (for example core,
+backbone, and edge).
+
+. Load the map and enable "Host Groups" together with a selected list of named
+groups.
+
+. Enable the "Color Groups" and "Dynamic Size" options.
+
+. Drag devices or groups of devices around to get the layout you want.
+
+. Click "Save Positions".
+
+Bookmark the link in your browser to return to this map any time. If new
+devices are added then they will be put in a sensible place. The map can be
+made fullscreen by clicking the icon in the top right corner.
+
 == Moving and Pinning Devices
 
 A few seconds after the map has loaded and settled down, all devices are
