@@ -702,7 +702,7 @@ for <<access-control-lists>>.
 
 '''
 
-=== `host_group_displaynames`
+==== `host_group_displaynames`
 
 Value: Dictionary of host group to alias name mappings. Default: None.
 
