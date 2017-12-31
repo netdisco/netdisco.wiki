@@ -1,0 +1,152 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== Introduction
+
+This is a user guide for Netdisco's network map, also known as the device
+neighbor report. It will help you understand the limitations of network
+mapping while hopefully producing attractive pictures of your network.
+
+Feedback is always welcome in the
+[`#netdisco@freenode`](https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco)
+IRC channel, or on our [community email
+list](https://lists.sourceforge.net/lists/listinfo/netdisco-users).
+
+'''
+
+== Basic Operation
+
+* Click and drag the map to move around (known as panning)
+* Scroll up and down with your mouse to zoom in and out
+* Hover over a link or a device to see more information
+* Double click a device to load its details/ports/map/interfaces
+
+There is an icon in the top-right corner of the map to make it fullscreen (as
+much as is possible).
+
+'''
+
+== Moving and Pinning Devices
+
+A few seconds after the map has loaded and settled down, all devices are
+pinned in place. You can click one and drag it around with your mouse. To move
+multiple devices, _hold down the Shift key and click to draw a circle (lasso)
+around a set of devices_. You can then move the group by clicking one of the
+devices and dragging it.
+
+Buttons in the sidebar allow you to "release" devices, which triggers the map
+to try to redraw and find the best location for nodes and links. You can do
+this for devices selected with a lasso, or for all devices at once.
+
+When viewing all devices, or specific groups of devices, you can move nodes
+around and then save positions to Netdisco's database (click "Save
+Positions"). The layout will be restored if you revisit the page another time.
+
+'''
+
+== Choosing which Devices to Show
+
+When the map first loads it will display only the parent device (for this set
+of details/ports/interfaces tabs) and its immediate neighbors.
+
+You can choose to view all devices (change the radio button in the sidebar)
+and then click "Redraw Map". Similarly, you can view specific groups of
+devices if they are configured.
+
+=== Configuring Host Groups and Display Names
+
+Displaying specific groups of devices is only available if you have configured
+the `host_groups` and `host_group_displaynames` settings in your
+`deployment.yml` file.
+
+First set up your groups of devices using standard Access Control List syntax
+in the `host_groups` setting. For example:
+
+[source,yaml,indent=0]
+----
+ host_groups:
+   backbone_routers: '192.0.2.0/28'
+   cpe_devices:
+     - 'dns:.+\.customer\.example\.com'
+     - '2001:db8::/64'
+----
+
+Then assign each of the groups a friendly alias name:
+
+[source,yaml,indent=0]
+----
+ host_group_displaynames:
+   backbone_routers: 'Backbone Routers'
+   cpe_devices: 'Customer Premises'
+----
+
+Only groups given an alias name will be available in the network map interface
+(so you can still use `host_groups` for other access control list settings as
+well).
+
+Once this is done, the network map will offer group names to be used to filter
+the devices shown (if "Host Groups" is selected) and/or colour the devices (if
+the "Color Groups" option is enabled).
+
+'''
+
+== Other Options
+
+=== Filter by VLAN
+
+Enter a VLAN number into the "ID" field and click "Redraw Map" to show only
+devices where ports are configured to carry the specified VLAN. This value is
+stored when clicking "Save Positions" so you can save multiple layouts for the
+same group of devices but filtered by different VLANs.
+
+=== Color Groups
+
+Any devices matching selected groups will be assigned colors (from the [d3
+categorical color
+sets](https://github.com/d3/d3-3.x-api-reference/blob/master/Ordinal-Scales.md#categorical-colors).
+
+_Coloring of selected host groups works regardless of which devices are
+displayed_ (that is, for "All Devices" and "Neighbors Only" as well as "Host
+Groups"), so long as the "Color Groups" checkbox is enabled.
+
+If a device matches more than one of your named host groups, the first match
+in the list of defined and named host groups will be used.
+
+=== Dynamic Size
+
+Enable this option to size the device blobs according to their total available
+throughput bandwidth. Netdisco takes into account the bandwidth of all
+Ethernet ports (regardless of up/down state). This is a somewhat approximate
+calculation and there can be only about six node sizes in the map anyway;
+however it can be very handy when displaying large networks.
+
+'''
+
+== Tips and Tricks
+
+* Displaying managment IPs and Link Speeds is immediate and does not require
+redraw of the map.
+
+* Link Speed is the total of _all_ links between the two devices (that is, it
+works for aggregates as well).
+
+* Remember that you can color device groups even in "All Devices" and
+"Neighbors Only" view, by selecting named groups and enabling "Color Groups".
+
+* Layouts are always automatically saved to the database for "All Devices" and
+"Neighbors Only" views once loaded, to make rendering faster on redraw.
+
+* A small icon in the bottom-right of the network map shows whether Netdisco
+is still calculating the map layout (yellow arc) or has completed (green
+circle).
