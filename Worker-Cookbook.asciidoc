@@ -164,14 +164,14 @@ You need to:
 
 [source,perl,indent=0]
 ----
-package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes;
+package App::NetdiscoX::Worker::Plugin::Arpnip;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
 use aliased 'App::Netdisco::Worker::Status';
 
 register_worker({ phase => 'user' }, sub {
-  return Status->info("I have completed my work!");
+  return Status->info("I will be run after an arpnip!");
 });
 
 true;
@@ -187,14 +187,14 @@ You need to:
 
 [source,perl,indent=0]
 ----
-package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes;
+package App::NetdiscoX::Worker::Plugin::Arpnip;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
 use aliased 'App::Netdisco::Worker::Status';
 
 register_worker({ phase => 'early' }, sub {
-  return Status->info("I have completed my work!");
+  return Status->info("I will be run at the start of arpnip!");
 });
 
 true;
