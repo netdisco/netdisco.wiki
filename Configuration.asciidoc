@@ -88,12 +88,18 @@ device DNS name (using a fresh DNS lookup, so works on new discovery), e.g.:
 [source,yaml,indent=0]
  - !!perl/regexp ^sep0.*$
 
-* "```property:regexp```" to match against a device property, such as `model` or
-`vendor` (with enforced begin/end regexp anchors). When matching a device's
-interface, "```port:regexp```" is also an option (see `device_identity`).
+* "```property:regexp```" to match against any device property, such as `model`
+or `vendor`. For devices not yet discovered you have only the `ip` field
+available, otherwise any field in the database's
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/DB/Result/Device.pm[device
+table] may be used. For example:
 
 [source,yaml,indent=0]
  - 'vendor:cisco'
+
+Regular expressions must match the complete value (begin/end anchors are
+enforced). When matching a device's interface, "```port:regexp```" is also an
+option (see `device_identity`).
 
 * "```group:groupname```" to reference the "```groupname```" group from the
 `host_groups` setting. This is a way to either include ACLs in other ACLs, or
