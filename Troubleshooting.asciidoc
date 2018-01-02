@@ -85,7 +85,7 @@ https://lists.sourceforge.net/lists/listinfo/netdisco-users[mail list].
 First of all, is the backend daemon running? Run the following command at
 the CLI to check:
 
- ~netdisco/bin/netdisco-daemon status
+ ~netdisco/bin/netdisco-backend status
 
 Besides reading the whole of this manual page for general tips, take a look at
 the "SNMP Connect Failures" report under the Admin menu. Any devices listed
