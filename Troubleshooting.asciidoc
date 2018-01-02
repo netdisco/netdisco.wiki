@@ -82,7 +82,7 @@ https://lists.sourceforge.net/lists/listinfo/netdisco-users[mail list].
 
 == Devices are not being discovered
 
-First of all, is the backend daemon running? Execute the following command at
+First of all, is the backend daemon running? Run the following command at
 the CLI to check:
 
  ~netdisco/bin/netdisco-daemon status
