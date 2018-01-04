@@ -56,6 +56,7 @@ https://github.com/netdisco/netdisco/wiki/Network-Map[User Guide] and to
 configure the `host_group` and `host_group_displaynames` settings to get
 maximum benefit.
 
+Feedback and suggestions on the new neighbors map are very welcome 😀.
 
 == 2.037004
 
