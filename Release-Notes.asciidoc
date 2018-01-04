@@ -43,6 +43,11 @@ job - it was not removing all records that it should have from the database.
 As a consequence of this fix you may notice some values in your statistics
 table reducing.
 
+As always, you are advised to
+https://github.com/netdisco/netdisco/wiki/Install-Tips#database-backups[take a backup of your database]
+regularly and especially before upgrade, as we cannot unfortunately
+anticipate all bugs.
+
 == 2.038000
 
 This release introduces a new device neighbors map visualisation. You are
