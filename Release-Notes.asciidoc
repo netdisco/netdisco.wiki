@@ -36,6 +36,22 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.038003
+
+This is a bug fix release that addresses a longstanding issue with the expiry
+job - it was not removing all records that it should have from the database.
+As a consequence of this fix you may notice some values in your statistics
+table reducing.
+
+== 2.038000
+
+This release introduces a new device neighbors map visualisation. You are
+advised to read the
+https://github.com/netdisco/netdisco/wiki/Network-Map[User Guide] and to
+configure the `host_group` and `host_group_displaynames` settings to get
+maximum benefit.
+
+
 == 2.037004
 
 This is a bug fix release, and includes better support for customising the job
