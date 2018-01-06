@@ -181,12 +181,9 @@ templates may need to have a further "```views```" subdirectory created.
 Value: Boolean. Default: false.
 
 A shortcut for using `include_paths` and `template_paths`. Setting this to
-true will push `$ENV{NETDISCO_HOME}/nd-site-local/{lib,share}` into those
+true will push `$ENV{NETDISCO_HOME}/nd-site-local/{lib,share/views}` into those
 settings, respectively. You can then put Perl code in `/lib` and templates in
-`/share` within the `nd-site-local` directory.
-
-Note that you still need to create the directories yourself, and templates may
-need to have a further "```views```" subdirectory created within "```share```".
+`/share/views` within the `nd-site-local` directory.
 
 '''
 
