@@ -153,28 +153,15 @@ The last example above is useful for sending data to Netdisco developers, as
 it's more compact and readable than the standard tabular output (second
 example).
 
-== Database Schema Redeployment
+== See how Netdisco has parsed the Configuration File
 
-The database schema can be fully redeployed (even over an existing
-installation), in a safe way, using the following command:
+At the command line you can dump the complete parsed configuration or one
+configuration setting:
 
- ~netdisco/bin/netdisco-db-deploy --redeploy-all
+ ~netdisco/bin/netdisco-do dumpconfig
+ ~netdisco/bin/netdisco-do dumpconfig -e settingname
 
-== Debug HTTP Requests and Configuration
-
-You can see HTTP Headers received by Netdisco, and other information such as
-how it's parsing the config file, by enabling the Dancer debug plugin.  First
-download the plugin:
-
- ~netdisco/bin/localenv cpanm --notest Dancer::Debug
-
-Then run the web daemon with the environment variable to enable the feature:
-
- DANCER_DEBUG=1 ~/bin/netdisco-web restart
-
-A side panel appears in the web page with debug information. Be sure to turn
-this off when you're done (stop and start without the environment variable)
-otherwise secrets could be leaked to end users.
+Note that the `device_auth` and `snmp_auth` settings are not dump-able.
 
 == Change the SNMP commnuity string for a Device
 
@@ -186,6 +173,23 @@ can become "stuck" on the wrong one, as it caches the last-known-good
 community string to improve performance. To work around this, delete the
 device (either in the web GUI or using `netdisco-do` at the command line),
 and then re-discover it.
+
+== Database Schema Redeployment
+
+To drop all tables and data from the database, and redeploy (including setting
+up an initial web user), run:
+
+IMPORTANT: This is a destructive task!
+https://github.com/netdisco/netdisco/wiki/Install-Tips#database-backups[Backup
+your database] first.
+
+ ~netdisco/bin/netdisco-do psql -e 'DROP OWNED BY netdisco'
+ ~netdisco/bin/netdisco-deploy
+
+The database schema can be redeployed (even over an existing installation), in
+a safe way, using the following command:
+
+ ~netdisco/bin/netdisco-db-deploy --redeploy-all
 
 == Installation on SLES 11 SP4
 
