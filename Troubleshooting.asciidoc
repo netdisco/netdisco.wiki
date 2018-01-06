@@ -156,7 +156,7 @@ example).
 == See how Netdisco has parsed the Configuration File
 
 At the command line you can dump the complete parsed configuration or one
-configuration setting:
+configuration setting (replace `settingname` with the setting key):
 
  ~netdisco/bin/netdisco-do dumpconfig
  ~netdisco/bin/netdisco-do dumpconfig -e settingname
@@ -176,6 +176,11 @@ and then re-discover it.
 
 == Database Schema Redeployment
 
+The database schema can be redeployed (even over an existing installation), in
+a safe way, using the following command:
+
+ ~netdisco/bin/netdisco-db-deploy --redeploy-all
+
 To drop all tables and data from the database, and redeploy (including setting
 up an initial web user), run:
 
@@ -185,11 +190,6 @@ your database] first.
 
  ~netdisco/bin/netdisco-do psql -e 'DROP OWNED BY netdisco'
  ~netdisco/bin/netdisco-deploy
-
-The database schema can be redeployed (even over an existing installation), in
-a safe way, using the following command:
-
- ~netdisco/bin/netdisco-db-deploy --redeploy-all
 
 == Installation on SLES 11 SP4
 
