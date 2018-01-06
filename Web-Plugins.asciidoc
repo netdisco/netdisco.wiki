@@ -55,6 +55,128 @@ components. Here's the boilerplate code for our example plugin module:
  true;
 ----
 
+== Naming and File Location
+
+There are several options for how you name, distribute and install your
+App::Netdisco plugin.
+
+=== Namespaces
+
+Official Netdisco plugins live in the `App::Netdisco::Web::Plugin::`
+namespace. You can use this namespace and submit the product to the Netdisco
+developer team for consideration for inclusion in the official distribution.
+
+Alternatively you can release the plugin to CPAN under your own account. In
+that case we request that you instead use the `App::NetdiscoX::Web::Plugin::`
+namespace (note the "X"). Users can load such modules by using the
+abbreviated form "`````X::MyPluginName`````" which is then expanded to the full
+package.
+
+=== File Location
+
+If writing your own plugins that are not for redistribution or packaging on
+CPAN, Netdisco can enable local include paths for Perl, templates, and static
+content such as javascript and images.
+
+Configuring the "```site_local_files```" setting to be "true" enables:
+
+[source,perl,indent=0]
+----
+ # perl code
+ $ENV{NETDISCO_HOME}/nd-site-local/lib
+ 
+ # static content
+ $ENV{NETDISCO_HOME}/nd-site-local/share
+ 
+ # templates
+ $ENV{NETDISCO_HOME}/nd-site-local/share/views
+----
+
+As an example, if your plugin is called
+`App::NetdiscoX::Web::Plugin::MyPluginName` then it could live at:
+
+[source,perl,indent=0]
+ ~netdisco/nd-site-local/lib/App/NetdiscoX/Web/Plugin/MyPluginName.pm
+
+and would be enabled with the configuration:
+
+[source,yaml,indent=0]
+extra_web_plugins:
+  - 'X::MyPluginName'
+
+== Reports
+
+Report components contain pre-canned searches which the user community have
+found to be useful. Before you go further, it might be the case that Netdisco
+can generate the report for you without any Perl or HTML: see the
+https://github.com/netdisco/netdisco/wiki/Configuration#code-reports-code[reports
+configuration setting] for details.
+
+Otherwise, the typical implementation is very similar to one of the Search
+and Device page Tabs, so please read that documentation above, first.
+
+Report plugins usually live in the `App::Netdisco::Web::Plugin::Report`
+namespace. To register a handler for display as a Report, you need to pick the
+_category_ of the report. Here are the pre-defined categories:
+
+* Device
+
+* Port
+
+* IP
+
+* Node
+
+* VLAN
+
+* Network
+
+* Wireless
+
+Once your category is selected, use the following registration code:
+
+[source,perl,indent=0]
+ register_report({
+   category => 'Port', # pick one from the list
+   tag => 'newreport',
+   label => 'My New Report',
+ });
+
+You will note that there's no path specified in the registration. The reports
+engine will make an AJAX request to the following URL:
+
+ /ajax/content/report/<report tag>
+
+Therefore you should implement in your plugin a route handler for this path.
+The handler must return the HTML content for the report. It can also process
+any query parameters which might customize the report search.
+
+See the
+https://metacpan.org/pod/App::Netdisco::Web::Plugin::Report::DuplexMismatch[DuplexMismatch]
+module for a simple example of how to implement the handler.
+
+An additional feature allows you to create Reports which do not appear in the
+Navbar menu. This is useful if the page is only linked directly from another
+(for example Port Log). To enable this feature add the `hidden` key:
+
+[source,perl,indent=0]
+ register_report({
+   tag   => 'newfeature',
+   label => 'My New Feature',
+   hidden => true,
+ });
+
+If you wish to use query string parameters from the URL then a second template
+for a dummy sidebar needs to be included, so that Netdisco can trigger the
+form submission for you. This is a simple file contained in
+"```.../share/views/sidebar/report/mynewfeature.tt```" with the following
+content (assuming "q" and "f" params):
+
+[source,html,indent=0]
+<input name="q" value="[% params.q | html_entity %]" type="hidden"/>
+<input name="f" value="[% params.f | html_entity %]" type="hidden"/>
+<script type="text/javascript">has_sidebar["mynewfeature"] = 0;</script>
+
 == Navigation Bar items
 
 These components appear in the black navigation bar at the top of each page,
@@ -131,69 +253,6 @@ the name of the registration helper sub:
 
 [source,perl,indent=0]
  register_device_tab({tag => 'newfeature', label => 'My New Feature'});
-
-== Reports
-
-Report components contain pre-canned searches which the user community have
-found to be useful. Before you go further, it might be the case that Netdisco
-can generate the report for you without any Perl or HTML: see the
-https://github.com/netdisco/netdisco/wiki/Configuration#code-reports-code[reports
-configuration setting] for details.
-
-Otherwise, the typical implementation is very similar to one of the Search
-and Device page Tabs, so please read that documentation above, first.
-
-Report plugins usually live in the `App::Netdisco::Web::Plugin::Report`
-namespace. To register a handler for display as a Report, you need to pick the
-_category_ of the report. Here are the pre-defined categories:
-
-* Device
-
-* Port
-
-* IP
-
-* Node
-
-* VLAN
-
-* Network
-
-* Wireless
-
-Once your category is selected, use the following registration code:
-
-[source,perl,indent=0]
- register_report({
-   category => 'Port', # pick one from the list
-   tag => 'newreport',
-   label => 'My New Report',
- });
-
-You will note that like Device and Search page Tabs, there's no path
-specified in the registration. The reports engine will make an AJAX request to
-the following URL:
-
- /ajax/content/report/<report tag>
-
-Therefore you should implement in your plugin a route handler for this path.
-The handler must return the HTML content for the report. It can also process
-any query parameters which might customize the report search.
-
-See the
-https://metacpan.org/pod/App::Netdisco::Web::Plugin::Report::DuplexMismatch[DuplexMismatch]
-module for a simple example of how to implement the handler.
-
-An additional feature allows you to create Reports which do not appear in the
-Navbar menu. This is useful if the page is only linked directly from another
-(for example Port Log). To enable this feature add the `hidden` key:
-
-[source,perl,indent=0]
- register_report({
-   tag   => 'newfeature',
-   label => 'My New Feature',
-   hidden => true,
- });
 
 == CSV Response
 
@@ -392,8 +451,9 @@ So in order to replace a template with your own version, or to reference a
 template file of your own in your plugin, you need a new path.
 
 If you don't plan on redistributing the plugin via CPAN, then configuring the
-"```site_local_files```" setting to be true will enable "```/nd-site-local/lib```"
-for Perl code and "```/nd-site-local/share```" for tmplates in your Netdisco home
+"```site_local_files```" setting to be true will enable
+"```/nd-site-local/lib```" for Perl code and
+"```/nd-site-local/share/views```" for tmplates in your Netdisco home
 location. You will need to create these directories.
 
 Alternatively, shipping templates within a CPAN distribution, the following
@@ -475,49 +535,6 @@ helper routines:
 [source,perl,indent=0]
   register_javascript('mynewfeature');
   register_css('mynewfeature');
-
-== Naming and File Location
-
-There are several options for how you name, distribute and install your
-App::Netdisco plugin.
-
-=== Namespaces
-
-Official Netdisco plugins live in the `App::Netdisco::Web::Plugin::`
-namespace. You can use this namespace and submit the product to the Netdisco
-developer team for consideration for inclusion in the official distribution.
-
-Alternatively you can release the plugin to CPAN under your own account. In
-that case we request that you instead use the `App::NetdiscoX::Web::Plugin::`
-namespace (note the "X"). Users can load such modules by using the
-abbreviated form "`````X::MyPluginName`````" which is then expanded to the full
-package.
-
-=== File Location
-
-If writing your own plugins that are not for redistribution or packaging on
-CPAN, Netdisco can enable local include paths for Perl, templates, and static
-content such as javascript and images.
-
-Configuring the "```site_local_files```" to be "true" enables:
-
-[source,perl,indent=0]
-----
- # perl code
- $ENV{NETDISCO_HOME}/nd-site-local/lib
- 
- # templates and static content
- $ENV{NETDISCO_HOME}/nd-site-local/share
-----
-
-Note that you still need to create the directories yourself, and templates may
-need to have a further "```views```" subdirectory created within "```share```".
-
-As an example, if your plugin is called
-`App::NetdiscoX::Web::Plugin::MyPluginName` then it could live at:
-
-[source,perl,indent=0]
- ~netdisco/nd-site-local/lib/App/NetdiscoX/Web/Plugin/MyPluginName.pm
 
 == Plugin Configuration
 
