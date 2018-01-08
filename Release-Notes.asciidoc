@@ -36,6 +36,12 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.038006
+
+This release introduces the `jobs_stale_after` setting which allows the
+backend manager to assume jobs are stale and duplicates can be started.  The
+default is 50 minutes (configured as a number of seconds: 3000).
+
 == 2.038003
 
 This is a bug fix release that addresses a longstanding issue with the expiry

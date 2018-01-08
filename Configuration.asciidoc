@@ -1621,6 +1621,17 @@ permanently deferred. The default is each job retried once per week.
 
 '''
 
+==== `jobs_stale_after`
+
+Value: Integer number of seconds. Default: 3000 (50 minutes).
+
+This is the time after which jobs started will be considered stale by the
+backend manager process. It allows duplicate jobs to start to run, by assuming
+that the worker running the job crashed and for some reason the job was not
+cleaned up correctly.
+
+'''
+
 ==== `schedule`
 
 Value: Settings Tree. Default:
