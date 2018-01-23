@@ -21,8 +21,6 @@ Default: `$ENV{HOME}` for the current user.
 The location of Netdisco (in `perl5`), the MIBs (in `netdisco-mibs`),
 configuration (in `environments`), and log files (in `logs`).
 
-'''
-
 ==== `NETDISCO_INC`
 
 Default: none.
@@ -43,15 +41,11 @@ Default (for docker images only): netdisco
 
 Name of the database to connect to in PostgreSQL.
 
-'''
-
 ==== `NETDISCO_DB_USER`
 
 Default (for docker images only): netdisco
 
 The database connection user (or `role`).
-
-'''
 
 ==== `NETDISCO_DB_PASS`
 
@@ -59,13 +53,9 @@ Default (for docker images only): netdisco
 
 The database connection password.
 
-'''
-
 ==== `NETDISCO_DB_HOST`
 
 Name or IP of the server hosting PostgreSQL.
-
-'''
 
 ==== `NETDISCO_DB_PORT`
 
@@ -73,15 +63,11 @@ Default: 5432
 
 TCP port on which PostgreSQL is listening.
 
-'''
-
 ==== `NETDISCO_RO_COMMUNITY`
 
 Default (only when `device_auth` is unset): 'public'
 
 Comma-separated list of SNMP v1/v2 read-only community strings.
-
-'''
 
 ==== `NETDISCO_RW_COMMUNITY`
 
@@ -89,15 +75,11 @@ Default (only when `device_auth` is unset): 'private'
 
 Comma-separated list of SNMP v1/v2 read-write community strings.
 
-'''
-
 ==== `NETDISCO_ADMIN_USER`
 
 Default (for docker images only): 'guest'
 
 Web user configured for unauthenticated access.
-
-'''
 
 ==== `NETDISCO_DOMAIN`
 
@@ -117,16 +99,12 @@ Default: `false`.
 Whether to show the SNMP v2 community string or v3 username and protocols in
 the debug-level log output of Netdisco.
 
-'''
-
 ==== `ND2_LOG_PLUGINS`
 
 Default: `false`.
 
 Whether to show loading of plugin modules and worker execution in the
 debug-level log output of Netdisco.
-
-'''
 
 ==== `ND2_SINGLE_WORKER`
 
