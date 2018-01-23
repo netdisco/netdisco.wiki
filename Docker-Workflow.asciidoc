@@ -22,18 +22,18 @@ CI] API on any tag create, push, or release.
 
 The
 https://github.com/netdisco/netdisco/blob/master/.circleci/config.yml[Circle
-CI] configuration simply takes the latest tag on the netdisco repository and
+CI configuration] simply takes the latest tag on the netdisco repository and
 copies it to the netdisco-docker repository (by way of the releases API, so
 this is a lightweight tag).
 
 == `netdisco-docker` repository
 
-A webhook on the `netdisco-docker` respository calls the
-https://circleci.com[Circle CI] API on any tag create, push, or release.
+A webhook on the `netdisco-docker` respository is subsequently triggered, and
+also calls the https://circleci.com[Circle CI] API.
 
 The
 https://github.com/netdisco/netdisco-docker/blob/master/.circleci/config.yml[Circle
-CI] configuration is a workflow build which creates images for Netdisco's
+CI configuration] is a _workflow_ build which creates images for Netdisco's
 netdisco-backend, netdisco-web, netdisco-do, and PostgreSQL.
 
 '''
