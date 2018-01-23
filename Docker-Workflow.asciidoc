@@ -74,7 +74,9 @@ entrypoint.
 === Upload Images
 
 The "backend", "web", "do", and "postgresql" images are retrieved from the
-workspace and uploaded to the Docker Hub Registry.
+workspace and uploaded to the Docker Hub Registry. This stage also calls
+the MicroBadger service to update its metadata which we use for documentation
+badges.
 
 '''
 
