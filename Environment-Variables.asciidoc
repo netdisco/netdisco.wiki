@@ -12,6 +12,8 @@ endif::[]
 
 toc::[]
 
+=== File Locations
+
 ==== `NETDISCO_HOME`
 
 Default: `$ENV{HOME}` for the current user.
@@ -26,19 +28,89 @@ configuration (in `environments`), and log files (in `logs`).
 Default: none.
 
 Colon-separated list of additional library paths for the application (both web
-frontend and backend poller daemon), where plugins can be loaded.
+frontend and backend poller daemon), where plugins can be loaded. You might
+instead consider enabling the `site-local-files` configuration setting.
 
 '''
 
-==== `NETDISCO_DBNAME`
+=== General Configuration
 
-Default: as configured in `deployment.yml`.
+These variables will all override any configuration in your `deployment.yml`.
+
+==== `NETDISCO_DB_NAME`
+
+Default: 'netdisco'
 
 Name of the database to connect to in PostgreSQL.
 
 '''
 
-==== `SHOW_COMMUNITY`
+==== `NETDISCO_DB_USER`
+
+Default (for docker images only): 'netdisco'
+
+The database connection user (or `role`).
+
+'''
+
+==== `NETDISCO_DB_PASS`
+
+Default (for docker images only): 'netdisco'
+
+The database connection password.
+
+'''
+
+==== `NETDISCO_DB_HOST`
+
+Name or IP of the server hosting PostgreSQL.
+
+'''
+
+==== `NETDISCO_DB_PORT`
+
+Default: 5432
+
+TCP port on which PostgreSQL is listening.
+
+'''
+
+==== `NETDISCO_RO_COMMUNITY`
+
+Default (only when `device_auth` is unset): 'public'
+
+Comma-separated list of SNMP v1/v2 read-only community strings.
+
+'''
+
+==== `NETDISCO_RW_COMMUNITY`
+
+Default (only when `device_auth` is unset): 'private'
+
+Comma-separated list of SNMP v1/v2 read-write community strings.
+
+'''
+
+==== `NETDISCO_ADMIN_USER`
+
+Default (for docker images only): 'guest'
+
+Web user configured for unauthenticated access.
+
+'''
+
+==== `NETDISCO_DOMAIN`
+
+Default (for docker images only): 'discover'
+
+DNS domain name (same as `domain_suffix` configuration). Additionally accepts
+`discover` as an instruction for Netdisco to try to work out the DNS domain.
+
+'''
+
+=== Debug Helpers
+
+==== `ND2_SHOW_COMMUNITY`
 
 Default: `false`.
 
