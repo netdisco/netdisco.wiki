@@ -22,6 +22,7 @@ Netdisco
 - [[Backend Plugins]]
   - [[Worker Cookbook]]
 - [[Wishlist]]
+- [[Docker Workflow]]
 - [[Database Tips]]
 
 ### External Links
