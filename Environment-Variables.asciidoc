@@ -35,11 +35,11 @@ instead consider enabling the `site-local-files` configuration setting.
 
 === General Configuration
 
-These variables will all override any configuration in your `deployment.yml`.
+_These variables will all override any configuration in your `deployment.yml`._
 
 ==== `NETDISCO_DB_NAME`
 
-Default: 'netdisco'
+Default (for docker images only): netdisco
 
 Name of the database to connect to in PostgreSQL.
 
@@ -47,7 +47,7 @@ Name of the database to connect to in PostgreSQL.
 
 ==== `NETDISCO_DB_USER`
 
-Default (for docker images only): 'netdisco'
+Default (for docker images only): netdisco
 
 The database connection user (or `role`).
 
@@ -55,7 +55,7 @@ The database connection user (or `role`).
 
 ==== `NETDISCO_DB_PASS`
 
-Default (for docker images only): 'netdisco'
+Default (for docker images only): netdisco
 
 The database connection password.
 
