@@ -37,19 +37,19 @@ _These variables will all override any configuration in your `deployment.yml`._
 
 ==== `NETDISCO_DB_NAME`
 
-Default (for docker images only): netdisco
+Default (for docker images only): "netdisco"
 
 Name of the database to connect to in PostgreSQL.
 
 ==== `NETDISCO_DB_USER`
 
-Default (for docker images only): netdisco
+Default (for docker images only): "netdisco"
 
 The database connection user (or `role`).
 
 ==== `NETDISCO_DB_PASS`
 
-Default (for docker images only): netdisco
+Default (for docker images only): "netdisco"
 
 The database connection password.
 
@@ -65,25 +65,25 @@ TCP port on which PostgreSQL is listening.
 
 ==== `NETDISCO_RO_COMMUNITY`
 
-Default (only when `device_auth` is unset): 'public'
+Default (only when `device_auth` is unset): "public"
 
 Comma-separated list of SNMP v1/v2 read-only community strings.
 
 ==== `NETDISCO_RW_COMMUNITY`
 
-Default (only when `device_auth` is unset): 'private'
+Default (only when `device_auth` is unset): "private"
 
 Comma-separated list of SNMP v1/v2 read-write community strings.
 
 ==== `NETDISCO_ADMIN_USER`
 
-Default (for docker images only): 'guest'
+Default (for docker images only): "guest"
 
 Web user configured for unauthenticated access.
 
 ==== `NETDISCO_DOMAIN`
 
-Default (for docker images only): 'discover'
+Default (for docker images only): "discover"
 
 DNS domain name (same as `domain_suffix` configuration). Additionally accepts
 `discover` as an instruction for Netdisco to try to work out the DNS domain.
