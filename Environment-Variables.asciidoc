@@ -112,3 +112,10 @@ Default: `false`.
 
 Only run one backend worker process (the `tasks` setting), and no scheduler.
 
+==== `ND2_DB_ROLLBACK`
+
+Default: `false`.
+
+Any changes to Netdisco's database made during the running action will be
+rolled back. Note that this does not apply to changes to the job queue, which
+happen outside of worker actions.

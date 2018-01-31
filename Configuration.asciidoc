@@ -1126,6 +1126,27 @@ what you can use here.
 
 '''
 
+==== `timeout`
+
+Value: number of seconds. Default: 600
+
+Any action (job) will be aborted if it takes longer than this time (so the
+default is 10 minutes). Set to zero to disable this behaviour. You can
+override the setting per-action type using the "```<actionname>_timeout```"
+setting, described below.
+
+'''
+
+==== `<actionname>_timeout`
+
+Value: number of seconds.
+
+The named action will be aborted if it takes longer than this time. There is
+no default, meaning that the `timeout` setting (default 10 minutes) takes
+prescedence. Set to zero to disable timeout for an action (job type).
+
+'''
+
 ==== `discover_no`
 
 Value: Single item or list of Network Identifiers or Device Properties.

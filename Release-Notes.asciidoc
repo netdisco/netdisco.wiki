@@ -36,12 +36,18 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
-== _next release_
+== 2.038033
 
 The IP archiving behaviour of Netdisco 2 has until now been accidentally
 different to that in Netdisco 1. This has now been fixed. See the new
 "```expire_nodeip_freshness```" configuration setting if you wish to 
 retain the behaviour of Netdisco 2.
+
+All actions (jobs) now have a default timeout of 10 minutes. After this time
+the job will abort with an error status. You can change this with the new
+`timeout` setting (default 600 seconds), which can also be set to zero to
+disable the feature. For any specific action you can also set
+"```<actionname>_timeout```" (e.g. `macsuck_timeout`).
 
 == 2.038006
 
