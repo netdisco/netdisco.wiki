@@ -36,6 +36,13 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.038034
+
+There is a new replacement for the `netdisco-rancid-export` script. Instead,
+you can run the `makerancidconf` worker within your backend schedule. See [the
+documentation]https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf
+for further details.
+
 == 2.038033
 
 The IP archiving behaviour of Netdisco 2 has until now been accidentally
