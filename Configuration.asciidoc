@@ -1894,10 +1894,11 @@ Value: Boolean. Default: `false`.
 
 There's no need to touch this. See deployment documentation for how to proxy.
 
-== Unsupported (so far)
+== Unsupported
 
 These settings are from Netdisco 1.x but are yet to be supported in Netdisco
-2. If you really need the feature, please let the developers know.
+2. They are deemed unecessary, although feel free to contact the developer
+team if you disagree!
 
 * `phone_ouis`
 
@@ -1905,10 +1906,4 @@ These settings are from Netdisco 1.x but are yet to be supported in Netdisco
 
 * `col_xxx_show`
 
-* `macsuck_timeout`
-
 * `port_info`
-
-* `portctl_timeout`
-
-* `timeout`
