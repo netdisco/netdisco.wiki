@@ -36,6 +36,13 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== _next release_
+
+The IP archiving behaviour of Netdisco 2 has until now been accidentally
+different to that in Netdisco 1. This has now been fixed. See the new
+"```expire_nodeip_freshness```" configuration setting if you wish to 
+retain the behaviour of Netdisco 2.
+
 == 2.038006
 
 This release introduces the `jobs_stale_after` setting which allows the

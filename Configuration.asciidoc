@@ -1395,6 +1395,25 @@ of days will be removed.
 
 '''
 
+==== `expire_nodeip_freshness`
+
+Value: Number of Days. Default: same as `expire_nodes` or `expire_nodes_archive`.
+
+Controls the behaviour of Netdisco when expiring IP-MAC entries (from the
+`node_ip` table). The default behaviour, as in Netdisco 1, is to remove these
+entries (when older than `expire_nodes` or `expire_nodes_archive`), _even if
+the IP relates to a Node that is not going to be expired_.
+
+Alternatively, assign a number of days to this setting and these still-linked
+IP entries will be kept for that long. Set to zero to keep them indefinitely
+(that is, for as long as a Node remains which shares the MAC address).
+
+Note that in situations where a Node cycles through many IP addresses in a
+short time, such as with wireless roaming or IPv6 Privacy Addressing, then
+setting to zero can massively inflate your Netdisco database.
+
+'''
+
 ==== `expire_jobs`
 
 Value: Number of Days. Default: 14
