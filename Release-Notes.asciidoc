@@ -48,13 +48,19 @@ for further details.
 The IP archiving behaviour of Netdisco 2 has until now been accidentally
 different to that in Netdisco 1. This has now been fixed. See the new
 "```expire_nodeip_freshness```" configuration setting if you wish to 
-retain the behaviour of Netdisco 2.
+retain the behaviour of Netdisco 2. As a consequence of this fix you may
+notice some values in your statistics table reducing.
 
 All actions (jobs) now have a default timeout of 10 minutes. After this time
 the job will abort with an error status. You can change this with the new
 `timeout` setting (default 600 seconds), which can also be set to zero to
 disable the feature. For any specific action you can also set
 "```<actionname>_timeout```" (e.g. `macsuck_timeout`).
+
+As always, you are advised to
+https://github.com/netdisco/netdisco/wiki/Install-Tips#database-backups[take a backup of your database]
+regularly and especially before upgrade, as we cannot unfortunately
+anticipate all bugs.
 
 == 2.038006
 
