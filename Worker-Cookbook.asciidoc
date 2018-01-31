@@ -82,7 +82,7 @@ register_worker({ phase => 'main', driver => 'snmp' }, sub {
   my $snmp = App::Netdisco::Transport::SNMP->reader_for($device)
     or return Status->defer("discover failed: could not SNMP connect to $device");
 
-  my %bgpRemoteAddr = $snmp->bgpRemoteAddr;
+  my %bgpRemoteAddr = %{ $snmp->bgp_peer_addr || {} };
   return Status->info("device $device has no BGP neighbors")
     unless scalar values %bgpRemoteAddr;
 
