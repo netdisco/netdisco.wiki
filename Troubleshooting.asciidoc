@@ -25,8 +25,9 @@ knowledge of other systems via MAC address and ARP tables. Devices are
 actively contacted by Netdisco during a discover (and other polling jobs such
 as macsuck, arpnip).
 
-Netdisco discovers Devices using "neighbor protocols" such as CDP and LLDP. We
-assume your Devices are running these protocols and learning about their
+Netdisco discovers Devices using "neighbor protocols" such as CDP and LLDP,
+and peers configured in routing protocols BGP and OSPF. We
+assume your Devices are running these layer 2 or layer 3 protocols and learning about their
 connections to each other. If they aren't, you'll need to configure manual
 topology within the web interface (or simply have standalone Devices).
 
@@ -34,9 +35,9 @@ Nodes, on the other hand, are passive as far as Netdisco is concerned. The
 only job that contacts a Node is nbtstat, which makes NetBIOS queries. Nodes
 are learned about via the MAC and ARP tables on upstream Devices.
 
-Because Netdisco only learns about Devices through a neighbor protocol, it's
-possible to run an SNMP agent on a Node. Only if the Node is also advertising
-itself via a neighbor protocol will Netdisco treat it as a Device. This can
+Because Netdisco only learns about Devices through certain protocols, it's
+possible to run an SNMP agent on a Node (end-station). Only if the Node is _also_ advertising
+itself via a neighbor or routing protocol will Netdisco treat it as a Device. This can
 account for undesired behaviour, such as treating a server (Node) as a Device,
 or vice versa only recognising a switch (Device) as a Node.
 
