@@ -44,6 +44,11 @@ the job will abort with an error status. You can change this with the new
 disable the feature. For any specific action you can also set
 "```<actionname>_timeout```" (e.g. `macsuck_timeout`).
 
+As well as autodiscovering devices on your network using layer two discovery
+protocols, Netdisco will now optimistically try to discover routing peers for
+the protocols BGP and OSPF. This should help discover WAN topologies more
+easily.
+
 There is a new replacement for the `netdisco-rancid-export` script. Instead,
 you can run the `makerancidconf` worker within your backend schedule. See https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf[the
 documentation]
