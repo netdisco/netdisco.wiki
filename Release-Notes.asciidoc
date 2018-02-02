@@ -36,26 +36,24 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
-== 2.038034
-
-There is a new replacement for the `netdisco-rancid-export` script. Instead,
-you can run the `makerancidconf` worker within your backend schedule. See https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf[the
-documentation]
-for further details.
-
-== 2.038033
-
-The IP archiving behaviour of Netdisco 2 has until now been accidentally
-different to that in Netdisco 1. This has now been fixed. See the new
-"```expire_nodeip_freshness```" configuration setting if you wish to 
-retain the behaviour of Netdisco 2. As a consequence of this fix you may
-notice some values in your statistics table reducing.
+== 2.039000
 
 All actions (jobs) now have a default timeout of 10 minutes. After this time
 the job will abort with an error status. You can change this with the new
 `timeout` setting (default 600 seconds), which can also be set to zero to
 disable the feature. For any specific action you can also set
 "```<actionname>_timeout```" (e.g. `macsuck_timeout`).
+
+There is a new replacement for the `netdisco-rancid-export` script. Instead,
+you can run the `makerancidconf` worker within your backend schedule. See https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf[the
+documentation]
+for further details.
+
+The IP archiving behaviour of Netdisco 2 has until now been accidentally
+different to that in Netdisco 1. This has now been fixed. See the new
+"```expire_nodeip_freshness```" configuration setting if you wish to 
+retain the behaviour of Netdisco 2. As a consequence of this fix you may
+notice some values in your statistics table reducing.
 
 As always, you are advised to
 https://github.com/netdisco/netdisco/wiki/Install-Tips#database-backups[take a backup of your database]
