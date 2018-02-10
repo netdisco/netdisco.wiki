@@ -114,12 +114,17 @@ does _not_ match the device or IP being assessed. Note, however, that the
 first match in an ACL wins (because the default mode is "OR"), so take care
 with the order of items or include "```op:and```" in the ACL if appropriate.
 
-To match any device, use "```any```". To match no devices use "```!any```".
+To match any device, use "```any```". To match no devices use "```!any```". To
+match only IPv4 addresses use "```0.0.0.0/0```", and for IPv6 addresses
+"```::/0```".
 
 Configuration settings in Netdisco that take an Access Control List (most of
 the "```*_no```" and "```*_only```" settings, and "```only```" settings) can accept
 either a YAML list of the above items, or merely a single item. This is useful
-if you create a `host_groups` entry and wish to reference that as the ACL.
+if you create a `host_groups` entry and wish to reference that as the ACL:
+
+[source,yaml,indent=0]
+devices_no: 'group:router_loopbacks'
 
 == Supported Settings
 
