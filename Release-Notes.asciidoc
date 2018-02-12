@@ -47,6 +47,13 @@ workers:
 
 Futhermore, the `nbtstat_timeout` setting is renamed to `nbtstat_response_timeout`.
 
+Previously when the backend daemon was restarted, Netdisco reset its count of
+SNMP connect failures to each device. You will recall this is used to stop the
+backend trying to connect after many failed attempts (default 10). With this
+release, the count is _not_ reset, but decremented by one, which saves a lot of
+time and effort but allows you to fix config and restore connectivity to a device
+if needed.
+
 == 2.039000
 
 All actions (jobs) now have a default timeout of 10 minutes. After this time
