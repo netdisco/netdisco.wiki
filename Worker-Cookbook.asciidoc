@@ -107,6 +107,33 @@ register_worker({ phase => 'main', driver => 'snmp' }, sub {
 true;
 ----
 
+== Share Data between Stages
+
+Use the `vars` stash variable that
+https://metacpan.org/pod/Dancer#vars[Dancer provides]. This is a HashRef which
+can store any data you like for the lifetime of the complete action. It becomes
+available when you `use Dancer ':syntax'`, and will not persist between actions.
+For example:
+
+[source,perl,indent=0]
+----
+package App::Netdisco::Worker::Plugin::Vlan;
+vars->{'port'} = get_port($job->device, $job->port)
+----
+
+or:
+
+[source,perl,indent=0]
+----
+package App::Netdisco::Worker::Plugin::Discover::Neighbors;
+vars->{'queued'}->{$ip} = true;
+
+# and then
+
+package App::Netdisco::Worker::Plugin::Discover::Neighbors::Routed;
+next if vars->{'queued'}->{$ip};
+----
+
 == Override one Stage of an Action
 
 You need to:
