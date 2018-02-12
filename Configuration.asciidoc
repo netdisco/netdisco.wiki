@@ -1091,7 +1091,7 @@ Forces matching devices to use SNMPv3.
 
 ==== `snmptimeout`
 
-Value: Number. Default: 1000000.
+Value: Number. Default: 3000000.
 
 Micro-seconds before connection retry in
 https://metacpan.org/pod/SNMP::Session[SNMP::Session]. 1000000 micro-seconds =
