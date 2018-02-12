@@ -1356,7 +1356,7 @@ equating to 50 requests per second per poller.
 
 '''
 
-==== `nbtstat_timeout`
+==== `nbtstat_response_timeout `
 
 Value: Number. Default: 1.
 
