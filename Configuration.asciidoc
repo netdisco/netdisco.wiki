@@ -1639,9 +1639,9 @@ nodes can have different settings.
 "```AUTO```" is the number of CPU cores.  Set `tasks` to "```0```" to disable all
 workers (which allows you to have a scheduler-only node).
 
-`timeout` is the maximum runtime of any action (job), aftet which it will be
-aborted.(so the default is 10 minutes). Set to zero to disable this behaviour.
-You can override the setting per-action type using the "```<actionname>_timeout```"
+`timeout` is the maximum runtime of any action (job), after which it will be
+aborted (so the default is 10 minutes). Set to zero to disable such management.
+You can override the setting per action-type using the "```<actionname>_timeout```"
 setting, described above.
 
 `sleep_time` is the number of seconds between polling the database to find
