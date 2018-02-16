@@ -92,6 +92,15 @@ DNS domain name (same as `domain_suffix` configuration). Additionally accepts
 
 === Debug Helpers
 
+==== `DBIC_TRACE`
+
+Default: `false`.
+
+Logs SQL statements that are issued by the process (works for both web frontend
+and backend, in foreground or daemon mode, and `netdisco-do` CLI acftions). Note
+that the SQL is not _exactly_ what is sent to the database due to the pretty-print
+library used, so do not take it literally.
+
 ==== `ND2_SHOW_COMMUNITY`
 
 Default: `false`.
