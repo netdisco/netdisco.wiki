@@ -132,7 +132,7 @@ worker process IDs changing for each job.
 It is also worth noting that the same database table (`admin`) is used for
 jobs through their whole lifetime: queued, picked by a backend, running, and
 completed (whether successfully or not). We use a hint in the `status` field
-to show that a job is picked by postfixing the status with the backend
+to show that a job is picked, by postfixing the status with the backend
 hostname. We fill the `started` field once the job is actually running.
 
 == Testing and Developing
