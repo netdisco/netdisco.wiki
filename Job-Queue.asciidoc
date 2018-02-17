@@ -1,0 +1,133 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+The Netdisco job queue is implemented using Perl's
+https://metacpan.org/pod/MCE[MCE] distribution and a table in the PostgreSQL
+database. It has been written to run on old PostgreSQL (8.4+) so does not use
+modern features such as publish/subscribe or JSON.
+
+Nevertheless, it works well. For example we can fully discover, macsuck, and
+arpnip a network of about [.underline]#300 devices# (four core routers and the
+rest edge routers, runing VRF with many duplicate identities), 1200 subnets,
+and [.underline]#50k hosts#, with DNS resolution, in about three minutes.
+
+The queue and worker system is also engineered to support multiple backend
+daemons (sharing one central PostgreSQL database), each perhaps with different
+configurations (e.g. reachable devices).
+
+== Priority Items
+
+The job queue has the notion of priority jobs, which are those:
+* submitted via the web interface, or
+* SNMP SET commands such as changing port state, name, device location, and so on.
+
+Such jobs are always picked next and will be allocated to the next free
+worker. Keen-witted readers will note that this implies _jobs triggered by the
+web interface are not run by the web interface_ (they are queued and run by a
+backend daemon); this is not always obvious to new users or the non-technical.
+
+== Feeder Queues
+
+In the database the `admin` table is used to hold jobs (queued, in progress,
+and completed). Forgive us for the quite awful name of this table. Jobs are
+picked from this table according to rules (shown below) and moved into a queue
+managed by https://metacpan.org/pod/MCE[MCE]. At this point they are reserved
+by the backend host and will not be picked by another backend daemon.
+
+Jobs are then picked from MCE's queue and assigned to a worker. When priority
+items are added to MCE's queue, they will jump to the front. In this way,
+priority items cannot pre-empt a running job, but will get the next available
+worker.
+
+The MCE feeder queue is the same size as the total number of workers, so
+ensures that workers always have jobs to do, without needing to go back to the
+database.
+
+== Selecting from the Database
+
+The SQL to select from the database imlements prioritisation as best we can,
+considering the legacy database schema and reliance on hints and heuristics.
+Suprisingly, it works well. This is in part due to the `expire` job which
+prunes entries from the database older than two weeks (by default) to keep
+searches performant, even on large networks.
+
+The
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/DB/Result/Virtual/TastyJobs.pm[TastyJobs]
+database query is responsible for picking jobs, up to the number of available
+workers. Some of these jobs may be duplicates, or already running by the time
+the backend attempts to reserve them; race conditions abound in this process.
+
+Results are pruned to those jobs available to this backend (see skip hints),
+randomly sorted, and then re-sorted by apparent priority (see above), number
+of failures to connect (to prefer well behaving devices), and devices
+advertising LLDP identifiers (to help deduplication of jobs).
+
+== Skip Hints
+
+A separate table, `device_skip`, tracks connection failures to devices and
+also imports any of the `*_no` configuration settings which apply on this
+backend node. This allows the SQL to prioritise well-behaving (healthy,
+working) devices and to skip over those configured to be unreachable.
+
+Those devices being skipped due to connection failures will be retried once if
+you restart the backend daemon, or else every time a week passes since they
+were last marked to be skipped.
+
+== Action on Restart
+
+When the backend daemon restarts it does two things:
+. decrements skip count for devices with connection failures (to allow retry)
+. restart any jobs that were booked out or already running when this daemon stopped
+
+The daemon's manager process then enters a loop of looking for jobs in the
+database and booking them out, once per second.
+
+== Scheduling Jobs
+
+The backend daemon will start a scheduler to automatically queue discover,
+arpnip, macsuck, nbtstat, and expire jobs periodically. This is all automatic
+and requires no configuration, but can be overridden to change the schedule,
+change the jobs, or disable the scheduler altogether.
+
+The API is wide open and allows development of backend workers to do
+_anything_, and for them to be set up with a job schedule just like discover,
+etc.
+
+Most jobs executed at the CLI using `netdisco-do` are run immediately, so make
+no use of the job queue or backend daemon. The exception is `*walk` jobs,
+which are queued.
+
+== Implementation
+
+The backend daemon has three core processes, and as many worker processes as
+are configured (default: twice the number of CPU cores, as SNMP is network I/O
+bound not CPU bound). The core processes being:
+* a manager which picks jobs from SQL and puts them into the feeder queue;
+* a scheduler which inserts jobs to the database according to configuration;
+* a "chief worker" which makes sure workers are started and restarted.
+
+Note that this is using process forking, not threads. Also note that _worker
+processes only ever run one job_, and then die and restart, as some of our
+upstream libraries have terrible memory leaks or mess about with global
+variables (looking at you, `net-snmp`); this brutal restarting of workers
+turns out not to be impactful.
+
+== Testing and Developing
+
+You can run the backend daemon in the foreground, show all SQL calls, and
+limit it to a single worker process, like so:
+
+[source,indent=0,bash]
+ND2_SINGLE_WORKER=1 DBIC_TRACE=1 ~netdisco/bin/netdisco-backend-fg
+
