@@ -38,7 +38,7 @@ worker. Keen-witted readers will note that this implies _jobs triggered by the
 web interface are not run by the web interface_ (they are queued and run by a
 backend daemon); this is not always obvious to new users or the non-technical.
 
-== Feeder Queues
+== Feeder Queue
 
 In the database the `admin` table is used to hold jobs (of all states: queued,
 in progress, and completed). Forgive us for the quite awful name of this
