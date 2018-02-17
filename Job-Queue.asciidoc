@@ -145,10 +145,11 @@ limit it to a single worker process, like so:
 [source,indent=0,bash]
 ND2_SINGLE_WORKER=1 DBIC_TRACE=1 ~netdisco/bin/netdisco-backend-fg
 
-Hopefully anything you wish to tune or customise in this whole process has
-a setting available to your `deployment.yml`, such as:
+Almost anything you wish to tune or customise in this whole process has
+a https://github.com/netdisco/netdisco/wiki/Configuration#code-workers-code[setting available to your `deployment.yml`], such as:
 
 * number of parallel tasks (workers)
+* set of job types considered "high priority"
 * time after which a job is aborted (global default or per job type)
 * interval between polling database for jobs
 * time to wait between killing and respawning workers
