@@ -29,6 +29,7 @@ configurations (e.g. reachable devices).
 == Priority Items
 
 The job queue has the notion of priority jobs, which are those:
+
 * submitted via the web interface, or
 * SNMP SET commands such as changing port state, name, device location, and so on.
 
@@ -87,6 +88,7 @@ were last marked to be skipped.
 == Action on Restart
 
 When the backend daemon restarts it does two things:
+
 . decrements skip count for devices with connection failures (to allow retry)
 . restart any jobs that were booked out or already running when this daemon stopped
 
@@ -113,6 +115,7 @@ which are queued.
 The backend daemon has three core processes, and as many worker processes as
 are configured (default: twice the number of CPU cores, as SNMP is network I/O
 bound not CPU bound). The core processes being:
+
 * a manager which picks jobs from SQL and puts them into the feeder queue;
 * a scheduler which inserts jobs to the database according to configuration;
 * a "chief worker" which makes sure workers are started and restarted.
