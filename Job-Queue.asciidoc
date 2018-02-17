@@ -129,6 +129,12 @@ libraries have terrible memory leaks or mess about with global variables
 to be impactful, and has the added bonus of making logs easier to read due to
 worker process IDs changing for each job.
 
+It is also worth noting that the same database table (`admin`) is used for
+jobs through their whole lifetime: queued, picked by a backend, running, and
+completed (whether successfully or not). We use a hint in the `status` field
+to show that a job is picked by postfixing the status with the backend
+hostname. We fill the `started` field once the job is actually running.
+
 == Testing and Developing
 
 You can run the backend daemon in the foreground, show all SQL calls, and
