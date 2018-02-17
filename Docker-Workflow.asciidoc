@@ -90,7 +90,7 @@ RELEASE_INJECTION::
 Comma separated list of API URLs where GitHub releases are issued (both
 `netdisco-docker` and `netdisco`, for now).
 ACCESS_TOKEN::
-API token for issuing a GitHub release on the netdisco-docker repo.
+API token for issuing a GitHub release.
 DOCKER_USER::
 Login username for Docker Hub.
 DOCKER_PASS::
