@@ -77,8 +77,8 @@ entrypoint.
 
 The "backend", "web", "do", and "postgresql" images are retrieved from the
 workspace and uploaded to the Docker Hub Registry. This stage also calls
-the MicroBadger service to update its metadata which we use for documentation
-badges.
+the MicroBadger service to update its metadata which we can use for documentation
+badges (but no longer do).
 
 '''
 
@@ -87,8 +87,8 @@ badges.
 We have the following environment variables in Circle CI to assist the build:
 
 RELEASE_INJECTION::
-Comma separated list of API URLs where GitHub releases are issued (only
-`netdisco-docker` for now).
+Comma separated list of API URLs where GitHub releases are issued (both
+`netdisco-docker` and `netdisco`, for now).
 ACCESS_TOKEN::
 API token for issuing a GitHub release on the netdisco-docker repo.
 DOCKER_USER::
