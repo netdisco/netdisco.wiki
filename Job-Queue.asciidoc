@@ -40,19 +40,21 @@ backend daemon); this is not always obvious to new users or the non-technical.
 
 == Feeder Queues
 
-In the database the `admin` table is used to hold jobs (queued, in progress,
-and completed). Forgive us for the quite awful name of this table. Jobs are
-picked from this table according to rules (shown below) and moved into a queue
-managed by https://metacpan.org/pod/MCE[MCE]. At this point they are reserved
-by the backend host and will not be picked by another backend daemon.
+In the database the `admin` table is used to hold jobs (of all states: queued,
+in progress, and completed). Forgive us for the quite awful name of this
+table.  Jobs are picked from this table according to rules (shown below) and
+_copied_ into an in-memory "feeder" queue managed by
+https://metacpan.org/pod/MCE[MCE].  At this point they are marked as reserved
+in the database by the backend host and will not be picked by another backend
+daemon.
 
 Jobs are then picked from MCE's queue and assigned to a worker. When priority
 items are added to MCE's queue, they will jump to the front. In this way,
-priority items cannot pre-empt a running job, but will get the next available
-worker.
+although priority items cannot pre-empt a running job, they will at least get
+the next available worker.
 
 The MCE feeder queue is the same size as the total number of workers, so
-ensures that workers always have jobs to do, without needing to go back to the
+ensures that workers always have jobs to do without needing to go back to the
 database.
 
 == Selecting from the Database
@@ -71,7 +73,7 @@ the backend attempts to reserve them; race conditions abound in this process.
 
 Results are pruned to those jobs available to this backend (see skip hints),
 randomly sorted, and then re-sorted by apparent priority (see above), number
-of failures to connect (to prefer well behaving devices), and devices
+of failures to connect (to prefer well-behaved devices), and devices
 advertising LLDP identifiers (to help deduplication of jobs).
 
 == Skip Hints
@@ -90,7 +92,7 @@ were last marked to be skipped.
 When the backend daemon restarts it does two things:
 
 . decrements skip count for devices with connection failures (to allow retry)
-. restart any jobs that were booked out or already running when this daemon stopped
+. restarts any jobs that were booked out or already running when this daemon stopped
 
 The daemon's manager process then enters a loop of looking for jobs in the
 database and booking them out, once per second.
@@ -102,9 +104,9 @@ arpnip, macsuck, nbtstat, and expire jobs periodically. This is all automatic
 and requires no configuration, but can be overridden to change the schedule,
 change the jobs, or disable the scheduler altogether.
 
-The API is wide open and allows development of backend workers to do
-_anything_, and for them to be set up with a job schedule just like discover,
-etc.
+https://github.com/netdisco/netdisco/wiki/Backend-Plugins[The API] is wide
+open and allows development of backend workers to do _anything_, and for them
+to be set up with a job schedule just like discover, etc.
 
 Most jobs executed at the CLI using `netdisco-do` are run immediately, so make
 no use of the job queue or backend daemon. The exception is `*walk` jobs,
@@ -112,19 +114,20 @@ which are queued.
 
 == Implementation
 
-The backend daemon has three core processes, and as many worker processes as
+The backend daemon has three core processes, plus as many worker processes as
 are configured (default: twice the number of CPU cores, as SNMP is network I/O
 bound not CPU bound). The core processes being:
 
-* a manager which picks jobs from SQL and puts them into the feeder queue;
 * a scheduler which inserts jobs to the database according to configuration;
+* a manager which picks jobs from SQL and puts them into the feeder queue;
 * a "chief worker" which makes sure workers are started and restarted.
 
 Note that this is using process forking, not threads. Also note that _worker
-processes only ever run one job_, and then die and restart, as some of our
-upstream libraries have terrible memory leaks or mess about with global
-variables (looking at you, `net-snmp`); this brutal restarting of workers
-turns out not to be impactful.
+processes only run one job_, and then die and restart, as some of our upstream
+libraries have terrible memory leaks or mess about with global variables
+(looking at you, `net-snmp`). This brutal restarting of workers turns out not
+to be impactful, and has the added bonus of making logs easier to read due to
+worker process IDs changing for each job.
 
 == Testing and Developing
 
