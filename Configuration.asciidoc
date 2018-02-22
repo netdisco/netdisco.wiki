@@ -534,6 +534,14 @@ order. For example:
 
 '''
 
+==== `system_reports`
+
+Value: List of Reports dictionaries. Default: Built-in reports.
+
+This is an internal setting containing Netdisco's built-in reports. Do not touch.
+
+'''
+
 ==== `jobqueue_refresh`
 
 Value: Integer Number. Default: 5.
@@ -1717,6 +1725,15 @@ example:
 Note that unpecified "```when```" fields default to "all" (i.e. "```*```").
 See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for further
 details.
+
+The https://metacpan.org/pod/netdisco-do[netdisco-do] parameters of `device`,
+`port`, and `extra` may be added to any scheduled action, for example:
+
+[source,yaml,indent=0]
+ psql:
+   when:
+     min: '5 7 * * *'
+     extra: 'COPY (SELECT COUNT (*) FROM user_log) TO STDOUT WITH CSV HEADER'
 
 '''
 
