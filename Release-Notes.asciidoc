@@ -36,6 +36,32 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.039010
+
+This release harmonises the behaviour of
+https://metacpan.org/pod/netdisco-do[netdisco-do] and the scheduler so they
+can accept the same requests. `netdisco-do` is also now able to send jobs to
+the queue rather than execute them immediately, and also to suppress logs, for
+better compatibility with `crontab` users. For example:
+
+[source,yaml,indent=0]
+schedule:
+  # standard schedule
+  macsuck:
+    when: 20 * * * *
+  # duplicate that action for increased frequency for a specific device
+  macsuck_specific:
+    action: macsuck
+    when: 15,45 * * * *
+    device: 192.0.2.1
+  # run a specific stage of an action
+  refresh_neighbors:
+    action: 'discover::neighbors'
+    when: 20 8,11,14,17 * * *
+
+[source,shell,indent=0]
+netdisco-do discover -d 192.0.2.0/24 --enqueue --quiet
+
 == 2.039003
 
 The `timeout` setting which appeared in version 2.039000 has moved to within
