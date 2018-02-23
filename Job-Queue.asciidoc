@@ -112,7 +112,7 @@ to be set up with a job schedule just like discover, etc.
 
 Most jobs executed at the CLI using `netdisco-do` are run immediately, so make
 no use of the job queue or backend daemon. The exception is `*walk` jobs,
-which are queued, or if the user specifies the `-q` option to `netdisco-do`.
+which are queued, or if the user specifies the `--enqueue` option.
 
 == Implementation
 
