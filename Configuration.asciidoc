@@ -1700,7 +1700,8 @@ Value: Settings Tree. Default:
      when: '30 23 * * *'
 
 This is the schedule for jobs in the backend daemon when it is running. The
-keys are any valid action name (see `netdisco-do`) and the values are an
+keys are any valid action name (see
+https://metacpan.org/pod/netdisco-do[netdisco-do]) and the values are an
 https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] specification. This
 means if you add your own actions through
 https://github.com/netdisco/netdisco/wiki/Backend-Plugins[Backend Plugins],
@@ -1708,8 +1709,8 @@ they can also be scheduled for periodic execution.
 
 You can run more than one scheduler for redundancy (on different servers), but
 make sure they all have good NTP. You can also run scheduler-only nodes (by
-setting worker `tasks: 0`) or worker-only nodes (by unsetting this
-configuration with `schedule: null`).
+having `tasks: 0` within the `workers` setting), or worker-only nodes (by
+unsetting this configuration with `schedule: null`).
 
 Work can be scheduled using `cron` style notation (as shown above), or a set
 of weekday and hour fields (which accept same types as `cron` notation). For
@@ -1727,13 +1728,28 @@ See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for further
 details.
 
 The https://metacpan.org/pod/netdisco-do[netdisco-do] parameters of `device`,
-`port`, and `extra` may be added to any scheduled action, for example:
+`port`, and `extra` may be added to any scheduled action. You can schedule the
+same action several times by using a different title, and adding the `action`
+key. This also allows selection of specific action stages. For example:
 
 [source,yaml,indent=0]
- psql:
-   when:
-     min: '5 7 * * *'
-     extra: 'COPY (SELECT COUNT (*) FROM user_log) TO STDOUT WITH CSV HEADER'
+schedule:
+  # standard schedule
+  macsuck:
+    when: 20 * * * *
+  # duplicate that action for increased frequency for a specific device
+  macsuck_specific:
+    action: macsuck
+    when: 15,45 * * * *
+    device: 192.0.2.1
+  # run a specific stage of an action
+  refresh_neighbors:
+    action: 'discover::neighbors'
+    when: 20 8,11,14,17 * * *
+  # provide additional arguments
+  psql:
+    when: '5 7 * * *'
+    extra: 'COPY (SELECT COUNT (*) FROM user_log) TO STDOUT WITH CSV HEADER'
 
 '''
 
