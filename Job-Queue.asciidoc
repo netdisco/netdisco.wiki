@@ -145,6 +145,8 @@ limit it to a single worker process, like so:
 [source,indent=0,bash]
 ND2_SINGLE_WORKER=1 DBIC_TRACE=1 ~netdisco/bin/netdisco-backend-fg
 
+== Configuration Options
+
 Almost anything you wish to tune or customise in this whole process has
 a https://github.com/netdisco/netdisco/wiki/Configuration#code-workers-code[setting available to your `deployment.yml`], such as:
 
