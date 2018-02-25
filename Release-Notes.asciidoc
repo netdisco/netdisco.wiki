@@ -36,7 +36,7 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
-== 2.039010
+== 2.039011
 
 This release harmonises the behaviour of
 https://metacpan.org/pod/netdisco-do[netdisco-do] and the scheduler so they
@@ -58,6 +58,11 @@ schedule:
   refresh_neighbors:
     action: 'discover::neighbors'
     when: 20 8,11,14,17 * * *
+  # limit action to an IP prefix
+  arpnip_specific:
+    action: arpnip
+    when: 25 * * * *
+    device: 192.0.2.0/29
 
 [source,shell,indent=0]
 netdisco-do discover -d 192.0.2.0/24 --enqueue --quiet
