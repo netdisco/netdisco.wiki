@@ -74,9 +74,10 @@ workers. Some of these jobs may be duplicates, or already running by the time
 the backend attempts to reserve them; race conditions abound in this process.
 
 Results are pruned to those jobs available to this backend (see skip hints),
-randomly sorted, and then re-sorted by apparent priority (see above), number
+then re-sorted by apparent priority (see above), number
 of failures to connect (to prefer well-behaved devices), and devices
-advertising LLDP identifiers (to help deduplication of jobs).
+advertising LLDP identifiers (to help deduplication of jobs), before being
+randomised and picked.
 
 == Skip Hints
 
