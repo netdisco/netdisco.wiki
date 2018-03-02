@@ -36,6 +36,14 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.039012
+
+In this release we gather and display additional inventory information about
+connected nodes and devices. This allows smarter signing of Phone and Wireless
+AP existence on device ports. You may need to force-reload the Device Ports page
+to load the new sidebar, and/or click the "reset to defaults" icon to enable
+display of inventory data.
+
 == 2.039011
 
 This release harmonises the behaviour of
