@@ -36,6 +36,13 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.039015
+
+A bug fix in the network diagram component in this release will result in the
+loss of link speeds in the display until a discover job is run for all devices.
+You can either wait a day for this to happen, or trigger `discoverall` from
+the CLI or Admin menu. 
+
 == 2.039012
 
 In this release we gather and display additional inventory information about
