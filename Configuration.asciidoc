@@ -1117,7 +1117,7 @@ Number of times to retry connecting to a device before giving up.
 
 ==== `snmp_remoteport`
 
-Value: Map of UDP port number to list of Network Identifiers or Device Properties.
+Value: Map of UDP port number to list of Device Identifiers.
 Default: Empty Map.
 
 Use this setting to override the UDP port used for SNMP connections to devices.
