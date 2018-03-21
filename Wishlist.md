@@ -21,4 +21,5 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 * [Spanning Tree Map identifying port states](../issues/41)
 * [Commit switch changes to NVRAM](../issues/16)
 * [Patch-Bay System Integration](../issues/3)
+* [Establish policy for timestamps in the DB](../issues/20)
 
