@@ -15,8 +15,13 @@ toc::[]
 == Introduction
 
 This is a user guide for Netdisco's network map, also known as the device
-neighbor report. It will help you understand the limitations of network
-mapping while hopefully producing attractive pictures of your network.
+neighbor report. This page will help you produce useful and attractive
+pictures of your network while understanding the limitations of network
+topology mapping.
+
+For example:
+[link=https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png]
+image::https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png[CumulusTopology,300]
 
 Feedback is always welcome in the
 https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco[`#netdisco@freenode`]
@@ -35,18 +40,18 @@ There is an icon in the top-right corner of the map to make it fullscreen.
 
 == Making Great Network Maps
 
-. Define groups of devices in your `deployment.yml` file using the
-`host_groups` and `host_group_displaynames` settings (for example core,
-backbone, and edge).
+. Define named groups of devices in your `deployment.yml` file using the
+`host_groups` and `host_group_displaynames` settings (examples are below).
 
-. Load the map and enable "Host Groups" together with a selected list of named
-groups.
+. Load the map, select your Host Groups in the sidebar list, and choose Color
+By "Host Group".
 
-. Enable the "Color Groups" and "Dynamic Size" options.
+. Click "Redraw Map".
 
 . Drag devices or groups of devices around to get the layout you want.
 
-. Click "Save Positions".
+. Positions are saved automatically after a few seconds, or click the Save
+button.
 
 Bookmark the link in your browser to return to this map any time. If new
 devices are added then they will be put in a sensible place. The map can be
@@ -60,9 +65,10 @@ multiple devices, _hold down the Shift key and click to draw a circle (lasso)
 around a set of devices_. You can then move the group by clicking one of the
 devices and dragging it.
 
-Buttons in the sidebar allow you to "release" devices, which triggers the map
-to try to redraw and find the best location for nodes and links. You can do
-this for devices selected with a lasso, or for all devices at once.
+Buttons in the sidebar allow you to "release" devices (unlock icon), which
+triggers the map to try to redraw and find the best location for nodes and
+links. You can do this for devices selected with a lasso, or for all devices
+at once.
 
 When viewing all devices, or specific groups of devices, you can move nodes
 around and then save positions to Netdisco's database (click "Save
@@ -75,7 +81,7 @@ of details/ports/interfaces tabs) and its immediate neighbors.
 
 You can choose to view all devices (change the radio button in the sidebar)
 and then click "Redraw Map". Similarly, you can view specific groups of
-devices if they are configured.
+devices if they are configured, by selecting Host Groups or Locations.
 
 === Configuring Host Groups and Display Names
 
@@ -105,13 +111,16 @@ Then assign each of the groups a friendly alias name:
    cpe_devices: 'Customer Premises'
 ----
 
-Only groups given an alias name will be available in the network map interface
-(so you can still use `host_groups` for other access control list settings as
-well).
+The Netdisco web server will restart automatically when you save changes to
+the `deployment.yml` file.
 
 Once this is done, the network map will offer group names to be used to filter
 the devices shown (if "Host Groups" is selected) and/or colour the devices (if
-the "Color Groups" option is enabled).
+the "Color Groups" option is also selected).
+
+Only groups given an alias name will be available in the network map interface
+(so you can still use `host_groups` for other access control list settings as
+well).
 
 == Other Options
 
@@ -128,9 +137,9 @@ Any devices matching selected groups will be assigned colors (from the
 https://github.com/d3/d3-3.x-api-reference/blob/master/Ordinal-Scales.md#categorical-colors[d3
 categorical color sets]).
 
-_Coloring of selected host groups is independent of which devices are
-displayed_ (that is, it works for "All Devices" and "Neighbors Only" as well
-as "Host Groups"), so long as the "Color Groups" checkbox is enabled.
+By default, Netdisco will try to color devices by their total port throughput.
+If you then select any Locations or Host Groups in the sidebar, you can choose
+to color according to those names instead, and a legend will appear.
 
 If a device matches more than one of your named host groups, the first match
 in the list of defined and named host groups will be used.
@@ -139,7 +148,7 @@ in the list of defined and named host groups will be used.
 
 Enable this option to size the device blobs according to their total available
 throughput bandwidth. Netdisco takes into account the bandwidth of all
-Ethernet ports (regardless of up/down state). This is a somewhat approximate
+device ports (regardless of up/down state). This is a somewhat approximate
 calculation and there can be only about six node sizes in the map anyway;
 however it can be very handy when displaying large networks.
 
@@ -151,11 +160,11 @@ redraw of the map.
 * Link Speed is the total of _all_ links between the two devices (that is, it
 works for aggregates as well).
 
-* Remember that you can color device groups even in "All Devices" and
-"Neighbors Only" view, by selecting named groups and enabling "Color Groups".
+* The Host Group and Location lists can be used to restrict which devices are
+shown, as well as being used to color devices.
 
-* Layouts are always automatically saved to the database for "All Devices" and
-"Neighbors Only" views once loaded, to make rendering faster on redraw.
+* Layouts are always automatically saved to the database a few seconds after
+the last change is made, to make rendering faster on redraw.
 
 * A small icon in the bottom-right of the network map shows whether Netdisco
 is still calculating the map layout (yellow arc) or has completed (green
@@ -163,7 +172,7 @@ circle).
 
 == Limitations of Network Mapping
 
-A network topology map has two main limitations:
+A network topology map has some limitations:
 
 * it does not show the actual path that packets or traffic will take in your
 network; and
@@ -175,4 +184,16 @@ In particular, it is a layer1/layer2 map, so does not take into account
 routing protocols that might steer packets down alternate paths in the
 network.
 
+== Troubleshooting
 
+Soemtimes devices are not shown, or links are not shown. Here are some reasons
+why:
+
+* Netdisco needs to know neighbor relations between devices, from protocols
+such as CDP or LLDP.
+
+* The Port Name for a port's neighbor *must* match the neighbor port name.
+This is, unfortunately, not always the case due to quirks in LLDP or SNMP.
+
+If you have trouble, https://github.com/netdisco/netdisco/issues/new[open a
+ticket at GitHub].
