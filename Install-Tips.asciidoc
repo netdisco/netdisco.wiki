@@ -166,6 +166,24 @@ To delegate user authentication to Apache, use the `trust_remote_user` or
 https://github.com/netdisco/netdisco/wiki/Configuration[the configuration
 documentation] for more details.
 
+== As a PSGI Application
+
+The web front-end can also run as a PSGI application.  In this example, we'll run it inside Apache with mod_perl.  This is useful if you need to maintain a legacy 1.x front-end as the two can co-exist in the same Apache server.
+
+To deploy, add Apache's user to the netdisco group so it can read netdisco's files then adapt this example into your Apache configuration:
+
+  # this is the perl equivalent of the localenv command
+  <Perl>
+  use lib '/home/netdisco/perl5/lib/perl5';
+  use local::lib '/home/netdisco/perl5';
+  </Perl>
+  # this places the site under the /netdisco2 path
+  <Location "/netdisco2">
+      SetHandler perl-script
+      PerlResponseHandler Plack::Handler::Apache2
+      PerlSetVar psgi_app /home/netdisco/perl5/bin/netdisco-web-fg
+  </Location>
+
 == SSL Support
 
 There is no SSL support in the built-in web server. This is because it's not
