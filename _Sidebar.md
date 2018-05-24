@@ -25,7 +25,7 @@ Netdisco
 - [[Job Queue]]
 - [[Wishlist]]
 - [[Database Tips]]
-- [[NetBIOS]]
+- [[Node names / NetBIOS]]
 
 ### External Links
 - [Demo](https://netdisco2-demo.herokuapp.com/)
