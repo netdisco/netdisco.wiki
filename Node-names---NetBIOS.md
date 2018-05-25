@@ -91,7 +91,7 @@ net.ipv4.neigh.default.gc_thresh1 = 1024
 
 Load the changes with `sudo sysctl -p`
 
-## Verify and schedule
+## Verify
 
 ```
 [netdisco@server ~]$ nmap -sP 192.168.0.1/24 -n --send-ip
@@ -102,4 +102,13 @@ Load the changes with `sudo sysctl -p`
 
 The Reports > Node > NetBIOS inventory should now be properly populated, and hostname search should work as expected. 
 
-You will need to schedule the nmap scan via cron to run on a regular basis.
+## Schedule
+
+The SSH collector is not yet part of the automatic Netdisco schedule processes, so you need to set up a cron schedule to run
+
+* The nmap scan
+* the Netdisco SSH collector
+
+on a schedule that suits you.
+
+
