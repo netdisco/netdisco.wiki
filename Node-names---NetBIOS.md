@@ -4,7 +4,7 @@ Netdisco will allow you to locate a node using its FQDN (node123.foo.org) or its
 
 This functionality requires that Netdisco is able to obtain the MAC address <> IP address data from your network. Normally this is obtained by polling your router for arp cache information.
 
-If you do not have your router monitored by netdisco, the NetBIOS inventory (Reports > Node > NetBIOS inventory) and hostname search results will be limited to a very reduced set -- the machines that the netbios server has entries for in its local arp cache.
+If you do not have your router monitored by netdisco, the NetBIOS inventory (_Reports > Node > NetBIOS_ inventory) and hostname search results will be limited to a very reduced set -- the machines that the netbios server has entries for in its local arp cache.
 
 If monitoring your router is not possible in your deployment, it is possible to configure the Netdisco server to obtain this information itself.
 
@@ -100,7 +100,7 @@ Load the changes with `sudo sysctl -p`
 [netdisco@server ~]$ ~/bin/netdisco-sshcollector -D
 ```
 
-The Reports > Node > NetBIOS inventory should now be properly populated, and hostname search should work as expected. 
+The _Reports > Node > NetBIOS_ inventory should now be properly populated, and hostname search should work as expected. 
 
 ## Schedule
 
