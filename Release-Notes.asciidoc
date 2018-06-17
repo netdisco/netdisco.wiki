@@ -36,6 +36,12 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.039031
+
+This release fixes a bug in the job queue picker which can result in backend
+workers becoming tied up with jobs they cannot complete. Upgrade is strongly
+recommended for all installations.
+
 == 2.039015
 
 A bug fix in the network diagram component in this release will result in the
