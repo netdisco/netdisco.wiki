@@ -746,7 +746,7 @@ Value: Dictionary of Access Control List mappings. Default: None.
 
 This setting allows you to control the canonical name or identity of devices
 in Netdisco. For example if Netdisco discovers devices and uses the "wrong"
-interface to identfy them (thereby confusing users) you can correct that here.
+interface to identify them (thereby confusing users) you can correct that here.
 
 The `device_identity` setting is a dictionary where each key is an Access
 Control List matching a device and the corresponding value is another Access
