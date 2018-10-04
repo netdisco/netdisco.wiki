@@ -164,7 +164,7 @@ configuration setting (replace `settingname` with the setting key):
 
 Note that the `device_auth` and `snmp_auth` settings are not dump-able.
 
-== Change the SNMP commnuity string for a Device
+== Change the SNMP community string for a Device
 
 If you change the SNMP community string in use on a Device, and update
 Netdisco's configuration to match, then everything will continue to work fine.
