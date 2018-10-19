@@ -1462,6 +1462,15 @@ were ever run).
 
 '''
 
+==== `expire_userlog`
+
+Value: Number of Days. Default: 365
+
+Logs of user activity kept in the database table `user_log` older than this
+value will be deleted during the scheduled expiry process.
+
+'''
+
 ==== `dns`
 
 Value: Settings Tree. Default:
