@@ -42,6 +42,24 @@ address spaces will not be shown in the interface.
 However if you're running Cisco NXOS and do not have overlapping IP address
 space, then you can use the NXOS SSHCollector profile for that platform.
 
+== cisco 2960 and 3750 series giving incomplete results
+
+stacked cisco switches (3750, 2960, etc) sometimes give incomplete or incorrect results. this could be due to snmp polling timeouts. while single switches tend to reply in less than a second to most requests, stacks can take their time to get a reply back. polling power values seems to be the best way to reproduce this.
+
+to check if you are affected by this issue you can use the following command:
+
+ time snmpbulkwalk -t 20 -v 2c -c your_snmp_community ip_or_hostname_of_switch .1.3.6.1.2.1.105.1.3.1
+
+the relevant output is the *real* time. in this example:
+
+ real    0m6.597s
+
+polling the power status of the entire stack took 6.6seconds, while the standard timeout is lower (https://github.com/netdisco/netdisco/wiki/Configuration#code-snmptimeout-code)
+
+to solve this either increase the snmptimeout to a value larger as the real time of the snmpbulkwalk and/or disable snmpbulkwalk (https://github.com/netdisco/netdisco/wiki/Configuration#code-bulkwalk_off-code (disable bulkwalk global) & https://github.com/netdisco/netdisco/wiki/Configuration#code-bulkwalk_no-code (disable bulkwalk per device/group))
+
+attention: run the snmpbulkwalk several times, since the runtime can change substantially each run. the switch used in this example had runtimes ranging from 3 seconds to 8 seconds.
+
 == Report Cisco as Single Device Instead of Stacked (37xx/29xx/etc)
 
 Add this to your device config:
