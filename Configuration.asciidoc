@@ -550,6 +550,14 @@ Number of seconds between reloads of the Job Queue panel in the web interface.
 
 '''
 
+==== `jobs_qdepth`
+
+Value: Integer Number. Default: 50.
+
+Number of rows returned in the Job Queue panel in the web interface.
+
+'''
+
 ==== `safe_password_store`
 
 Value: Boolean. Default: true.
