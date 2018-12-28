@@ -1561,6 +1561,26 @@ will in turn also not be discovered.
 
 '''
 
+==== `ignore_notpresent_types`
+
+Value: List of Strings. Default:
+
+[source,yaml,indent=0]
+ignore_notpresent_types:
+  - 'ethernetCsmacd'
+  - 'tunnel'
+  - 'ieee8023adLag'
+
+Some devices have interfaces which have status `notPresent`, instead of the
+normal `Up` or `Down`. Since these interfaces are not actually present in the device
+they can be ignored. If an interface has status `notPresent` and its interface type
+also fully matches with any type in this setting, then the interface will be ignored
+by the discovery process.
+
+This behaviour has currently only been seen on CiscoSB devices.
+
+'''
+
 ==== `ignore_private_nets`
 
 Value: Boolean. Default: `false`.
