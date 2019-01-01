@@ -63,7 +63,9 @@ A few seconds after the map has loaded and settled down, all devices are
 pinned in place. You can click one and drag it around with your mouse. To move
 multiple devices, _hold down the Shift key and click to draw a circle (lasso)
 around a set of devices_. You can then move the group by clicking one of the
-devices and dragging it.
+devices and dragging it. Firefox will select multiple devices via this way,
+but when moving them it will only move the device selected, not the whole
+group.
 
 Buttons in the sidebar allow you to "release" devices (unlock icon), which
 triggers the map to try to redraw and find the best location for nodes and
@@ -175,7 +177,7 @@ circle).
 A network topology map has some limitations:
 
 * it does not show the actual path that packets or traffic will take in your
-network; and
+network
 
 * it only shows the neighbor relations reported by devices to Netdisco or
 configured manually by yourself.
@@ -186,11 +188,12 @@ network.
 
 == Troubleshooting
 
-Soemtimes devices are not shown, or links are not shown. Here are some reasons
+Sometimes devices are not shown, or links are not shown. Here are some reasons
 why:
 
 * Netdisco needs to know neighbor relations between devices, from protocols
-such as CDP or LLDP.
+such as CDP or LLDP, or from manually linking interfaces via port control /
+manual device topology.
 
 * The Port Name for a port's neighbor *must* match the neighbor port name.
 This is, unfortunately, not always the case due to quirks in LLDP or SNMP.
