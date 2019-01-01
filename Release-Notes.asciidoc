@@ -36,6 +36,17 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.040000
+
+`netdisco-sshcollector` has received additional commandline options.
+
+== 2.039032
+
+This release will now start expiring the userlog. Behaviour is controlled
+with the `expire_userlog` setting.
+
+Also, `netdisco-deploy` no longer accepts blank admin passwords.
+
 == 2.039031
 
 This release fixes a bug in the job queue picker which can result in backend
