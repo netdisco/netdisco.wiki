@@ -1,6 +1,6 @@
 # Database tips
 Netdisco's database uses PostgreSQL.
-It has multiple table but are not connected each others with foreign key constraints. Therefore there is duplicated information.
+It has multiple tables but are not connected each others with foreign key constraints. Therefore there is duplicated information.
 
 ## Connection
 ```bash
@@ -50,7 +50,7 @@ To do so, you will need the click on "inventory" then "device-name", at the bott
 ```bash
 # First stop netdisco
 netdisco$ ~/bin/netdisco-web stop
-netdisco$ ~/bin/netdisco-daemon stop
+netdisco$ ~/bin/netdisco-backend stop
 
 # Connect as postgres
 netdisco$ sudo su - postgres
@@ -58,7 +58,7 @@ netdisco$ sudo su - postgres
 # Delete DB
 postgres$ dropdb netdisco
 # Create DB
-postgres$ createdb netdisco
+postgres$ createdb -O netdisco netdisco
 
 # Disconnect <Ctrl><D>
 #Init DB
