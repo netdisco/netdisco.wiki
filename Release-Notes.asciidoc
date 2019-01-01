@@ -16,7 +16,8 @@ toc::[]
 
 This document will list only the most significant changes with each release of
 Netdisco. You are *STRONGLY* recommended to read this document each time you
-install and upgrade. Also see the Changes file, for more information.
+install and upgrade. Also see the https://github.com/netdisco/netdisco/blob/master/Changes[Changes]
+file, for more information.
 
 == Migrating from Netdisco 1.x
 
