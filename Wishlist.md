@@ -22,4 +22,4 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 * [Commit switch changes to NVRAM](../issues/16)
 * [Patch-Bay System Integration](../issues/3)
 * [Establish policy for timestamps in the DB](../issues/20)
-
+* [Merge/append config items](../issues/440)
