@@ -1543,6 +1543,7 @@ ignore_interfaces:
   - 'BRI\S+-Bearer Channel'
   - 'BRI\S+-Physical'
   - 'BRI\S+-Signalling'
+  - 'BRI\S+-Signaling'
   - 'Embedded-Service-Engine\d+\/\d+'
   - 'Virtual-Template\d+'
   - 'Virtual-Access\d+'
@@ -1551,10 +1552,14 @@ ignore_interfaces:
   - 'NULL\d'
   - 'Register-Tunnel\d'
   - 'Blade-Aggregation\d'
-  - 'M-GigabitEthernet\d/\d/\d'
+  - 'M-GigabitEthernet\d\/\d\/\d'
+  - 'Ethernet(?:-| )QOS Packet Schedu?ler'
+  - 'Ethernet(?:-| )WFP (?:802\.3|Native) MAC Layer Lightweight Filter'
+  - 'ii\d\/\d\/\d+'
 
 If present, device ports whose names match fully any of the items in this list
-will be ignored by the discovery process.
+will be ignored by the discovery process. As with other regular expressions
+these are case sensitive by default.
 
 Note this may have side effects - connected devices and nodes on those ports
 will in turn also not be discovered.
