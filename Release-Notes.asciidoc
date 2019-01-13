@@ -627,7 +627,7 @@ ships with this distribution for an example.
 
 === Incompatible Changes
 
-The default environment configuration file `develpment.yml` has been renamed
+The default environment configuration file `development.yml` has been renamed
 to `deployment.yml`. This better reflects that users are not developers, and
 also fits with the default for PSGI compatible cloud deployment services.
 
