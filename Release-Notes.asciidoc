@@ -37,6 +37,14 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.040003
+All discover jobs now respect `ignore_*` settings for interfaces.
+
+`makerancidconf` had a major overhaul, defaults have been changed and
+options were added. 
+
+Also, `netdisco-do show` has had a slight change in the `-e` syntax.
+
 == 2.040000
 
 `netdisco-sshcollector` has received additional commandline options.
