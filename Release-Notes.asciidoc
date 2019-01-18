@@ -40,10 +40,12 @@ _or_ App::Netdisco.
 == 2.040003
 All discover jobs now respect `ignore_*` settings for interfaces.
 
-`makerancidconf` had a major overhaul, defaults have been changed and
-options were added. 
-
 Also, `netdisco-do show` has had a slight change in the `-e` syntax.
+
+=== Incompatible Changes
+
+`makerancidconf` had a major overhaul, defaults have been changed and
+options were added. See https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf
 
 == 2.040000
 
