@@ -1006,8 +1006,8 @@ transport or driver documentation pages for further details. For example:
      driver: cli
      platform: NXOS
      only:
-         - 'nexus1.megacorp.za'
-         - 'nexus2.megacorp.za'
+         - 'nexus1.example.com'
+         - 'nexus2.example.com'
      username: netdisco
      password: hunter2
      ssh_master_opts: 
