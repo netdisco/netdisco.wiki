@@ -932,7 +932,7 @@ or to set SNMPv3 authentication, see `device_auth`, below.
 
 Value: List of Settings Trees. Default: Empty List.
 
-This setting configures authenticaiton for all polling, and provides an
+This setting configures authentication for all polling, and provides an
 alternative fine-grained control for SNMPv1 and SNMPv2 community strings. You
 provide a list of authentication "stanza", and Netdisco will try each in
 turn, then cache the one which works for a device.
@@ -973,7 +973,7 @@ global `community`/`community_rw` setting, this is not a list but a single
 item. Therefore, to configure multiple community strings, have one stanza per
 community, as in the examples above and below.
 
-For any sanza you can add `read` and/or `write` booleans to control whether
+For any stanza you can add `read` and/or `write` booleans to control whether
 it is used for get and/or set operations, and IP restrictions using `only`
 and `no` (see <<access-control-lists>> for what you can use here).
 
@@ -1003,11 +1003,19 @@ transport or driver documentation pages for further details. For example:
    - tag: ye_olde_snmp
      community: public
    - tag: sshcollector
-     only: 'group:sshcollectordevices'
      driver: cli
-     action: 'arpnip::nodes'
-     username: foo
-     password: bar
+     platform: NXOS
+     only:
+         - 'nexus1.megacorp.za'
+         - 'nexus2.megacorp.za'
+     username: netdisco
+     password: hunter2
+     ssh_master_opts: 
+         - "-o"
+         - "StrictHostKeyChecking=no" # use at your own risk
+         - "-i"
+         - "my_id_rsa"        
+     snmp_arpnip_also: true
    - tag: netconf_devices
      only: 'vendor:juniper'
      driver: netconf
@@ -1018,6 +1026,7 @@ The `driver` key shown above is used to associate some authentication
 credentials with certain authentication mechanisms. The `action` key allows
 you to restrict credentials to certain actions or even stages of actions on
 the remote device, such as ARP table gathering in the above example.
+
 
 Netdisco caches both the successful SNMPv2 read and write community strings,
 as well as the `tag` names if available. This allows for faster operations
@@ -1042,6 +1051,15 @@ revert to the "```community```" setting, instead:
  # or...
  community: ['read1', 'read2']
 ----
+
+The combination of `driver: cli` and `tag: sshcollector` allows to collect 
+ARP entries from certain devices by SSH (as of PR #489 which is currently not included in a release yet). This replaces the old separate https://metacpan.org/pod/distribution/App-Netdisco/bin/netdisco-sshcollector[netdisco-sshcollector] utility that is now deprecated. The stanza understands the following additional options:
+
+* `platform`: selects the specific implementation in the `App::Netdisco::SSHCollector::Platform` package for the devices in this stanza. See https://metacpan.org/release/App-Netdisco[here] for a list of all supported modules.
+* `ssh_master_opts`: allows to pass additional options like a private key to the SSH process
+* `snmp_arpnip_also`: setting this to true will also collect ARP entries by SNMP after a successful SSH collection 
+
+If multiple `driver: cli` and `tag: sshcollector` stanzas match a device, the first one will be used. As opposed to the `snmp` transport, there is no attempt to pick a working stanza out of multiple matches.
 
 '''
 
