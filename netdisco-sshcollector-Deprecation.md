@@ -23,7 +23,7 @@ becomes
         username: oliver
         password: letmein
 
-And that's it! Now executing `netdisco-do -D -d 192.0.2.1` should log a successful SSH connection to your device, and fully replace `netdisco-sshcollector`.
+And that's it! Now executing `netdisco-do arpnip -D -d 192.0.2.1` should log a successful SSH connection to your device, and fully replace `netdisco-sshcollector`.
 
 # Incompatible Changes
 
