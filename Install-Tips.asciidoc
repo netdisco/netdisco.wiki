@@ -16,8 +16,8 @@ toc::[]
 
 The Netdisco applications will generate RC scripts suitable for Linux systems:
 
- bin/netdisco-web get_init_file
- bin/netdisco-backend get_init_file
+ ~/bin/netdisco-web get_init_file
+ ~/bin/netdisco-backend get_init_file
 
 On `systemd`-based systems please see
 https://github.com/netdisco/netdisco/wiki/SystemD[the systemd guide].
