@@ -1682,7 +1682,7 @@ discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
 To find the received Capabilities on an upstream device, run this command:
 
 [source,bash,indent=0]
- ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_cap
+ ~/bin/netdisco-do show -d <IP-of-device> -e c_cap
 
 '''
 
@@ -1701,7 +1701,7 @@ discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
 To find the received Platforms on an upstream device, run this command:
 
 [source,bash,indent=0]
- ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_platform
+ ~/bin/netdisco-do show -d <IP-of-device> -e c_platform
 
 '''
 
@@ -1720,7 +1720,7 @@ discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
 To find the received Capabilities on an upstream device, run this command:
 
 [source,bash,indent=0]
- ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_cap
+ ~/bin/netdisco-do show -d <IP-of-device> -e c_cap
 
 '''
 
@@ -1741,7 +1741,7 @@ discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
 To find the received Platforms on an upstream device, run this command:
 
 [source,bash,indent=0]
- ~netdisco/bin/netdisco-do show -d <IP-of-device> -e c_platform
+ ~/bin/netdisco-do show -d <IP-of-device> -e c_platform
 
 === Backend Daemon
 
