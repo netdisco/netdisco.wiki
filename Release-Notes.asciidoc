@@ -336,7 +336,7 @@ default is 150.
 The `netdisco-do` command's `delete` option now uses the `-p` parameter to
 set node archive mode (previously it was a hack on `-e`). For example:
 
- ~netdisco/bin/netdisco-do delete -d 192.0.2.1 -e 'older than the sun' -p yes
+ ~/bin/netdisco-do delete -d 192.0.2.1 -e 'older than the sun' -p yes
 
 == 2.031003
 
@@ -354,12 +354,12 @@ upgrade:
 The database schema can be fully redeployed (even over an existing
 installation, in a safe way) using the following command:
 
- ~netdisco/bin/netdisco-db-deploy --redeploy-all
+ ~/bin/netdisco-db-deploy --redeploy-all
 
 == 2.031002
 
 Netdisco web and backend daemons will now rotate their log files
-("```\~netdisco/logs/netdisco-{web,daemon}.log```"). This happens when they
+("```\~/logs/netdisco-{web,daemon}.log```"). This happens when they
 reach about 10MB in size and seven historical log files will be maintained in
 the same directory. The first time this happens you may notice the daemons
 restarting due to having to deal with the large initial logfile.
