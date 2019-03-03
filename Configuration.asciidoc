@@ -1260,28 +1260,28 @@ Place regular expression patterns here to exclude the discovery of certain
 devices based on the CDP/LLDP device type information.
 
 See also the <<discover_phones>> and <<discover_waps>> settings if you want to
-suppress discovery of thee types of devices more easily.
-
-'''
-
-==== `discover_phones`
-
-Value: Boolean. Default: True.
-
-Tells Netdisco whether to allow discovery of devices which seem to be phones,
-based on their advertised CDP/LLDP system information. The specific strings to
-match are held (and may be changed) in the <<phone_platforms>> setting.
+suppress discovery of these types of devices more easily.
 
 '''
 
 ==== `discover_waps`
 
-Value: Boolean. Default: False.
+Value: Boolean. Default: True.
 
 Tells Netdisco whether to allow discovery of devices which seem to be wireless
 access points, based on their advertised CDP/LLDP system information. The
 specific strings to match are held (and may be changed) in the <<wap_platforms>>
 setting.
+
+'''
+
+==== `discover_phones`
+
+Value: Boolean. Default: False.
+
+Tells Netdisco whether to allow discovery of devices which seem to be phones,
+based on their advertised CDP/LLDP system information. The specific strings to
+match are held (and may be changed) in the <<phone_platforms>> setting.
 
 '''
 
