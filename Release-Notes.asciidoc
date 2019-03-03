@@ -40,6 +40,9 @@ _or_ App::Netdisco.
 
 == 2.040004
 
+The SNMP interface index number is now stored in the Device Port Properties
+table of the database, to help those wishing to integrate with other software.
+
 This release fixes some confusion over the `discover_no_type` setting since we
 started to use LLDP capabilities in determining device type (phone, AP, etc).
 
