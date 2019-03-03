@@ -15,9 +15,10 @@ toc::[]
 == Introduction
 
 This document will list only the most significant changes with each release of
-Netdisco. You are *STRONGLY* recommended to read this document each time you
-install and upgrade. Also see the https://github.com/netdisco/netdisco/blob/master/Changes[Changes]
-file, for more information.
+Netdisco. You are recommended to read this document each time you install and
+upgrade. Also see the
+https://github.com/netdisco/netdisco/blob/master/Changes[Changes] file, for
+more information.
 
 == Migrating from Netdisco 1.x
 
@@ -37,15 +38,30 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
-== 2.040003
-All discover jobs now respect `ignore_*` settings for interfaces.
+== 2.040004
 
-Also, `netdisco-do show` has had a slight change in the `-e` syntax.
+This release fixes some confusion over the `discover_no_type` setting since we
+started to use LLDP capabilities in determining device type (phone, AP, etc).
+
+Users of the `discover_no_type` setting should consider removing their
+configuration and instead using `discover_waps` and `discover_phones`. See the
+Configuration Guide for further details.
 
 === Incompatible Changes
 
-`makerancidconf` had a major overhaul, defaults have been changed and
-options were added. See https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf
+Simply matching `(?i)(?:wap|wireless)` or `(?i)phone` in `discover_no_type`
+will probably no longer work.
+
+== 2.040003
+
+`netdisco-do show` has had a slight change in the supported `-e` syntax.
+
+=== Incompatible Changes
+
+`makerancidconf` had a major overhaul; defaults have been changed and
+options were added. See
+https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf[the user manual]
+for details.
 
 == 2.040000
 
