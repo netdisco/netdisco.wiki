@@ -24,3 +24,4 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 * [Establish policy for timestamps in the DB](../issues/20)
 * [Merge/append config items](../issues/440)
 * [move to graphviz2 perl module](../issues/485)
+* [verify returned data quality](../issues/525)
