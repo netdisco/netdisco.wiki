@@ -1063,6 +1063,16 @@ in the `device_auth` part of `deployment.yml`.
 
 '''
 
+==== `use_legacy_sshcollector`
+
+Value: Boolean. Default `false`.
+
+Since release 2.041000 the `netdisco-sshcollector` script has been deprecated
+and will exit silently with a success status if run. However should you wish
+it to continue to execute fully, then set this to `true`.
+
+'''
+
 ==== `bulkwalk_off`
 
 Value: Boolean. Default `false`.
