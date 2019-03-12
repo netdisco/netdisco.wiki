@@ -1063,30 +1063,32 @@ If multiple `driver: cli` and `tag: sshcollector` stanzas match a device, the fi
 
 '''
 
-==== `get_community`
+==== `get_credentials`
 
 Value: String. Default none.
 
-An external program to run to get the community string for a given device.
+An external program to run to get the authentication credentials for a given device.
 This is useful if, for example, you have you devices already configured in
 another NMS and you want to use that information instead of configuring
 `device_auth`.
 
-The strings "```%IP%```" and "```%HOST%```" are replaced by the IP address and the
-hostname (or IP address if no hostname is known) of the system being
-contacted. For example:
-
-[source,yaml,indent=0]
- get_community: '/path/to/my/program %IP%'
-
-The command must return output in the following form:
+The command must return output in one of the following forms:
 
  community=<comma-separated list of readonly-communities>
  setCommunity=<comma-separated list of write-communities>
+ { a JSON encoding of one or more device_auth stanza dictionaries }
 
-If the community string is not known for the given system, the command should
-return no output and the community strings configured in `device_auth`,
-`community`, and `community_rw` will be used instead.
+The strings "```%IP%```" and "```%HOST%```" in the command are replaced by the IP address and the
+hostname (or IP address if no hostname is known) of the system being
+contacted. The string "```%MODE%```" is replaced with "read" or "write" depending
+on what Netdisco is requesting to do at the time. For example:
+
+[source,yaml,indent=0]
+ get_credentials: '/path/to/my/program %IP%'
+
+If the credentials are not known for the given device, the command should
+return no output. Netdisco will continue to try other credentials configured
+in the `device_auth` part of `deployment.yml`.
 
 '''
 
