@@ -54,8 +54,7 @@ been incorporated into the core of Netdisco (as part of the arpnip scheduled
 job). Notably:
 
 * The cron task is no longer required, and will silently exit with success if
-still run. You can force its execution by setting `use_legacy_sshcollector:
-true` in your `deployment.yml`.
+still run.
 
 * The `sshcollector` configuration in `deployment.yml` will still be used by
 Netdisco, but you can migrate it to `device_auth` configuration by reading the
