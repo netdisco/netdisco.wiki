@@ -38,6 +38,37 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.041000
+
+This is a significant point release with two exciting new features. No action
+is necessary on your part, but please do read this section as we have one
+incompatible change to note.
+
+The `get_community` configuration setting has been renamed to
+`get_credentials` and now allows you to pass any `device_auth` stanza (or a
+list of them) in JSON format. You could use this feature to provide SNMPv3, or
+SSH transport configuration.
+
+The `netdisco-sshcollector` script is deprecated, as its functionality has
+been incorporated into the core of Netdisco (as part of the arpnip scheduled
+job). Notably:
+
+* The cron task is no longer required, and will silently exit with success if
+still run. You can force its execution by setting `use_legacy_sshcollector:
+true` in your `deployment.yml`.
+
+* The `sshcollector` configuration in `deployment.yml` will still be used by
+Netdisco, but you can migrate it to `device_auth` configuration by reading the
+https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation[deprecation
+notice].
+
+=== Incompatible Changes
+
+`netdisco-sshcollector` had Strict Host Key Checking disabled. This is not a
+best practice and should be avoided, but if you relied on it, the
+https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation[deprecation
+notice] will explain how to re-enable this behaviour.
+
 == 2.040004
 
 The SNMP interface index number is now stored in the Device Port Properties
