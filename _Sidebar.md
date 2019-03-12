@@ -26,7 +26,7 @@ Netdisco
 - [[Wishlist]]
 - [[Database Tips]]
 - [[Node names / NetBIOS]]
-- [[sshcollector-Deprecation]]
+- [sshcollector Deprecation](https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation)
 
 ### External Links
 - [Demo](https://netdisco2-demo.herokuapp.com/)
