@@ -270,6 +270,11 @@ order).
 driver being a shorthand for a given priority number (as documented above).
 Workers are run in descending order of priority from highest to lowest.
 
+If you add Packages in namespaces beneath the Stage, they will be merged
+together. For example, `Arpnip::Nodes`, `Arpnip::Nodes::Foo`, and
+`Arpnip::Nodes::Bar` will all be combined into the `nodes` Stage. This is a
+good way to add your own `user` Phase activities via `NetdiscoX` modules.
+
 Here is the pseudocode runtime order:
 
 * For each Phase in order: `check`, `early`, `main`, or `user`
