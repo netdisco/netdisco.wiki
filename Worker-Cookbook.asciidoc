@@ -166,7 +166,7 @@ true;
 
 You need to:
 
-* Use the same stage namespace
+* Use the same stage namespace or a child namespace
 * Use the same or higher priority
 * Return any Status (probably `info()`)
 
@@ -189,7 +189,7 @@ true;
 
 You need to:
 
-* Use the same stage namespace
+* Use the same stage namespace or a child namespace
 * Set the `user` phase
 * Return any Status (probably `info()`)
 
@@ -212,7 +212,7 @@ true;
 
 You need to:
 
-* Use the same stage namespace
+* Use the same stage namespace or a child namespace
 * Set the `early` phase
 * Return any Status (probably `info()`)
 
@@ -260,7 +260,7 @@ priority.
 taken from the Perl Package namespace in which the worker is registered, being
 the component following `Plugin::` in the namespace.
 
-[.underline]#Stage# is the Perl Package namespace component following the
+[.underline]#Stage# is the Perl Package namespace component(s) following the
 Action. For example the `Arpnip::Nodes` worker is in stage `nodes`.
 
 [.underline]#Phase# is one of `check`, `early`, `main`, or `user` (in that
@@ -269,11 +269,6 @@ order).
 [.underline]#Driver# and [.underline]#Priority# are effectively the same - the
 driver being a shorthand for a given priority number (as documented above).
 Workers are run in descending order of priority from highest to lowest.
-
-If you add Packages in namespaces beneath the Stage, they will be merged
-together. For example, `Arpnip::Nodes`, `Arpnip::Nodes::Foo`, and
-`Arpnip::Nodes::Bar` will all be combined into the `nodes` Stage. This is a
-good way to add your own `user` Phase activities via `NetdiscoX` modules.
 
 Here is the pseudocode runtime order:
 
@@ -292,4 +287,7 @@ workers (netconf) first, and if none has returned `done()` runs the priority
 100 workers (snmp). The result of the job overall is the best status across
 all workers, which may be `done`, `info`, `defer`, or `error`.
 
-
+If you add Packages in namespaces beneath the Stage, they will be merged
+together. For example, `Arpnip::Nodes`, `Arpnip::Nodes::Foo`, and
+`Arpnip::Nodes::Bar` will all be combined into the `nodes` Stage. This is a
+good way to add your own `user` Phase activities via `NetdiscoX` modules.
