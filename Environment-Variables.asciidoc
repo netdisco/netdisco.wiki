@@ -101,6 +101,23 @@ and backend, in foreground or daemon mode, and `netdisco-do` CLI acftions). Note
 that the SQL is not _exactly_ what is sent to the database due to the pretty-print
 library used, so do not take it literally.
 
+==== `INFO_TRACE`
+
+Integer value. Default: `0`.
+
+Value is passed to both the `Debug` and `DebugSNMP` options of the
+SNMP::Info module.
+See the https://metacpan.org/pod/SNMP::Info#Debug[SNMP::Info documentation]
+for more details.
+
+==== `SSH_TRACE`
+
+Bitmask expressed as an integer value. Default: `0`.
+
+Value is passed to the `Debug` option of the Net::OpenSSH module.
+See the https://metacpan.org/pod/Net::OpenSSH#DEBUGGING[Net::OpenSSH documentation]
+for more details.
+
 ==== `ND2_SHOW_COMMUNITY`
 
 Default: `false`.
