@@ -57,7 +57,7 @@ the boilerplate code for our example plugin module:
 
 [source,perl,indent=0]
 ----
- package App::Netdisco::Worker::Plugin::Discover::Wireless::UniFi;
+ package App::Netdisco::Worker::Plugin::Discover::Neighbors::Routed;
  
  use Dancer ':syntax';
  use App::Netdisco::Worker::Plugin;
@@ -105,7 +105,7 @@ The package name used where the worker is declared is significant. Let's look
 at the boilerplate example again:
 
 [source,perl,indent=0]
- package App::Netdisco::Worker::Plugin::Discover::Wireless::UniFi;
+ package App::Netdisco::Worker::Plugin::Discover::Neighbors::Routed;
 
 The package name *must* contain `Plugin::` and the namespace component after
 that becomes the action. For example, workers registered in the above package
@@ -113,7 +113,7 @@ will be run during a `discover` job. You can replace `Discover` with other
 actions such as `Macsuck`, `Arpnip`, `Expire`, and `Nbtstat`, or create your
 own.
 
-The package namespace component following the action (`Wireless` in this
+The package namespace component following the action (`Neighbors` in this
 example) is one _stage_ of the action. The worker's code is registered within
 this stage, and you can override, or add to, any of the core stages in
 Netdisco.
@@ -125,6 +125,15 @@ ARP tables and `subnets` to gather directly connected prefixes on the router:
  App::Netdisco::Worker::Plugin::Arpnip;
  App::Netdisco::Worker::Plugin::Arpnip::Nodes;
  App::Netdisco::Worker::Plugin::Arpnip::Subnets;
+
+Any packages in namespaces "below" any stage are folded back up into the
+parent stage. In the Discover::Neighbors example above, workers in the
+Routed package would be folded into the Neighbors stage. This is especially
+useful for local sites wishing to amend actions via the NetdiscoX namespace.
+
+Users can run individual stages of an action either at the command line
+(`netdisco-do`) or in their schedule, by specifying the job as, for example,
+`discover::neighbors` or `arpnip::nodes`.
 
 Workers may also be registered directly to the parent action. This namespace
 is typically reserved for "checking" code that will abort the whole action if
@@ -152,9 +161,9 @@ worker to a given device platform or operating system. For example:
 
 * `phase` (string)
 
-Running an action is separated by Netdisco into four phases: `check`, `early`,
-`main`, and `user` (in that order). Worker code is registered to a phase, or
-to the `user` phase if none is specified.
+Running an action is separated by Netdisco into six phases: `check`, `early`,
+`main`, `user`, `store`, and `late` (in that order). Worker code is registered
+to a phase, or to the `user` phase if none is specified.
 
 [source,perl,indent=0]
  register_worker({
@@ -165,6 +174,9 @@ For example the `check` phase would abort a whole action if it is blocked by
 user configuration. The `early` phase allows initial setup and data gathering,
 followed by most work taking place in the `main` phase. The `user` phase is
 not used by Netdisco and is reserved for your own post-processing workers.
+Some stages hold off writing to the database until the `store` phase, and so
+the `late` phase exists as a second user phase so you have access to data pre
+and post writing to the database.
 
 * `driver` (string)
 
@@ -233,6 +245,7 @@ workers that are accessing the same device.
 
 See the documentation for each transport to find out how to access it:
 
+* https://metacpan.org/pod/App::Netdisco::Transport::SSH[App::Netdisco::Transport::SSH]
 * https://metacpan.org/pod/App::Netdisco::Transport::SNMP[App::Netdisco::Transport::SNMP]
 
 === Database Connections
@@ -259,15 +272,15 @@ priority within a stage. This is a useful subtlety which is described more in
 the https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker
 Cookbook].
 
-The four phases (`check`, `early`, `main`, and `user`) are run in turn, with
-workers from each stage and in descending order of priority. The priority is
-either given in the worker's configuration or determined from the driver (each
-driver maps to a priority value), or is zero.
+The six phases (`check`, `early`, `main`, `user`, `store`, and `late`) are run
+in turn, with workers from each stage and in descending order of priority. The
+priority is either given in the worker's configuration or determined from the
+driver (each driver maps to a priority value), or is zero.
 
 If there are `check` phase workers but none of them returns a `done()` status,
-then the whole action is aborted. Similarly, if higher priority workers return
-`done()`, then lower ones are not run. The outcome of the action overall is
-then the best return value
+then the whole action is aborted. Similarly, when higher priority workers of
+the same stage return `done()`, then lower ones are not run. The outcome of
+the action overall is then the best return value
 (https://metacpan.org/pod/App::Netdisco::Worker::Status[Status] instance) from
 all the workers that have run.
 

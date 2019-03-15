@@ -83,14 +83,15 @@ register_worker({ phase => 'main', driver => 'snmp' }, sub {
     or return Status->defer("discover failed: could not SNMP connect to $device");
 
   my $ospf_peers = $snmp->ospf_peers || {};
-  my $bgp_peers  = $snmp->bgp_peer_addr || {};
 
-  return Status->info("device $device has no BGP or OSPF neighbors")
-    unless ((scalar values %$ospf_peers) or (scalar values %$bgp_peers));
+  return Status->info(" [$device] neigh - no OSPF peers")
+    unless (scalar values %$ospf_peers);
 
-  foreach my $ip ((values %$ospf_peers), (values %$bgp_peers)) {
+  my $count = 0;
+  foreach my $ip (values %$ospf_peers) {
     my $peer = get_device($ip);
     next if $peer->in_storage or not is_discoverable($peer);
+    next if vars->{'queued'}->{$ip};
 
     jq_insert({
       device => $ip,
@@ -98,10 +99,12 @@ register_worker({ phase => 'main', driver => 'snmp' }, sub {
       subaction => 'with-nodes',
     });
 
-    debug sprintf ' [%s] queued discovery of routing peer %s', $device, $ip;
+    $count++;
+    vars->{'queued'}->{$ip} += 1;
+    debug sprintf ' [%s] queue - queued %s for discovery (peer)', $device, $ip;
   }
 
-  return Status->info(" [$device] Routing peers added to discover queue.");
+  return Status->info(" [$device] neigh - $count peers added to queue.");
 });
 
 true;
@@ -121,7 +124,7 @@ package App::Netdisco::Worker::Plugin::Vlan;
 vars->{'port'} = get_port($job->device, $job->port)
 ----
 
-or:
+or, as in the plugin example above:
 
 [source,perl,indent=0]
 ----
@@ -138,18 +141,21 @@ next if vars->{'queued'}->{$ip};
 
 You need to:
 
-* Use the same stage namespace
+* Use the same stage namespace or a child namespace
+* Use the same phase(s) or ones earlier in the sequence
 * Set a higher priority
 * Return Status `done()`
 
 So for example to override the `Arpnip::Nodes` stage, your package must be
-named `App::NetdiscoX::Worker::Plugin::Arpnip::Nodes`. Your worker config hash
-must have a higher priority, either using the `priority` key or a `driver` key
-mapping to a higher priority. You return `Status->done()` from your worker.
+named `App::NetdiscoX::Worker::Plugin::Arpnip::Nodes` (or a child namespace).
+Your worker config hash must have a higher priority, either using the
+`priority` key or a `driver` key mapping to a higher priority.  Be sure to run
+at the same phase, or choose one earlier in the sequence of six phases. Return
+`Status->done()` from your worker.
 
 [source,perl,indent=0]
 ----
-package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes;
+package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes::MyOverride;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
@@ -167,42 +173,20 @@ true;
 You need to:
 
 * Use the same stage namespace or a child namespace
-* Use the same or higher priority
-* Return any Status (probably `info()`)
+* Use the `user` phase
+* Optionally pin to a specific `driver` type (eg snmp)
+* Return Status `info()`
 
 [source,perl,indent=0]
 ----
-package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes;
- 
-use Dancer ':syntax';
-use App::Netdisco::Worker::Plugin;
-use aliased 'App::Netdisco::Worker::Status';
-
-register_worker({ phase => 'main', driver => 'snmp' }, sub {
-  return Status->info("I have completed my work!");
-});
-
-true;
-----
-
-== Run code at the end of an Action
-
-You need to:
-
-* Use the same stage namespace or a child namespace
-* Set the `user` phase
-* Return any Status (probably `info()`)
-
-[source,perl,indent=0]
-----
-package App::NetdiscoX::Worker::Plugin::Arpnip;
+package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes::MyExtra;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
 use aliased 'App::Netdisco::Worker::Status';
 
 register_worker({ phase => 'user' }, sub {
-  return Status->info("I will be run after an arpnip!");
+  return Status->info("I have completed my work!");
 });
 
 true;
@@ -213,23 +197,61 @@ true;
 You need to:
 
 * Use the same stage namespace or a child namespace
-* Set the `early` phase
-* Return any Status (probably `info()`)
+* Use the `early` phase
+* Optionally pin to a specific `driver` type (eg snmp)
+* Return Status `info()`
 
 [source,perl,indent=0]
 ----
-package App::NetdiscoX::Worker::Plugin::Arpnip;
+package App::NetdiscoX::Worker::Plugin::Arpnip::MyInjection;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
 use aliased 'App::Netdisco::Worker::Status';
 
 register_worker({ phase => 'early' }, sub {
-  return Status->info("I will be run at the start of arpnip!");
+  return Status->info("I will be run just before an arpnip!");
 });
 
 true;
 ----
+
+== Run code at the end of an Action
+
+You need to:
+
+* Use the same stage namespace or a child namespace
+* Use the `late` phase
+* Optionally pin to a specific `driver` type (eg snmp)
+* Return Status probably `info()`
+
+[source,perl,indent=0]
+----
+package App::NetdiscoX::Worker::Plugin::Arpnip:MyAddon;
+ 
+use Dancer ':syntax';
+use App::Netdisco::Worker::Plugin;
+use aliased 'App::Netdisco::Worker::Status';
+
+register_worker({ phase => 'late' }, sub {
+  return Status->info("I will be run after an arpnip!");
+});
+
+true;
+----
+
+== Act on data before it hits the database
+
+This is a special case and only currently available in the `arpnip::nodes`
+action, which caches node data in `vars` and uses the `store` phase to write
+to the database.
+
+This allows you to intercept the data in `vars` during the `user` phase, which
+occurs between the `main` and `store` phases.
+
+You can simply read the cache, or even edit it, so long as you maintain the
+same data structure. Ask the Netdisco devs if you'd like this feature for any
+other actions.
 
 == How does Worker Priority work?
 
@@ -256,24 +278,25 @@ built-in driver.
 There are several dimensions to this: action, stage, phase, driver, and
 priority.
 
-[.underline]#Action# is the scheduled job or `netdisco-do` command, and is
-taken from the Perl Package namespace in which the worker is registered, being
-the component following `Plugin::` in the namespace.
+Action is the scheduled job or `netdisco-do` command, and is taken from the
+Perl Package namespace in which the worker is registered, being the component
+following `Plugin::` in the namespace.
 
-[.underline]#Stage# is the Perl Package namespace component(s) following the
-Action. For example the `Arpnip::Nodes` worker is in stage `nodes`.
+Stage is the Perl Package namespace component(s) following the Action. For
+example the `Arpnip::Nodes` worker is stage `nodes`. Child packages of this
+namespace get folded up into the same stage (there are no sub-stages).
 
-[.underline]#Phase# is one of `check`, `early`, `main`, or `user` (in that
-order).
+Phase is one of `check`, `early`, `main`, `user`, `store`, or `late` (in that
+order). Not all phases are used in all workers.
 
-[.underline]#Driver# and [.underline]#Priority# are effectively the same - the
-driver being a shorthand for a given priority number (as documented above).
-Workers are run in descending order of priority from highest to lowest.
+Driver and Priority are effectively the same - the driver being a shorthand
+for a given priority number (as documented above).  Workers are run in
+descending order of priority from highest to lowest.
 
 Here is the pseudocode runtime order:
 
-* For each Phase in order: `check`, `early`, `main`, or `user`
-** For each Stage in asciibetical order, starting with the "root" action namespace
+* For each Phase in order: `check`, `early`, `main`, `user`, `store`, and `late`
+** Run each Stage (in asciibetical order), starting with the "root" action namespace
 *** Run workers from highest priority to lowest
 **** Abort if there are `check` workers but none has returned Status `done()`
 **** Stop running when the previous higher priority level had a worker return Status `done()`
@@ -286,8 +309,3 @@ workers (netconf) first, and if none has returned `done()` runs the priority
 200 workers (cli) next, and if none has returned `done()` runs the priority
 100 workers (snmp). The result of the job overall is the best status across
 all workers, which may be `done`, `info`, `defer`, or `error`.
-
-If you add Packages in namespaces beneath the Stage, they will be merged
-together. For example, `Arpnip::Nodes`, `Arpnip::Nodes::Foo`, and
-`Arpnip::Nodes::Bar` will all be combined into the `nodes` Stage. This is a
-good way to add your own `user` Phase activities via `NetdiscoX` modules.
