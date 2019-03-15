@@ -38,6 +38,10 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.041001
+
+This release fixes a regression bug which prevented port control from working.
+
 == 2.041000
 
 This is a significant point release with two exciting new features. No action
