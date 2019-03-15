@@ -142,7 +142,7 @@ next if vars->{'queued'}->{$ip};
 You need to:
 
 * Use the same stage namespace or a child namespace
-* Use the same phase(s) or ones earlier in the sequence
+* Use the same phase in the sequence
 * Set a higher priority
 * Return Status `done()`
 
@@ -150,8 +150,7 @@ So for example to override the `Arpnip::Nodes` stage, your package must be
 named `App::NetdiscoX::Worker::Plugin::Arpnip::Nodes` (or a child namespace).
 Your worker config hash must have a higher priority, either using the
 `priority` key or a `driver` key mapping to a higher priority.  Be sure to run
-at the same phase, or choose one earlier in the sequence of six phases. Return
-`Status->done()` from your worker.
+at the same phase. Return `Status->done()` from your worker.
 
 [source,perl,indent=0]
 ----
