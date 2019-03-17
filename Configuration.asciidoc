@@ -444,44 +444,21 @@ load the `App::NetdiscoX::Web::Plugin::Observium` module.
 
 ==== `sidebar_defaults`
 
-(this item's documentation is still work in progress)
+Value: Settings Tree. Default: 
+https://github.com/netdisco/netdisco/blob/master/share/config.yml[here in the source tree].
 
-Value: Settings Tree. Default: see https://github.com/netdisco/netdisco/blob/master/share/config.yml#L92 ,
-extract shown below.
-
-These define the values for each of the sidebars options present in the Netdisco
-webinterface.
+This setting is used internally by Netdisco to build web interface sidebar
+layouts. You could use this to change a default, which is quite simply done by
+overriding any key, for example:
 
 [source,yaml,indent=0]
 sidebar_defaults:
   search_node:
-    stamps:      { default: checked }
-    deviceports: { default: checked }
-    show_vendor: { default: null }
-    archived:    { default: null }
-    partial:     { default: null }
-    age_invert:  { default: null }
-    daterange:   { default: null }
-    mac_format:  { default: IEEE }
-  device_ports:
-    c_admin:      { label: 'Port Controls', default: null, idx: 0 }
-    c_port:       { label: 'Port', default: checked, idx: 1 }
-    c_descr:      { label: 'Description', default: null, idx: 2 }
+    mac_format:
+      default: Microsoft
 
-The keys are the template variable names.
-
-Key values are the sidebar items. This can have up to 3 properties:
-
-* label
-** value: string
-** the displayed name in the sidebar for this option.
-* default
-** value: true/false, checked, string
-** the default used for this item.
-* idx
-** value: integer
-** the order in which the item appears in the sidebar.
-
+Note that not all sidebar fields are specified in `sidebar_defaults`, and if
+one is missing you'd like to see, please contact the Netdisco developers.
 
 ==== `reports`
 
@@ -579,7 +556,7 @@ order. For example:
 
 Value: List of Reports dictionaries. Default: Built-in reports.
 
-This is an internal setting containing Netdisco's built-in reports. Do not touch.
+This is Netdisco's internal version of the `reports` setting. Do not touch.
 
 '''
 
@@ -719,6 +696,8 @@ Value: Number. Default: `150`.
 When showing Device Ports, Netdisco calculates first an average number of
 VLANs across all device ports. If this is above this configurable threshold,
 the VLAN Membership is _not_ shown (regardless of Display Columns setting.
+
+This setting used to be called `deviceport_vlan_membership_threshold`.
 
 '''
 
@@ -1031,9 +1010,7 @@ Netdisco caches both the successful SNMPv2 read and write community strings,
 as well as the `tag` names if available. This allows for faster operations
 once a connection has previously been made to a device. Tags are recommended.
 
-This setting used to be called `snmp_auth`. If there's still an `snmp_auth` in the 
-config, it will be used as if it were called `device_auth`. Having both will lead to only 
-`snmp_auth` being parsed, so don't do that.
+This setting used to be called `snmp_auth`.
 
 '''
 
@@ -1064,6 +1041,8 @@ example:
 If the credentials are not known for the given device, the command should
 return no output. Netdisco will continue to try other credentials configured
 in the `device_auth` part of `deployment.yml`.
+
+This setting used to be called `get_community`.
 
 '''
 
@@ -1456,6 +1435,8 @@ Value: Number. Default: 1.
 
 Seconds nbtstat will wait for a response before time out.  Accepts fractional
 seconds as well as integers.
+
+This setting used to be called `nbtstat_timeout`.
 
 '''
 
@@ -1873,6 +1854,9 @@ schedule:
   psql:
     when: '5 7 * * *'
     extra: 'COPY (SELECT COUNT (*) FROM user_log) TO STDOUT WITH CSV HEADER'
+
+This setting used to be called `housekeeping`. The `expire` action used to be
+called `expiry`.
 
 '''
 
