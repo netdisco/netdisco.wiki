@@ -1012,6 +1012,10 @@ once a connection has previously been made to a device. Tags are recommended.
 
 This setting used to be called `snmp_auth`.
 
+If you are looking for the `sshcollector` configuration, then please read the
+https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation[deprecation
+notice] to find out how to migrate it to `device_auth`.
+
 '''
 
 ==== `get_credentials`
