@@ -60,8 +60,8 @@ job). Notably:
 * The cron task is no longer required, and will silently exit with success if
 still run.
 
-* The `sshcollector` configuration in `deployment.yml` will still be used by
-Netdisco, but you can migrate it to `device_auth` configuration by reading the
+* The `sshcollector` configuration in `deployment.yml` can still be used by
+Netdisco, but you should migrate it to `device_auth` configuration by reading the
 https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation[deprecation
 notice].
 
