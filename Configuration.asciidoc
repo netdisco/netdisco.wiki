@@ -1032,8 +1032,7 @@ as well as the `tag` names if available. This allows for faster operations
 once a connection has previously been made to a device. Tags are recommended.
 
 This setting used to be called `snmp_auth`. If there's still an `snmp_auth` in the 
-config, it will be used as if it were called `device_auth`. Having both will lead to only 
-`snmp_auth` being parsed, so don't do that.
+config, it will be used as if it were called `device_auth`.
 
 '''
 
