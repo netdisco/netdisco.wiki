@@ -34,13 +34,26 @@ or
 
 Which you use will depend on the device OS version.
 
+== VRFs and Cisco with SNMP
+
+When you want to perform an `arpnip` with multiple VRFs on a Cisco device, you
+need to create an SNMP context for each VRF with the same name as the VRF:
+
+ snmp-server context vpc-keepalive vrf vpc-keepalive
+
+After that, the IP addresses and ARP entries for VLANs inside this VRF will be
+discovered automatically.
+
+Note that Netdisco at this time does not support VRFs. In particular,
+overlapping IP address spaces will not be shown in the interface.
+
 == VRFs and NXOS
 
-Netdisco at this time does not support VRFs. In particular, overlapping IP
-address spaces will not be shown in the interface.
+If you're running Cisco NXOS and do not have overlapping IP address space,
+then you can use the NXOS SSHCollector profile for that platform.
 
-However if you're running Cisco NXOS and do not have overlapping IP address
-space, then you can use the NXOS SSHCollector profile for that platform.
+Note that Netdisco at this time does not support VRFs. In particular,
+overlapping IP address spaces will not be shown in the interface.
 
 == cisco 2960 and 3750 series giving incomplete results
 
