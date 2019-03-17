@@ -38,6 +38,18 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.041002
+
+In this release, the `device_auth` configuration will now take precedence over
+(and replace) the `snmp_auth` setting.
+
+In fact, `device_auth` is simply a new name for `snmp_auth`, to better reflect
+its use, but we have encountered user installations with (accidentally) both
+configured.
+
+It's probably best to use only `device_auth` and to remove any `sshcollector`,
+`community`, `community_rw`, and `snmp_auth` settings from your configuration.
+
 == 2.041001
 
 This release fixes a regression bug which prevented port control from working.
