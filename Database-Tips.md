@@ -1,7 +1,7 @@
 # Database tips
 Netdisco's database uses PostgreSQL.
-It has multiple tables but they are not connected each other with foreign key
-constraints. Therefore there is duplicated information.
+It has multiple tables but they are not connected with each other via foreign
+key constraints. Therefore there is duplicated information.
 
 ## Connection
 ```bash
