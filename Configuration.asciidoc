@@ -460,6 +460,8 @@ sidebar_defaults:
 Note that not all sidebar fields are specified in `sidebar_defaults`, and if
 one is missing you'd like to see, please contact the Netdisco developers.
 
+'''
+
 ==== `reports`
 
 Value: List of Reports dictionaries. Default: None.
@@ -1197,7 +1199,7 @@ Value: number of seconds.
 
 The named action will be aborted if it takes longer than this time. There is
 no default, meaning that the `timeout` setting (default 10 minutes) takes
-prescedence. Set to zero to disable timeout for an action (job type).
+precedence. Set to zero to disable timeout for an action (job type).
 
 '''
 
