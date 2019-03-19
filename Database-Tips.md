@@ -1,14 +1,15 @@
 # Database tips
 Netdisco's database uses PostgreSQL.
-It has multiple tables but are not connected each others with foreign key constraints. Therefore there is duplicated information.
+It has multiple tables but they are not connected each other with foreign key
+constraints. Therefore there is duplicated information.
 
 ## Connection
 ```bash
-# log to database user
-sudo su - postgres
+# change to database user
+netdisco$ sudo su - postgres
 
-# launch postgres 
-psql
+# launch postgres client
+postgres$ psql
 
 # connect to netdisco DB
 \c netdisco
@@ -32,19 +33,22 @@ where switch = '192.168.0.1';
 
 ## Reinitialize database
 ### Deleting all tables and indexes
-`drop owned by netdisco;`
+```sql
+drop owned by netdisco;
+```
 
-### Deleteing data from one or more table
+### Deleting data from one or more tables
 ```sql
 truncate device;
 truncate device_ip;
 truncate device_module;
 ```
-https://www.postgresql.org/docs/9.1/static/sql-truncate.html
+https://www.postgresql.org/docs/current/sql-truncate.html
 
-### Delete data from the GUI
-You can delete one device at a time using the GUI.
-To do so, you will need the click on "inventory" then "device-name", at the bottom of the page you should find a "delete" button
+### Delete data via the web interface 
+You can delete one device at a time using the web interface.
+To do so, you will need the click on "inventory", then "device-name".
+At the bottom of the page you should find a "delete" button.
 
 ### Complete reinitialization
 ```bash
@@ -60,7 +64,9 @@ postgres$ dropdb netdisco
 # Create DB
 postgres$ createdb -O netdisco netdisco
 
-# Disconnect <Ctrl><D>
-#Init DB
+# Return to netdisco user
+postgres$ exit
+
+# Init DB
 netdisco$ ~/bin/netdisco-deploy
 ```
