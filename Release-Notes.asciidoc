@@ -38,6 +38,17 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.042002
+
+This release has some important bug fixes for sites using the `sshcollector`.
+
+Also useful is the added ability to `arpnip` a Pseudo Device. This is used by
+some sites with the SSH Arpnip feature of `sshcollector` where there is no
+SNMP service at all on the device, but an ARP table is still gathered.
+
+Create your target in Netdisco as a Pseudo Device (under the Admin web menu)
+and then you will be able to `arpnip` against it.
+
 == 2.041002
 
 In this release, the `device_auth` configuration will now take precedence over
