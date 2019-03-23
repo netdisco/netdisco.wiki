@@ -362,7 +362,7 @@ above.
 
 ===== `tls_opts`
 
-A hash which, when defined, causes the connection tol use Transport Layer
+A hash which, when defined, causes the connection to use Transport Layer
 Security (TLS) which provides an encrypted connection. TLS is the preferred
 method of encryption, ldaps (port 636) is not supported.
 
@@ -406,7 +406,7 @@ App::Netdisco distribution.
 Entries in the list will by default omit the leading
 `App::Netdisco::Web::Plugin::` from the name. To override this for one entry,
 prefix it with a `+` sign. You can also prefix with `X::` to signify the
-alternate `App::NetdiscoX::Web::Plugin::` namepsace.
+alternate `App::NetdiscoX::Web::Plugin::` namespace.
 
 '''
 
@@ -432,8 +432,8 @@ load plugin modules. See the `include_paths` and `site_local_files` settings
 in order to modify `@INC` for loading local plugins.
 
 If an entry in the list starts with a "```+```" (plus) sign then Netdisco
-attemps to load the module as-is, without prepending anything to the name.
-This allows you to have App::Netdiso web UI plugins in other namespaces.
+attempts to load the module as-is, without prepending anything to the name.
+This allows you to have App::Netdisco web UI plugins in other namespaces.
 
 For your own plugins, use the "Netdisco extension" namespace `App::NetdiscoX`.
 You can prefix module names with "X::", and Netdisco will prepend
@@ -1211,7 +1211,6 @@ Default: Empty List.
 IP addresses in the list will not be visited during device discovery.  See
 <<access-control-lists>> for what you can use here.
 
-
 '''
 
 ==== `discover_only`
@@ -1299,7 +1298,7 @@ macsucking VLANs that aren't in use on device ports is some how interfering.
 
 Value: Boolean. Default: `false`.
 
-Set to true to skip macsuck-ing on VLANs which have no name set. This option
+Set to true to skip macsucking on VLANs which have no name set. This option
 may be useful on Cisco Catalyst family devices where ports are a member of a
 VLAN which is not defined in the VLAN database.
 
@@ -1343,7 +1342,7 @@ Value: List of Strings. Default: None.
 Place regular expression patterns here to skip macsuck of certain devices
 based on the CDP/LLDP device type information they advertise. MAC addresses
 will be allowed to gather on the upstream device port, as in the
-`macscuk_unsupported` setting. For example:
+`macsuck_unsupported` setting. For example:
 
 [source,yaml,indent=0]
  macsuck_unsupported_type:
@@ -1603,7 +1602,7 @@ ignore_interfaces:
   - 'Register-Tunnel\d'
   - 'Blade-Aggregation\d'
   - 'M-GigabitEthernet\d\/\d\/\d'
-  - 'Ethernet(?:-| )QOS Packet Schedu?ler'
+  - 'Ethernet(?:-| )QOS Packet Scheduler'
   - 'Ethernet(?:-| )WFP (?:802\.3|Native) MAC Layer Lightweight Filter'
   - 'ii\d\/\d\/\d+'
 
@@ -1717,7 +1716,7 @@ Value: List of Strings. Default:
 
 [source,yaml,indent=0]
  wap_platforms:
-   - '(?i:\bw?ap\b)'
+   - '(?i:\bwap\b)'
    - 'cisco\s+AIR-[L|C]?AP'
    - '-K9W8-'
 
@@ -1833,14 +1832,15 @@ example:
      hour: '*/2'
      wday: 'mon-fri'
 
-Note that unpecified "```when```" fields default to "all" (i.e. "```*```").
+Note that unspecified "```when```" fields default to "all" (i.e. "```*```").
 See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for further
 details.
 
-The https://metacpan.org/pod/netdisco-do[netdisco-do] parameters of `device`,
-`port`, and `extra` may be added to any scheduled action. You can schedule the
-same action several times by using a different title, and adding the `action`
-key. This also allows selection of specific action stages. For example:
+The https://metacpan.org/pod/distribution/App-Netdisco/bin/netdisco-do[netdisco-do]
+parameters of `device`, `port`, and `extra` may be added to any scheduled action.
+You can schedule the same action several times by using a different title, and
+adding the `action` key. This also allows selection of specific action stages. For
+example:
 
 [source,yaml,indent=0]
 schedule:
@@ -1890,7 +1890,7 @@ App::Netdisco distribution.
 Entries in the list will by default omit the leading
 `App::Netdisco::Worker::Plugin::` from the name. To override this for one
 entry, prefix it with a `+` sign. You can also prefix with `X::` to signify
-the alternate `App::NetdiscoX::Worker::Plugin::` namepsace.
+the alternate `App::NetdiscoX::Worker::Plugin::` namespace.
 
 '''
 
@@ -1914,8 +1914,8 @@ Perl `@INC` path searching mechanism to load plugin modules.  See the
 loading local plugins.
 
 If an entry in the list starts with a "```+```" (plus) sign then Netdisco
-attemps to load the module as-is, without prepending anything to the name.
-This allows you to have App::Netdiso worker plugins in other namespaces.
+attempts to load the module as-is, without prepending anything to the name.
+This allows you to have App::Netdisco worker plugins in other namespaces.
 
 For your own plugins, use the "Netdisco extension" namespace `App::NetdiscoX`.
 You can prefix module names with `X::`, and Netdisco will prepend
@@ -2043,7 +2043,7 @@ There's no need to touch this. See deployment documentation for how to proxy.
 == Unsupported
 
 These settings are from Netdisco 1.x but are yet to be supported in Netdisco
-2. They are deemed unecessary, although feel free to contact the developer
+2. They are deemed unnecessary, although feel free to contact the developer
 team if you disagree!
 
 * `phone_ouis`
