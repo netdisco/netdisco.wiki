@@ -96,7 +96,7 @@ As an example, if your plugin is called
 `App::NetdiscoX::Web::Plugin::MyPluginName` then it could live at:
 
 [source,perl,indent=0]
- ~netdisco/nd-site-local/lib/App/NetdiscoX/Web/Plugin/MyPluginName.pm
+ ~/nd-site-local/lib/App/NetdiscoX/Web/Plugin/MyPluginName.pm
 
 and would be enabled with the configuration:
 
@@ -418,7 +418,7 @@ connections to other databases.
 
 [source,bash,indent=0]
  # possibly install another database driver
- ~netdisco/bin/localenv cpanm --notest DBD::mysql
+ ~/bin/localenv cpanm --notest DBD::mysql
  
 [source,yaml,indent=0]
  # deployment.yml
