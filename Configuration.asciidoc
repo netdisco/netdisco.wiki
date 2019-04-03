@@ -1052,6 +1052,18 @@ This setting used to be called `get_community`.
 
 '''
 
+==== `use_legacy_rancidexport`
+
+Value: Boolean. Default `false`.
+
+Since release 2.038034 the `netdisco-rancid-export` script has been deprecated
+and since release 2.042006 will exit silently with a success status if run.
+However should you wish it to continue to execute fully, then set this to `true`.
+
+More details can be found here: https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf
+
+'''
+
 ==== `use_legacy_sshcollector`
 
 Value: Boolean. Default `false`.
