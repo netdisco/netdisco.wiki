@@ -1819,6 +1819,7 @@ Value: Settings Tree. Default:
      when: '0 8,13,21 * * *'
    expire:
      when: '30 23 * * *'
+   makerancidconf: null
 
 This is the schedule for jobs in the backend daemon when it is running. The
 keys are any valid action name (see
