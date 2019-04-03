@@ -38,6 +38,15 @@ but they are backwards compatible.
 * Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
 _or_ App::Netdisco.
 
+== 2.042006
+
+This release stops `netdisco-rancid-export` from running in the default config.
+Use the https://metacpan.org/pod/App::Netdisco::Worker::Plugin::MakeRancidConf[makerancidconf worker] instead.
+
+== 2.042005
+
+This release will clean up manual topology when ports no longer exist.
+
 == 2.042002
 
 This release has some important bug fixes for sites using the `sshcollector`.
