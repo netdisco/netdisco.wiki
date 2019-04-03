@@ -547,7 +547,7 @@ order. For example:
 [source,yaml,indent=0]
  query: |
    SELECT ... FROM ... WHERE device = ? AND port = ?
- bind-params: ['device', 'port']
+ bind_params: ['device', 'port']
 
  # then
  http://localhost:5000/report/my_special_report?device=192.0.2.1&port=Vlan142
