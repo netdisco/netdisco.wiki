@@ -552,6 +552,47 @@ order. For example:
  # then
  http://localhost:5000/report/my_special_report?device=192.0.2.1&port=Vlan142
 
+example using ilike, here you can use https://www.postgresql.org/docs/10/functions-matching.html#FUNCTIONS-LIKE[like parameters] in the url (ilike is postgresql proprietary).
+
+[source,yaml,indent=0]
+  - tag: serials
+    label: 'Module Serials'
+    columns:
+      - {name: 'Device'}
+      - {serial: 'Module Serial'}
+      - {type: 'Module Type'}
+    query: |
+      SELECT d.name, dm.ip, dm.serial, dm.type
+        FROM device_module dm
+        LEFT JOIN device d USING (ip)
+        WHERE dm.type ilike ? and dm.serial != ''
+      ORDER BY name, type, serial
+    bind_params: ['dm.type']
+
+ # then
+ http://localhost:5000/report/serials?dm.type=%chassis%
+
+example using regular expressions, here you can use https://www.postgresql.org/docs/10/functions-matching.html#FUNCTIONS-POSIX-REGEXP[regular expressions] in the url (case insensitive).
+
+[source,yaml,indent=0]
+  - tag: serials
+    label: 'Module Serials'
+    columns:
+      - {name: 'Device'}
+      - {serial: 'Module Serial'}
+      - {type: 'Module Type'}
+    query: |
+      SELECT d.name, dm.ip, dm.serial, dm.type
+        FROM device_module dm
+        LEFT JOIN device d USING (ip)
+        WHERE dm.type ~* ? and dm.serial != ''
+      ORDER BY name, type, serial
+    bind_params: ['dm.type']
+
+ # then
+ http://localhost:5000/report/serials?dm.type=.*Chassis(N.*|WsC3750x48P).*
+
+
 '''
 
 ==== `system_reports`
