@@ -541,8 +541,11 @@ report.
 
 You can use placeholders in the SQL `query` (that is, "```?```") to bind
 user-supplied parameters. This setting should be a list of the parameters to
-pick out of the URL query string and match to the placeholders in the same
-order. For example:
+pick out of the URL query string and *match to the placeholders in the same order*.
+The names given to these parameters are used in the URL syntax, the
+order they're matched in to the placeholders depends on the order they're
+defined in.
+For example:
 
 [source,yaml,indent=0]
  query: |
@@ -552,7 +555,13 @@ order. For example:
  # then
  http://localhost:5000/report/my_special_report?device=192.0.2.1&port=Vlan142
 
-example using ilike, here you can use https://www.postgresql.org/docs/10/functions-matching.html#FUNCTIONS-LIKE[like parameters] in the url (ilike is postgresql proprietary).
+here the names of `device` and `port` are the ones used in the url makeup,
+the order they're matched to the `?` is:
+
+. `device` matches to the first `?` (since it was defined first)
+. `port` matches against the second `?` (since it was defined second)
+
+====== example using ilike, here you can use https://www.postgresql.org/docs/10/functions-matching.html#FUNCTIONS-LIKE[like parameters] in the url (ilike is postgresql proprietary).
 
 [source,yaml,indent=0]
   - tag: serials
@@ -572,7 +581,7 @@ example using ilike, here you can use https://www.postgresql.org/docs/10/functio
  # then
  http://localhost:5000/report/serials?dm.type=%chassis%
 
-example using regular expressions, here you can use https://www.postgresql.org/docs/10/functions-matching.html#FUNCTIONS-POSIX-REGEXP[regular expressions] in the url (case insensitive).
+====== example using regular expressions, here you can use https://www.postgresql.org/docs/10/functions-matching.html#FUNCTIONS-POSIX-REGEXP[regular expressions] in the url (case insensitive).
 
 [source,yaml,indent=0]
   - tag: serials
