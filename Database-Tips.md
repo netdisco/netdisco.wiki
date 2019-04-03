@@ -47,8 +47,12 @@ https://www.postgresql.org/docs/current/sql-truncate.html
 
 ### Delete data via the web interface 
 You can delete one device at a time using the web interface.
-To do so, you will need the click on "inventory", then "device-name".
-At the bottom of the page you should find a "delete" button.
+To do so, you will need the click on "inventory", then click
+any of the options available. Now click any of the available
+devices. At the bottom of the page you should find a "delete"
+button to delete this device.
+
+![](https://github.com/netdisco/upstream-sources/blob/master/screenshots/nd2_wiki_delete.png)
 
 ### Complete reinitialization
 ```bash
