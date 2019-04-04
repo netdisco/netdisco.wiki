@@ -44,7 +44,7 @@ true;
 Then you can run:
 
 [source,bash,indent=0]
-$ ND2_LOG_PLUGINS=1 ~netdisco/bin/netdisco-do demo -D
+$ ND2_LOG_PLUGINS=1 ~/bin/netdisco-do demo -D
 
 Which results in something like:
 
