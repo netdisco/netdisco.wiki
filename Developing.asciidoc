@@ -53,7 +53,7 @@ Either process can also access a different database name in PostgreSQL:
 NETDISCO_DBNAME=testdb DBIC_TRACE=1 ND2_SINGLE_WORKER=1 bin/netdisco-backend-fg
 
 To develop https://metacpan.org/pod/SNMP::Info[SNMP::Info] as well, you'll
-need to clone its repository and remove the insalled version in `~/perl5/lib`:
+need to clone its repository and remove the installed version in `~/perl5/lib`:
 
 [source,bash,indent=0]
 git clone git@github.com:netdisco/snmp-info.git
@@ -135,7 +135,7 @@ variable.
 
 The file is located in an `environments` folder which defaults to being in
 the user's home directory. The name (or full path) of the folder can be
-overriden using the "```DANCER_ENVDIR```" environment variable. The location of
+overridden using the "```DANCER_ENVDIR```" environment variable. The location of
 the folder alone can be overridden using the "```NETDISCO_HOME```" environment
 variable.
 
@@ -221,7 +221,7 @@ The `netdisco-db-deploy` script included in the distribution performs the
 following services:
 
  * Installs the dbix_class_schema_versions table
- * Upgrades the schema to the current distribtion's version
+ * Upgrades the schema to the current distribution's version
 
 This works both on an empty, new database, and a legacy database from the
 existing Netdisco release, in a non-destructive way. For further information
@@ -278,7 +278,7 @@ https://metacpan.org/pod/NetAddr::IP::Lite[NetAddr::IP::Lite] to simplify and
 make more robust the handling of data.
 
 In fact, many sections of the web application have been factored out into
-separate Plugin modules. For more information see thea
+separate Plugin modules. For more information see the
 https://github.com/netdisco/netdisco/wiki/Web-Plugins[Web Plugins] manual
 page.
 
@@ -347,7 +347,7 @@ Here's where it gets interesting. Up till now the page content has been your
 typical synchronous page load (a single page comprised of many templates) in
 response to a GET request. However the content of the tabs is not within this.
 Each tab has its content dynamically retrieved via an AJAX request back to the
-web application. Javscript triggers this automatically on page load.
+web application. JavaScript triggers this automatically on page load.
 
 This feature allows the user to search and search again, each time refreshing
 the data they see in the tab but without reloading the complete page with all
@@ -360,7 +360,7 @@ organised below `share/views/ajax/...` in the distribution.
 The main style for Netdisco uses Twitter Bootstrap, which is a modern library
 of CSS and javascript used on many websites. It does a lot of heavy lifting,
 providing simple CSS classes for all of the standard web page furniture
-(forms, tables, etc). Check out the documetation at the Twitter Bootstrap web
+(forms, tables, etc). Check out the documentation at the Twitter Bootstrap web
 site for more information.
 
 These stylesheets are of course customised with our own `netdisco.css`. We
@@ -463,22 +463,21 @@ https://metacpan.org/pod/App::Netdisco::Util[App::Netdisco::Util] namespace.
 The
 https://metacpan.org/pod/App::Netdisco::Util::SNMP[App::Netdisco::Util::SNMP]
 package provides for the creation of SNMP::Info objects along with connection
-tests. So far, SNMPv3 is not supported. To enable trace logging of the
-SNMP::Info object simply set the `INFO_TRACE` environment variable to a true
-value. The Connect library also provides routines to map interface and PoE
-IDs.
+tests. To enable trace logging of the SNMP::Info object simply set the
+`INFO_TRACE` environment variable to a true value. The Connect library also
+provides routines to map interface and PoE IDs.
 
 Configuration for SNMP::Info comes from the YAML files, of course. This means
 that our `mibhome` and `mibdirs` settings are now in YAML format. In
 particular, the `mibdirs` list is a real list within the configuration.
 
-== Other Noteable Technology
+== Other Notable Technology
 
 === `local::lib`
 
 This is the system used to install Netdisco and all its Perl dependencies into
 a folder independent of the system's Perl libraries. It means Netdisco can be
-self-contaned and at the same time relocated anywhere. The
+self-contained and at the same time relocated anywhere. The
 https://metacpan.org/pod/local::lib[local::lib] module is responsible for
 re-setting Perl's environment to point at the new library.
 
