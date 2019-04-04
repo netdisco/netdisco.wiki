@@ -156,7 +156,7 @@ however it can be very handy when displaying large networks.
 
 == Tips and Tricks
 
-* Displaying managment IPs and Link Speeds is immediate and does not require
+* Displaying management IPs and Link Speeds is immediate and does not require
 redraw of the map.
 
 * Link Speed is the total of _all_ links between the two devices (that is, it
@@ -195,8 +195,7 @@ why:
 such as CDP or LLDP, or from manually linking interfaces via port control /
 manual device topology.
 
-* The Port Name for a port's neighbor *must* match the neighbor port name.
-This is, unfortunately, not always the case due to quirks in LLDP or SNMP.
+* Ports are in undiscovered VRFs.
 
 If you have trouble, https://github.com/netdisco/netdisco/issues/new[open a
 ticket at GitHub].
