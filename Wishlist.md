@@ -25,3 +25,4 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 * [Merge/append config items](../issues/440)
 * [move to graphviz2 perl module](../issues/485)
 * [verify returned data quality](../issues/525)
+* [return chassis-id for Cisco](../issues/562)
