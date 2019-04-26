@@ -34,6 +34,12 @@ or
 
 Which you use will depend on the device OS version.
 
+== snmpbulkwalk and d-link
+
+we have received reports that newer d-link devices (dgs 1100 series) don't
+reply when using snmp bulkwalk. see https://github.com/netdisco/netdisco/wiki/Configuration#bulkwalk_off[bulkwalk_off] and https://github.com/netdisco/netdisco/wiki/Configuration#bulkwalk_no[bulkwalk_no]
+for mitigation options.
+
 == VRFs and Cisco with SNMP
 
 When you want to perform an `arpnip` with multiple VRFs on a Cisco device, you
