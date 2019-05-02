@@ -1,0 +1,158 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== WORK IN PROGRESS!
+
+*the goal of this document is NOT to make netdisco work under windows*
+
+it is however a starting point for those wanting to develop under windows.
+
+=== things that work
+
+* git and github support
+* perl syntax checking
+* template toolkit syntax checking
+* sql (postgresql specific) syntax checking
+* building
+** Build.PL
+** Build
+** Build install (installs in cygwin environment)
+** Build distclean
+** Build distcheck
+** Build makemeta
+** Build manifest
+* code analysis
+
+=== things that don't work
+
+* building
+** Build test (for most modules)
+* perl includes are sometimes missed
+* local::lib (should work, most likely just configuration)
+* everything that uses #/usr/bin/env perl
+* perl critic support (should work, most likely local config)
+
+== Introduction
+
+Netdisco is not supported on windows. several features will not work due to
+no underlying support from several perl modules (Net::OpenSSH being one of them).
+
+That being said, we can set up a working dev environment based on cygwin & the
+intellij idea community edition ide.
+
+https://docs.microsoft.com/en-us/windows/wsl/about[wsl] is also possible but
+comes with it's own drawbacks. this might be documented later on.
+
+strawberry or activestate perl might also work, but are not our focus here.
+
+for now the rancid plugin is a simple one to experiment with (also has working tests)
+https://github.com/inphobia/nd2-web-plugin-rancid/tree/nn_rancid_upd (until it gets
+merged into master)
+
+== Requirements
+
+* windows 10 x64 version 1809 or later
+* https://www.cygwin.com/[cygwin 64bit], version 3.0.7 or later
+* https://www.jetbrains.com/idea/[intellij idea] community edition
+
+== cygwin
+
+=== cygwin setup
+
+first go through the basic setup to get cygwin running, this won't be
+detailed in this document. we will use the default +c:\cygwin64+ directory
+for this example.
+
+then run the setup program again and make sure the following packages
+are installed:
+
+* curl
+* gcc-g++
+* make
+* net-snmp-gui
+* net-snmp-utils
+* openssh
+* perl-DBI
+* perl-IO-Socket-SSL
+* perl-IO-Tty
+* perl-MRO-Compat
+* perl-Module-Build
+* postgresql
+* postgresql-client
+* postgresql-contrib
+* postgresql-devel
+* zlib-devel
+
+=== netdisco install under cygwin
+
+while local::lib works just fine under cygwin i haven't yet found a decent
+way to make it also work with intellij idea, so for now we will mess up our
+cygwin install by not use local::lib. 
+
+install netdisco and it's dependencies on the system.
+
+ curl -L https://cpanmin.us/ | perl - --notest App::Netdisco
+
+=== additional perl modules in cywin
+
+more perl modules will be needed, which we'll install via cpanm.
+
+ cpanm -n PPI Class::ISA Module::Info Module::Load
+ cpanm -n Env::Path Test::Compile Test::More Test::Class::Most Test::Distribution Test::MockObject::Extends
+ cpanm -n Test::Perl::Critic
+ cpanm -n Bundle::Camelcade
+
+camelcade is specific for intellij idea's perl support.
+
+== intellij idea
+
+=== installation
+
+this is just running through the setup tools.
+
+=== required plugins
+
+perl5 support is provided through the https://github.com/Camelcade/Perl5-IDEA/wiki[Camelcade Perl5-IDEA]
+project. you will need to install the following plugins through the plugin manager:
+
+* Perl (Version 2019.1.1 or higher)
+* Embedded Perl Support (Version 2019.1.1 or higher)
+* Template Toolkit Support (Version 2019.1.1 or higher)
+* Database Navigator (Version 3.1.1432.0 or higher)
+
+=== setting up perl support.
+
+in the intellij settings menu, go to:
+
+* languages & frameworks
+** perl5
+
+add a new _perl5 interpreter_ as _system perl_. select c:\cygwin64\bin\perl.exe.
+
+this should show up as "Local, System: Perl 5.26.3 for x86_64-cygwin-threads-multi".
+
+then add the following external libraries:
+
+* C:\cygwin64\usr\local\lib\perl5\site_perl\5.26\x86_64-cygwin-threads
+* C:\cygwin64\usr\local\share\perl5\site_perl\5.26
+* C:\cygwin64\lib\perl5\vendor_perl\5.26\x86_64-cygwin-threads
+* C:\cygwin64\usr\share\perl5\vendor_perl\5.26
+* C:\cygwin64\lib\perl5\5.26\x86_64-cygwin-threads
+* C:\cygwin64\usr\share\perl5\5.26
+
+=== setting up a project
+
+finally create a new project by checking out netdisco or snmp-info from git.
+
+build tasks & pipelines can be defined here.
