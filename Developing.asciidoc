@@ -471,6 +471,29 @@ Configuration for SNMP::Info comes from the YAML files, of course. This means
 that our `mibhome` and `mibdirs` settings are now in YAML format. In
 particular, the `mibdirs` list is a real list within the configuration.
 
+=== Profiling Daemon Code
+
+It's advisable to profile only specific sections of the code. This can be achieved by adding NYTProf instructions like 
+
+```
+--- a/lib/App/Netdisco/JobQueue/PostgreSQL.pm
++++ b/lib/App/Netdisco/JobQueue/PostgreSQL.pm
+@@ -51,10 +51,13 @@ sub jq_warm_thrusters {
+   my $rs = schema('netdisco')->resultset('DeviceSkip');
+   my %actionset = ();
+ 
++  DB::enable_profile("/tmp/nytprof_warm_thrusters");
+   foreach my $d (@devices) {
+     my @badactions = _get_denied_actions($d);
+     $actionset{$d->ip} = \@badactions if scalar @badactions;
+   }
++  DB::finish_profile();
++  warning "=========== NYTProf data written, save to kill process now ===========";
+```
+and then running `PERL5OPT=-d:NYTProf NYTPROF=addpid=1:start=no netdisco-backend-fg`.
+
+Once finished, the profile can be converted to html using e.g. `nytprofhtml -f nytprof_warm_thrusters.4016 -o nytprof_warm_thrusters.4016.html`. https://www.networkz.ch/nytprof_warm_thrusters.4016.html/index.html[Externally hosted example] of the above section in 2.042008.
+
 == Other Notable Technology
 
 === `local::lib`
