@@ -127,7 +127,7 @@ project. you will need to install the following plugins through the plugin manag
 * Template Toolkit Support (Version 2019.1.1 or higher)
 * Database Navigator (Version 3.1.1432.0 or higher)
 
-=== setting up perl support.
+=== setting up perl support
 
 in the intellij settings menu, go to:
 
