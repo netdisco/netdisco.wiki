@@ -32,13 +32,16 @@ it is however a starting point for those wanting to develop under windows.
 ** Build distcheck
 ** Build makemeta
 ** Build manifest
+** Build test (mostly)
 * code analysis
+* local::lib
 
 === things that don't work
 
 * building
-** Build test (for most modules)
+** Build test (for some modules)
 * everything that uses #/usr/bin/env perl
+* some mro based modules
 * perl critic support (should work, most likely local config)
 
 == Introduction
@@ -98,10 +101,12 @@ are installed:
 install netdisco and it's dependencies on the system, under your own user.
 
  curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco
+ mkdir ~/bin
+ ln -s ~/perl5/bin/{localenv,netdisco-*} ~/bin/
 
 === additional perl modules in cywin
 
-more perl modules will be needed, which we'll install via cpanm.
+more perl modules will be needed, which we'll install via cpanm in a cygwin shell.
 
  localenv cpanm -n Test::Perl::Critic Test::Distribution
  localenv cpanm -n Data::Printer
@@ -140,18 +145,15 @@ this should show up as "Local, System: Perl 5.26.3 for x86_64-cygwin-threads-mul
 
 then add the following external libraries:
 
-* C:\cygwin64\usr\local\lib\perl5\site_perl\5.26\x86_64-cygwin-threads
-* C:\cygwin64\usr\local\share\perl5\site_perl\5.26
-* C:\cygwin64\lib\perl5\vendor_perl\5.26\x86_64-cygwin-threads
-* C:\cygwin64\usr\share\perl5\vendor_perl\5.26
-* C:\cygwin64\lib\perl5\5.26\x86_64-cygwin-threads
-* C:\cygwin64\usr\share\perl5\5.26
-* C:\cygwin64\home\_yourhomedir_\perl5\5.26
+* C:\cygwin64\home\_yourusername_\perl5\
+* C:\cygwin64\lib\perl5\
+* C:\cygwin64\usr\share\perl5
+
 
 === setting up a project
 
 finally create a new project by checking out netdisco or snmp-info from git.
 
 build tasks & pipelines can be defined here. you will need to include your local
-perl installation into each build task using the following perl5 parameter:
--IC:\cygwin64\home\_yourhomedir_\perl5\lib\perl5
+perl installation into each build task using the following as perl5 parameter:
+-I/home/_yourusername_/perl5/lib/perl5 -Mlocal::lib
