@@ -57,8 +57,7 @@ strawberry won't work since it fails to build some modules.
 activestate perl might work, but hasn't been tested.
 
 for now the rancid plugin is a simple project to experiment with (also has working tests)
-https://github.com/inphobia/nd2-web-plugin-rancid/tree/nn_rancid_upd (until it gets
-merged into master)
+https://github.com/netdisco/nd2-web-plugin-rancid/
 
 == Requirements
 
