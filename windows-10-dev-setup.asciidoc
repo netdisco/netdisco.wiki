@@ -38,8 +38,6 @@ it is however a starting point for those wanting to develop under windows.
 
 * building
 ** Build test (for most modules)
-* perl includes are sometimes missed
-* local::lib (should work, most likely just configuration)
 * everything that uses #/usr/bin/env perl
 * perl critic support (should work, most likely local config)
 
@@ -54,9 +52,11 @@ intellij idea community edition ide.
 https://docs.microsoft.com/en-us/windows/wsl/about[wsl] is also possible but
 comes with it's own drawbacks. this might be documented later on.
 
-strawberry or activestate perl might also work, but are not our focus here.
+strawberry won't work since it fails to build some modules.
 
-for now the rancid plugin is a simple one to experiment with (also has working tests)
+activestate perl might work, but hasn't been tested.
+
+for now the rancid plugin is a simple project to experiment with (also has working tests)
 https://github.com/inphobia/nd2-web-plugin-rancid/tree/nn_rancid_upd (until it gets
 merged into master)
 
@@ -96,22 +96,19 @@ are installed:
 
 === netdisco install under cygwin
 
-while local::lib works just fine under cygwin i haven't yet found a decent
-way to make it also work with intellij idea, so for now we will mess up our
-cygwin install by not use local::lib. 
+install netdisco and it's dependencies on the system, under your own user.
 
-install netdisco and it's dependencies on the system.
-
- curl -L https://cpanmin.us/ | perl - --notest App::Netdisco
+ curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco
 
 === additional perl modules in cywin
 
 more perl modules will be needed, which we'll install via cpanm.
 
- cpanm -n PPI Class::ISA Module::Info Module::Load
- cpanm -n Env::Path Test::Compile Test::More Test::Class::Most Test::Distribution Test::MockObject::Extends
- cpanm -n Test::Perl::Critic
- cpanm -n Bundle::Camelcade
+ localenv cpanm -n Test::Perl::Critic Test::Distribution
+ localenv cpanm -n Data::Printer
+ localenv cpanm -n PPI Class::ISA Module::Info Module::Load
+ localenv cpanm -n Env::Path Test::Compile Test::More Test::Class::Most Test::MockObject::Extends
+ localenv cpanm -n Bundle::Camelcade
 
 camelcade is specific for intellij idea's perl support.
 
@@ -150,9 +147,12 @@ then add the following external libraries:
 * C:\cygwin64\usr\share\perl5\vendor_perl\5.26
 * C:\cygwin64\lib\perl5\5.26\x86_64-cygwin-threads
 * C:\cygwin64\usr\share\perl5\5.26
+* C:\cygwin64\home\_yourhomedir_\perl5\5.26
 
 === setting up a project
 
 finally create a new project by checking out netdisco or snmp-info from git.
 
-build tasks & pipelines can be defined here.
+build tasks & pipelines can be defined here. you will need to include your local
+perl installation into each build task using the following perl5 parameter:
+-IC:\cygwin64\home\_yourhomedir_\perl5\lib\perl5
