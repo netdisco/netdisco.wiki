@@ -12,7 +12,7 @@ endif::[]
 
 toc::[]
 
-== WORK IN PROGRESS!
+== windows 10, intellij idea community and cygwin
 
 *the goal of this document is NOT to make netdisco work under windows*
 
@@ -43,17 +43,19 @@ it is however a starting point for those wanting to develop under windows.
 * everything that uses #/usr/bin/env perl
 * some mro based modules
 * perl critic support (should work, most likely local config)
+* the perl module does not yet support all perl syntax variations, in particular it will think dancer exported functions are not defined.
 
 == Introduction
 
 Netdisco is not supported on windows. several features will not work due to
-no underlying support from several perl modules (Net::OpenSSH being one of them).
+no underlying support from several perl modules (Net::OpenSSH & IO::Socket::SSL
+both have issues).
 
 That being said, we can set up a working dev environment based on cygwin & the
 intellij idea community edition ide.
 
 https://docs.microsoft.com/en-us/windows/wsl/about[wsl] is also possible but
-comes with it's own drawbacks. this might be documented later on.
+this requires the ultimate edition of intellij idea. see here: https://github.com/netdisco/netdisco/wiki/windows-10,-intellij-idea-ultimate-and-wsl
 
 strawberry won't work since it fails to build some modules.
 
@@ -128,7 +130,6 @@ perl5 support is provided through the https://github.com/Camelcade/Perl5-IDEA/wi
 project. you will need to install the following plugins through the plugin manager:
 
 * Perl (Version 2019.1.2 or higher)
-* Embedded Perl Support (Version 2019.1.2 or higher)
 * Template Toolkit Support (Version 2019.1.2 or higher)
 * Database Navigator (Version 3.1.1432.0 or higher)
 * MIB support (not required, only for working with mibs)
