@@ -66,7 +66,7 @@ https://github.com/netdisco/nd2-web-plugin-rancid/
 
 * windows 10 x64 version 1809 or later
 * https://www.cygwin.com/[cygwin 64bit], version 3.0.7 or later
-* https://www.jetbrains.com/idea/[intellij idea] community edition
+* https://www.jetbrains.com/idea/[intellij idea] community edition 2019.1.2
 
 == cygwin
 
@@ -127,10 +127,11 @@ this is just running through the setup tools.
 perl5 support is provided through the https://github.com/Camelcade/Perl5-IDEA/wiki[Camelcade Perl5-IDEA]
 project. you will need to install the following plugins through the plugin manager:
 
-* Perl (Version 2019.1.1 or higher)
-* Embedded Perl Support (Version 2019.1.1 or higher)
-* Template Toolkit Support (Version 2019.1.1 or higher)
+* Perl (Version 2019.1.2 or higher)
+* Embedded Perl Support (Version 2019.1.2 or higher)
+* Template Toolkit Support (Version 2019.1.2 or higher)
 * Database Navigator (Version 3.1.1432.0 or higher)
+* MIB support (not required, only for working with mibs)
 
 === setting up perl support
 
