@@ -1,0 +1,234 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== windows 10, intellij idea ultimate and wsl
+
+*the goal of this document is NOT to make netdisco work under windows*
+
+it is however a starting point for those wanting to develop under windows.
+
+while our ide and most of our tools will be running on windows, we will be
+making use of wsl however so we have a build environment that very closely
+mimics a linux system.
+
+=== things that work
+
+* git and github support
+* perl syntax checking
+* template toolkit syntax checking
+* sql (postgresql specific) syntax checking
+* building
+** Build.PL
+** Build
+** Build install (installs in wsl/plenv environment)
+** Build distclean
+** Build distcheck
+** Build makemeta
+** Build manifest
+** Build test (mostly)
+* code analysis
+* local::lib
+* html linting
+* javascript linting
+
+=== things that don't work
+
+* building
+** Build test (for some modules)
+* everything that uses #/usr/bin/env perl
+* some mro based modules
+* perl critic support (should work, most likely local config)
+* the perl module does not yet support all perl syntax variations, in particular
+it will think dancer exported functions are not defined.
+
+== Introduction
+
+Netdisco is not supported on windows. several features will not work due to
+no underlying support from several perl modules (Net::OpenSSH being one of them).
+
+That being said, we can set up a working dev environment based on 
+https://docs.microsoft.com/en-us/windows/wsl/about[wsl] & the
+intellij idea ultimate edition ide.
+
+for now the rancid plugin is a simple project to experiment with (also has working tests)
+https://github.com/netdisco/nd2-web-plugin-rancid/
+
+== Requirements
+
+* windows 10 x64 version 1809 (1903 or later recommended due to unkillable process bug)
+* a wsl distribution, opensuse leap 15 or debian are recommended
+* https://www.jetbrains.com/idea/[intellij idea] ultimate edition 2019.1.2
+
+== wsl
+
+=== wsl setup
+
+this is as basic as opening the windows store app, searching for either debian or
+opensuse leap 15 and clicking install. when the app is installed just start it up
+and input a username and password.
+
+for opensuse you will need to install several extra modules, this can be done with
+the following commands:
+----
+zypper in --no-recommends make gcc lsof postgresql expect libopenssl-devel postgresql10-devel postgresql-server rsync zsh expat libexpat-devel
+zypper in --no-recommends perl-SNMP perl-local-lib perl-Module-Build git
+zypper rm command-not-found
+----
+
+== perl setup
+
+=== perl options
+
+intellij idea ultimate has several options to select perl versions. namely
+
+* system native perl
+* perlbrew
+* plenv
+
+docker support or windows native support are also options but not in scope here.
+
+=== installing plenv
+
+i found https://github.com/tokuhirom/plenv[plenv] the easiest and most versatile
+option. it has a small codebase, is active and has no problems with mixing
+compiled code & perl. the biggest downside is that local::lib support is a bit
+harder to get working.
+
+to install (see https://github.com/tokuhirom/plenv#basic-github-checkout):
+----
+git clone https://github.com/tokuhirom/plenv.git ~/.plenv
+git clone https://github.com/tokuhirom/Perl-Build.git ~/.plenv/plugins/perl-build/
+git clone git://github.com/miyagawa/plenv-contrib.git ~/.plenv/plugins/plenv-contrib/
+----
+
+this has now installed the plenv package manager, a build system to install perl
+versions and support for local::lib.
+
+next you need to set up your environment. the plenv webpage explains this too, and
+configurations depends on your shell choice (mine is zsh). for this example we'll use
+the standard bash setup.
+----
+echo 'export PATH="$HOME/.plenv/bin:$PATH"' >> ~/.bash_profile
+echo 'eval "$(plenv init -)"' >> ~/.bash_profile
+----
+
+now close the wsl app and restart it, this will initialize the variables you need.
+
+now let's install a perl version and set it as the default for our user:
+----
+plenv install 5.26.3
+plenv global 5.26.3
+plenv install-cpanm
+----
+
+cpanm is also set up now so you can install modules without issue. these should be
+good to get you started:
+----
+cpanm -n Module::Build Expect Dancer::Plugin::Swagger Test::More
+cpanm -n Term::ANSIColor App::local::lib::helper AnyEvent::DNS::EtcHosts
+cpanm -n Net::OpenSSH Net::LDAP Pod::Usage ExtUtils::InstallPaths ExtUtils::Helpers ExtUtils::Config
+cpanm -n Test::Class::Most Test::Distribution  Test::Exception  Test::MockObject::Extends 
+cpanm -n Class::Inspector File::Find File::Slurper Module::Find Path::Class 
+cpanm -n Class::ISA File::Slurp Module::Info Module::Load PPI Math::BigInt NetAddr::IP
+cpanm -n Bundle::Camelcade
+----
+
+== intellij idea
+
+=== installation
+
+make sure to download the ultimate edition since it's the only one with wsl support. this is
+not a free product however, so you will either need to buy a license (quite costly) or apply
+for an opensource license. both netdisco & snmp::info have been approved by jetbrains.
+
+=== required plugins
+
+perl5 support is provided through the https://github.com/Camelcade/Perl5-IDEA/wiki[Camelcade Perl5-IDEA]
+project. you will need to install the following plugins through the plugin manager:
+
+* Perl (Version 2019.1.2 or higher)
+* Perl WSL Support (Version 2019.1.2 or higher)
+* Template Toolkit Support (Version 2019.1.2 or higher)
+* MIB support (not required, only for working with mibs)
+
+=== setting up perl support
+
+in the intellij settings menu, go to:
+
+* languages & frameworks
+** perl5
+
+add a new _perl5 interpreter_ as _wsl_. select the plenv option. next you will need
+to choose your wsl distro (multiple are supported at the same time), finally you will
+get a choice of perl versions you installed with plenv.
+
+this should show somewhat like this:
+"Wsl[opensuse15], Plenv[5.28.1]: Perl 5.28.1"
+
+the system will then index all the perl modules you have installled in that plenv
+environment, nothing more is required.
+
+=== setting up a project
+
+finally create a new project by checking out netdisco or snmp-info from git.
+
+build tasks & pipelines can be defined too. other than giving the path to Build.PL
+and the Build parameters nothing more should be required to get a build working.
+
+== netdisco in wsl
+
+netdisco will run under wsl, but not easily or with any support!
+
+it can however be used to poll a few devices to actually test your code.
+
+=== installing netdisco
+
+to get started i would advise to install netdisco in the wsl environment (with plenv working!)
+----
+cpanm -n App::Netdisco
+----
+
+since this is a bad idea i'll list the steps but will leave it up to the reader to
+actually figure them out.
+
+* get your postgresql server running, either on your wsl instance (remember no systemd support in wsl) or somewhere remote
+* create a directory for netdisco, ~/nd2 is a decent option
+* set your NETDISCO_HOME env to that directory
+* add the required dirs & files (deployment, bin dir, link to perl install)
+* use "plenv lib" to set up a local::lib instance, then use "plenv use" to switch to it
+* now your normal netdisco commands will run just like you're used to
+
+== net-snmp 5.8
+
+net-snmp's perl modules are one of the hardest things to get working, however with plenv i have
+found a way to get them:
+
+* installed in my homedir
+* linked to the perl version i set with plenv
+* make the actual modules also work
+
+first make sure you're plenv is good to go. running perl -V should show a lot of include dirs in
+your home directory. download net-snmp-5.8 and extract it. then use the following configure arguments.
+do make sure --prefix is set to somewhere useful.
+----
+./configure --disable-snmptrapd-subagent --disable-debugging --disable-agent --disable-mibs --with-sys-contact=root@localhost --with-sys-contact=root@localhost --with-ldflags="-Wl,-z,relro -Wl,-z,now" --with-perl-modules=verbose --enable-shared --disable-static --prefix=/home/user2448/local
+----
+just press enter on all the questions, then run "make" followed by "make install"
+
+do remember that for this to work you need to add whatever local path you installed in to both your $PATH for
+the binaries to work. even more important is that the library path to your local snmp install is known,
+this can be done with ldconfig or $LD_LIBRARY_PATH.
+
+it might be possible to just install it in the plenv directories, plenv tries hard to make sure that perl
+versions & dependant binaries and libraries stay together.
