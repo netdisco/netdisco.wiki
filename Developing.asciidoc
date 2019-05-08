@@ -534,3 +534,11 @@ also called a "trait", which is composed into a class at run-time. This module
 allows the Daemon workers to dynamically assume different roles according to
 configuration.
 
+== developing on windows
+
+while not an optimal setup it is possible, but not at all evident, to work on
+netdisco & snmp::info on windows. running netdisco on windows however is not 
+supported!
+
+ * https://github.com/netdisco/netdisco/wiki/windows-10,-intellij-idea-community-and-cygwin[windows 10, intellij idea community and cygwin]
+ * https://github.com/netdisco/netdisco/wiki/windows-10,-intellij-idea-ultimate-and-wsl[windows 10, intellij idea ultimate and wsl]
