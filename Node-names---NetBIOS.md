@@ -14,7 +14,9 @@ These instructions were written for a CentOS system, but there is nothing distri
 
 ## Set up SSH ARP collection 
 
-The Netdisco `driver:cli` setting in `device_auth` allows Netdisco to collect ARP data from devices without full SNMP support. 
+Note that in older versions of Netdisco, a separate `netdisco-sshcollector` binary was used. This is no longer the case, see [sshcollector-Deprecation](https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation) for details.
+
+Nowadays, the Netdisco `driver:cli` setting in `device_auth` allows Netdisco to collect ARP data from devices without full SNMP support. 
 
 [device_auth documentation](https://github.com/netdisco/netdisco/wiki/Configuration#device_auth)
 
