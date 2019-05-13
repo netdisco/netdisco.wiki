@@ -12,11 +12,11 @@ These instructions were written for a CentOS system, but there is nothing distri
 
 **It should be stressed that this is not an optimal configuration - if possible, you should aim to pull this data from your router.**
 
-## Set up SSH collector
+## Set up SSH ARP collection 
 
-The Netdisco SSH collector allows Netdisco to collect ARP data from devices without full SNMP support. 
+The Netdisco `driver:cli` setting in `device_auth` allows Netdisco to collect ARP data from devices without full SNMP support. 
 
-[netdisco-sshcollector documentation](https://metacpan.org/pod/distribution/App-Netdisco/bin/netdisco-sshcollector)
+[device_auth documentation](https://github.com/netdisco/netdisco/wiki/Configuration#device_auth)
 
 Any Linux device could be used to collect the ARP data, but using the Netdisco server seemed like the easiest option. SSH public key authentication was used to avoid storing passwords in plaintext config files.
 
@@ -33,28 +33,19 @@ Any Linux device could be used to collect the ARP data, but using the Netdisco s
 
 **Configuring SSH collector**
 ```
-# install dependencies:
-~netdisco/bin/localenv cpanm --notest Net::OpenSSH Expect
 
 # edit netdisco configuration file ~/environments/deployment.yml
-sshcollector:
-  - hostname: localhost
+device_auth:
+  - tag: sshcollector
+    only: localhost
     user: netdisco
-    password:
+    password: either put a password here or use the ssh_master_opts to specify a private key
     platform: Linux
-# Make sure to leave password field blank for public key authentication
 
 
-# Restart server processes to pick up config change
-[netdisco@server ~]$ ~/bin/netdisco-web restart
-[netdisco@server ~]$ ~/bin/netdisco-backend restart
 
-# Test SSH collector functionality
-[netdisco@server ~]$ ~/bin/netdisco-sshcollector -D
 ```
-
-This should return a limited number of mac <> IP address pairings.
-
+You might need to add localhost as a pseudo device in the admin UI if this it is not discovered in the Netdisco database yet. 
 ## Make the server aware of all the addresses on your network.
 
 By default the machine's arp cache will only contain entries for systems that it's communicated with, so we need to make it attempt to communicate with all your systems. An easy way to do this is to use nmap to do a ping scan of your entire subnet. [Note that the --send-ip option is required](http://wp.subnetzero.org/?p=612).
@@ -96,19 +87,16 @@ Load the changes with `sudo sysctl -p`
 ```
 [netdisco@server ~]$ nmap -sP 192.168.0.1/24 -n --send-ip
 [netdisco@server ~]$ arp -a | wc -l
-# Should be the number of active nodes on your network
-[netdisco@server ~]$ ~/bin/netdisco-sshcollector -D
+
+# Now running an Arpnip job in the UI should collect these entries
+
 ```
 
 The _Reports > Node > NetBIOS_ inventory should now be properly populated, and hostname search should work as expected. 
 
 ## Schedule
 
-The SSH collector is not yet part of the automatic Netdisco schedule processes, so you need to set up a cron schedule to run
+You need to set up a cron schedule to run he nmap scan so that it roughly repopulates the arp cache around the time the `arpnip` job is run from `schedule`.
 
-* The nmap scan
-* the Netdisco SSH collector
-
-on a schedule that suits you.
 
 
