@@ -66,7 +66,7 @@ https://github.com/netdisco/nd2-web-plugin-rancid/
 
 == Requirements
 
-* windows 10 x64 version 1809 (1903 or later recommended due to unkillable process bug)
+* windows 10 x64 version 1903
 * a wsl distribution, opensuse leap 15 or debian are recommended
 * https://www.jetbrains.com/idea/[intellij idea] ultimate edition 2019.1.2
 
