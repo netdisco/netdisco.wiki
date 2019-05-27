@@ -28,6 +28,8 @@ Any Linux device could be used to collect the ARP data, but using the Netdisco s
 [netdisco@server ~/.ssh]$ cat id_rsa.pub >> ~/.ssh/authorized_keys
 [netdisco@server ~/.ssh]$ chmod og-wx ~/.ssh/authorized_keys
 # If the authorized keys has write permissions, OpenSSH won't allow it to be used
+[netdisco@server ~/.ssh]$ chmod 700 ~/.ssh/
+# same goes for the ~/.ssh directory
 [netdisco@server ~/.ssh]$ sudo systemctl restart sshd.service
 [netdisco@server ~/.ssh]$ ssh netdisco@localhost
 # If it establishes an SSH connection without asking for a password, you're in business!
@@ -57,7 +59,7 @@ By default the machine's arp cache will only contain entries for systems that it
 [netdisco@server ~]$ nmap -sP 192.168.0.1/24 -n --send-ip 
 
 # Now check that the arp cache has the expected number of entries
-[netdisco@server ~]$ arp -a | wc -l
+[netdisco@server ~]$ arp -an | wc -l
 
 # It probably doesn't, because there's a default limit to the cache size, so you need to increase that...
 ```
@@ -88,7 +90,7 @@ Load the changes with `sudo sysctl -p`
 
 ```
 [netdisco@server ~]$ nmap -sP 192.168.0.1/24 -n --send-ip
-[netdisco@server ~]$ arp -a | wc -l
+[netdisco@server ~]$ arp -an | wc -l
 
 # Now running an Arpnip job in the UI should collect these entries
 
