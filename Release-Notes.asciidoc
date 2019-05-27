@@ -20,6 +20,11 @@ upgrade. Also see the
 https://github.com/netdisco/netdisco/blob/master/Changes[Changes] file, for
 more information.
 
+=== General Notices
+
+Netdisco can be run outside of a user's home directory by setting the
+`NETDISCO_HOME` environment variable. This defaults to your own home directory.
+
 == Migrating from Netdisco 1.x
 
 This distribution (App::Netdisco) is a complete rewrite of the Netdisco
@@ -27,16 +32,21 @@ application. Users often ask whether they can run both versions at the same
 time, and whether the database must be copied. Here are the guidelines for
 migrating from Netdisco 1.x:
 
-* You can run both Netdisco 1.x and App::Netdisco web frontends at the same
-time, using the same database (if "```safe_password_store```" is set to
-"```false```" in the config file).
-
 * You can share a single database between Netdisco 1.x and App::Netdisco. The
 deploy script for App::Netdisco will make some schema changes to the database,
 but they are backwards compatible.
 
-* Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
-_or_ App::Netdisco.
+* You can run both Netdisco 1.x and App::Netdisco web frontends at the same
+time, using the same database (if "```safe_password_store```" is set to
+"```false```" in the config file). The web frontend of Netdisco 2 will have
+a lot of missing data if you continue to use the cron jobs (poller) from
+Netdisco 1.
+
+* The web frontend of Netdisco 2 will have a lot of missing data if you
+continue to use the cron jobs (poller) from Netdisco 1.
+
+* To complete migration, disable all your Netdisco 1 cron jobs. The backend
+daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 == 2.042006
 
