@@ -20,24 +20,6 @@ upgrade. Also see the
 https://github.com/netdisco/netdisco/blob/master/Changes[Changes] file, for
 more information.
 
-== Migrating from Netdisco 1.x
-
-This distribution (App::Netdisco) is a complete rewrite of the Netdisco
-application. Users often ask whether they can run both versions at the same
-time, and whether the database must be copied. Here are the guidelines for
-migrating from Netdisco 1.x:
-
-* You can run both Netdisco 1.x and App::Netdisco web frontends at the same
-time, using the same database (if "```safe_password_store```" is set to
-"```false```" in the config file).
-
-* You can share a single database between Netdisco 1.x and App::Netdisco. The
-deploy script for App::Netdisco will make some schema changes to the database,
-but they are backwards compatible.
-
-* Only enable the backend daemon and discovery jobs from _either_ Netdisco 1.x
-_or_ App::Netdisco.
-
 == 2.042006
 
 This release stops `netdisco-rancid-export` from running in the default config.
@@ -732,7 +714,20 @@ Please *rename or copy* your environment file:
 
 === General Notices
 
-The installation is now relocateable outside of a user's home directory by
+The installation is relocateable outside of a user's home directory by
 setting the `NETDISCO_HOME` environment variable. This defaults to your own
 home directory.
 
+== Migrating from Netdisco 1.x
+
+This distribution (App::Netdisco) is a complete rewrite of the Netdisco
+application. Users often ask whether they can run both versions at the same
+time, and whether the database must be copied. Here are the guidelines for
+migrating from Netdisco 1.x:
+
+* netdisco 2's database has changed to much to allow interaction with netdisco 1. you will need to upgrade. most of the data in the database will remain present however. do follow the guidelines:
+  ** https://metacpan.org/pod/App::Netdisco
+  ** https://metacpan.org/pod/App::Netdisco#Upgrading-from-2.x
+  ** https://github.com/netdisco/netdisco/wiki/Release-Notes
+
+* never run netdisco1 & 2 daemons/scripts/whatever together.
