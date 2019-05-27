@@ -20,7 +20,7 @@ upgrade. Also see the
 https://github.com/netdisco/netdisco/blob/master/Changes[Changes] file, for
 more information.
 
-=== General Notices
+== General Notices
 
 Netdisco can be run outside of a user's home directory by setting the
 `NETDISCO_HOME` environment variable. This defaults to your own home directory.
