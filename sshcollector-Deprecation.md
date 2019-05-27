@@ -34,6 +34,8 @@ becomes
 
 Note especially the `driver: cli` line which is essential.
 
+also, the config key `user` is now `username`.
+
 Now running `netdisco-do arpnip -d 192.0.2.1` will execute a SSH
 connection to your device, and fully replace `netdisco-sshcollector`.
 
@@ -52,7 +54,9 @@ block should instead be:
         password: letmein 
         ssh_master_opts:
           - "-o"
-          - "StrictHostKeyChecking=no" 
+          - "StrictHostKeyChecking=no"
+
+don't forget to change the config key `user` to `username`.
 
 # New Configuration
 
@@ -63,4 +67,4 @@ of silenty exiting. This is not recommended.
 # Further Reading 
 
 See the full documentation for the [device_auth
-configuration](https://github.com/netdisco/netdisco/wiki/Configuration#code-device_auth-code).
+configuration](https://github.com/netdisco/netdisco/wiki/Configuration#device_auth).
