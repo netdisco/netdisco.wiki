@@ -35,7 +35,7 @@ supports several data types:
 respectively, e.g.:
 
 [source,yaml,indent=0]
- check_userlog: true
+ check_userlog: false
 
 * List - Set of things using `[a, b, c]` on one line or `-` on separate lines,
 e.g.:
@@ -733,10 +733,10 @@ or remove any entries.
 
 ==== `check_userlog`
 
-Value: Boolean. Default: `true`.
+Value: Boolean. Default: `false`.
 
-Set to false to disable the periodic AJAX check for completed entries in the
-job queue for this user. Mainly useful for development to suppress noisy web
+Set to true to enable the periodic AJAX check for completed entries in the
+job queue for this user. Mainly useful for development to show noisy web
 frontend activity.
 
 '''
