@@ -138,8 +138,8 @@ good to get you started:
 cpanm -n Module::Build Expect Dancer::Plugin::Swagger Test::More
 cpanm -n Term::ANSIColor App::local::lib::helper AnyEvent::DNS::EtcHosts
 cpanm -n Net::OpenSSH Net::LDAP Pod::Usage ExtUtils::InstallPaths ExtUtils::Helpers ExtUtils::Config
-cpanm -n Test::Class::Most Test::Distribution  Test::Exception  Test::MockObject::Extends 
-cpanm -n Class::Inspector File::Find File::Slurper Module::Find Path::Class 
+cpanm -n Test::Class::Most Test::Distribution Test::Exception Test::MockObject::Extends 
+cpanm -n Class::Inspector File::Slurper Module::Find Path::Class 
 cpanm -n Class::ISA File::Slurp Module::Info Module::Load PPI Math::BigInt NetAddr::IP
 cpanm -n Bundle::Camelcade
 ----
