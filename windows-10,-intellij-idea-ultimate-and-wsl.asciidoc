@@ -38,7 +38,6 @@ mimics a linux system.
 ** Build manifest
 ** Build test (mostly)
 * code analysis
-* local::lib
 * html linting
 * javascript linting
 
@@ -46,7 +45,6 @@ mimics a linux system.
 
 * building
 ** Build test (for some modules)
-* everything that uses #/usr/bin/env perl
 * some mro based modules
 * perl critic support (should work, most likely local config)
 * the perl module does not yet support all perl syntax variations, in particular
@@ -68,7 +66,7 @@ https://github.com/netdisco/nd2-web-plugin-rancid/
 
 * windows 10 x64 version 1903
 * a wsl distribution, opensuse leap 15 or debian are recommended
-* https://www.jetbrains.com/idea/[intellij idea] ultimate edition 2019.1.2
+* https://www.jetbrains.com/idea/[intellij idea] ultimate edition 2019.1.3
 
 == wsl
 
@@ -102,18 +100,16 @@ docker support or windows native support are also options but not in scope here.
 
 i found https://github.com/tokuhirom/plenv[plenv] the easiest and most versatile
 option. it has a small codebase, is active and has no problems with mixing
-compiled code & perl. the biggest downside is that local::lib support is a bit
-harder to get working.
+compiled code & perl. the biggest downside is that local::lib support is subpar.
 
 to install (see https://github.com/tokuhirom/plenv#basic-github-checkout):
 ----
 git clone https://github.com/tokuhirom/plenv.git ~/.plenv
 git clone https://github.com/tokuhirom/Perl-Build.git ~/.plenv/plugins/perl-build/
-git clone git://github.com/miyagawa/plenv-contrib.git ~/.plenv/plugins/plenv-contrib/
 ----
 
-this has now installed the plenv package manager, a build system to install perl
-versions and support for local::lib.
+this has now installed the plenv package manager and a build system to install perl
+versions.
 
 next you need to set up your environment. the plenv webpage explains this too, and
 configurations depends on your shell choice (mine is zsh). for this example we'll use
@@ -127,8 +123,8 @@ now close the wsl app and restart it, this will initialize the variables you nee
 
 now let's install a perl version and set it as the default for our user:
 ----
-plenv install 5.26.3
-plenv global 5.26.3
+plenv install 5.28.2
+plenv global 5.28.2
 plenv install-cpanm
 ----
 
@@ -144,6 +140,38 @@ cpanm -n Class::ISA File::Slurp Module::Info Module::Load PPI Math::BigInt NetAd
 cpanm -n Bundle::Camelcade
 ----
 
+=== net-snmp 5.8
+
+net-snmp's perl modules are one of the hardest things to get working, but at this point we need the
+perl modules to continue.
+
+while not elegant, it can be done with plenv:
+
+* installed in my homedir
+* linked to the perl version i set with plenv
+* make the actual modules also work
+
+we're disabling most of the net-snmp functions, the goal is to get working snmp-cmd tools and perl modules,
+don't use this as your system snmpd.
+
+first make sure you're plenv is good to go. running perl -V should show a lot of include dirs in
+your home directory. download net-snmp-5.8 and extract it. then use the following configure arguments.
+do make sure --prefix is set to somewhere useful.
+
+----
+./configure --disable-snmptrapd-subagent --disable-debugging --disable-agent --disable-mibs --with-sys-contact=root@localhost --with-sys-contact=root@localhost --with-ldflags="-Wl,-z,relro -Wl,-z,now" --with-perl-modules=verbose --enable-shared --disable-static --disable-embedded-perl --prefix=/home/user2448/local
+----
+just press enter on all the questions, then run "make" followed by "make install"
+
+this will install the perl snmp modules & shared libraries under your .plenv environment, however the rest
+of the net-snmp binaries will be placed under what you used for --prefix. what all this means is that
+you can use plenv to get net-snmp to work with different perl verions, but the net-snmp version must
+remain the same.
+
+do remember that for this to work you need to add whatever local path you installed in to your $PATH for
+the binaries to work. even more important is that the library path to your local snmp install is known,
+this can be done with ldconfig or $LD_LIBRARY_PATH.
+
 == intellij idea
 
 === installation
@@ -157,9 +185,9 @@ for an opensource license. both netdisco & snmp::info have been approved by jetb
 perl5 support is provided through the https://github.com/Camelcade/Perl5-IDEA/wiki[Camelcade Perl5-IDEA]
 project. you will need to install the following plugins through the plugin manager:
 
-* Perl (Version 2019.1.2 or higher)
-* Perl WSL Support (Version 2019.1.2 or higher)
-* Template Toolkit Support (Version 2019.1.2 or higher)
+* Perl (Version 2019.1.3 or higher)
+* Perl WSL Support (Version 2019.1.3 or higher)
+* Template Toolkit Support (Version 2019.1.3 or higher)
 * MIB support (not required, only for working with mibs)
 
 === setting up perl support
@@ -174,7 +202,7 @@ to choose your wsl distro (multiple are supported at the same time), finally you
 get a choice of perl versions you installed with plenv.
 
 this should show somewhat like this:
-"Wsl[opensuse15], Plenv[5.28.1]: Perl 5.28.1"
+"Wsl[opensuse15], Plenv[5.28.2]: Perl 5.28.2"
 
 the system will then index all the perl modules you have installled in that plenv
 environment, nothing more is required.
@@ -205,30 +233,9 @@ actually figure them out.
 * get your postgresql server running, either on your wsl instance (remember no systemd support in wsl) or somewhere remote
 * create a directory for netdisco, ~/nd2 is a decent option
 * set your NETDISCO_HOME env to that directory
-* add the required dirs & files (deployment, bin dir, link to perl install)
-* use "plenv lib" to set up a local::lib instance, then use "plenv use" to switch to it
-* now your normal netdisco commands will run just like you're used to
+* ! plenv & local::lib don't play nice, working on getting netdisco accept plenv
+** `git clone https://github.com/miyagawa/plenv-contrib.git ~/.plenv/plugins/plenv-contrib/`
+** add the required dirs & files (deployment, bin dir, link to perl install)
+** use "plenv lib" to set up a local::lib instance, then use "plenv use" to switch to it
+** now your normal netdisco commands will run just like you're used to
 
-== net-snmp 5.8
-
-net-snmp's perl modules are one of the hardest things to get working, however with plenv i have
-found a way to get them:
-
-* installed in my homedir
-* linked to the perl version i set with plenv
-* make the actual modules also work
-
-first make sure you're plenv is good to go. running perl -V should show a lot of include dirs in
-your home directory. download net-snmp-5.8 and extract it. then use the following configure arguments.
-do make sure --prefix is set to somewhere useful.
-----
-./configure --disable-snmptrapd-subagent --disable-debugging --disable-agent --disable-mibs --with-sys-contact=root@localhost --with-sys-contact=root@localhost --with-ldflags="-Wl,-z,relro -Wl,-z,now" --with-perl-modules=verbose --enable-shared --disable-static --prefix=/home/user2448/local
-----
-just press enter on all the questions, then run "make" followed by "make install"
-
-do remember that for this to work you need to add whatever local path you installed in to both your $PATH for
-the binaries to work. even more important is that the library path to your local snmp install is known,
-this can be done with ldconfig or $LD_LIBRARY_PATH.
-
-it might be possible to just install it in the plenv directories, plenv tries hard to make sure that perl
-versions & dependant binaries and libraries stay together.
