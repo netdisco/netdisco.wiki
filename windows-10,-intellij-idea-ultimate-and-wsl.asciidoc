@@ -81,6 +81,7 @@ the following commands:
 ----
 zypper in --no-recommends make gcc lsof postgresql expect libopenssl-devel postgresql10-devel postgresql-server rsync zsh expat libexpat-devel
 zypper in --no-recommends perl-SNMP perl-local-lib perl-Module-Build git
+zypper in --no-recommends graphviz graphviz-devel graphviz-gd graphviz-plugins-core
 zypper rm command-not-found
 ----
 
@@ -128,8 +129,8 @@ plenv global 5.28.2
 plenv install-cpanm
 ----
 
-cpanm is also set up now so you can install modules without issue. these should be
-good to get you started:
+cpanm is also set up now so you can install modules without issue. these should cover
+most dev needs.
 ----
 cpanm -n Module::Build Expect Dancer::Plugin::Swagger Test::More
 cpanm -n Term::ANSIColor App::local::lib::helper AnyEvent::DNS::EtcHosts
@@ -137,6 +138,7 @@ cpanm -n Net::OpenSSH Net::LDAP Pod::Usage ExtUtils::InstallPaths ExtUtils::Help
 cpanm -n Test::Class::Most Test::Distribution Test::Exception Test::MockObject::Extends 
 cpanm -n Class::Inspector File::Slurper Module::Find Path::Class 
 cpanm -n Class::ISA File::Slurp Module::Info Module::Load PPI Math::BigInt NetAddr::IP
+cpanm -n Env::Path Test::Compile Graph GraphViz Test::Perl::Critic
 cpanm -n Bundle::Camelcade
 ----
 
