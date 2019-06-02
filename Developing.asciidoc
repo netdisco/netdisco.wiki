@@ -165,7 +165,7 @@ throughout the application.
 The DBIC layer for Netdisco is based at
 https://metacpan.org/pod/App::Netdisco::DB[App::Netdisco::DB]. This is the
 global schema class and below that, under
-https://metacpan.org/pod/App::Netdisco::DB::Result[App::Nedisco::DB::Result]
+https://metacpan.org/pod/App::Netdisco::DB::Result[App::Netdisco::DB::Result]
 is a class for each table in the database. These contain metadata on the
 columns but also several handy "helper" queries which can be called.  There
 are also `ResultSet` classes which provide additional "pre-canned" queries.
