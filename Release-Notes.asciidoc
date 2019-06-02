@@ -12,7 +12,7 @@ endif::[]
 
 toc::[]
 
-== Introduction
+= Introduction
 
 This document will list only the most significant changes with each release of
 Netdisco. You are recommended to read this document each time you install and
@@ -37,16 +37,31 @@ deploy script for App::Netdisco will make some schema changes to the database,
 but they are backwards compatible.
 
 * You can run both Netdisco 1.x and App::Netdisco web frontends at the same
-time, using the same database (if "```safe_password_store```" is set to
-"```false```" in the config file). The web frontend of Netdisco 2 will have
-a lot of missing data if you continue to use the cron jobs (poller) from
-Netdisco 1.
+time, using the same database (if `safe_password_store` is set to
+`false` in the config file).
 
 * The web frontend of Netdisco 2 will have a lot of missing data if you
 continue to use the cron jobs (poller) from Netdisco 1.
 
 * To complete migration, disable all your Netdisco 1 cron jobs. The backend
 daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
+
+= Netdisco 2 major changes
+
+== Upgrading Netdisco 2
+
+When https://metacpan.org/pod/App::Netdisco#Upgrading-from-2.x[upgrading Netdisco]
+review the changes below for a successful upgrade.
+
+== 2.042009
+
+Job activity is no longer shown by default in the web interface. Enable
+https://github.com/netdisco/netdisco/wiki/Configuration#check_userlog[check_userlog]
+if you need this
+
+== 2.042007
+
+You can now multiple devices (`-d`) to https://metacpan.org/pod/netdisco-do[netdisco-do].
 
 == 2.042006
 
@@ -740,9 +755,9 @@ Please *rename or copy* your environment file:
 
  mv ~/environments/development.yml ~/environments/deployment.yml
 
-=== General Notices
+= General Notices
 
-The installation is now relocateable outside of a user's home directory by
+The installation is now relocatable outside of a user's home directory by
 setting the `NETDISCO_HOME` environment variable. This defaults to your own
 home directory.
 
