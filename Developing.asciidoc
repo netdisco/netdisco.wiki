@@ -88,6 +88,18 @@ re-use the same complex queries in different parts of Netdisco.
 The rest of this document discusses each "interesting" area of the Netdisco
 codebase, hopefully in enough detail that you can get hacking yourself :-)
 
+== Standards
+
+We aim for the following standards/versions:
+
+=== backend
+* perl 5.10 -> 5.latest
+
+=== frontend
+* html: xhtml1 transitional (migration to html5 planned)
+* javascript: ecmascript 6
+* css: 2.0
+
 == Versioning
 
 This is Netdisco major version 2. The minor version has six digits, which are
