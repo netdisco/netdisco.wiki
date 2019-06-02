@@ -55,13 +55,15 @@ review the changes below for a successful upgrade.
 
 == 2.042009
 
+=== General notices
+
 Job activity is no longer shown by default in the web interface. Enable
 https://github.com/netdisco/netdisco/wiki/Configuration#check_userlog[check_userlog]
-if you need this
+if you need this.
 
 == 2.042007
 
-You can now multiple devices (`-d`) to https://metacpan.org/pod/netdisco-do[netdisco-do].
+You can now pass multiple devices (`-d`) to https://metacpan.org/pod/netdisco-do[netdisco-do].
 
 == 2.042006
 
