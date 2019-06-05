@@ -3,7 +3,7 @@ ifdef::env-github[]
 :note-caption: :information_source:
 :important-caption: :heavy_exclamation_mark:
 :caution-caption: :fire:
-:warning-caption: :warning:
+:warning-caption: :bangbang:
 endif::[]
 
 :toc: macro
@@ -17,13 +17,14 @@ toc::[]
 The configuration files for Netdisco come with all options set to sensible
 default values, and just a few that you must initially set yourself.
 
-There are two configuration files: `config.yml` (which lives inside Netdisco)
-and `deployment.yml` (which usually lives in `${HOME}/environments`).
+There are two configuration files: `config.yml` (which lives inside the Netdisco
+package) and `deployment.yml` (which usually lives in `${HOME}/environments`).
 
 The `config.yml` file includes defaults for every setting, and should be left
 alone.  Any time you want to set an option, use only the `deployment.yml`
 file. The two are merged when Netdisco starts, with your settings in
-`deployment.yml` overriding the defaults from `config.yml`.
+`deployment.yml` overriding the defaults from `config.yml`. Do keep in mind
+that <<List based settings, lists>> will be overwritten.
 
 === YAML Guidance
 
@@ -63,6 +64,27 @@ contains a colon character). For example:
 [source,yaml,indent=0]
  log: 'debug'
  expire_devices: 15
+
+==== List based settings
+
+[WARNING]
+Currently netdisco does not merge configuration items which are lists,
+instead it will overwrite them with the values you define.
+
+This means that if you want to add an item to (for example) the 
+<<ignore_interfaces>> list, you can't just use the following
+(this will overwrite the already existing <<ignore_interfaces>> list).
+
+[source,yaml,indent=0]
+ignore_interfaces:
+  - 'dontcare'
+
+Instead you should copy the current <<ignore_interfaces>> key to your local
+`deployment.yml` and add additional keys there. Regretfully this is not the best
+solution since changes to the `config.yml` in the netdisco distribution might not
+be picked up. It is on our radar to make this work. Check the
+link:../issues/440[issue tracker ticket] and our link:./Wishlist[wishlist] for this.
+
 
 === Access Control Lists
 
