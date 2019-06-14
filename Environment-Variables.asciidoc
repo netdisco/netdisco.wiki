@@ -145,3 +145,37 @@ Default: `false`.
 Any changes to Netdisco's database made during the running action will be
 rolled back. Note that this does not apply to changes to the job queue, which
 happen outside of worker actions.
+
+=== Internal use
+
+These environment variables are used in some places by netdisco internally and
+are not intended to be used in a normal deployment. They are listed here because
+setting or changing these can lead to strange behaviour.
+
+* ANSI_COLORS_DISABLED
+* DANCER_APPDIR
+* DANCER_CONFDIR
+* DANCER_DEBUG
+* DANCER_ENVDIR
+* DANCER_ENVIRONMENT
+* DANCER_PUBLIC
+* DANCER_VIEWS
+* HARNESS_ACTIVE
+* HOME
+* NETDISCO_TEMP
+* ND_PHANTOMJS
+* PATH
+* PERLBREW_PERL
+* PERL_ANYEVENT_HOSTS
+* PERL_ANYEVENT_MAX_OUTSTANDING_DNS
+* PERL_LOCAL_LIB_ROOT
+* PGHOST
+* PGPORT
+* PGDATABASE
+* PGUSER
+* PGPASSWORD
+* PGCLIENTENCODING
+* PLACK_ENV
+* REMOTE_USER
+* SHOW_COMMUNITY
+* USER
