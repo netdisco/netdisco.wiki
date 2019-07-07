@@ -17,5 +17,9 @@ Restore the database:
 1. DELETE FROM users, statistics, sessions, dbix_class_schema_versions
 1. `DANCER_ENVDIR=/.../git/netdisco2-demo/environments bin/netdisco-deploy`
 1. `git commit --allow-empty -m 'Trigger Heroku'`
-1. `pg_restore -a netdisco2-demo-cumulus.db.bin`
+1. `pg_restore -a -x -O -1 -h XXX -U XXX -d XXX -W netdisco2-demo-cumulus.db.bin`
+
+Then:
+
 1. Unset maintenance mode (via web)
+1. `heroku logs --tail`
