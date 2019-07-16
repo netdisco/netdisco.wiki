@@ -179,8 +179,14 @@ this can be done with ldconfig or $LD_LIBRARY_PATH.
 === installation
 
 make sure to download the ultimate edition since it's the only one with wsl support. this is
-not a free product however, so you will either need to buy a license (quite costly) or apply
-for an opensource license. both netdisco & snmp::info have been approved by jetbrains.
+not a free product however. there are 3 options here:
+
+* buy a license
+** https://www.jetbrains.com/idea/buy/#personal?billing=yearly
+* apply for an opensource license. both netdisco & snmp::info have been approved by jetbrains, but certain terms apply.
+** https://www.jetbrains.com/community/opensource/
+* use the early access version, this will send basic usage metrics to jetbrains and needs to be updated monthly.
+** https://www.jetbrains.com/idea/nextversion/
 
 === required plugins
 
