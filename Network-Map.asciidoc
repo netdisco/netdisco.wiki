@@ -154,6 +154,12 @@ device ports (regardless of up/down state). This is a somewhat approximate
 calculation and there can be only about six node sizes in the map anyway;
 however it can be very handy when displaying large networks.
 
+== Alternatives
+
+Netdisco also provides a secondary option to create network maps based on graphviz,
+this is currently commandline only. Documentation can be found in the netdisco-do
+manual and the https://github.com/netdisco/netdisco/blob/416a6939ecce3dd0c0035d5d650a1bed04b0f1b6/share/config.yml#L430[master config file] , but needs improvement.
+
 == Tips and Tricks
 
 * Displaying management IPs and Link Speeds is immediate and does not require
