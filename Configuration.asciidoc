@@ -1908,7 +1908,12 @@ they can also be scheduled for periodic execution.
 You can run more than one scheduler for redundancy (on different servers), but
 make sure they all have good NTP. You can also run scheduler-only nodes (by
 having `tasks: 0` within the `workers` setting), or worker-only nodes (by
-unsetting this configuration with `schedule: null`).
+unsetting this configuration with `schedule: null`). You can disable any
+default schedule by assigning the value "null", for example:
+
+[source,yaml,indent=0]
+ schedule:
+   nbtwalk: null
 
 Work can be scheduled using `cron` style notation (as shown above), or a set
 of weekday and hour fields (which accept same types as `cron` notation). For
