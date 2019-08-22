@@ -1903,7 +1903,8 @@ https://metacpan.org/pod/netdisco-do[netdisco-do]) and the values are an
 https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] specification. This
 means if you add your own actions through
 https://github.com/netdisco/netdisco/wiki/Backend-Plugins[Backend Plugins],
-they can also be scheduled for periodic execution.
+they can also be scheduled for periodic execution. Your own `schedule`
+configuration will merge with the default (as above), at the top level only.
 
 You can run more than one scheduler for redundancy (on different servers), but
 make sure they all have good NTP. You can also run scheduler-only nodes (by
@@ -1920,11 +1921,12 @@ of weekday and hour fields (which accept same types as `cron` notation). For
 example:
 
 [source,yaml,indent=0]
- macwalk:
-   when:
-     min: 50
-     hour: '*/2'
-     wday: 'mon-fri'
+ schedule: 
+   macwalk:
+     when:
+       min: 50
+       hour: '*/2'
+       wday: 'mon-fri'
 
 Note that unspecified "```when```" fields default to "all" (i.e. "```*```").
 See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for further
