@@ -27,7 +27,7 @@ Default: none.
 
 Colon-separated list of additional library paths for the application (both web
 frontend and backend poller daemon), where plugins can be loaded. You might
-instead consider enabling the `site-local-files` configuration setting.
+instead consider enabling the `site_local_files` configuration setting.
 
 '''
 
@@ -97,7 +97,7 @@ DNS domain name (same as `domain_suffix` configuration). Additionally accepts
 Default: `false`.
 
 Logs SQL statements that are issued by the process (works for both web frontend
-and backend, in foreground or daemon mode, and `netdisco-do` CLI acftions). Note
+and backend, in foreground or daemon mode, and `netdisco-do` CLI actions). Note
 that the SQL is not _exactly_ what is sent to the database due to the pretty-print
 library used, so do not take it literally.
 
@@ -150,7 +150,7 @@ happen outside of worker actions.
 
 These environment variables are used in some places by netdisco internally and
 are not intended to be used in a normal deployment. They are listed here because
-setting or changing these can lead to strange behaviour.
+setting or changing these can lead to strange behavior.
 
 * ANSI_COLORS_DISABLED
 * DANCER_APPDIR
