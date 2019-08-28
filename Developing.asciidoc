@@ -546,11 +546,62 @@ also called a "trait", which is composed into a class at run-time. This module
 allows the Daemon workers to dynamically assume different roles according to
 configuration.
 
-== developing on windows
+== developing using jetbrains products (windows, linux, macos)
 
-while not an optimal setup it is possible, but not at all evident, to work on
-netdisco & snmp::info on windows. running netdisco on windows however is not 
-supported!
+several http://jetbrains.com[jetbrains] products in combination with
+https://github.com/Camelcade/Perl5-IDEA[Camelcade] make for very usable
+integrated development environments (ide's).
+
+while not an optimal setup this makes it possible, but not at all evident, to work on netdisco & snmp::info on windows. running netdisco on windows however is not supported!
+
+currently intellij idea ultimate, intellij idea community & pycharm professional (free
+version not tested) have been tested. both netdisco and snmp::info are registered
+as open source projects with jetbrains, so developers can can apply for a
+https://www.jetbrains.com/community/opensource/[free] license to all jetbrains products
+when they fulfill the needed criteria. if you apply for an open source license on
+behalf of netdisco or snmp::info you will need to contact the us first to get our
+project code.
+
+=== product options
+
+you basically can use any of their products that support the https://github.com/Camelcade/Perl5-IDEA[open source perl plugin(Camelcade)]. Camelcade also has plugins for:
+
+ * Template Toolkit
+ * Mojolicious
+ * HTML::Mason
+ * Mason2
+ * Embedded Perl
+
+While Camelcade does not yet fully grasp all possible perl syntax options (then again, who
+does?) it might report a few false syntax errors at places. It also provides support for using
+your native system perl, perlbrew (multiple versions at once) and plenv (kinda like perlbrew).
+as a bonus perltidy support can be enabled as well. it's also a very active project and
+super responsive dev.
+
+the main difference between paying (and the open source licensed one) versus the free
+editions of their tools is mostly the amount of plugins available. in our case the biggest
+ones are that https://plugins.jetbrains.com/plugin/11328-perl-docker-support[perl docker] and https://plugins.jetbrains.com/plugin/11329-perl-wsl-support[perl wsl] support are not
+available in the free versions.
+
+==== https://www.jetbrains.com/idea/download[intellij idea]
+
+at it's base this is a java editor and as such mostly tooled for java programming, it
+is however hugely flexible and has a stunning array of https://plugins.jetbrains.com/[first & third party plugins]
+, several which help out when working on every party of netdisco. these are for example javascript
+debuggers, html checkers, sql helpers, yaml syntax and the only git interface that ever made sense to me.
+
+it's biggest drawback is that it can be overwhelming to start with since so many tools and options
+are available, if you enable everything memory usage is somewhat high. since it's designed for
+java first some options could be confusing when using it for perl only.
+
+==== https://www.jetbrains.com/pycharm/download[pycharm]
+
+in origin a python ide, so more of it concepts are based around scripting languages and thus seem
+more at place for perl usage. it also comes with a lot less plugins and as such is lighter on your
+resources. if you don't need all the extra stuff, like when working on snmp::info, this will do
+everything just fine.
+
+XXX todo - links below are still correct but now contain duplicate info, need to rework (nn 2019-08-28)
 
  * https://github.com/netdisco/netdisco/wiki/windows-10,-intellij-idea-community-and-cygwin[windows 10, intellij idea community and cygwin]
  * https://github.com/netdisco/netdisco/wiki/windows-10,-intellij-idea-ultimate-and-wsl[windows 10, intellij idea ultimate and wsl]
