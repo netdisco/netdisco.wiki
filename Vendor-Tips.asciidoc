@@ -129,8 +129,10 @@ You should already have something like the following to enable SNMPv3 from Netdi
 
  snmp-server view myv3view iso included
  snmp-server group myv3group v3 priv read myv3view
- snmp-server user myv3user myv3group v3 auth md5 PASSWORD priv des PASSWORD
+ snmp-server user myv3user myv3group v3 auth sha PASSWORD priv aes PASSWORD
  snmp-server host 192.0.2.1 version 3 auth myv3user
+
+Older switches might require `md5` for `auth`, for `priv` they might need `des` or `3des`.
 
 Then set the authorization:
 
