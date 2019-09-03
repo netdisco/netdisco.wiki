@@ -240,11 +240,23 @@ database schema name if you program the Plugin directly.
 
 ==== `domain_suffix`
 
-Value: String. Default: None.
+Value: List of Strings or Regular Expressions. Default: None.
 
-Set this to your local site's domain name. This is usually removed from node
-names in the web interface to make things more readable. Make sure to include
-the leading dot character.
+Set this to your local site's domain name(s). These are usually removed from
+node names in the web interface to make things more readable. Make sure to
+include the leading dot character! For example:
+
+[source,yaml,indent=0]
+ domain_suffix:
+   - '.test'
+   - '.example'
+   - !!perl/regexp '\.(?:test|example)'
+
+Note that the regular expressions must be compatible with the limited syntax
+supported by
+https://www.postgresql.org/docs/9.4/functions-matching.html[PostgreSQL
+Advanced Regular Expressions] (which is similar to Perl but not exactly the
+same).
 
 '''
 
@@ -322,6 +334,28 @@ This can be useful when you have web login or single sign-on on the frontend
 web server, but also want to limit to a set of known users in Netdisco. You
 can still load those users into the database in Netdisco and enable this
 setting to check any proxied access can be mapped to a known user.
+
+'''
+
+==== `radius`
+
+Value: Settings Tree. Default: None.
+
+If set, and a user has the `radius` flag also set on their account, then
+RADIUS authentication will be used for their login.
+
+[source,yaml,indent=0]
+ radius:
+   server: 'server.example.com'
+   secret: 'letmein'
+
+===== `server`
+
+The server name or IP address.
+
+===== `secret`
+
+The RADIUS shared secret for this client (the Netdisco web server instance).
 
 '''
 
