@@ -53,6 +53,43 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 When https://metacpan.org/pod/App::Netdisco#Upgrading-from-2.x[upgrading Netdisco]
 review the changes below for a successful upgrade.
 
+== 2.043000
+
+This release brings a few nice feature modifications, especially relating to
+pseudo devices and Netdisco's old `sshcollector` script.
+
+=== Pseudo Devices
+
+Pseudo Devices (created via the Admin menu) can now have their Location and
+Contact fields set (in the Device Details tab), and also have Layer 3 Services
+enabled (in the Admin menu) which allows CLI/SSH based ARP collection.
+
+Following from that, if you're migrating from the old `sshcollector` script,
+you MUST have each target device known to Netdisco, either as a full device
+with SNMP support, or a Pseudo Device with Layer 3 Services enabled.
+
+=== Domain Suffixes
+
+Netdisco now supports multiple Domain Suffixes by the `domain_suffix` setting.
+It takes a list of strings, or Regular Expressions. See the configuration
+documentation for an example.
+
+=== RADIUS Authentication
+
+Simple support for RADIUS authentication is now included for User login. It
+works similarly to the existing LDAP support, in that all users must still
+exist in Netdisco and have the RADIUS setting enabled. See the configuration
+guide for an example.
+
+=== General notices
+
+The Free Ports feature (there is a Device Report, and also a search filter in
+the Device Ports tab) now works even if the device has rebooted within the
+time you specify to the Free Ports request (defaults to three months). This
+works by looking at the last time a Node (end device) was seen on the port.
+
+Many other small fixes and enhancements - see the Changes file for details.
+
 == 2.042009
 
 === General notices
