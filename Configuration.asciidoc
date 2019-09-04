@@ -160,7 +160,7 @@ the database `name`, `host`, `user` and `pass`.
 
 ==== `log`
 
-Value: `debug|warning|error`. Default: `warning`.
+Value: `debug|info|warning|error`. Default: `warning`.
 
 The log level used by Netdisco. It's useful to see warning messages from the
 backend poller, as this can highlight broken topology.
