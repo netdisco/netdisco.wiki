@@ -53,6 +53,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 When https://metacpan.org/pod/App::Netdisco#Upgrading-from-2.x[upgrading Netdisco]
 review the changes below for a successful upgrade.
 
+== 2.044000
+
+This is an important bug and security fix release. It is highly recommended
+for all to upgrade.
+
 == 2.043000
 
 This release brings a few nice feature modifications, especially relating to
