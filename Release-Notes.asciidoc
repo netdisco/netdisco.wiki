@@ -16,14 +16,20 @@ toc::[]
 
 This document will list only the most significant changes with each release of
 Netdisco. You are recommended to read this document each time you install and
-upgrade. Also see the
+https://metacpan.org/pod/App::Netdisco#Upgrading-from-2.x[upgrade].
+
+Also see the
 https://github.com/netdisco/netdisco/blob/master/Changes[Changes] file, for
 more information.
 
-== General Notices
+== Minimum PostgreSQL version
 
-Netdisco can be run outside of a user's home directory by setting the
-`NETDISCO_HOME` environment variable. This defaults to your own home directory.
+The current minimum version supported by Netdisco is 9.4, which is also the
+https://www.postgresql.org/support/versioning/[oldest release still maintained]
+by the PostgreSQL project.
+
+In general, we always recommend that all users run the latest available minor
+release for whatever major version is in use. It will be faster and more reliable.
 
 == Migrating from Netdisco 1.x
 
@@ -46,21 +52,7 @@ continue to use the cron jobs (poller) from Netdisco 1.
 * To complete migration, disable all your Netdisco 1 cron jobs. The backend
 daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
-== Upgrading Netdisco 2
-
-When https://metacpan.org/pod/App::Netdisco#Upgrading-from-2.x[upgrading Netdisco]
-review the changes below for a successful upgrade.
-
-== Minimum PostgreSQL version
-
-The current minimum version supported by Netdisco is 9.4, which is also the
-https://www.postgresql.org/support/versioning/[oldest release still maintained]
-by the PostgreSQL project.
-
-In general, we always recommend that all users run the latest available minor
-release for whatever major version is in use. It will be faster and more reliable.
-
-= Netdisco 2 major changes
+= Netdisco 2 Notable Changes
 
 == 2.044000
 
