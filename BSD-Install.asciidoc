@@ -32,6 +32,8 @@ You could also look at the following guide for FreeBSD 11: http://www.davidbolto
 
 * `openssl`
 
+* `p5-Authen-TacacsPlus`
+
 == Additional Steps
 
 === Netdisco User
