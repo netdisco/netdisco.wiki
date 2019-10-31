@@ -26,7 +26,7 @@ actively contacted by Netdisco during a discover (and other polling jobs such
 as macsuck, arpnip).
 
 Netdisco discovers Devices using "neighbor protocols" such as CDP and LLDP,
-and peers configured in routing protocols BGP and OSPF. We
+and peers configured in routing protocols BGP, OSPF, EIGRP and IS-IS. We
 assume your Devices are running these layer 2 or layer 3 protocols and learning about their
 connections to each other. If they aren't, you'll need to configure manual
 topology within the web interface (or simply have standalone Devices).
