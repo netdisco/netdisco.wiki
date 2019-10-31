@@ -39,8 +39,9 @@ The web server or backend daemon can be run from the git repository:
 DBIC_TRACE=1 plackup -R share,lib,~/environments bin/netdisco-web-fg
 DBIC_TRACE=1 ND2_SINGLE_WORKER=1 bin/netdisco-backend-fg
 
-You might also want to set `check_userlog: false` in your config to quieten
-some of the web client callbacks, and `log: debug` to get more logging.
+You might also want to set `check_userlog: true` in your config if you
+want more feedback from the web client callbacks, and `log: debug`
+to get more logging.
 
 The web server can be run on a different port:
 
