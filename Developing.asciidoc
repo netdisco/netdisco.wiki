@@ -253,6 +253,14 @@ partly because the current poller inserts and deletes entries from the
 database in an order which would violate such constraints, but also because
 some of the archiving features of Netdisco might not be compatible anyway.
 
+=== timestamp handling
+
+All timestamps we keep in the database should be of type `timestamp without time zone`.
+While the https://wiki.postgresql.org/wiki/Don't_Do_This#Don.27t_use_timestamp_.28without_time_zone.29[postgresql don't do this wiki] mentions this will most likely not work as you think it does.
+We are aware of this but refactoring this will most likely be for netdisco 3 or if
+someone really wants to commit (time is sometimes truncated, used as to_char or
+done in perl, this also will need to be made consistent).
+
 == Web Application
 
 The Netdisco web app is a "classic" Dancer app, using most of the bundled
