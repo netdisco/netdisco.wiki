@@ -12,15 +12,28 @@ endif::[]
 
 toc::[]
 
-= Database tips
+= *Database tips and requirements*
 Netdisco's database uses PostgreSQL.
 It has multiple tables but they are not connected with each other via foreign
 key constraints. Therefore there is duplicated information.
 
+⚠️ since netdisco release *2.043000* you need postgresql *9.4* or later.
+
+while older versions will mostly work but there will be subtle breakage which is
+hard to troubleshoot. for example the troubleshooting queries mentioned below
+need at least postgresql 9.2
+
 = Connecting
+== via psql command
 ```bash
 # change to database user
 netdisco$ sudo su - postgres
+
+# check if you really are postgres
+postgres$ whoami
+
+# this should return "postgres". if it returns something
+# else see the note under this code fragment.
 
 # launch postgres client
 postgres$ psql
@@ -29,6 +42,30 @@ postgres$ psql
 \c netdisco
 ```
 
+not all linux distros allow the postgres user to log in. if `sudo su - postgres` followed
+by `whoami` is not returning "postgres" there are several options.
+
+. your distro does not allow an interactive login for postgres
+.. either use psql under any user with the arguments "-W" "-d" "-U" (check psql manual for that).
+.. use `sudo -u postgres psql`
+. your distro uses another user to run postgres
+.. consult your distro's manual
+
+if you get `failure to authenticate` you will most likely be using unix sockets under a user without
+the correct access. fixing this is not that hard but out of scope here, but will most likely
+involve editing `pg_hba.conf` and/or using other connection strings with `psql`.
+
+
+== via netdisco-do
+```bash
+~/bin/netdisco-do psql
+```
+see the netdisco-do docs for more info on this. do note that this connection will be closed
+if it's idle for to long. (when this happens your terminal might start having weird output,
+like missing newlines or not accepting backspace. if this happens just use control+c follow
+by the command `reset` and if will be fine again).
+
+
 = Some useful queries
 
 == Show all tables for the netdisco user
@@ -36,7 +73,7 @@ postgres$ psql
 SELECT * FROM pg_catalog.pg_tables where tableowner = 'netdisco';
 ```
 
-== Get topology with no redundancy 
+== Get topology with no redundancy
 ```sql
 select distinct least(n.switch, p.ip) AS ip_src, d1.dns, greatest(n.switch, p.ip) AS ip_dst, d2.dns from node n
 join device_port p on (n.mac = p.mac)
@@ -48,6 +85,31 @@ join device d2 on (d2.ip = greatest(n.switch, p.ip));
 ```sql
 select * from node where switch = '192.168.0.1';
 ```
+
+= troubleshooting
+== postgresql.conf settings
+=== track_activity_query_size = 8192
+the default maximum query string postgresql will show in it's `pg_stat_activity`
+view is 1024 byte. this will not suffice for several of our queries since they
+can contain a lot of whitespace. raising this to 8192 or higher is recommended
+for troubleshooting. do note that this is a database wide settings and you'll need
+to restart postgresql after making this change. if your database only contains
+netdisco this should not result in a performance impact.
+
+== finding hung transactions or stuck locks.
+```sql
+SELECT pid, age(clock_timestamp(), query_start), usename, query, wait_event_type, wait_event, state
+FROM pg_stat_activity
+WHERE state != 'idle' AND query NOT ILIKE '%pg_stat_activity%'
+ORDER BY query_start desc;
+```
+
+this shows all non-idle transactions, what they're executing and, if they're waiting,
+for something, what they're waiting on.
+should you leave out the idle filter you might see a lot of connections _waiting_ on clientread,
+this just means there is an active connection and postgresql is waiting for the client's
+next command.
+
 
 = Reinitialize database
 == Deleting all tables and indexes
