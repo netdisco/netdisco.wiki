@@ -64,7 +64,15 @@ for all to upgrade.
 This release brings a few nice feature modifications, especially relating to
 pseudo devices and Netdisco's old `sshcollector` script.
 
-=== Pseudo Devices
+=== Incompatible Changes
+
+The minimum postgresql requirement has been raised from version 8.4 to 9.4. We don't
+enforce this but certain syntax/postgres functions/etc have have changed in subtle ways,
+some of them completely incompatible. postgresql stopped supoprt for 8.4 at july 24, 2014.
+
+=== Changed behavior
+
+==== Pseudo Devices
 
 Pseudo Devices (created via the Admin menu) can now have their Location and
 Contact fields set (in the Device Details tab), and also have Layer 3 Services
@@ -74,13 +82,17 @@ Following from that, if you're migrating from the old `sshcollector` script,
 you MUST have each target device known to Netdisco, either as a full device
 with SNMP support, or a Pseudo Device with Layer 3 Services enabled.
 
-=== Domain Suffixes
+==== Domain Suffixes
 
 Netdisco now supports multiple Domain Suffixes by the `domain_suffix` setting.
 It takes a list of strings, or Regular Expressions. See the configuration
 documentation for an example.
 
-=== RADIUS Authentication
+it's advised to change this to a list instead of a single item in your
+deployment.yml. if you don't this will be done on config load for you, so this
+change will not break your current config.
+
+==== RADIUS Authentication
 
 Simple support for RADIUS authentication is now included for User login. It
 works similarly to the existing LDAP support, in that all users must still
