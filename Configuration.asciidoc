@@ -32,14 +32,14 @@ The configuration file format for Netdisco is YAML. This is easy for humans to
 edit, but you should take care with whitespace and avoid TAB characters. YAML
 supports several data types:
 
-* Boolean - True/False value, using `1` and `0` or `true` and `false`
-respectively, e.g.:
+==== Boolean
+True/False value, using `1` and `0` or `true` and `false` respectively, e.g.:
 
 [source,yaml,indent=0]
  check_userlog: false
 
-* List - Set of things using `[a, b, c]` on one line or `-` on separate lines,
-e.g.:
+==== List
+Set of things using `[a, b, c]` on one line or `-` on separate lines, e.g.:
 
 [source,yaml,indent=0]
 ----
@@ -49,23 +49,6 @@ e.g.:
    - 192.0.2.0/24
    - '2001:db8::/32'
 ----
-
-* Dictionary - Key/Value pairs (like Perl Hash) using `{key1: val1, key2:
-val2}` on one line or `key: value` on separate lines, e.g.:
-
-[source,yaml,indent=0]
- port_control_reasons:
-   address:   'Address Allocation Abuse'
-   copyright: 'Copyright Violation'
-
-* String - Optionally quoted, just like in Perl (quotes required if the item
-contains a colon character). For example:
-
-[source,yaml,indent=0]
- log: 'debug'
- expire_devices: 15
-
-==== List based settings
 
 [WARNING]
 Currently netdisco does not merge configuration items which are lists,
@@ -85,6 +68,25 @@ solution since changes to the `config.yml` in the netdisco distribution might no
 be picked up. It is on our radar to make this work. Check the
 link:../issues/440[issue tracker ticket] and our link:./Wishlist[wishlist] for this.
 
+
+
+
+==== Dictionary
+Key/Value pairs (like Perl Hash) using `{key1: val1, key2: val2}` on one line or
+`key: value` on separate lines, e.g.:
+
+[source,yaml,indent=0]
+ port_control_reasons:
+   address:   'Address Allocation Abuse'
+   copyright: 'Copyright Violation'
+
+==== String
+Optionally quoted, just like in Perl (quotes required if the item contains a
+colon character). For example:
+
+[source,yaml,indent=0]
+ log: 'debug'
+ expire_devices: 15
 
 === Access Control Lists
 
