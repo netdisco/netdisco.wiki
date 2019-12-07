@@ -100,10 +100,19 @@ default identity for a device the interface IP advertised over those neighbor
 protocols. You can use the `device_identity` configuration setting to steer
 Netdisco towards using a different interface for the canonical device name.
 
+== arpnip does not work
+
+certain devices don't expose their arp tables via snmp or snmp::info does not
+support their proprietary arp mapping. for this we offer an alternative via
+ssh on certain platforms, check https://metacpan.org/release/App-Netdisco[metacpan]
+for supported platforms (those in the App::Netdisco::SSHCollector::Platform
+namespace). 
+
 == After OS update or upgrade, Netdisco fails
 
 If you upgrade the operating system then your system libraries will change and
-Netdisco needs to be rebuilt (specifically, C library bindings).
+Netdisco needs to be rebuilt (specifically, C library bindings which affects
+perl xs modules & other items).
 
 The safest way to do this is set up a new user and follow the same install
 instructions, connecting to the same database. Stop the web and backend daemon
