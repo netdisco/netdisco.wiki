@@ -443,10 +443,10 @@ As an alternative you can use the `--path` option to `netdisco-web`.
 
 ==== `web_home`
 
-Value: String. Default: '/inventory'.
+Value: String. Default: `'/inventory'`.
 
 After login, the page to which users will be sent. You could change this to be
-'/', for example.
+`'/'`, for example.
 
 '''
 
