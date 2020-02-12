@@ -1023,7 +1023,7 @@ turn, then cache the one which works for a device.
 
 Each stanza can be restricted for use only on specific devices, and also
 limited to read (get) and/or write (set) operations. By default, a stanza is
-enabled for all device IPs, for read access only. The "tag" of a stanza is
+enabled for all IPv4 device IPs, for read access only. The "tag" of a stanza is
 simply a friendly name used by Netdisco when referring to the configuration.
 
 [source,yaml,indent=0]
@@ -1035,6 +1035,10 @@ simply a friendly name used by Netdisco when referring to the configuration.
    - community: mycommunity2
      read: false
      write: true
+   - community: public-ipv4-and-6
+     only:
+       - 0.0.0.0/0
+       - ::/0
    - tag: v3example
      user: netdisco
      auth:
@@ -1095,6 +1099,8 @@ other mechanisms (HTTP API, CLI, etc), each transport will have different
 settings, but the `driver` key is _required_, and usually a `username` and
 `password` as well. See the transport or driver documentation pages for
 further details. An example for SSH collection is shown above.
+
+Stanzas without any explict IP range declaration will only apply to IPv4. To also include IPv6 space, add the desired IPv4 and IPv6 networks to the `only:` list, as shown in the `community: public-ipv4-and-6` example above.
 
 The `action` key allows you to restrict credentials to certain actions or even
 stages of actions on the remote device, such as ARP table gathering
