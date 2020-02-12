@@ -1100,7 +1100,7 @@ settings, but the `driver` key is _required_, and usually a `username` and
 `password` as well. See the transport or driver documentation pages for
 further details. An example for SSH collection is shown above.
 
-Stanzas without any explict IP range declaration will only apply to IPv4. To also include IPv6 space, add the desired IPv4 and IPv6 networks to the `only:` list, as shown in the `community: public-ipv4-and-6` example above.
+Stanzas without any explicit IP range declaration will only apply to IPv4. To also include IPv6 space, add the desired IPv4 and IPv6 networks to the `only:` list, as shown in the `community: public-ipv4-and-6` example above.
 
 The `action` key allows you to restrict credentials to certain actions or even
 stages of actions on the remote device, such as ARP table gathering
