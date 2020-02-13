@@ -1,5 +1,13 @@
 We suggest you [create an issue](../issues/new) describing the feature request. You can close the issue (maintainers will still get an email announcing it). Then make a link to the closed issue, below:
 
+* [email alert on port status change](../issues/290)
+* [accept ACLs in schedule config](../issues/580)
+* [configurable neighbor depth on the netmap](../issues/620)
+* [a way to suppress neighbor relations on a port](../issues/648)
+* [realtime DNS lookups in ip inventory report](../issues/666)
+* [map links colored by speed](../issues/683)
+* [host groups autocomplete on the netmap](../issues/684)
+* [use host groups to limit discovery and to filter reports and netmap](../issues/697)
 * [Manage host_groups and displaynames from webui](../issues/377)
 * [Device Domains](../issues/1)
 * [Role Based Access Control](../issues/2)
