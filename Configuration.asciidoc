@@ -2050,6 +2050,8 @@ You can prefix module names with `X::`, and Netdisco will prepend
 `X::ConfigBackup` will load the `App::NetdiscoX::Worker::Plugin::ConfigBackup`
 module.
 
+'''
+
 ==== `driver_priority`
 
 Value: Dictionary of driver names and priorities. Default:
