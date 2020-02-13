@@ -31,6 +31,10 @@ https://metacpan.org/pod/Daemon::Control[Daemon::Control] distribution.
 
 See the ticket https://github.com/netdisco/netdisco/issues/692
 
+== Docker install guide for Ubuntu
+
+See this page: https://github.com/StewAlexanderACC/NetDisco-Ubuntu-Install
+
 == Enable MD5 authentication to PostgreSQL
 
 Some installations of PostgreSQL don't have MD5 authentication enabled by
