@@ -136,10 +136,10 @@ To negate any item in an ACL (except YAML regexp), prefix with "```!```", for
 example "```!192.0.2.0/29```". In that case the test will be that the ACL entry
 does _not_ match the device or IP being assessed. Note, however, that the
 first match in an ACL wins (because the default mode is "OR"), so take care
-with the order of items or include "```op:and```" in the ACL if appropriate.
+with the order of items or include "```op:and```" in the ACL if appropriate. 
 
-To match any device, use "```__ANY__```". To match no devices use "```!__ANY__```". To
-match only IPv4 addresses use "```0.0.0.0/0```" or "```any```" (the older, weaker cousin of "```__ANY__```"), and for IPv6 addresses
+To match any device, use "+__ANY__+". To match no devices use "+!__ANY__+". To
+match only IPv4 addresses use "```0.0.0.0/0```", and for IPv6 addresses
 "```::/0```". 
 
 Configuration settings in Netdisco that take an Access Control List (most of
