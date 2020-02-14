@@ -138,9 +138,9 @@ does _not_ match the device or IP being assessed. Note, however, that the
 first match in an ACL wins (because the default mode is "OR"), so take care
 with the order of items or include "```op:and```" in the ACL if appropriate.
 
-To match any device, use "```any```". To match no devices use "```!any```". To
-match only IPv4 addresses use "```0.0.0.0/0```", and for IPv6 addresses
-"```::/0```".
+To match any device, use "```__ANY__```". To match no devices use "```!__ANY__```". To
+match only IPv4 addresses use "```0.0.0.0/0```" or "```any```" (the older, weaker cousin of "```__ANY__```"), and for IPv6 addresses
+"```::/0```". 
 
 Configuration settings in Netdisco that take an Access Control List (most of
 the "```*_no```" and "```*_only```" settings, and "```only```" settings) can accept
@@ -1035,10 +1035,6 @@ simply a friendly name used by Netdisco when referring to the configuration.
    - community: mycommunity2
      read: false
      write: true
-   - community: public-ipv4-and-6
-     only:
-       - 0.0.0.0/0
-       - ::/0
    - tag: v3example
      user: netdisco
      auth:
@@ -1099,8 +1095,6 @@ other mechanisms (HTTP API, CLI, etc), each transport will have different
 settings, but the `driver` key is _required_, and usually a `username` and
 `password` as well. See the transport or driver documentation pages for
 further details. An example for SSH collection is shown above.
-
-Stanzas without any explicit IP range declaration will only apply to IPv4. To also include IPv6 space, add the desired IPv4 and IPv6 networks to the `only:` list, as shown in the `community: public-ipv4-and-6` example above.
 
 The `action` key allows you to restrict credentials to certain actions or even
 stages of actions on the remote device, such as ARP table gathering
