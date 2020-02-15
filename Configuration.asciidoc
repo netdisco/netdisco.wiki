@@ -138,7 +138,7 @@ does _not_ match the device or IP being assessed. Note, however, that the
 first match in an ACL wins (because the default mode is "OR"), so take care
 with the order of items or include "```op:and```" in the ACL if appropriate. 
 
-To match any device, use "+group:__ANY__+". To match no devices use "+!group:__ANY__+". To
+To match any device, use the special "+group:__ANY__+". To match no devices use "+!group:__ANY__+". To
 match only IPv4 addresses use "```0.0.0.0/0```", and for IPv6 addresses
 "```::/0```". 
 
