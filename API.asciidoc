@@ -17,7 +17,7 @@ access to data, searching, and report results. You can call the API using
 standard toolchain techniques such as curl, and data is retured as JSON.
 
 All endpoints are documented and can be tested in your browser under the
-"/swagger-ui" path of your installation (for example
+`/swagger-ui` path of your installation (for example
 http://localhost:5000/swagger-ui).
 
 == Overview of the API
@@ -46,37 +46,37 @@ development.
 == Endpoint Documentation and Testing
 
 All endpoints are documented and can be tested in your browser under the
-"/swagger-ui" path of your installation (for example
+`/swagger-ui` path of your installation (for example
 http://localhost:5000/swagger-ui).
 
-You need to log in at "/swagger-ui" to test the endpoints.  First click the
-"Authorize" button at the top right and log in as any user, using the "Basic
-authorization" form.
+You need to log in at `/swagger-ui` to test the endpoints.  First click the
+*Authorize* button at the top right and log in as any user, using the *Basic
+authorization* form.
 
-Then call the "/login" endpont: click the "General" category to expand it,
-click "login", then "Try it out", then "Execute".  You'll get back a JSON
+Then call the `/login` endpont: click the *General* category to expand it,
+click *login*, then *Try it out*, then *Execute*.  You'll get back a JSON
 payload with an API key.
 
-Click once again on the "Authorize" button at the top right, and this time
-enter the API key into the "APIKeyHeader" form and click "Authorize".
+Click once again on the *Authorize* button at the top right, and this time
+enter the API key into the *APIKeyHeader* form and click *Authorize*.
 
-The "/swagger-ui" interface is now ready for use and you can try any endpoint.
+The `/swagger-ui` interface is now ready for use and you can try any endpoint.
 The documentation shows parameters and their data types for all endpoints, and
 will show the API request made as well as example code for the curl utility.
 
 == Authentication
 
 Using the API programatically requires login, although it's a single step to
-get a key (so easier than when testing in "/swagger-ui").
+get a key (so easier than when testing in `/swagger-ui`).
 
-From your web client code, call the "/login" endpoint and pass any user's
+From your web client code, call the `/login` endpoint and pass any user's
 username and password in an HTTP Basic Authentication header. You will get
 back a JSON payload with an API key.
 
-Now when using any API endpoint, pass the key in the "Authorization" HTTP
-Header, in plain text (optionally prefixed by "Apikey ").
+Now when using any API endpoint, pass the key in the `Authorization` HTTP
+Header, in plain text (optionally prefixed by "``Apikey ``").
 
-You can also use the "netdisco-do getapikey -e <username>" command at the CLI
-to get an API key for any user. All API keys are valid for the value of the
-"api_token_lifetime" setting, which defaults to one hour (3600 seconds).
+You can also use the "``netdisco-do getapikey -e <username>``" command at the
+CLI to get an API key for any user. All API keys are valid for the value of
+the `api_token_lifetime` setting, which defaults to one hour (3600 seconds).
 
