@@ -14,6 +14,7 @@ Netdisco
 - [[Release Notes]]
 
 ### Other Documentation
+- [[API]]
 - [[BSD Install]]
 - [[SystemD]]
 - [[Network Map]]

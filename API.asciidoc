@@ -1,0 +1,82 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+Since version 2.45 Netdisco has included an API which provides read-only
+access to data, searching, and report results. You can call the API using
+standard toolchain techniques such as curl, and data is retured as JSON.
+
+All endpoints are documented and can be tested in your browser under the
+"/swagger-ui" path of your installation (for example
+http://localhost:5000/swagger-ui).
+
+== Overview of the API
+
+There are four categories of endpoint: General, Search, Objects, and Reports.
+Broadly the API follows the pages and tabs of the web user interface (as it
+was retrofitted and this was the easiest way).
+
+Within the General category are the login and logout endpoints.
+
+Within the Search category you can search for devices, ports, vlans, and
+nodes, just the same as from the top titlebar in the web interface.
+
+Within the Objects category you can retrieve rows from Netdisco's database
+tables, and their relations, such as devices, ports, and nodes on the ports.
+
+Within the Reports category is every report available in Netdisco, both the
+canned ones we supply and any custom reports you have added to your own
+installation.
+
+Notably missing from the API are any read-write operations, and any of the
+reports which are limited to admin users. Patches welcome.  Bug reports are
+welcome, too as there might be data configurations we couldn't test in the API
+development.
+
+== Endpoint Documentation and Testing
+
+All endpoints are documented and can be tested in your browser under the
+"/swagger-ui" path of your installation (for example
+http://localhost:5000/swagger-ui).
+
+You need to log in at "/swagger-ui" to test the endpoints.  First click the
+"Authorize" button at the top right and log in as any user, using the "Basic
+authorization" form.
+
+Then call the "/login" endpont: click the "General" category to expand it,
+click "login", then "Try it out", then "Execute".  You'll get back a JSON
+payload with an API key.
+
+Click once again on the "Authorize" button at the top right, and this time
+enter the API key into the "APIKeyHeader" form and click "Authorize".
+
+The "/swagger-ui" interface is now ready for use and you can try any endpoint.
+The documentation shows parameters and their data types for all endpoints, and
+will show the API request made as well as example code for the curl utility.
+
+== Authentication
+
+Using the API programatically requires login, although it's a single step to
+get a key (so easier than when testing in "/swagger-ui").
+
+From your web client code, call the "/login" endpoint and pass any user's
+username and password in an HTTP Basic Authentication header. You will get
+back a JSON payload with an API key.
+
+Now when using any API endpoint, pass the key in the "Authorization" HTTP
+Header, in plain text (optionally prefixed by "Apikey ").
+
+You can also use the "netdisco-do getapikey -e <username>" command at the CLI
+to get an API key for any user. All API keys are valid for the value of the
+"api_token_lifetime" setting, which defaults to one hour (3600 seconds).
+
