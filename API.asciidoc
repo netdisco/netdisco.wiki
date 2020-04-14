@@ -8,7 +8,7 @@ endif::[]
 
 :toc: macro
 :toc-title:
-:toclevels: 3
+:toclevels: 2
 
 toc::[]
 
@@ -134,7 +134,7 @@ say $ua->get('http://localhost:5000/api/v1/search/device' => form =>
 [source,perl,indent=0]
 ----
 use Mojo::UserAgent;
-my $ua = Mojo::UserAgent->new;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
 $ua->on(start => sub {
   my ($ua, $tx) = @_;
@@ -159,7 +159,7 @@ p $device;
 [source,perl,indent=0]
 ----
 use Mojo::UserAgent;
-my $ua = Mojo::UserAgent->new;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
 $ua->on(start => sub {
   my ($ua, $tx) = @_;
@@ -184,7 +184,7 @@ p $nodes;
 [source,perl,indent=0]
 ----
 use Mojo::UserAgent;
-my $ua = Mojo::UserAgent->new;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
 $ua->on(start => sub {
   my ($ua, $tx) = @_;
