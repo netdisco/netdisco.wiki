@@ -74,9 +74,10 @@ username and password in an HTTP Basic Authentication header. You will get
 back a JSON payload with an API key.
 
 Now when using any API endpoint, pass the key in the `Authorization` HTTP
-Header, in plain text (optionally prefixed by "``Apikey ``").
+Header, in plain text (optionally prefixed by "```Apikey ```").
 
-You can also use the "``netdisco-do getapikey -e <username>``" command at the
-CLI to get an API key for any user. All API keys are valid for the value of
-the `api_token_lifetime` setting, which defaults to one hour (3600 seconds).
+You can also use the "```netdisco-do getapikey -e <username>```" command at
+the CLI to get an API key for any user. All API keys are valid for the value
+of the `api_token_lifetime` setting, which defaults to one hour (3600
+seconds).
 
