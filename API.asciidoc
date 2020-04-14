@@ -81,3 +81,124 @@ the CLI to get an API key for any user. All API keys are valid for the value
 of the `api_token_lifetime` setting, which defaults to one hour (3600
 seconds).
 
+== Examples
+
+=== Login
+
+==== Perl
+
+[source,perl,indent=0]
+----
+use 5.10.0;
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
+say $ua->post('http://username:password@localhost:5000/login' =>
+              {Accept => 'application/json'})
+       ->result
+       ->json
+       ->{api_key};
+
+# will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
+----
+
+=== Search for a Device
+
+==== Perl
+
+[source,perl,indent=0]
+----
+use 5.10.0;
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
+
+$ua->on(start => sub {
+  my ($ua, $tx) = @_;
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
+  $tx->req->headers->header(Accept => 'application/json');
+});
+
+say $ua->get('http://localhost:5000/api/v1/search/device' => form =>
+             {dns => 'mydevicename.example.com'})
+       ->result
+       ->json
+       ->[0]   # search returns a list (possibly empty) of matches
+       ->{ip}; # the ip field of the device is the primary key
+
+# will emit something like: 192.0.2.1
+----
+
+=== Get Device details
+
+==== Perl
+
+[source,perl,indent=0]
+----
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new;
+
+$ua->on(start => sub {
+  my ($ua, $tx) = @_;
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
+  $tx->req->headers->header(Accept => 'application/json');
+});
+
+my $device = $ua->get('http://localhost:5000/api/v1/object/device/192.0.2.1')
+                ->result
+                ->json;
+# this is a hashref of the device table entry in Netdisco
+
+# pretty print the hashref content
+use Data::Printer;
+p $device;
+----
+
+=== Get all Nodes on a Device
+
+==== Perl
+
+[source,perl,indent=0]
+----
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new;
+
+$ua->on(start => sub {
+  my ($ua, $tx) = @_;
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
+  $tx->req->headers->header(Accept => 'application/json');
+});
+
+my $nodes = $ua->get('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes')
+               ->result
+               ->json;
+# this is a listref (possibly empty) of the node table entries for the device
+
+# pretty print the hashref content
+use Data::Printer;
+p $nodes;
+----
+
+=== Get all Nodes in a VLAN
+
+==== Perl
+
+[source,perl,indent=0]
+----
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new;
+
+$ua->on(start => sub {
+  my ($ua, $tx) = @_;
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
+  $tx->req->headers->header(Accept => 'application/json');
+});
+
+my $nodes = $ua->get('http://localhost:5000/api/v1/object/vlan/123/nodes')
+               ->result
+               ->json;
+# this is a listref (possibly empty) of the node table entries for the VLAN
+
+# pretty print the hashref content
+use Data::Printer;
+p $nodes;
+----
+
