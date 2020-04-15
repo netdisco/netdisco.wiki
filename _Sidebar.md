@@ -7,14 +7,14 @@ Netdisco
 - [Installation](https://metacpan.org/pod/App::Netdisco)
 - **[[Configuration]]** ⚙
   - [[Environment Variables]]
+- [[API]]
 - [[Troubleshooting]]
-- [Docker Images](https://store.docker.com/community/images/netdisco/netdisco)
 - [[Install Tips]]
 - [[Vendor Tips]]
 - [[Release Notes]]
+- [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
 
 ### Other Documentation
-- [[API]]
 - [[BSD Install]]
 - [[SystemD]]
 - [[Network Map]]
