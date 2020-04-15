@@ -75,10 +75,10 @@ will show the API request made as well as example code for the curl utility.
 
 == Client Authentication
 
-Using the API programatically requires login, although it's a single step to
-get a key (so easier than when testing in `/swagger-ui`).
+Using the API programatically requires a single login step, which returns an
+API key for use with the data endpoints.
 
-From your web client code, call the `/login` endpoint and pass any user's
+From your web client code, POST to the `/login` endpoint and pass any user's
 username and password in an HTTP Basic Authentication header. You will get
 back a JSON payload with an API key.
 
@@ -93,6 +93,10 @@ seconds).
 == Client Code Examples
 
 === Login
+
+This is an HTTP *POST* action, and you must specify the *Accept* header
+(`application/json`) so that Netdisco knows you want an API key (rather than a
+cookie).
 
 ==== Perl
 
@@ -118,8 +122,8 @@ import requests
 r = requests.post('http://localhost:5000/login',
                   auth=('username', 'password'),
                   headers={'Accept': 'application/json'})
-print( r.json()['api_key'] )
 
+print( r.json()['api_key'] )
 # will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
 ----
 
@@ -146,6 +150,20 @@ say $ua->get('http://localhost:5000/api/v1/search/device' => form =>
        ->[0]   # search returns a list (possibly empty) of matches
        ->{ip}; # the ip field of the device is the primary key
 
+# will emit something like: 192.0.2.1
+----
+
+==== Python
+
+[source,python,indent=0]
+----
+import requests
+r = requests.get('http://localhost:5000/api/v1/search/device',
+                 headers={'Accept': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'},
+                 params={'dns': 'mydevicename.example.com'})
+
+print(r.json()[0]['ip'])
 # will emit something like: 192.0.2.1
 ----
 
