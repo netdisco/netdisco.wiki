@@ -20,6 +20,10 @@ All endpoints are documented and can be tested in your browser under the
 `/swagger-ui` path of your installation (for example
 http://localhost:5000/swagger-ui).
 
+If you can programatically generate client libraries for an OpenAPI 2.0
+Specification, then download `/swagger.json` from your Netdisco installation
+(for example http://localhost:5000/swagger.json).
+
 == Overview of the API
 
 There are four categories of endpoint: General, Search, Objects, and Reports.
@@ -36,12 +40,17 @@ tables, and their relations, such as devices, ports, and nodes on the ports.
 
 Within the Reports category is every report available in Netdisco, both the
 canned ones we supply and any custom reports you have added to your own
-installation.
+installation (all custom reports automagically become API endpoints).
+
+Data structures returned from the endpoints vary, as they are simply wrapping
+the internals of Netdisco's web user interface and we've not implemented a
+separate, consistent, API. You can easily test endpoints in your web browser
+(see below) to determine the returned data structures.
 
 Notably missing from the API are any read-write operations, and any of the
-reports which are limited to admin users. Patches welcome.  Bug reports are
-welcome, too as there might be data configurations we couldn't test in the API
-development.
+reports which are limited to admin users; patches welcome.  Bug reports are
+welcome, too, as there might be data configurations we couldn't test in the
+API development.
 
 == Endpoint Documentation and Testing
 
@@ -64,7 +73,7 @@ The `/swagger-ui` interface is now ready for use and you can try any endpoint.
 The documentation shows parameters and their data types for all endpoints, and
 will show the API request made as well as example code for the curl utility.
 
-== Authentication
+== Client Authentication
 
 Using the API programatically requires login, although it's a single step to
 get a key (so easier than when testing in `/swagger-ui`).
@@ -81,7 +90,7 @@ the CLI to get an API key for any user. All API keys are valid for the value
 of the `api_token_lifetime` setting, which defaults to one hour (3600
 seconds).
 
-== Examples
+== Client Code Examples
 
 === Login
 
@@ -97,6 +106,19 @@ say $ua->post('http://username:password@localhost:5000/login' =>
        ->result
        ->json
        ->{api_key};
+
+# will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
+----
+
+==== Python
+
+[source,python,indent=0]
+----
+import requests
+r = requests.post('http://localhost:5000/login',
+                  auth=('username', 'password'),
+                  headers={'Accept': 'application/json'})
+print( r.json()['api_key'] )
 
 # will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
 ----
@@ -200,5 +222,29 @@ my $nodes = $ua->get('http://localhost:5000/api/v1/object/vlan/123/nodes')
 # pretty print the hashref content
 use Data::Printer;
 p $nodes;
+----
+
+=== Run a Report
+
+==== Perl
+
+[source,perl,indent=0]
+----
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
+
+$ua->on(start => sub {
+  my ($ua, $tx) = @_;
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
+  $tx->req->headers->header(Accept => 'application/json');
+});
+
+my $results = $ua->get('http://localhost:5000/api/v1/report/device/portutilization')
+                 ->result
+                 ->json; # decode the JSON into a Perl data structure
+
+# pretty print the results content
+use Data::Printer;
+p $results;
 ----
 
