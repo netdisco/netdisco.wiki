@@ -139,8 +139,8 @@ my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
 $ua->on(start => sub {
   my ($ua, $tx) = @_;
-  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
   $tx->req->headers->header(Accept => 'application/json');
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
 });
 
 say $ua->get('http://localhost:5000/api/v1/search/device' => form =>
@@ -178,8 +178,8 @@ my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
 $ua->on(start => sub {
   my ($ua, $tx) = @_;
-  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
   $tx->req->headers->header(Accept => 'application/json');
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
 });
 
 my $device = $ua->get('http://localhost:5000/api/v1/object/device/192.0.2.1')
@@ -190,6 +190,20 @@ my $device = $ua->get('http://localhost:5000/api/v1/object/device/192.0.2.1')
 # pretty print the hashref content
 use Data::Printer;
 p $device;
+----
+
+==== Python
+
+[source,python,indent=0]
+----
+import json
+import requests
+r = requests.get('http://localhost:5000/api/v1/object/device/192.0.2.1',
+                 headers={'Accept': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'})
+
+# pretty print the JSON stucture
+print(json.dumps(r.json(), indent=2, sort_keys=True))
 ----
 
 === Get all Nodes on a Device
@@ -203,8 +217,8 @@ my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
 $ua->on(start => sub {
   my ($ua, $tx) = @_;
-  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
   $tx->req->headers->header(Accept => 'application/json');
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
 });
 
 my $nodes = $ua->get('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes')
@@ -215,6 +229,20 @@ my $nodes = $ua->get('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes
 # pretty print the hashref content
 use Data::Printer;
 p $nodes;
+----
+
+==== Python
+
+[source,python,indent=0]
+----
+import json
+import requests
+r = requests.get('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes',
+                 headers={'Accept': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'})
+
+# pretty print the JSON stucture
+print(json.dumps(r.json(), indent=2, sort_keys=True))
 ----
 
 === Get all Nodes in a VLAN
@@ -228,8 +256,8 @@ my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
 $ua->on(start => sub {
   my ($ua, $tx) = @_;
-  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
   $tx->req->headers->header(Accept => 'application/json');
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
 });
 
 my $nodes = $ua->get('http://localhost:5000/api/v1/object/vlan/123/nodes')
@@ -240,6 +268,20 @@ my $nodes = $ua->get('http://localhost:5000/api/v1/object/vlan/123/nodes')
 # pretty print the hashref content
 use Data::Printer;
 p $nodes;
+----
+
+==== Python
+
+[source,python,indent=0]
+----
+import json
+import requests
+r = requests.get('http://localhost:5000/api/v1/object/vlan/123/nodes',
+                 headers={'Accept': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'})
+
+# pretty print the JSON stucture
+print(json.dumps(r.json(), indent=2, sort_keys=True))
 ----
 
 === Run a Report
@@ -253,8 +295,8 @@ my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
 $ua->on(start => sub {
   my ($ua, $tx) = @_;
-  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
   $tx->req->headers->header(Accept => 'application/json');
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
 });
 
 my $results = $ua->get('http://localhost:5000/api/v1/report/device/portutilization')
@@ -264,5 +306,19 @@ my $results = $ua->get('http://localhost:5000/api/v1/report/device/portutilizati
 # pretty print the results content
 use Data::Printer;
 p $results;
+----
+
+==== Python
+
+[source,python,indent=0]
+----
+import json
+import requests
+r = requests.get('http://localhost:5000/api/v1/report/device/portutilization',
+                 headers={'Accept': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'})
+
+# pretty print the JSON stucture
+print(json.dumps(r.json(), indent=2, sort_keys=True))
 ----
 
