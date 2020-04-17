@@ -12,8 +12,9 @@ endif::[]
 
 toc::[]
 
-TIP: Current limitation is that this only works for Netdisco installations
+TIP: Note that this only works for Netdisco installations
 hosted at the web root (path setting is the default `/` rather than custom).
+We are working on addressing this limitation.
 
 Since version 2.45 Netdisco has included an API which provides read-only
 access to data, searching, and report results. You can call the API using
