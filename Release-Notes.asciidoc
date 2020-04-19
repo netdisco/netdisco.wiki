@@ -82,11 +82,15 @@ pseudo devices and Netdisco's old `sshcollector` script.
 
 === Incompatible Changes
 
-The minimum postgresql requirement has been raised from version 8.4 to 9.4. We don't
-enforce this but certain syntax/postgres functions/etc have have changed in subtle ways,
-some of them completely incompatible. postgresql stopped supoprt for 8.4 at july 24, 2014.
+The minimum PostgreSQL version required has been raised from 8.4 to 9.4. This
+is not enforced by Netdisco, but a few queries in now use newer SQL features
+and so will fail. PostgreSQL 8.4 ceased
+https://www.postgresql.org/support/versioning/[upstream support] in July 2014
+(six years ago) and we hope that all sites are able to use 9.4 (released
+December 2014) or newer. You will find considerable speed improvements anyway,
+if you upgrade.
 
-=== Changed behavior
+=== Changed Behaviors
 
 ==== Pseudo Devices
 
@@ -122,7 +126,8 @@ the Device Ports tab) now works even if the device has rebooted within the
 time you specify to the Free Ports request (defaults to three months). This
 works by looking at the last time a Node (end device) was seen on the port.
 
-Many other small fixes and enhancements - see the Changes file for details.
+Many other small fixes and enhancements - see the
+https://metacpan.org/changes/distribution/App-Netdisco[Changelog] for details.
 
 == 2.042009
 
