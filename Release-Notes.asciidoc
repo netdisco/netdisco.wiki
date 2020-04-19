@@ -54,6 +54,22 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.045002
+
+This release adds a web API for the first time to Netdisco. It provides
+read-only access to data, searching, and report results, including your own
+custom reports (automatically).
+See https://github.com/netdisco/netdisco/wiki/API for the exciting details.
+
+As usual, run the `netdisco-deploy` script, as a minor database schema
+change will be required for this release.
+
+Several important bug fixes have been shipped since 2.044000 so upgrade is
+recommended. Also there are a few nice improvements to several features. See
+the https://metacpan.org/changes/distribution/App-Netdisco[Changelog] for
+further details.
+
+
 == 2.044000
 
 This is an important bug and security fix release. It is highly recommended

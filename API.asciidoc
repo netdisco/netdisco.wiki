@@ -14,7 +14,8 @@ toc::[]
 
 Since version 2.45 Netdisco has included an API which provides read-only
 access to data, searching, and report results. You can call the API using
-standard toolchain techniques such as curl, and data is retured as JSON.
+standard toolchain techniques such as `curl`, Perl's `Mojo::UserAgent`,
+or Python's `requests` module, and all data is retured in JSON structures.
 
 All endpoints are documented and can be tested in your browser under the
 `/swagger-ui` path of your installation (for example
