@@ -102,7 +102,7 @@ cookie).
 
 [source,perl,indent=0]
 ----
-use 5.10.0;
+use feature 'say';
 use Mojo::UserAgent;
 my $ua = Mojo::UserAgent->new(max_redirects => 2);
 say $ua->post('http://username:password@localhost:5000/login' =>
@@ -133,7 +133,7 @@ print( r.json()['api_key'] )
 
 [source,perl,indent=0]
 ----
-use 5.10.0;
+use feature 'say';
 use Mojo::UserAgent;
 my $ua = Mojo::UserAgent->new(max_redirects => 2);
 
