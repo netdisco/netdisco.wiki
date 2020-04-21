@@ -3,13 +3,14 @@
 [![Build Status](https://travis-ci.org/netdisco/netdisco.svg?branch=master)](https://travis-ci.org/netdisco/netdisco)
 [![Docker Image](https://img.shields.io/badge/docker%20images-ready-blue.svg)](https://store.docker.com/community/images/netdisco/netdisco)
 
-**Netdisco** is a web-based network management tool suitable for small to very large networks. IP, MAC and wireless address data is collected into a PostgreSQL database using SNMP, CLI (SSH), or device APIs. Some of the things you can do with Netdisco:
+**Netdisco** is a web-based network management tool suitable for small to very large networks. IP, MAC and wireless address data is collected into a PostgreSQL database using SNMP or CLI (SSH). Some of the things you can do with Netdisco:
 
 * Locate a machine on the network by MAC, IP or SSID and show the switch port it lives at
 * Turn off a switch port, or change the VLAN or PoE status of a port
 * Inventory your network hardware by model, vendor, software and operating system
+* Query the https://netdisco2-demo.herokuapp.com/swagger-ui[API]
+* Keep historic data of machine IPs and locations
 * Pretty pictures of your network
-* Keep historic data of node ips and locations
 
 [[[https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png|alt="Device Search"|width=200px]]](https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png)
 [[[https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-1.png|alt="Device Ports and Nodes"|width=200px]]](https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-1.png)
