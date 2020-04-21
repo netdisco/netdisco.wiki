@@ -8,8 +8,8 @@
 * Locate a machine on the network by MAC, IP or SSID and show the switch port it lives at
 * Turn off a switch port, or change the VLAN or PoE status of a port
 * Inventory your network hardware by model, vendor, software and operating system
-* Query the https://netdisco2-demo.herokuapp.com/swagger-ui[API]
-* Keep historic data of machine IPs and locations
+* Query the [API](https://netdisco2-demo.herokuapp.com/swagger-ui)
+* Keep historic data of system IPs and locations
 * Pretty pictures of your network
 
 [[[https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png|alt="Device Search"|width=200px]]](https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png)
