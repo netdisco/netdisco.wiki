@@ -79,9 +79,10 @@ will show the API request made as well as example code for the curl utility.
 Using the API programatically requires a single login step, which returns an
 API key for use with the data endpoints.
 
-From your web client code, POST to the `/login` endpoint and pass any user's
+From your web client code, POST to the `/login` endpoint with *Accept*
+`application/json`, and pass any user's
 username and password in an HTTP Basic Authentication header. You will get
-back a JSON payload with an API key.
+back a JSON payload with an API key (examples are below).
 
 Now when using any API endpoint, pass the key in the `Authorization` HTTP
 Header, in plain text (optionally prefixed by "```Apikey ```").
