@@ -1284,6 +1284,25 @@ snmp_remoteport:
 
 '''
 
+==== `snmp_field_protection`
+
+Value: Dictionary of dictionaries of Network Identifiers or Device Properties.
+
+If a database field is listed here and the discovered device matches the
+corresponding ACL, the protection is activated. This causes Netdisco to abort the
+discover job if the device returns an empty value for the field when it had
+previously returned something else.
+
+The default configuration is to protect the Serial Number, like so:
+
+[source,yaml,indent=0]
+snmp_field_protection:
+  device:
+    serial: ['group:__ANY__']
+
+'''
+
+
 ==== `devices_no`
 
 Value: Single item or list of Network Identifiers or Device Properties.
