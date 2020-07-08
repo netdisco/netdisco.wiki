@@ -54,6 +54,21 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.046000
+
+This release fixes some major bugs and also implements a protection against
+partial SNMP data retrievals in some circumstances.
+
+* The SNMP Engine ID is now stored in the Device table
+
+* The API Node Search was completely broken, and is now fixed
+
+* If a device returns an empty Serial Number when it has previously returned
+a value, the discover job is aborted.
+
+* If a device returns SNMP Interfaces that look suspiciously like they are
+bare Index values and not Names, the discover job is aborted.
+
 == 2.045002
 
 This release adds a web API for the first time to Netdisco. It provides
