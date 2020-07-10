@@ -54,6 +54,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.046001
+
+This release adds support for having multiple RADIUS and TACACS+ servers
+when configuration for user authentication.
+
 == 2.046000
 
 This release fixes some major bugs and also implements a protection against
