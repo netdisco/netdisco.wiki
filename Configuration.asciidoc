@@ -351,7 +351,7 @@ TACACS+ authentication will be used for their login.
    server: 'server.example.com'
    key: 'letmein'
 
-Ypu can also supply the `port` and `timeout` keys to override the defaults.
+You can also supply the `port` and `timeout` keys to override the defaults.
 
 To specify multiple TACACS+ servers for high availability, pass a list
 of server and key tuples, like so:
@@ -380,14 +380,6 @@ of hosts to the `server` key instead:
  radius:
    server: ['server1.example.com', 'server2.example.com']
    secret: 'letmein'
-
-===== `server`
-
-The server name or IP address.
-
-===== `secret`
-
-The RADIUS shared secret for this client (the Netdisco web server instance).
 
 '''
 
