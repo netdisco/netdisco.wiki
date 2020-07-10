@@ -339,6 +339,28 @@ setting to check any proxied access can be mapped to a known user.
 
 '''
 
+==== `tacacs`
+
+Value: Settings Tree or List. Default: None.
+
+If set, and a user has the `tacacs` flag also set on their account, then
+TACACS+ authentication will be used for their login.
+
+[source,yaml,indent=0]
+ tacacs:
+   server: 'server.example.com'
+   key: 'letmein'
+
+Ypu can also supply the `port` and `timeout` keys to override the defaults.
+
+To specify multiple TACACS+ servers for high availability, pass a list
+of server and key tuples, like so:
+
+[source,yaml,indent=0]
+ tacacs:
+   - { server: 'server1.example.com', key: 'letmein1' }
+   - { server: 'server2.example.com', key: 'letmein2' }
+
 ==== `radius`
 
 Value: Settings Tree. Default: None.
@@ -349,6 +371,14 @@ RADIUS authentication will be used for their login.
 [source,yaml,indent=0]
  radius:
    server: 'server.example.com'
+   secret: 'letmein'
+
+To specify multiple RADIUS servers for high availability, pass a list
+of hosts to the `server` key instead:
+
+[source,yaml,indent=0]
+ radius:
+   server: ['server1.example.com', 'server2.example.com']
    secret: 'letmein'
 
 ===== `server`
