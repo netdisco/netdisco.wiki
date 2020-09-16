@@ -18,7 +18,6 @@ Netdisco
 - [[BSD Install]]
 - [[SystemD]]
 - [[Network Map]]
-- [[Expiry]]
 - [[Developing]]
 - [[Web Plugins]]
 - [[Backend Plugins]]
