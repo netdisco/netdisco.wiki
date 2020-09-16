@@ -1,0 +1,111 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== Introduction
+
+This page helps explain the many expiry settings which are available in
+Netdisco configuration, and how they work together.
+
+== Description of the Process
+
+When a node (end system such as a workstation or printer) disappears from a
+port on your network, Netdisco first works out whether it has gone completely
+or if it has moved to another device (switch) port.
+
+The default behaviour if a node disappears completely is that it remains in
+place on the port where it was last seen. This is because it might just be
+snoozing (switched off), and Netdisco is only able to track the active nodes.
+
+After some time of this situation, Netdisco really gives up on the node and
+will mark it as "archived" and no longer display it in the web (unless you ask
+to see archived nodes, of course).
+
+After some more time, the archived nodes are deleted from the database to save
+space.
+
+One complication is that Netdisco tracks nodes separately from IP addresses,
+because of course a node may have multiple addresses, and the addresses may
+also move between nodes (such as in the case of DHCP).
+
+Similarly to nodes, when an IP address is no longer used, it is marked as
+archived, and then after some more time, removed from the database.
+
+== Configuration Settings
+
+=== node_freshness
+
+This setting is all about the "snoozing" nodes - how long a node is assumed to
+still be on a port even if it's not in the local device (switch) tables.
+
+The default behaviour (set to "0") is to keep the node alive/active on the
+port until the `expire_nodes` time is reached.
+
+One other common value for this setting is the same number of minutes as the
+macsuck job interval (60). It means if a node isn't seen during macsuck it is
+immediately archived (and the `expire_nodes` setting then has no effect).
+
+=== expire_nodes
+
+After this number of days, Netdisco gives up on nodes not seen, and marks them
+as "archived" in the database. They no longer show in the web interface,
+unless you ask to see the archived entries.
+
+This setting only has an effect if the `node_freshness` is set to zero.
+
+=== expire_nodes_archive
+
+After this number of days, archived nodes are really deleted from the
+database.
+
+This setting is relative to the time the node was archived. So with the
+default of 60 for `expire_nodes` and 90 for this setting, a node hangs around
+in the database for 120 days after it really was last active on a port.
+
+=== expire_nodeip_freshness
+
+Sometimes it happens that a node uses one IP address and then later on another
+address is used. For example a laptop moving around on campus and accessing
+different DHCP pools.
+
+In this case, the first MAC-IP mapping stored by netdisco needs to be archived
+and the second is active. After some time, that first mapping also needs to be
+removed from the database - even if the node is still active using another IP.
+
+The default for this setting is indeed to remove that first MAC-IP mapping,
+based on the `expire_nodes` or `expire_nodes_archive` times.
+
+However you can also set this to "0" which means _all_ MAC-IP mappings for the
+node will hang around as long as the node is also in the database. You could
+also have a middle ground, setting to something longer than standard node
+expiry but shorter than "forever".
+
+It's a necessary setting for auditing (NAT logs, for example) but will result
+in a large database size, so take care.
+
+=== expire_devices
+
+Devices that have not been refreshed in this number of days will be removed.
+All nodes connected to this device will also be removed (NOT archived).
+
+=== expire_jobs
+
+Jobs which entered the job queue more than this many days ago will be removed
+from the queue during the scheduled expiry job (regardless of whether they
+were ever run).
+
+=== expire_userlog
+
+Logs of user activity (kept in the database) older than this value will be
+deleted during the scheduled expiry job.
+
