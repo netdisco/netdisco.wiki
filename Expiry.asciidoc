@@ -23,37 +23,43 @@ When a node (end system such as a workstation or printer) disappears from a
 port on your network, Netdisco first works out whether it has gone completely
 or if it has moved to another device (switch) port.
 
-The default behaviour if a node disappears completely is that it remains in
-place on the port where it was last seen. This is because it might just be
-snoozing (switched off), and Netdisco is only able to track the active nodes.
+If the node reappears elsewhere, its old entry (port mapping) is "archived"
+and a new record created for its new location. You can ask to see archived
+records in the web interface when searching for nodes or viewing device ports.
 
-After some time of this situation, Netdisco really gives up on the node and
-will mark it as "archived" and no longer display it in the web (unless you ask
-to see archived nodes, of course).
+If the node has disappeared completely, then Netdisco's default behaviour is
+to allow it to remain active and in place on the port. This is because the
+node might just be snoozing (switched off), and Netdisco is only able to track
+the active nodes.
 
-After some more time, the archived nodes are deleted from the database to save
-space.
+However, after some time of this situation, Netdisco really gives up on the
+node, will mark it as "archived" on the port last seen, and no longer display
+it in the web (unless you ask to see archived nodes, of course).
+
+Eventually, archived records are deleted from the database to save space.
 
 One complication is that Netdisco tracks nodes separately from IP addresses,
 because of course a node may have multiple addresses, and the addresses may
-also move between nodes (such as in the case of DHCP).
+also move between nodes (such as with DHCP).
 
-Similarly to nodes, when an IP address is no longer used, it is marked as
-archived, and then after some more time, removed from the database.
+Similarly to nodes, when an IP address changes node the old MAC-IP record is
+marked as archived, and then after some more time, removed from the database.
 
 == Configuration Settings
 
 === node_freshness
 
 This setting is all about the "snoozing" nodes - how long a node is assumed to
-still be on a port even if it's not in the local device (switch) tables.
+still be on a port even if it's not in the network device (switch) tables.
 
 The default behaviour (set to "0") is to keep the node alive/active on the
-port until the `expire_nodes` time is reached.
+port until the `expire_nodes` time is reached. This means they skip the
+"archive" state and are removed from the databse after `expire_nodes` days.
 
 One other common value for this setting is the same number of minutes as the
 macsuck job interval (60). It means if a node isn't seen during macsuck it is
-immediately archived (and the `expire_nodes` setting then has no effect).
+immediately "archived". The record is finally removed from the database after
+`expire_nodes_archive` days.
 
 === expire_nodes
 
