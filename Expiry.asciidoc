@@ -44,8 +44,9 @@ One complication is that Netdisco tracks nodes separately from IP addresses,
 because of course a node may have multiple addresses, and the addresses may
 also move between nodes (such as with DHCP).
 
-Similarly to nodes, when an IP address between hosts, the old MAC-IP record is
-marked as archived, and then after some more time, removed from the database.
+Similarly to nodes, when an IP address moves between hosts, the old MAC-IP
+record is marked as archived, and then after some more time, removed from the
+database.
 
 == Configuration Settings
 
@@ -57,7 +58,7 @@ tables.
 
 The default behaviour (set to "0") is to keep the node alive/active on the
 port until the `expire_nodes` time is reached. This means they skip the
-"archive" state and are removed from the databse after `expire_nodes` days.
+"archive" state and are removed from the database after `expire_nodes` days.
 
 One other common value for this setting is the same number of minutes as the
 macsuck job interval (60). It means if a node isn't seen during macsuck it is
