@@ -27,23 +27,24 @@ If the node reappears elsewhere, its old entry (port mapping) is "archived"
 and a new record created for its new location. You can ask to see archived
 records in the web interface when searching for nodes or viewing device ports.
 
-If the node has disappeared completely, then Netdisco's default behaviour is
-to allow it to remain active and in place on the port (so long as nothing else
-has taken its place). This is because the
+Similarly, if the node disappears completely from the network and a different
+one replaces it on the port, the node record is also archived.
+
+However, if the node disappears but is not replaced, Netdisco's behaviour is
+to allow it to _remain active and in place on the port_. This is because the
 node might just be snoozing (switched off), and Netdisco is only able to track
 the active nodes.
 
-However, after some time of this situation, Netdisco really gives up on the
-node, will mark it as "archived" on the port last seen, and no longer display
-it in the web (unless you ask to see archived nodes, of course).
-
-Eventually, archived records are deleted from the database to save space.
+According to configration, archived or disappeared nodes are eventually
+removed from the database to save space. The settings described below will
+control the time when archiving takes place (or not) and the time when
+deletion (known as expiry) takes place.
 
 One complication is that Netdisco tracks nodes separately from IP addresses,
 because of course a node may have multiple addresses, and the addresses may
 also move between nodes (such as with DHCP).
 
-Similarly to nodes, when an IP address changes node the old MAC-IP record is
+Similarly to nodes, when an IP address between hosts, the old MAC-IP record is
 marked as archived, and then after some more time, removed from the database.
 
 == Configuration Settings
@@ -51,7 +52,8 @@ marked as archived, and then after some more time, removed from the database.
 === node_freshness
 
 This setting is all about the "snoozing" nodes - how long a node is assumed to
-still be on a port even if it's not in the network device (switch) tables.
+still be on a vacant port when it's no longer in the network device (switch)
+tables.
 
 The default behaviour (set to "0") is to keep the node alive/active on the
 port until the `expire_nodes` time is reached. This means they skip the
@@ -64,38 +66,39 @@ immediately "archived". The record is finally removed from the database after
 
 === expire_nodes
 
-After this number of days, Netdisco gives up on nodes not seen, and marks them
-as "archived" in the database. They no longer show in the web interface,
-unless you ask to see the archived entries.
+After this number of days without being refreshed, a node record in the
+database will be deleted. The record may be for an active node (if "snoozing")
+or for an archived node entry.
 
-This setting only has an effect if the `node_freshness` is set to zero.
+The default configuration is 90 days of "snoozing" active nodes (and also
+cleans up any archived records which were not captured by
+`expire_nodes_archive`).
 
 === expire_nodes_archive
 
-After this number of days, archived nodes are really deleted from the
-database.
+After this number of days, archived nodes and their associated IP address
+mappings are deleted from the database.
 
-This setting is relative to the time the node was archived. So with the
-default of 60 for `expire_nodes` and 90 for this setting, a node hangs around
-in the database for 120 days after it really was last active on a port.
+The default configuration is 60 days of archive records.
 
 === expire_nodeip_freshness
 
-Sometimes it happens that a node uses one IP address and then later on another
-address is used. For example a laptop moving around on campus and accessing
-different DHCP pools.
+Sometimes it happens that a node uses one IP address and then later on,
+another address is used. For example a laptop moving around on campus and
+accessing different DHCP pools.
 
 In this case, the first MAC-IP mapping stored by netdisco needs to be archived
 and the second is active. After some time, that first mapping also needs to be
 removed from the database - even if the node is still active using another IP.
 
 The default for this setting is indeed to remove that first MAC-IP mapping,
-based on the `expire_nodes` or `expire_nodes_archive` times.
+based on the `expire_nodes` or `expire_nodes_archive` times (whichever is
+reached first).
 
-However you can also set this to "0" which means _all_ MAC-IP mappings for the
+However you can also set this to "0" which means all MAC-IP mappings for the
 node will hang around as long as the node is also in the database. You could
 also have a middle ground, setting to something longer than standard node
-expiry but shorter than "forever".
+expiry but shorter than "forever" (0).
 
 It's a necessary setting for auditing (NAT logs, for example) but will result
 in a large database size, so take care.
