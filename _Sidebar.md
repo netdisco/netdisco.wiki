@@ -18,6 +18,7 @@ Netdisco
 - [[BSD Install]]
 - [[SystemD]]
 - [[Network Map]]
+- [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
 - [[Developing]]
 - [[Web Plugins]]
 - [[Backend Plugins]]
