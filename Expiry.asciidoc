@@ -28,7 +28,8 @@ and a new record created for its new location. You can ask to see archived
 records in the web interface when searching for nodes or viewing device ports.
 
 If the node has disappeared completely, then Netdisco's default behaviour is
-to allow it to remain active and in place on the port. This is because the
+to allow it to remain active and in place on the port (so long as nothing else
+has taken its place). This is because the
 node might just be snoozing (switched off), and Netdisco is only able to track
 the active nodes.
 
