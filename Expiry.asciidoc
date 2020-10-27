@@ -50,7 +50,7 @@ database.
 
 == Configuration Settings
 
-=== node_freshness
+=== node_freshness (minutes)
 
 This setting is all about the "snoozing" nodes - how long a node is assumed to
 still be on a vacant port when it's no longer in the network device (switch)
@@ -65,7 +65,7 @@ macsuck job interval (60). It means if a node isn't seen during macsuck it is
 immediately "archived". The record is finally removed from the database after
 `expire_nodes_archive` days.
 
-=== expire_nodes
+=== expire_nodes (days)
 
 After this number of days without being refreshed, a node record in the
 database will be deleted. The record may be for an active node (if "snoozing")
@@ -75,14 +75,14 @@ The default configuration is 90 days of "snoozing" active nodes (and also
 cleans up any archived records which were not captured by
 `expire_nodes_archive`).
 
-=== expire_nodes_archive
+=== expire_nodes_archive (days)
 
 After this number of days, archived nodes and their associated IP address
 mappings are deleted from the database.
 
 The default configuration is 60 days of archive records.
 
-=== expire_nodeip_freshness
+=== expire_nodeip_freshness (days)
 
 Sometimes it happens that a node uses one IP address and then later on,
 another address is used. For example a laptop moving around on campus and
@@ -104,18 +104,18 @@ expiry but shorter than "forever" (0).
 It's a necessary setting for auditing (NAT logs, for example) but will result
 in a large database size, so take care.
 
-=== expire_devices
+=== expire_devices (days)
 
 Devices that have not been refreshed in this number of days will be removed.
 All nodes connected to this device will also be removed (NOT archived).
 
-=== expire_jobs
+=== expire_jobs (days)
 
 Jobs which entered the job queue more than this many days ago will be removed
 from the queue during the scheduled expiry job (regardless of whether they
 were ever run).
 
-=== expire_userlog
+=== expire_userlog (days)
 
 Logs of user activity (kept in the database) older than this value will be
 deleted during the scheduled expiry job.
