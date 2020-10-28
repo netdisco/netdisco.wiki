@@ -176,3 +176,13 @@ Restart `snmpd` and `lldpd` services when you have configured them.
 This assumes you're using LLDP on your network. If you use CDP then the
 `lldpd` daemon can support that protocol - see the manual page for details.
 
+== Configuring sysObjectID and layers on Teltonika
+
+Teltonika has its own enterprise ID, but the net-snmp agent that it runs may not be configured to use it. It's still possible to configure though; with this configuration, Netdisco will use the correct class for Teltonika routers (ie SNMP::Info::Layer3::Teltonika) and will use a vendor specific object to determine the exact model.
+
+  uci set snmpd.@system[0].sysServices=78
+  uci set snmpd.@system[0].sysObjectID=.1.3.6.1.4.1.48690
+  uci commit
+  ubus call uci commit '{"config":"snmpd"}'
+
+Note that the sysServices -> layers setting may not work on all firmware versions due to a small bug, which may also be present in upstream OpenWRT (Teltonika RutOS is OpenWRT based).
