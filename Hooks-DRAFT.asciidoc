@@ -12,27 +12,43 @@ endif::[]
 
 toc::[]
 
-You can define an arbitrary number of hooks that subscribe to different events. The hook system is modular and different kind of hook types can be enabled.
+Hooks allow you to perform custom actions after some Events happen within
+Netdisco's polling engine. For example you can call the web API of another
+management software after discovering a new Device.
+
+At the moment the implementation is minimal but feature requests are welcome.
 
 == Configuration
 
-Following configuration keys need to be defined for all hooks:
+In your `deployment.yml` file add the `hooks` entry and provide a list of
+entries. If there are multiple Hooks for the same Event they are run in the
+order provided in the `hooks` list.
 
-* `events`: which events to subscribe. Needs to be an array. See below for the list of available events.
-* `type`: what hook class to use. See below for the list of available hook types.
+Each Hook has two required keys and then optional keys depending on the type
+of Hook. The required keys are:
 
-== Events
+* `type`: what Hook class to use (see below).
+* `events`: list of Events to subscribe, with options to filter.
 
-* `node_success`: triggered when configuration is successfully pulled from a node and right before storing the configuration.
-* `node_fail`: triggered after `retries` amount of failed node pulls.
-* `post_store`: triggered after node configuration is stored (this is executed only when the configuration has changed).
-* `nodes_done`: triggered after finished fetching all nodes.
+The current possible Hook types are:
 
-== Hook type: exec
+* `http` - make an HTTP request
+* `exec` - run a shell command
 
-The `exec` hook type allows users to run an arbitrary shell command or a binary when triggered.
+The current possible Events are:
 
-The command is executed on a separate child process either in synchronous or asynchronous fashion. Non-zero exit values cause errors to be logged. STDOUT and STDERR are currently not collected.
+* `new_device` - first successful discovery of a new device
+
+== Hook type: `http`
+
+== Hook type: `exec`
+
+The `exec` hook type allows users to run an arbitrary shell command or a
+binary when triggered.
+
+The command is executed on a separate child process either in synchronous or
+asynchronous fashion. Non-zero exit values cause errors to be logged. STDOUT
+and STDERR are currently not collected.
 
 Command is executed with the following environment:
 
