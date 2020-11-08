@@ -181,5 +181,5 @@ For example:
    hostname: '[% dns %]'
    ports: '[% ports %]'
    vlans: '[% vlans %]'
-   aliases '[% device_ips %]'
+   aliases: '[% device_ips %]'
 
