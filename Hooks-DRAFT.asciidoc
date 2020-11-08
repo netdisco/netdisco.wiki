@@ -21,14 +21,19 @@ At the moment the implementation is minimal but feature requests are welcome.
 == Configuration
 
 In your `deployment.yml` file add the `hooks` entry and provide a list of
-entries. If there are multiple Hooks for the same Event they are run in the
+stanzas. If there are multiple Hooks on the same Event they are run in the
 order provided in the `hooks` list.
 
-Each Hook has two required keys and then optional keys depending on the type
-of Hook. The required keys are:
+Each Hook has two required keys plus optional configuraiton depending on the
+type of Hook. The required keys are:
 
 * `type`: what Hook class to use (see below).
 * `events`: list of Events to subscribe, with options to filter.
+
+Optional configuration lives under a key named `with` (as in the example
+below).
+
+=== Available Hooks and Events
 
 The current possible Hook types are:
 
@@ -39,7 +44,33 @@ The current possible Events are:
 
 * `new_device` - first successful discovery of a new device
 
+=== Example
+
+[source,yaml,indent=0]
+ hooks:
+   - tag: 'update_dcim'
+     type: 'http'
+     events: ['new_device']
+     with:
+       url: 'https://dcim.example.com/api/v1/add'
+       data: '{"ip": "[% ip %]"}'
+
 == Hook type: `http`
+
+The `http` Hook allows you to make any kind of HTTP Request. The `url`
+key is requried and all others are optional.
+
+* `url` - the request URL
+* `method` - the request method (default 'POST')
+* `contentType` - the request Content Type (default 'application/json')
+* `data` - the request Body Content as JSON String (default '{}')
+* `timeout` - the request Timeout in ms (default 5000, 5 seconds)
+* `username` - Username for Basic Auth
+* `password` - Password for Basic Auth
+* `bearerToken` - Bearer Authentication Token (without Bearer Prefix)
+* `customHeaders` - additional HTTP Header values as JSON string (default '{}')
+* `preventFailureOnNoResponse` - treat non-2xx responses as OK (default false)
+* `escapeData` - escape newlines in `data` content (default false)
 
 == Hook type: `exec`
 
