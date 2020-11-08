@@ -63,14 +63,50 @@ key is requried and all others are optional.
 * `url` - the request URL
 * `method` - the request method (default 'POST')
 * `contentType` - the request Content Type (default 'application/json')
-* `data` - the request Body Content as JSON String (default '{}')
+* `data` - the request Body Content as JSON String (see below)
 * `timeout` - the request Timeout in ms (default 5000, 5 seconds)
 * `username` - Username for Basic Auth
 * `password` - Password for Basic Auth
 * `bearerToken` - Bearer Authentication Token (without Bearer Prefix)
-* `customHeaders` - additional HTTP Header values as JSON string (default '{}')
-* `preventFailureOnNoResponse` - treat non-2xx responses as OK (default false)
-* `escapeData` - escape newlines in `data` content (default false)
+* `customHeaders` - dictionary of additional HTTP Header values
+* `preventFailureOnBadResponse` - treat non-2xx responses as OK (default false)
+* `urlIsTemplate` - pass `url` content through Template::Toolkit (default false)
+* `dataIsTemplate` - pass `data` content through Template::Toolkit (default true)
+
+The `data` key can either contain a plain string or be a YAML dictionary. If a
+string, then it's assumed to be whatever `contentType` indicates (such as a
+JSON dictonary). If a dictionary and `contentType` is the default then
+Netdisco will convert to JSON and pass that as the request Body (as a string).
+
+The `url` and `data` are run through Perl's Template::Toolkit which allows you
+to populate with Netdisco's data.  Typically, substitute data is inserted
+within matching `[% ... %]` as in the examples below.  The accessible
+substitutions will depend on the Event.
+
+=== Examples
+
+[source,yaml,indent=0]
+ hooks:
+   - tag: 'update_dcim'
+     type: 'http'
+     events: ['new_device']
+     with:
+       url: 'https://dcim.example.com/api/v1/add/[% ip %]'
+       urlIsTemplate: true
+
+[source,yaml,indent=0]
+ hooks:
+   - tag: 'update_dcim'
+     type: 'http'
+     events: ['new_device']
+     with:
+       url: 'https://dcim.example.com/api/v1/add'
+       username: 'netdisco'
+       password: 'letmein'
+       customHeaders:
+         Cookie: 'UUIDv4=55e564b0-c29d-4e5b-938f-112f018eb764'
+       data:
+         ip: '[% ip %]'
 
 == Hook type: `exec`
 
