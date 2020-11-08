@@ -16,29 +16,30 @@ Hooks allow you to perform custom actions after some Events happen within
 Netdisco's polling engine. For example you can call the web API of another
 management software after discovering a new Device.
 
-At the moment the implementation is minimal but feature requests are welcome.
+At the moment the implementation is minimal but patches and feature requests
+are welcome.
 
 == Configuration
 
 In your `deployment.yml` file add the `hooks` entry and provide a list of
-stanzas. If there are multiple Hooks on the same Event they are run in the
-order provided in the `hooks` list.
+action configurations. If there are multiple Hooks on the same Event they are
+run in the order provided in the `hooks` list.
 
-Each Hook has two required keys plus optional configuraiton depending on the
+Each Hook has three required keys plus optional configuraiton depending on the
 type of Hook. The required keys are:
 
+* `tag`: a unique, friendly name for the action configuration
 * `type`: what Hook class to use (see below).
 * `events`: list of Events to subscribe, with options to filter.
 
-Optional configuration lives under a key named `with` (as in the example
-below).
+Optional configuration lives under a fourth key named `with`.
 
 === Available Hooks and Events
 
 The current possible Hook types are:
 
 * `http` - make an HTTP request
-* `exec` - run a shell command
+// * `exec` - run a shell command
 
 The current possible Events are:
 
@@ -69,9 +70,9 @@ key is requried and all others are optional.
 * `password` - Password for Basic Auth
 * `bearerToken` - Bearer Authentication Token (without Bearer Prefix)
 * `customHeaders` - dictionary of additional HTTP Header values
-* `preventFailureOnBadResponse` - treat non-2xx responses as OK (default false)
-* `urlIsTemplate` - pass `url` content through Template::Toolkit (default false)
+* `urlIsTemplate` - pass `url` content through Template::Toolkit (default true)
 * `dataIsTemplate` - pass `data` content through Template::Toolkit (default true)
+* `preventFailureOnBadResponse` - treat non-2xx responses as OK (default false)
 
 The `data` key can either contain a plain string or be a YAML dictionary. If a
 string, then it's assumed to be whatever `contentType` indicates (such as a
@@ -108,6 +109,7 @@ substitutions will depend on the Event.
        data:
          ip: '[% ip %]'
 
+////
 == Hook type: `exec`
 
 The `exec` hook type allows users to run an arbitrary shell command or a
@@ -154,4 +156,30 @@ hooks:
     async: true
     timeout: 120
 ```
+////
+
+== Event: `new_device`
+
+This Event occurs when Netdisco first successfully discovers a new device.
+More precisely, at the end of the first Discover job, a new job is queued with
+high priority to run the Hook immediately.
+
+The fields available for Hooks are those in the new database row for the
+Device, along with its associated IPs, VLANs, and Ports. If no `data` is
+specified in the action configuration then the Device database row is included
+as a JSON String (with IPs, VLANs, and Ports but without the SNMP Community
+secret).
+
+For example:
+
+[source,yaml,indent=0]
+ data: '{"address": "[% ip %]", "hostname": "[% dns %]"}'
+
+[source,yaml,indent=0]
+ data:
+   ip: '[% ip %]'
+   hostname: '[% dns %]'
+   ports: '[% ports %]'
+   vlans: '[% vlans %]'
+   aliases '[% device_ips %]'
 
