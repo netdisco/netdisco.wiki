@@ -181,5 +181,5 @@ convert to JSON for you, than giving the JSON String direct.
    ip: '[% ip %]'
    ports: '[% ports %]'
    vlans: '[% vlans %]'
-   aliases '[% device_ips %]'
+   aliases: '[% device_ips %]'
 
