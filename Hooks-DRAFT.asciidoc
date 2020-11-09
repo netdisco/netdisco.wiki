@@ -64,7 +64,7 @@ key is requried and all others are optional.
 * `url` - the request URL
 * `method` - the request method (default 'POST')
 * `contentType` - the request Content Type (default 'application/json')
-* `body` - the request Body Content as JSON String (see below)
+* `body` - the request Body Content (YAML or JSON String - see below)
 * `timeout` - the request Timeout in ms (default 5000, 5 seconds)
 * `username` - Username for Basic Auth
 * `password` - Password for Basic Auth
