@@ -65,6 +65,8 @@ key is requried and all others are optional.
 * `method` - the request method (default 'POST')
 * `contentType` - the request Content Type (default 'application/json')
 * `body` - the request Body Content (see below)
+* `query` and `bind_params` - SQL query on Netdisco's database for Body Content (see below)
+* `api` - use response of this Netdisco API endpoint as the Body Content (see below)
 * `timeout` - the request Timeout in ms (default 5000, 5 seconds)
 * `username` - Username for Basic Auth
 * `password` - Password for Basic Auth
