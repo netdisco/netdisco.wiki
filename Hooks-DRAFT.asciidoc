@@ -54,7 +54,7 @@ The current possible Events are:
      events: ['new_device']
      with:
        url: 'https://dcim.example.com/api/v1/add'
-       data: '{"ip": "[% ip %]"}'
+       data: { ip: '[% ip %]' }
 
 == Hook type: `http`
 
@@ -76,12 +76,12 @@ key is requried and all others are optional.
 
 The `data` key can either contain a plain string or be a YAML dictionary. If a
 string, then it's assumed to be whatever `contentType` indicates (such as a
-JSON dictonary). If a dictionary and `contentType` is the default then
+JSON dictonary). If a dictionary and `contentType` is 'application/json' then
 Netdisco will convert to JSON and pass that as the request Body (as a string).
 
 The `url` and `data` are run through Perl's Template::Toolkit which allows you
 to populate with Netdisco's data.  Typically, substitute data is inserted
-within matching `[% ... %]` as in the examples below.  The accessible
+within matching `[% ... %]` as in the examples given. The set of accessible
 substitutions will depend on the Event.
 
 === Examples
@@ -106,8 +106,7 @@ substitutions will depend on the Event.
        password: 'letmein'
        customHeaders:
          Cookie: 'UUIDv4=55e564b0-c29d-4e5b-938f-112f018eb764'
-       data:
-         ip: '[% ip %]'
+       data: '{"ip": "[% ip %]"}'
 
 ////
 == Hook type: `exec`
@@ -170,15 +169,16 @@ specified in the action configuration then the Device database row is included
 as a JSON String (with IPs, VLANs, and Ports but without the SNMP Community
 secret).
 
-For example:
+Some examples of field substitution are below. When substituting using
+template variables, it's probably easier to use YAML style and let Netdisco
+convert to JSON for you, than giving the JSON String direct.
 
 [source,yaml,indent=0]
- data: '{"address": "[% ip %]", "hostname": "[% dns %]"}'
+ data: { address: '[% ip %]', hostname: '[% dns %]' }
 
 [source,yaml,indent=0]
  data:
    ip: '[% ip %]'
-   hostname: '[% dns %]'
    ports: '[% ports %]'
    vlans: '[% vlans %]'
    aliases '[% device_ips %]'
