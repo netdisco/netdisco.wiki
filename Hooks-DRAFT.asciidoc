@@ -29,10 +29,10 @@ Each Hook has three required keys plus optional configuraiton depending on the
 type of Hook. The required keys are:
 
 * `tag`: a unique, friendly name for the action configuration
-* `type`: what Hook class to use (see below).
-* `events`: list of Events to subscribe, with options to filter.
+* `type`: what Hook class to use (see below)
+* `events`: _list_ of Events to subscribe
 
-Optional configuration lives under a fourth key named `with`.
+Configuration for the action lives under a fourth key named `with`.
 
 === Available Hooks and Events
 
@@ -54,7 +54,7 @@ The current possible Events are:
      events: ['new_device']
      with:
        url: 'https://dcim.example.com/api/v1/add'
-       data: { ip: '[% ip %]' }
+       body: { ip: '[% ip %]' }
 
 == Hook type: `http`
 
@@ -64,22 +64,22 @@ key is requried and all others are optional.
 * `url` - the request URL
 * `method` - the request method (default 'POST')
 * `contentType` - the request Content Type (default 'application/json')
-* `data` - the request Body Content as JSON String (see below)
+* `body` - the request Body Content as JSON String (see below)
 * `timeout` - the request Timeout in ms (default 5000, 5 seconds)
 * `username` - Username for Basic Auth
 * `password` - Password for Basic Auth
 * `bearerToken` - Bearer Authentication Token (without Bearer Prefix)
 * `customHeaders` - dictionary of additional HTTP Header values
 * `urlIsTemplate` - pass `url` content through Template::Toolkit (default true)
-* `dataIsTemplate` - pass `data` content through Template::Toolkit (default true)
+* `bodyIsTemplate` - pass `body` content through Template::Toolkit (default true)
 * `preventFailureOnBadResponse` - treat non-2xx responses as OK (default false)
 
-The `data` key can either contain a plain string or be a YAML dictionary. If a
+The `body` key can either contain a plain string or be a YAML dictionary. If a
 string, then it's assumed to be whatever `contentType` indicates (such as a
 JSON dictonary). If a dictionary and `contentType` is 'application/json' then
 Netdisco will convert to JSON and pass that as the request Body (as a string).
 
-The `url` and `data` are run through Perl's Template::Toolkit which allows you
+The `url` and `body` are run through Perl's Template::Toolkit which allows you
 to populate with Netdisco's data.  Typically, substitute data is inserted
 within matching `[% ... %]` as in the examples given. The set of accessible
 substitutions will depend on the Event.
@@ -106,7 +106,7 @@ substitutions will depend on the Event.
        password: 'letmein'
        customHeaders:
          Cookie: 'UUIDv4=55e564b0-c29d-4e5b-938f-112f018eb764'
-       data: '{"ip": "[% ip %]"}'
+       body: '{"ip": "[% ip %]"}'
 
 ////
 == Hook type: `exec`
@@ -164,7 +164,7 @@ More precisely, at the end of the first Discover job, a new job is queued with
 high priority to run the Hook immediately.
 
 The fields available for Hooks are those in the new database row for the
-Device, along with its associated IPs, VLANs, and Ports. If no `data` is
+Device, along with its associated IPs, VLANs, and Ports. If no `body` is
 specified in the action configuration then the Device database row is included
 as a JSON String (with IPs, VLANs, and Ports but without the SNMP Community
 secret).
@@ -174,10 +174,10 @@ template variables, it's probably easier to use YAML style and let Netdisco
 convert to JSON for you, than giving the JSON String direct.
 
 [source,yaml,indent=0]
- data: { address: '[% ip %]', hostname: '[% dns %]' }
+ body: { address: '[% ip %]', hostname: '[% dns %]' }
 
 [source,yaml,indent=0]
- data:
+ body:
    ip: '[% ip %]'
    ports: '[% ports %]'
    vlans: '[% vlans %]'
