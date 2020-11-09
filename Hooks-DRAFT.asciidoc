@@ -171,7 +171,7 @@ secret).
 
 Some examples of field substitution are below. When substituting using
 template variables, it's probably easier to use YAML style and let Netdisco
-convert to JSON for you, than giving the JSON String direct.
+convert to JSON for you, rather than giving the JSON String direct.
 
 [source,yaml,indent=0]
  body: { address: '[% ip %]', hostname: '[% dns %]' }
