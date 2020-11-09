@@ -65,8 +65,10 @@ key is requried and all others are optional.
 * `method` - the request method (default 'POST')
 * `contentType` - the request Content Type (default 'application/json')
 * `body` - the request Body Content (see below)
+////
 * `query` and `bind_params` - SQL query on Netdisco's database for Body Content (see below)
 * `api` - use response of this Netdisco API endpoint as the Body Content (see below)
+////
 * `timeout` - the request Timeout in ms (default 5000, 5 seconds)
 * `username` - Username for Basic Auth
 * `password` - Password for Basic Auth
@@ -76,21 +78,21 @@ key is requried and all others are optional.
 * `bodyIsTemplate` - pass `body` content through Template::Toolkit (default true)
 * `preventFailureOnBadResponse` - treat non-2xx responses as OK (default false)
 
-The `url`, `body`, and `api` keys are run through Perl's Template::Toolkit
-which allows you to populate with data provided by the Event. Typically,
-substitute data is inserted within matching `[% ... %]` as in the examples
-given. The set of accessible substitutions depends on the Event (e.g. Device
+//The `url`, `body`, and `api` keys are templates that allow inserting data
+The `url` and `body` keys are templates that allow inserting data
+provided by the Event within matching `[% ... %]`, as in the examples given.
+The set of accessible substitutions depends on the Event (e.g. a Device
 database row).
 
-The `body` key can either contain a plain string or some YAML. If a
-string, then it's passed directly as the request's Body Content. If YAML and
-`contentType` is `application/json` then Netdisco will convert to JSON and
-pass that as the Body Content (as a string).
+The `body` key can either contain a plain string or some YAML. If a string,
+then it's passed directly as the request's Body Content. If YAML then Netdisco
+will convert to JSON and pass that as the Body Content (as a string).
 
+////
 When `sql` is set, the given SQL query will be run against Netdisco's database
-and the response converted to JSON and used as Body Content (overriding `body`
-and `contentType`). You can use the `bind_params` key to map placeholders in
-the SQL query (that is, “?”) to data made available from the Event.
+and the response converted to JSON and used as Body Content. You can use the
+`bind_params` key to map data made available from the Event to a list of SQL
+placeholders in the query (“?” characters).
 
 [source,yaml,indent=0]
  query: |
@@ -98,11 +100,11 @@ the SQL query (that is, “?”) to data made available from the Event.
  bind_params: ['model']
 
 When `api` is set, the given Netdisco API endpoint will be called, and the
-response provided in JSON form as the Body Content (overriding `body` and
-`contentType`).
+response provided in JSON form as the Body Content.
 
 [source,yaml,indent=0]
  api: '/api/v1/object/device/[% ip %]/nodes'
+////
 
 === Examples
 
