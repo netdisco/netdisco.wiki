@@ -43,7 +43,7 @@ The current possible Hook types are:
 
 The current possible Events are:
 
-* `new_device` - first successful discovery of a new device
+* `new_device` - after first successful discovery of a new device
 
 === Example
 
