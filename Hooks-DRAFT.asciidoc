@@ -62,21 +62,21 @@ The `http` Hook allows you to make any kind of HTTP Request. The `url`
 key is requried and all others are optional.
 
 * `url` - the request URL
-* `method` - the request method (default 'POST')
-* `contentType` - the request Content Type (default 'application/json')
+* `method` - the request method (default `POST`)
+* `content_type` - the request Content Type (default `application/json`)
 * `body` - the request Body Content (see below)
 ////
 * `query` and `bind_params` - SQL query on Netdisco's database for Body Content (see below)
 * `api` - use response of this Netdisco API endpoint as the Body Content (see below)
 ////
-* `timeout` - the request Timeout in ms (default 5000, 5 seconds)
+* `timeout` - the request Timeout in ms (default `5000`, 5 seconds)
 * `username` - Username for Basic Auth
 * `password` - Password for Basic Auth
-* `bearerToken` - Bearer Authentication Token (without Bearer Prefix)
-* `customHeaders` - dictionary of additional HTTP Header values
-* `urlIsTemplate` - pass `url` content through Template::Toolkit (default true)
-* `bodyIsTemplate` - pass `body` content through Template::Toolkit (default true)
-* `preventFailureOnBadResponse` - treat non-2xx responses as OK (default false)
+* `bearer_token` - Bearer Authentication Token (without Bearer Prefix)
+* `custom_headers` - dictionary of additional HTTP Header values
+* `url_is_template` - pass `url` content through Template::Toolkit (default true)
+* `body_is_template` - pass `body` content through Template::Toolkit (default true)
+* `ignore_failure` - treat non-2xx responses or timeout as OK (default false)
 
 //The `url`, `body`, and `api` keys are templates that allow inserting data
 The `url` and `body` keys are templates that allow inserting data
@@ -115,7 +115,7 @@ response provided in JSON form as the Body Content.
      events: ['new_device']
      with:
        url: 'https://dcim.example.com/api/v1/add/[% ip %]'
-       urlIsTemplate: true
+       url_is_template: true
 
 [source,yaml,indent=0]
  hooks:
@@ -126,7 +126,7 @@ response provided in JSON form as the Body Content.
        url: 'https://dcim.example.com/api/v1/add'
        username: 'netdisco'
        password: 'letmein'
-       customHeaders:
+       custom_headers:
          Cookie: 'UUIDv4=55e564b0-c29d-4e5b-938f-112f018eb764'
        body: '{"ip": "[% ip %]"}'
 
