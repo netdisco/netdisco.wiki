@@ -82,9 +82,11 @@ string, then it's passed directly as the request's Body Content. If YAML and
 pass that as the Body Content (as a string). If YAML and the `contentType` is
 something else, Netdisco aborts the Hook.
 
-When `sql` is set, the given SQL query will be run against
-Netdisco's database and the response converted to JSON and used as Body Content (overriding whatever might be given in `body`).
-You can use the `bind_params` key to map placeholders in the SQL query (that is, “?”) to data made available from the Event.
+When `sql` is set, the given SQL query will be run against Netdisco's database
+and the response converted to JSON and used as Body Content (overriding
+whatever might be given in `body`).  You can use the `bind_params` key to map
+placeholders in the SQL query (that is, “?”) to data made available from the
+Event.
 
 [source,yaml,indent=0]
  query: |
@@ -92,15 +94,16 @@ You can use the `bind_params` key to map placeholders in the SQL query (that is,
  bind_params: ['model']
 
 When `api` is set, the given Netdisco API endpoint will be called, and the
-response provided in JSON form as the Body Content (also overriding whatever might be given in `body` or `sql`).
+response provided in JSON form as the Body Content (also overriding whatever
+might be given in `body` or `sql`).
 
 [source,yaml,indent=0]
  api: '/api/v1/object/device/[% ip %]/nodes'
 
-The `url`, `body`, and `api` keys are run through Perl's Template::Toolkit which allows you
-to populate with Netdisco's data.  Typically, substitute data is inserted
-within matching `[% ... %]` as in the examples given. The set of accessible
-substitutions will depend on the Event.
+The `url`, `body`, and `api` keys are run through Perl's Template::Toolkit
+which allows you to populate with Netdisco's data.  Typically, substitute data
+is inserted within matching `[% ... %]` as in the examples given. The set of
+accessible substitutions will depend on the Event.
 
 === Examples
 
