@@ -64,7 +64,7 @@ key is requried and all others are optional.
 * `url` - the request URL
 * `method` - the request method (default 'POST')
 * `contentType` - the request Content Type (default 'application/json')
-* `body` - the request Body Content (YAML, or JSON String - see below)
+* `body` - the request Body Content (see below)
 * `timeout` - the request Timeout in ms (default 5000, 5 seconds)
 * `username` - Username for Basic Auth
 * `password` - Password for Basic Auth
@@ -76,7 +76,7 @@ key is requried and all others are optional.
 
 The `body` key can either contain a plain string or be a YAML dictionary. If a
 string, then it's assumed to be whatever `contentType` indicates (such as a
-JSON dictonary). If a dictionary and `contentType` is 'application/json' then
+JSON dictonary). If a dictionary and `contentType` is `application/json` then
 Netdisco will convert to JSON and pass that as the request Body (as a string).
 
 The `url` and `body` are run through Perl's Template::Toolkit which allows you
