@@ -181,9 +181,9 @@ hooks:
 
 == Event: `new_device`
 
-This Event occurs when Netdisco first successfully discovers a new device.
-More precisely, at the end of the first Discover job, a new job is queued with
-high priority to run the Hook immediately.
+This Event occurs when Netdisco successfully discovers any new device for the
+first time.  More precisely, at the end of that first Discover job, a new job
+is queued with high priority to run the Hook immediately.
 
 The fields available for Hooks are those in the new database row for the
 Device, along with its associated IPs, VLANs, and Ports. If no `body` is
