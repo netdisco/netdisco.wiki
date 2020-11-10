@@ -70,8 +70,8 @@ key is requried and all others are optional.
 * `api` - use response of this Netdisco API endpoint as the Body Content (see below)
 ////
 * `timeout` - the request Timeout in ms (default `5000`, 5 seconds)
-* `username` - Username for Basic Auth
-* `password` - Password for Basic Auth
+//* `username` - Username for Basic Auth
+//* `password` - Password for Basic Auth
 * `bearer_token` - Bearer Authentication Token (without Bearer Prefix)
 * `custom_headers` - dictionary of additional HTTP Header values
 * `url_is_template` - pass `url` content through Template::Toolkit (default true)
@@ -87,6 +87,9 @@ database row).
 The `body` key can either contain a plain string or some YAML. If a string,
 then it's passed directly as the request's Body Content. If YAML then Netdisco
 will convert to JSON and pass that as the Body Content (as a string).
+
+For HTTP Basic Authentication (username and password), provide them inline
+within the `url`.
 
 ////
 When `sql` is set, the given SQL query will be run against Netdisco's database
