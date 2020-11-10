@@ -22,17 +22,18 @@ are welcome.
 == Configuration
 
 In your `deployment.yml` file add the `hooks` entry and provide a list of
-action configurations. If there are multiple Hooks on the same Event they are
-run in the order provided in the `hooks` list.
+action configurations.
 
-Each Hook has three required keys plus optional configuraiton depending on the
+Each Hook has two required keys plus optional configuration depending on the
 type of Hook. The required keys are:
 
-* `tag`: a unique, friendly name for the action configuration
-* `type`: what Hook class to use (see below)
-* `events`: _list_ of Events to subscribe
+* `type`: what Hook behaviour to run
+* `events`: list of Events to subscribe
 
 Configuration for the action lives under a fourth key named `with`.
+
+If there are multiple Hooks for the same Event, they are not guaranteed to run
+in any order.
 
 === Available Hooks and Events
 
@@ -49,8 +50,7 @@ The current possible Events are:
 
 [source,yaml,indent=0]
  hooks:
-   - tag: 'update_dcim'
-     type: 'http'
+   - type: 'http'
      events: ['new_device']
      with:
        url: 'https://dcim.example.com/api/v1/add'
@@ -110,8 +110,7 @@ response provided in JSON form as the Body Content.
 
 [source,yaml,indent=0]
  hooks:
-   - tag: 'update_dcim'
-     type: 'http'
+   - type: 'http'
      events: ['new_device']
      with:
        url: 'https://dcim.example.com/api/v1/add/[% ip %]'
@@ -119,8 +118,7 @@ response provided in JSON form as the Body Content.
 
 [source,yaml,indent=0]
  hooks:
-   - tag: 'update_dcim'
-     type: 'http'
+   - type: 'http'
      events: ['new_device']
      with:
        url: 'https://dcim.example.com/api/v1/add'
