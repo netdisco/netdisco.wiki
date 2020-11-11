@@ -72,7 +72,7 @@ key is requried and all others are optional.
 * `timeout` - the request Timeout in ms (default `5000`, 5 seconds)
 //* `username` - Username for Basic Auth
 //* `password` - Password for Basic Auth
-* `bearer_token` - Bearer Authentication Token (without Bearer Prefix)
+* `bearer_token` - Bearer Authentication Token (without Bearer prefix)
 * `custom_headers` - dictionary of additional HTTP Header values
 * `url_is_template` - pass `url` content through Template::Toolkit (default true)
 * `body_is_template` - pass `body` content through Template::Toolkit (default true)
@@ -118,16 +118,13 @@ response provided in JSON form as the Body Content.
      events: ['new_device']
      with:
        url: 'https://dcim.example.com/api/v1/add/[% ip %]'
-       url_is_template: true
 
 [source,yaml,indent=0]
  hooks:
    - type: 'http'
      events: ['new_device']
      with:
-       url: 'https://dcim.example.com/api/v1/add'
-       username: 'netdisco'
-       password: 'letmein'
+       url: 'https://netdisco:letmein@dcim.example.com/api/v1/add'
        custom_headers:
          Cookie: 'UUIDv4=55e564b0-c29d-4e5b-938f-112f018eb764'
        body: '{"ip": "[% ip %]"}'
