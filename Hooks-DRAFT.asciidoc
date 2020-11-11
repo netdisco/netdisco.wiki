@@ -30,7 +30,7 @@ type of Hook. The required keys are:
 * `type`: what Hook behaviour to run
 * `events`: list of Events to subscribe
 
-Configuration for the action lives under a fourth key named `with`.
+Configuration for the action lives under a third key named `with`.
 
 If there are multiple Hooks for the same Event, they are not guaranteed to run
 in any order.
