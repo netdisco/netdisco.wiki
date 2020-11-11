@@ -63,7 +63,7 @@ key is requried and all others are optional.
 
 * `url` - the request URL
 * `method` - the request method (default `POST`)
-* `content_type` - the request Content Type (default `application/json`)
+//* `content_type` - the request Content Type (default `application/json`)
 * `body` - the request Body Content (see below)
 ////
 * `query` and `bind_params` - SQL query on Netdisco's database for Body Content (see below)
@@ -88,8 +88,9 @@ The `body` key can either contain a plain string or some YAML. If a string,
 then it's passed directly as the request's Body Content. If YAML then Netdisco
 will convert to JSON and pass that as the Body Content (as a string).
 
-For HTTP Basic Authentication (username and password), provide them inline
-within the `url`.
+For HTTP Basic Authentication, provide the username and password inline within
+the `url`. The default Content Type is `application/json`; use the
+`custom_headers` setting to override this.
 
 ////
 When `sql` is set, the given SQL query will be run against Netdisco's database
