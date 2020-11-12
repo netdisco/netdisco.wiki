@@ -28,9 +28,12 @@ Each Hook has two required keys plus optional configuration depending on the
 type of Hook. The required keys are:
 
 * `type`: what Hook behaviour to run
-* `events`: list of Events to subscribe
+* `event`: which Event to subscribe
 
-Configuration for the action lives under a third key named `with`.
+The two optional keys are:
+
+* `with` - configuration parameters for the action
+* `filter` - options to limit when an Event is triggered
 
 If there are multiple Hooks for the same Event, they are not guaranteed to run
 in any order.
@@ -44,6 +47,7 @@ The current possible Hook types are:
 
 The current possible Events are:
 
+* `discover` - after successful discovery of a device
 * `new_device` - after first successful discovery of a new device
 
 === Example
@@ -51,7 +55,7 @@ The current possible Events are:
 [source,yaml,indent=0]
  hooks:
    - type: 'http'
-     events: ['new_device']
+     event: 'new_device'
      with:
        url: 'https://dcim.example.com/api/v1/add'
        body: { ip: '[% ip %]' }
@@ -115,14 +119,14 @@ response provided in JSON form as the Body Content.
 [source,yaml,indent=0]
  hooks:
    - type: 'http'
-     events: ['new_device']
+     event: 'new_device'
      with:
        url: 'https://dcim.example.com/api/v1/add/[% ip %]'
 
 [source,yaml,indent=0]
  hooks:
    - type: 'http'
-     events: ['new_device']
+     event: 'new_device'
      with:
        url: 'https://netdisco:letmein@dcim.example.com/api/v1/add'
        custom_headers:
