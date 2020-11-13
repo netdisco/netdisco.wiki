@@ -25,7 +25,7 @@ In your `deployment.yml` file add the `hooks` entry and provide a list of
 action configurations.
 
 Each Hook has two required keys plus optional configuration depending on the
-type of Hook. The required keys are:
+type of Hook and Event. The required keys are:
 
 * `type`: what Hook behaviour to run
 * `event`: which Event to subscribe
@@ -90,7 +90,8 @@ database row).
 
 The `body` key can either contain a plain string or some YAML. If a string,
 then it's passed directly as the request's Body Content. If YAML then Netdisco
-will convert to JSON and pass that as the Body Content (as a string).
+will convert to JSON and pass that as the Body Content (as a string) - this is
+probably easier for you than giving a JSON String template.
 
 For HTTP Basic Authentication, provide the username and password inline within
 the `url`. The default Content Type is `application/json`; use the
@@ -182,24 +183,22 @@ hooks:
 ```
 ////
 
-== Event: `new_device`
+== Event: `discover`
 
-This Event occurs when Netdisco successfully discovers any new device for the
-first time.  More precisely, at the end of that first Discover job, a new job
-is queued with high priority to run the Hook immediately.
+This Event occurs after Netdisco successfully discovers any device.  More
+precisely, at the end of the Discover job, a new job is queued with high
+priority to run the Hook immediately.
 
-The fields available for Hooks are those in the new database row for the
-Device, along with its associated IPs, VLANs, and Ports. If no `body` is
-specified in the action configuration then the Device database row is included
-as a JSON String (with IPs, VLANs, and Ports but without the SNMP Community
-secret).
+=== Metadata
 
-Some examples of field substitution are below. When substituting using
-template variables, it's probably easier to use YAML style and let Netdisco
-convert to JSON for you, rather than giving the JSON String direct.
+The data available within Hooks on the `discover` Event are the database row
+for the Device, along with its associated IPs, VLANs, and Ports.
 
-[source,yaml,indent=0]
- body: { address: '[% ip %]', hostname: '[% dns %]' }
+If no `body` is specified in an `http` action configuration then these data
+are included as a JSON String (with IPs, VLANs, and Ports, but without the
+SNMP Community secret).
+
+Some examples of field substitution are below. 
 
 [source,yaml,indent=0]
  body:
@@ -207,4 +206,25 @@ convert to JSON for you, rather than giving the JSON String direct.
    ports: '[% ports %]'
    vlans: '[% vlans %]'
    aliases: '[% device_ips %]'
+
+[source,yaml,indent=0]
+ body: { address: '[% ip %]', hostname: '[% dns %]' }
+
+=== Filters
+
+`no` and `only` work just as in the rest of Netdisco's configuration. See
+the `Access Control Lists` documentation for details.
+
+`when` works just as in the `schedule` of Netdisco's configuration and so
+can filter based on time of day, or day of week or month. For example:
+
+[source,yaml,indent=0]
+ event: 'discover'
+ filter:
+   when: '* * * * mon-fri'  # only trigger on weekdays
+
+== Event: `new_device`
+
+This Event functions identically to the `discover` Event, except that it only
+fires on the successful first discovery of a new device.
 
