@@ -212,19 +212,23 @@ Some examples of field substitution are below.
 
 === Filters
 
-`no` and `only` work just as in the rest of Netdisco's configuration. See
-the `Access Control Lists` documentation for details.
+There are three keys for filtering `discover` Events.
 
-`when` works just as in the `schedule` of Netdisco's configuration and so
-can filter based on time of day, or day of week or month. For example:
+`no` and `only` are  Access Control Lists just like in the rest of Netdisco's
+configuration. `when` is a Cron style configuration (as used by the `schedule`
+setting) to filter based on time of day, or day of week or month.  For
+example:
 
 [source,yaml,indent=0]
  event: 'discover'
  filter:
-   when: '* * * * mon-fri'  # only trigger on weekdays
+   only: 'model:cisco'
+   when: '* * * * mon-fri'  # only weekdays
 
 == Event: `new_device`
 
 This Event functions identically to the `discover` Event, except that it only
 fires on the successful first discovery of a new device.
+
+Note that the `discover` event will _also_ fire for newly discovered devices.
 
