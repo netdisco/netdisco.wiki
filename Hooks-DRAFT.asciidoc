@@ -224,7 +224,6 @@ configuraiton.
 == Event: `new_device`
 
 This Event functions identically to the `discover` Event, except that it only
-fires on the successful first discovery of a new device.
-
-Note that the `discover` event will _also_ fire for newly discovered devices.
+fires on the successful first discovery of a new device.  Note that the
+`discover` event will still _also_ fire for newly discovered devices.
 
