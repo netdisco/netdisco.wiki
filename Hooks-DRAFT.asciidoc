@@ -192,15 +192,15 @@ priority to run the Hook immediately.
 === Metadata
 
 The data available within Hooks on the `discover` Event are the database row
-for the Device, along with its associated IPs, VLANs, and Ports.
+for the Device, along with its associated IPs, VLANs, and Ports. For example:
 
 ////
 If no `body` is specified in an `http` action configuration then these data
 are included as a JSON String (with IPs, VLANs, and Ports, but without the
 SNMP Community secret).
-////
 
 Some examples of field substitution are below. 
+////
 
 [source,yaml,indent=0]
  body:
