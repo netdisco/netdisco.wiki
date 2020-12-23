@@ -2034,6 +2034,36 @@ called `expiry`.
 
 '''
 
+==== `hooks`
+
+Value: List of action configurations. Default: Empty List.
+
+Hooks allow you to perform custom actions after some Events happen within
+Netdisco’s polling engine. For example you can call the web API of another
+management software after discovering a new Device.
+
+See the https://github.com/netdisco/netdisco/wiki/Hooks[Hooks] documentation
+for hook event and type details. Some examples:
+
+[source,yaml,indent=0]
+ hooks:
+   - type: 'http'
+     event: 'new_device'
+     with:
+       url: 'https://dcim.example.com/api/v1/add/[% ip %]'
+
+[source,yaml,indent=0]
+ hooks:
+   - type: 'http'
+     event: 'new_device'
+     with:
+       url: 'https://netdisco:letmein@dcim.example.com/api/v1/add'
+       custom_headers:
+         Cookie: 'UUIDv4=55e564b0-c29d-4e5b-938f-112f018eb764'
+       body: '{"ip": "[% ip %]"}'
+
+'''
+
 ==== `worker_plugins`
 
 Value: List of Modules. Default: List of bundled plugin names.
