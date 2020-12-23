@@ -8,6 +8,7 @@ Netdisco
 - **[[Configuration]]** ⚙
   - [[Environment Variables]]
 - [[API]]
+- [[Hooks]]
 - [[Troubleshooting]]
 - [[Install Tips]]
 - [[Vendor Tips]]
