@@ -54,6 +54,30 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.047000
+
+This release implements Hooks, which allow you to perform custom actions after
+some Events happen within Netdisco’s polling engine. For example you can call
+the web API of another management software after discovering a new Device.
+
+See the https://github.com/netdisco/netdisco/wiki/Hooks[Hooks] documentation
+for hook event and type details.
+
+== 2.046006
+
+This release handles better UTF-8 names in the OUI data.
+
+== 2.046003
+
+This release implements configurable log file rotation using new --logfiles=8
+and --logsize=10 (MB) options to netdisco-backend and netdisco-web.
+
+Also several bug fixes.
+
+== 2.046002
+
+This release speeds up some web pages in Netdisco.
+
 == 2.046001
 
 This release adds support for having multiple RADIUS and TACACS+ servers
