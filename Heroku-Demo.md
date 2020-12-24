@@ -1,7 +1,7 @@
 Upgrade and reinstall the app:
 
 1. Set maintenance mode (via web)
-1. Opt-in to latest stack (via web)
+1. Opt-in to latest stack (via web) !!! do not upgrade to Heroku-20 (NetAddr::IP fails to install)
 1. `heroku auth:login`
 1. https://help.heroku.com/18PI5RSY/how-do-i-clear-the-build-cache
 1. `NETDISCO_HOME=/Users/oliver/git/netdisco scripts/update.sh`
