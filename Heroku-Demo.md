@@ -5,7 +5,6 @@ Upgrade and reinstall the app:
 1. `heroku auth:login`
 1. https://help.heroku.com/18PI5RSY/how-do-i-clear-the-build-cache
 1. `NETDISCO_HOME=/Users/oliver/git/netdisco scripts/update.sh`
-1. `git push`
 
 Restore the database:
 
