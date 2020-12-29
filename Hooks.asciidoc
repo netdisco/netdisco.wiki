@@ -49,6 +49,8 @@ The current possible Events are:
 
 * `discover` - after successful discovery of a device
 * `new_device` - after first successful discovery of a new device
+* `macsuck` - after successful ARP (MAC to IP mapping) table retrieval from a device
+* `arpnip` - after successful MAC address table gather from a device
 
 === Example
 
@@ -67,15 +69,12 @@ key is requried and all others are optional.
 
 * `url` - the request URL
 * `method` - the request method (default `POST`)
-//* `content_type` - the request Content Type (default `application/json`)
 * `body` - the request Body Content (see below)
 ////
 * `query` and `bind_params` - SQL query on Netdisco's database for Body Content (see below)
 * `api` - use response of this Netdisco API endpoint as the Body Content (see below)
 ////
 * `timeout` - the request Timeout in ms (default `5000`, 5 seconds)
-//* `username` - Username for Basic Auth
-//* `password` - Password for Basic Auth
 * `bearer_token` - Bearer Authentication Token (without Bearer prefix)
 * `custom_headers` - dictionary of additional HTTP Header values
 * `url_is_template` - pass `url` content through Template::Toolkit (default true)
@@ -194,14 +193,6 @@ priority to run the Hook immediately.
 The data available within Hooks on the `discover` Event are the database row
 for the Device, along with its associated IPs, VLANs, and Ports. For example:
 
-////
-If no `body` is specified in an `http` action configuration then these data
-are included as a JSON String (with IPs, VLANs, and Ports, but without the
-SNMP Community secret).
-
-Some examples of field substitution are below. 
-////
-
 [source,yaml,indent=0]
  body:
    ip: '[% ip %]'
@@ -228,4 +219,46 @@ configuraiton.
 This Event functions identically to the `discover` Event, except that it only
 fires on the successful first discovery of a new device.  Note that the
 `discover` event will still _also_ fire for newly discovered devices.
+
+== Event: `macsuck`
+
+This Event occurs after Netdisco successfully gathers MAC address table data
+from any device.  More precisely, at the end of the Macsuck job, a new job is
+queued with high priority to run the Hook immediately.
+
+=== Metadata
+
+None.
+
+=== Filters
+
+The Access Control Lists `no` and `only` can be used to filter when this
+Hook is triggered. They work just like in the rest of Netdisco's
+configuraiton.
+
+[source,yaml,indent=0]
+ event: 'macsuck'
+ filter:
+   only: 'model:cisco'
+
+== Event: `arpnip`
+
+This Event occurs after Netdisco successfully gathers ARP (MAC to IP mapping)
+data from any device.  More precisely, at the end of the Arpnip job, a new job
+is queued with high priority to run the Hook immediately.
+
+=== Metadata
+
+None.
+
+=== Filters
+
+The Access Control Lists `no` and `only` can be used to filter when this
+Hook is triggered. They work just like in the rest of Netdisco's
+configuraiton.
+
+[source,yaml,indent=0]
+ event: 'arpnip'
+ filter:
+   only: 'model:cisco'
 
