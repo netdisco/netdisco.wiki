@@ -54,6 +54,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.047002
+
+Hooks feature has been enhanced with new `arpnip` and `macsuck` events, and a
+new `exec` action which can run any shell command.
+
 == 2.047000
 
 This release implements Hooks, which allow you to perform custom actions after
