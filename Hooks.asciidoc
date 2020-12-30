@@ -43,7 +43,7 @@ in any order.
 The current possible Hook types are:
 
 * `http` - make an HTTP request
-// * `exec` - run a shell command
+* `exec` - run a shell command
 
 The current possible Events are:
 
@@ -146,7 +146,7 @@ of long running processes tieing up your workers.
 
 A non-zero exit status will resut in a "failed" Hook job in your job queue.
 The STDOUT and STDERR are recorded and stored, along with the exit status, in
-a JSON data structure in the job's `log` field.
+a JSON data structure in the job's `subaction` field.
 
 The `cmd` key is required, and others are optional:
 
@@ -169,7 +169,7 @@ The shell command is executed with the following additional environment:
      event: 'arpnip'
      with:
        cmd: '/home/netdisco/bin/netdisco-do arpnip --enqueue --quiet -d [% ip %]'
-       timeout: 2
+       timeout: 5
 
 == Event: `discover`
 
