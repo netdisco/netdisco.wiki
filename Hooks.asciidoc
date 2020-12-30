@@ -155,6 +155,10 @@ The `cmd` key is required, and others are optional:
 * `timeout` - timeout, in seconds, for the command execution (default `60`)
 * `ignore_failure` - treat non-zero responses as OK (default false)
 
+For various reasons (described in the perlfunc `exec` man page) it's safer
+to pass a list to `cmd` with the program and each of its arguments. This is
+not required, though, and a single string also works (see examples below).
+
 The shell command is executed with the following additional environment:
 
 [source,text,indent=0]
@@ -169,6 +173,13 @@ The shell command is executed with the following additional environment:
      event: 'arpnip'
      with:
        cmd: '/home/netdisco/bin/netdisco-do arpnip --enqueue --quiet -d [% ip %]'
+
+[source,yaml,indent=0]
+ hooks:
+   - type: 'exec'
+     event: 'arpnip'
+     with:
+       cmd: ['/home/netdisco/bin/netdisco-do', 'arpnip', '--enqueue', '--quiet', '-d', '[% ip %]']
        timeout: 5
 
 == Event: `discover`
