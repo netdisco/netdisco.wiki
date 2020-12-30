@@ -182,6 +182,9 @@ The shell command is executed with the following additional environment:
        cmd: ['/home/netdisco/bin/netdisco-do', 'arpnip', '--enqueue', '--quiet', '-d', '[% ip %]']
        timeout: 5
 
+(Yes, these examples will cause `arpnip` to continuously run for any device, by
+queueing a new `arpnip` job whenever one finishes. It was a feature request.)
+
 == Event: `discover`
 
 This Event occurs after Netdisco successfully discovers any device.  More
