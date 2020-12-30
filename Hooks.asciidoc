@@ -77,7 +77,7 @@ key is requried and all others are optional.
 * `timeout` - the request Timeout in ms (default `5000`, 5 seconds)
 * `bearer_token` - Bearer Authentication Token (without Bearer prefix)
 * `custom_headers` - dictionary of additional HTTP Header values
-* `url_is_template` - pass `url` content through Template::Toolkit (default true)
+* `url_is_template` - pass `url` through Template::Toolkit (default true)
 * `body_is_template` - pass `body` content through Template::Toolkit (default true)
 * `ignore_failure` - treat non-2xx responses or timeout as OK (default false)
 
@@ -91,6 +91,9 @@ The `body` key can either contain a plain string or some YAML. If a string,
 then it's passed directly as the request's Body Content. If YAML then Netdisco
 will convert to JSON and pass that as the Body Content (as a string) - this is
 probably easier for you than giving a JSON String template.
+
+If no `body` is specified in an action configuration then all the available
+metadata from the Event are included as a JSON String.
 
 For HTTP Basic Authentication, provide the username and password inline within
 the `url`. The default Content Type is `application/json`; use the
@@ -133,54 +136,40 @@ response provided in JSON form as the Body Content.
          Cookie: 'UUIDv4=55e564b0-c29d-4e5b-938f-112f018eb764'
        body: '{"ip": "[% ip %]"}'
 
-////
 == Hook type: `exec`
 
-The `exec` hook type allows users to run an arbitrary shell command or a
-binary when triggered.
+The `exec` Hook allows users to run an arbitrary shell command when triggered.
 
-The command is executed on a separate child process either in synchronous or
-asynchronous fashion. Non-zero exit values cause errors to be logged. STDOUT
-and STDERR are currently not collected.
+The command is executed on a separate child process in synchronous fashion.
+This means the Netdisco worker will wait for the command to finish, so beware
+of long running processes tieing up your workers.
 
-Command is executed with the following environment:
+A non-zero exit status will resut in a "failed" Hook job in your job queue.
+The STDOUT and STDERR are recorded and stored, along with the exit status, in
+a JSON data structure in the job's `log` field.
 
-```text
-OX_EVENT
-OX_NODE_NAME
-OX_NODE_IP
-OX_NODE_FROM
-OX_NODE_MSG
-OX_NODE_GROUP
-OX_NODE_MODEL
-OX_JOB_STATUS
-OX_JOB_TIME
-OX_REPO_COMMITREF
-OX_REPO_NAME
-```
+The `cmd` key is required, and others are optional:
 
-Exec hook recognizes the following configuration keys:
+* `cmd` - command to run
+* `cmd_is_template` - pass `cmd` through Template::Toolkit (default true)
+* `timeout` - timeout, in seconds, for the command execution (default `60`)
+* `ignore_failure` - treat non-zero responses as OK (default false)
 
-* `timeout`: hard timeout (in seconds) for the command execution. SIGTERM will be sent to the child process after the timeout has elapsed. Default: `60`
-* `async`: Execute the command in an asynchronous fashion. The main thread by default will wait for the hook command execution to complete. Set this to `true` for long running commands so node configuration pulls are not blocked. Default: `false`
-* `cmd`: command to run.
+The shell command is executed with the following additional environment:
 
-=== exec hook configuration example
+[source,text,indent=0]
+ ND_EVENT
+ ND_DEVICE_IP
 
-```yaml
-hooks:
-  name_for_example_hook1:
-    type: exec
-    events: [node_success]
-    cmd: 'echo "Node success $OX_NODE_NAME" >> /tmp/ox_node_success.log'
-  name_for_example_hook2:
-    type: exec
-    events: [post_store, node_fail]
-    cmd: 'echo "Doing long running stuff for $OX_NODE_NAME" >> /tmp/ox_node_stuff.log; sleep 60'
-    async: true
-    timeout: 120
-```
-////
+=== Examples
+
+[source,yaml,indent=0]
+ hooks:
+   - type: 'exec'
+     event: 'arpnip'
+     with:
+       cmd: '/home/netdisco/bin/netdisco-do arpnip --enqueue --quiet -d [% ip %]'
+       timeout: 2
 
 == Event: `discover`
 
@@ -228,7 +217,8 @@ queued with high priority to run the Hook immediately.
 
 === Metadata
 
-None.
+The data available within Hooks on the `macsuck` Event is the database row
+for the Device, absent its SNMP community.
 
 === Filters
 
@@ -249,7 +239,8 @@ is queued with high priority to run the Hook immediately.
 
 === Metadata
 
-None.
+The data available within Hooks on the `arpnip` Event is the database row
+for the Device, absent its SNMP community.
 
 === Filters
 
