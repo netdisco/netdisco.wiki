@@ -85,6 +85,14 @@ Add this to your device config:
 
  no snmp-server sysobjectid type stack-oid
 
+== Truncated (short) interface descriptions
+
+On some platforms the default size returned by the ifAlias OID is 64 characters.
+
+If you run this command on the device(s) you are monitoring, the ifAlias OID will be able to return up to 256 characters:
+
+ snmp ifmib ifalias long
+
 == SNMP Support on Huawei Quidway and CloudEngine
 
 Where `mycommunity` is your community string. Note `iso` means _everything_
