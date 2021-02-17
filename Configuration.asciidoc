@@ -415,6 +415,10 @@ Active Directory users may simply use `MYDOMAIN\%USER%` and skip all other
 options except `servers`, as this notation eliminates the need to construct
 the full distinguished name.
 
+Depending on your Operating System various other formats of `user_string`
+may be needed. For example CentOS 7.x works with `%USER%@DOMAIN` and CentOS
+or RHEL 8.x with `DOMAIN\%USER%`.
+
 Examples: `cn=%USER%` or `uid=%USER%`.
 
 ===== `base`
