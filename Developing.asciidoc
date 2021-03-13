@@ -243,7 +243,7 @@ https://metacpan.org/pod/DBIx::Class::Schema::Versioned[DBIx::Class::Schema::Ver
 and the `netdisco-db-deploy` script.
 
 The files used for the upgrades are shipped with this distribution and stored
-in the `.../App/Netdisco/DB/schema_versions` directory. They are generated
+in the `App/Netdisco/DB/schema_versions` directory. They are generated
 using the `nd-dbic-versions` script which also ships with the distribution.
 
 === Foreign Key Constraints
@@ -374,7 +374,7 @@ This feature allows the user to search and search again, each time refreshing
 the data they see in the tab but without reloading the complete page with all
 its static furniture. AJAX can, of course, return any MIME type, not only JSON
 but also HTML content as in this case. The templates for the tabs are
-organised below `share/views/ajax/...` in the distribution.
+organised below `share/views/ajax/*` in the distribution.
 
 === Stylesheets
 
@@ -411,7 +411,7 @@ file is loaded once in the page HTML header, and lives in
 Control rights.
 
 Netdisco also has Javascript routines specific to the device search or device
-details pages, and these files are located in `share/views/js/...` because
+details pages, and these files are located in `share/views/js/*` because
 they're loaded within the page body by the templates. These files contain a
 function `inner_view_processing` which is called each time AJAX delivers new
 content into a tab in the page (think of it like a callback, perhaps).
