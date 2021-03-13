@@ -614,3 +614,14 @@ XXX todo - links below are still correct but now contain duplicate info, need to
 
  * https://github.com/netdisco/netdisco/wiki/windows-10,-intellij-idea-community-and-cygwin[windows 10, intellij idea community and cygwin]
  * https://github.com/netdisco/netdisco/wiki/windows-10,-intellij-idea-ultimate-and-wsl[windows 10, intellij idea ultimate and wsl]
+
+
+== developing using vs code (windows + wsl2)
+
+https://code.visualstudio.com/[visual studio code] is an opensource ide from microsoft which can be used
+for snmp::info and netdisco coding. while a lot more spartan as intellij or other jetbrains products it
+does has it's merits.
+
+current work in progress overview on how to get going:
+https://github.com/netdisco/netdisco/wiki/windows10-vscode
+
