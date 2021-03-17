@@ -1,1 +1,1 @@
-This documentation is copyright © 2020 by The Netdisco Developer Team.
+This documentation is copyright © 2010 by The Netdisco Developer Team.
