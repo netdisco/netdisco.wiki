@@ -64,6 +64,10 @@ each poller's configuration.
 
 Of course you will also need to start the web server somewhere, as well.
 
+The Netdisco in the zone must be able to talk to the main database. This might 
+involve configuring your firewall to allow Postgres traffic on TCP 5432, as well 
+as  https://stackoverflow.com/questions/18580066/how-to-allow-remote-access-to-postgresql-database[modifying postgresql.conf and pg_hba.conf to allow remote connections].
+
 == Connect to PostgreSQL database on non-standard port
 
 The standard port for PostgreSQL is 5432. To connect on a different port you
