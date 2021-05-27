@@ -26,6 +26,6 @@ We also have [docker images](https://github.com/netdisco/netdisco-docker) if you
 
 It includes a lightweight web server for the interface, a backend daemon to gather data from your network, and a command line interface for troubleshooting and automation. There is a simple configuration file in YAML format.
 
-You can also speak to someone in the [`#netdisco@freenode`](https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco) IRC channel, or on the [community email list](https://lists.sourceforge.net/lists/listinfo/netdisco-users). Do be patient since replies can sometimes take a while. If this is not an option for you a github
+You can also speak to someone in the [`#netdisco@libera`](https://kiwiirc.com/nextclient/irc.libera.chat/netdisco) IRC channel, or on the [community email list](https://lists.sourceforge.net/lists/listinfo/netdisco-users). Do be patient since replies can sometimes take a while. If this is not an option for you a github
 issue can also be created.
 
