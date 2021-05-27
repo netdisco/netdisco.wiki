@@ -34,6 +34,6 @@ Netdisco
 ### External Links
 - [Demo](https://netdisco2-demo.herokuapp.com/)
 - [Mail List](https://lists.sourceforge.net/lists/listinfo/netdisco-users)
-- [IRC Chat](https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco)
+- [IRC Chat](https://kiwiirc.com/nextclient/irc.libera.chat/netdisco)
 - [netdisco-do](https://metacpan.org/pod/netdisco-do)
 - [Merging Pull Requests](https://github.com/netdisco/netdisco-mibs/wiki/Merging-Pull-Requests)

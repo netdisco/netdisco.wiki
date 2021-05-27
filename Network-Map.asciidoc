@@ -24,7 +24,7 @@ For example:
 image::https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png[CumulusTopology,300]
 
 Feedback is always welcome in the
-https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco[`#netdisco@freenode`]
+https://kiwiirc.com/nextclient/irc.libera.chat/netdisco[`#netdisco@libera`]
 IRC channel, or on our
 https://lists.sourceforge.net/lists/listinfo/netdisco-users[community email
 list].
