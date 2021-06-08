@@ -4,7 +4,7 @@ Netdisco
 ========
 
 - [[Home]]
-- [Installation](https://metacpan.org/pod/App::Netdisco)
+- [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
 - **[[Configuration]]** ⚙
   - [[Environment Variables]]
 - [[API]]
