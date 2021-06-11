@@ -51,7 +51,7 @@ Make sure PostgreSQL starts at boot by adding the following to
  postgresql_enable="YES"
 
 When installing `postgresqlXX-server` port, it creates the `pgsql` user with
-"`nologin`" shell (`postgres` user PostgreSQL 9.6 on FreeBSD). As root, do `vipw` and change the shell to `/bin/sh` or
+"`nologin`" shell (the user is `postgres` for PostgreSQL 9.6 on FreeBSD). As root, do `vipw` and change the shell to `/bin/sh` or
 whichever shell you want, so that you can do the `createuser` step from the
 main instructions.
 
