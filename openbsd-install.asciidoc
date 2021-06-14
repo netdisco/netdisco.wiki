@@ -67,7 +67,6 @@ for tuning use either:
 == xxx todo
 * make it listen on ipv4 (export IPV=4)
 * Not including resolved host [0.0.0.0] IPv4 because it should be handled by [::] IPv6
-* needs mibs newer as 4.019
 
 == XXX TODO Run Control Script
 
