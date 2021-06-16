@@ -88,6 +88,12 @@ Default (for docker images only): "discover"
 DNS domain name (same as `domain_suffix` configuration). Additionally accepts
 `discover` as an instruction for Netdisco to try to work out the DNS domain.
 
+==== `IPV`
+
+Default: unset
+
+IP protocol netdisco-web will listen on. From https://metacpan.org/pod/Net::Server#DEFAULT-ARGUMENTS-FOR-Net::Server[Net::Server]
+
 '''
 
 === Debug Helpers
