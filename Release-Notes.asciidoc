@@ -97,11 +97,17 @@ partial SNMP data retrievals in some circumstances.
 
 * The API Node Search was completely broken, and is now fixed
 
-* If a device returns an empty Serial Number when it has previously returned
-a value, the discover job is aborted.
-
 * If a device returns SNMP Interfaces that look suspiciously like they are
 bare Index values and not Names, the discover job is aborted.
+
+=== Changed Behaviors
+
+==== https://github.com/netdisco/netdisco/wiki/Configuration#snmp_field_protection[snmp_field_protection]
+
+If a device returns an empty Serial Number when it has previously returned
+a value, the discover job is aborted.
+
+=== General notices
 
 The IEEE OUI data has been updated, so please refresh this when you run
 `netdisco-deploy`.
