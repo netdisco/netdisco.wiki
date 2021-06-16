@@ -147,6 +147,12 @@ Pass the `--host` parameter to any of the web scripts. For example:
 
  ~/bin/netdisco-web start --host=127.0.0.1
 
+== Listening Protocol for the Web Frontend
+
+Set the `IPV` environment variable, can be 4, 6 or *. For example:
+
+ export IPV=4
+
 == Behind a Proxy
 
 By default the web application daemon starts listening on port 5000 and goes 
