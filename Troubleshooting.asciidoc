@@ -172,7 +172,10 @@ configuration setting (replace `settingname` with the setting key):
  ~/bin/netdisco-do dumpconfig
  ~/bin/netdisco-do dumpconfig -e settingname
 
-Note that the `device_auth` and `snmp_auth` settings are not dump-able.
+Note that the `device_auth` and `snmp_auth` settings are not dumped by default.
+They can be retrieved for a specific device:
+
+ ~/bin/netdisco-do dumpconfig -d 192.0.2.1 -e device_auth
 
 == Change the SNMP community string for a Device
 
