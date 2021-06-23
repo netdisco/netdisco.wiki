@@ -28,6 +28,7 @@ Netdisco
 - [[Job Queue]]
 - [[Wishlist]]
 - [[Database Tips]]
+- [[Custom Reports]]
 - [[Node names / NetBIOS]]
 - [sshcollector Deprecation](https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation)
 
