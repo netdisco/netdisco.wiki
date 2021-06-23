@@ -383,6 +383,13 @@ of hosts to the `server` key instead:
 
 '''
 
+You must have the necessary RADIUS Dictionaries installed on your system.
+These are installed with Netdisco usually into the location below which
+should be copied to `/etc/raddb`:
+
+[source,bash,indent=0]
+ /home/netdisco/perl5/lib/perl5/auto/share/dist/App-Netdisco/contrib/raddb
+
 ==== `ldap`
 
 Value: Settings Tree. Default: None.
