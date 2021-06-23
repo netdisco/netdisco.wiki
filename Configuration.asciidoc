@@ -384,7 +384,7 @@ of hosts to the `server` key instead:
 '''
 
 You must have the necessary RADIUS Dictionaries installed on your system.
-These are installed with Netdisco usually into the location below which
+These are bundled with Netdisco usually into the location below which
 should be copied to `/etc/raddb`:
 
 [source,bash,indent=0]
