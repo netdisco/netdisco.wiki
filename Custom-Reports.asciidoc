@@ -1,11 +1,26 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
 Here is a page of community-contributed custom reports.
 
-### Ports that are down, Admin Up, for 2 months
+= Port Reports
+== Ports that are down, Admin Up, for 2 months
 Contributed by Miha Kralj on the mailing list.
 
 This means that ports are not used for at least 2 months and for security reasons should be shut down.
 The time range is configurable inside the query.
-````
+```yaml
 reports:
   - tag: portsdownall
     label: 'Port down, Admin Up - 2 months'
@@ -27,4 +42,4 @@ reports:
         AND device_port.port NOT LIKE '%Vlan%'
         AND (device.last_discover - (device.uptime - device_port.lastchange) /
         100 * interval '1 second') < (now() - interval '2 month') 
-````
+```
