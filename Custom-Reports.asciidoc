@@ -43,3 +43,20 @@ reports:
         AND (device.last_discover - (device.uptime - device_port.lastchange) /
         100 * interval '1 second') < (now() - interval '2 month') 
 ```
+== Port speeds summary
+
+Produce a summary of the number of ports of each different speed.
+
+```yaml
+   - tag: port_speeds
+     label: 'Port Speeds'
+     columns:
+       - {total: 'Count'}
+       - {speed: 'Speed'}
+     query: |
+       SELECT count(*) AS total, speed
+         FROM device_port
+         WHERE up = 'up'
+       GROUP BY speed
+       ORDER BY total
+```
