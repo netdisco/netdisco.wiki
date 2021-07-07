@@ -54,6 +54,14 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.04700X
+
+=== General notices
+
+This release requires Session::Storage::Secure 1.00 or higher. This could mean
+that users need to log into the web interface again, session cookies could be
+invalid.
+
 == 2.047002
 
 Hooks feature has been enhanced with new `arpnip` and `macsuck` events, and a
