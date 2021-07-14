@@ -361,6 +361,8 @@ of server and key tuples, like so:
    - { server: 'server1.example.com', key: 'letmein1' }
    - { server: 'server2.example.com', key: 'letmein2' }
 
+'''
+
 ==== `radius`
 
 Value: Settings Tree. Default: None.
