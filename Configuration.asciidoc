@@ -197,8 +197,9 @@ the following will apply:
 * when set to `localhost` or `127.0.0.1` netdisco will use `ident` type authentication
 * when set to a hostname or ip netdisco will use `password` authentication
 
-if you wish to use different usernames for running netdisco & connecting to the database it's
-best to set `host` to a hostname or ip address.
+TIP: if you wish to use different usernames for running netdisco & connecting to the database it's
+best to set `host` to a hostname or ip address. see https://metacpan.org/pod/DBD::Pg#connect[DBD::Pg]
+for details.
 
 === General Settings
 
