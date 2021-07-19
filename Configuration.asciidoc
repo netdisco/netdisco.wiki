@@ -158,6 +158,48 @@ If you followed the installation instructions, then you should have set the
 database connection parameters to match those of your local system. That is,
 the database `name`, `host`, `user` and `pass`.
 
+```yaml
+database:
+  name: 'netdisco'
+  user: 'changeme'
+  pass: 'changeme'
+  #host: 'localhost'
+```
+
+===== `name`
+
+Value: String. Default: `netdisco`
+
+name of the database you want netdisco to connect to.
+
+===== `user`
+
+Value: String. Default: `changeme`
+
+username used to connect to the database. see `host` for
+caveats.
+
+===== `pass`
+
+Value: String. Default: `changeme`
+
+password used to connect to the database. see `host` for
+caveats.
+
+===== `host`
+
+Value: String. Default: empty
+
+with default settings in https://www.postgresql.org/docs/13/auth-pg-hba-conf.html[pg_hba.conf]
+the following will apply:
+
+* when not filled out netdisco will use `peer` type authentication
+* when set to `localhost` or `127.0.0.1` netdisco will use `ident` type authentication
+* when set to a hostname or ip netdisco will use `password` authentication
+
+if you wish to use different usernames for running netdisco & connecting to the database it's
+best to set `host` to a hostname or ip address.
+
 === General Settings
 
 ==== `log`
