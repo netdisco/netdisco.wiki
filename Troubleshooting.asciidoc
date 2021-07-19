@@ -14,10 +14,10 @@ toc::[]
 
 == Understanding Nodes and Devices
 
-The two basic components in Netdisco's world are Nodes and Devices. Devices
-are your network hardware, such as routers, switches, and firewalls. Nodes are
-the end-stations connected to Devices, such as workstations, servers,
-printers, and telephones.
+The two basic components in Netdisco's world are Nodes and Devices.
+
+=== Devices
+these are your network hardware, such as routers, switches, and firewalls.
 
 Devices respond to SNMP, and therefore can report useful information about
 themselves such as interfaces, operating system, IP addresses, as well as
@@ -31,15 +31,20 @@ assume your Devices are running these layer 2 or layer 3 protocols and learning 
 connections to each other. If they aren't, you'll need to configure manual
 topology within the web interface (or simply have standalone Devices).
 
+=== Nodes
+these are the end-stations connected to devices, such as workstations, servers,
+printers, and telephones.
+
 Nodes, on the other hand, are passive as far as Netdisco is concerned. The
-only job that contacts a Node is nbtstat, which makes NetBIOS queries. Nodes
+only job that contacts a node is nbtstat, which makes NetBIOS queries. Nodes
 are learned about via the MAC and ARP tables on upstream Devices.
 
-Because Netdisco only learns about Devices through certain protocols, it's
-possible to run an SNMP agent on a Node (end-station). Only if the Node is _also_ advertising
-itself via a neighbor or routing protocol will Netdisco treat it as a Device. This can
-account for undesired behaviour, such as treating a server (Node) as a Device,
-or vice versa only recognising a switch (Device) as a Node.
+Because Netdisco only learns about devices through certain protocols, it's
+possible to run an SNMP agent on a Node (end-station). Only if the Node is
+_also_ advertising itself via a neighbor or routing protocol will Netdisco
+treat it as a Device. This can account for undesired behaviour, such as
+treating a server (Node) as a Device, or vice versa only recognising a switch
+(Device) as a Node.
 
 To prevent discovery of devices, use the `devices_no` configuration setting.
 If you don't see links between Devices in Netdisco, it might be because
