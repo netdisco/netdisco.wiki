@@ -54,7 +54,7 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.04700X
+== 2.047006
 
 === General notices
 
