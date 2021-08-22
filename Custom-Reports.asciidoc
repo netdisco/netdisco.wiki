@@ -22,17 +22,16 @@ This means that ports are not used for at least 2 months and for security reason
 The time range is configurable inside the query.
 ```yaml
 reports:
-  - tag: portsdownall
+  - tag: portsdown_adminup_period
     label: 'Port down, Admin Up - 2 months'
-    category: Port
     columns:
-    - { host: Device_name}
-    - { ip: ip}
-    - { port: Port}
-    - { name: Description}
-    - { status: Status}
-    - { status_admin: 'Status Admin'}
-    - { last_change: 'Last change'}
+      - { host: Device_name}
+      - { ip: ip}
+      - { port: Port}
+      - { name: Description}
+      - { status: Status}
+      - { status_admin: 'Status Admin'}
+      - { last_change: 'Last change'}
     query: |
       SELECT device.name AS host, device_port.ip, device_port.port, device_port.name, device_port.up AS status, device_port.up_admin AS status_admin,
         to_char((device.last_discover - (device.uptime - device_port.lastchange) / 100 * interval '1 second'), 'YYYY-MM-DD HH24:MI:SS') as last_change from device_port
