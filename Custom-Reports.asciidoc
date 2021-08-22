@@ -14,6 +14,12 @@ toc::[]
 
 Here is a page of community-contributed custom reports.
 
+By default, added reports will appear in the "My Reports" category.  To place into one of the other standard categories, add something like:
+
+```yaml
+    category: Port
+```
+
 = Port Reports
 == Ports that are down, Admin Up, for 2 months
 Contributed by Miha Kralj on the mailing list.
