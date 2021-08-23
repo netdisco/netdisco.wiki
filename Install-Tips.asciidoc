@@ -212,6 +212,16 @@ You are instead recommended to run `netdisco-web` behind a reverse proxy as
 described elsewhere in this document. Apache can easily act as an SSL reverse
 proxy.
 
+== Database Disk Usage
+
+Due to the high churn (turnover) on the database, PostgreSQL might not have
+change to auto-vacuum and reindex efficiently.
+
+You can help by adding something like this in cron once a week:
+
+ reindex table concurrently node;
+ reindex table concurrently node_ip;
+
 == Database Backups
 
 We recommend you backup the Netdisco database regularly. You could put the
