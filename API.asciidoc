@@ -129,6 +129,14 @@ print( r.json()['api_key'] )
 # will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
 ----
 
+==== curl
+[source,bash,indent=0]
+----
+curl -X POST -H "Accept: application/json" http://localhost:5000/netdisco/login -u username
+Enter host password for user 'username':
+{"api_key":"9d8ff4b68dbedb804c90e9b375eea48a"}
+----
+
 === Search for a Device
 
 ==== Perl
