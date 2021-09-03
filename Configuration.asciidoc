@@ -794,12 +794,40 @@ This setting has no effect when `portctl_nameonly` below is set to true.
 
 '''
 
+==== `portctl_no`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: Empty List.
+
+Devices in the list will not allow port control actions (with the exception
+of changing the port name which is always allowed).
+
+'''
+
+==== `portctl_only`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: Empty List.
+
+Only devices in the list will allow port control actions (with the exception
+of changing the port name which is always allowed).
+
+'''
+
 ==== `portctl_nameonly`
 
 Value: Boolean. Default: `false`.
 
 Set to true to limit port control action to only changing the interface name
 (description).
+
+'''
+
+==== `portctl_waps`
+
+Value: Boolean. Default: `false`.
+
+Set to true to make sure a wirelss AP port never can be turned off/on.
 
 '''
 
