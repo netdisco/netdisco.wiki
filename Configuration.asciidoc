@@ -823,7 +823,7 @@ Set to true to limit port control action to only changing the interface name
 
 '''
 
-==== `portctl_waps`
+==== `portctl_nowaps`
 
 Value: Boolean. Default: `false`.
 
