@@ -54,9 +54,38 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.047006
+== 2.049004
 
-=== General notices
+Fix a bug where `port_control_reasons` settings was merged with the default
+instead of than replacing it.
+
+Fix a bug where some failing jobs returned `info` status instead of `error`
+status and consequently did not properly report errors back to the user.
+
+== 2.049002
+
+New ACLs `portctl_no` and `portctl_only` for limiting the devices on which 
+Port Control will be permitted. If using them, you are advised to configure
+on both web frontend and poller backend for the most consistent user experience.
+
+New setting `portctl_nowaps` similar to `portctl_nophones` to prevent Port
+Control actions on ports connected to wireless APs. If using it, you are
+advised to configure on both web frontend and poller backend for the most
+consistent user experience.
+
+== 2.048000
+
+This release bundles the essential RADIUS dictionary files so you no longer
+need to install them yourself.
+
+The SNMP Chassis ID is gathered (usually only for Cisco devices, it is a
+writeable field a bit like location). The Chassis ID is shown in the Device
+Details tab, and is also searchable.
+
+The `dns->no` configuration is now globally respected and will suppress *all*
+lookups from Netdisco for the given IP prefixes.
+
+== 2.047006
 
 This release requires Session::Storage::Secure 1.00 or higher. This could mean
 that users need to log into the web interface again, session cookies could be
