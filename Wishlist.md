@@ -36,5 +36,5 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 * [return chassis-id for Cisco](../issues/562)
 * [polling alarm or last poll status in titlebar](../issues/445)
 * [topology handling improvements](../issues/608)
-* [attempt to map vlan to IP subnet](.../issues/756)
-* [Telnet transport](.../issues/817)
+* [attempt to map vlan to IP subnet](../issues/756)
+* [Telnet transport](../issues/817)
