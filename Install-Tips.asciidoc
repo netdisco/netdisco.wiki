@@ -141,6 +141,8 @@ Pass the `--port` parameter to any of the web scripts. For example:
 
  ~/bin/netdisco-web start --port=8080
 
+Alternatively, the `PORT` environment variable can be used (only with `netdisco-web`).
+
 == Listening Address for the Web Frontend
 
 Pass the `--host` parameter to any of the web scripts. For example:
