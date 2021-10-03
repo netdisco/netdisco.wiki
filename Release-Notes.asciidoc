@@ -54,6 +54,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.049006
+
+Containerised deployments into Heroku are now possible, as the `PORT`
+environment variable is respected by `netdisco-web`.
+
 == 2.049004
 
 Fix a bug where `port_control_reasons` settings was merged with the default
