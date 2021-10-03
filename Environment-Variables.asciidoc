@@ -33,9 +33,12 @@ instead consider enabling the `site_local_files` configuration setting.
 
 === General Configuration
 
-_These variables will all override any configuration in your `deployment.yml`._
+_These variables override any configuration in your `deployment.yml`._
 
-To activate the "```NETDISCO_DB```" database variables, you'll still need at least "```database: {}```" in your `deployment.yml`.
+For the "```NETDISCO_DB_...```" database variables, a stub "database" setting is still required, for example:
+
+[source,yaml,indent=0]
+database: {}
 
 ==== `NETDISCO_DB_NAME`
 
@@ -89,6 +92,14 @@ Default (for docker images only): "discover"
 
 DNS domain name (same as `domain_suffix` configuration). Additionally accepts
 `discover` as an instruction for Netdisco to try to work out the DNS domain.
+
+==== `PORT`
+
+Default: unset
+
+TCP port number to listen on, which has the same effect as using `--port` at the command line.
+
+This is only used by `netdisco-web` script and is implemented to support Heroku deployments.
 
 ==== `IPV`
 
