@@ -1,3 +1,8 @@
+IGNORE THIS OLD DOCUMENTATION!!!
+
+Heroku is now all automatically maintained by GitHub Actions
+
+
 Upgrade and reinstall the app:
 
 1. Set maintenance mode (via web)
