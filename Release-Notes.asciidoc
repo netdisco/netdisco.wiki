@@ -54,6 +54,16 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.050000
+
+This release sees the end of support for Internet Explorer. MS Edge browser
+is still supported, however.
+
+Several users reported a problem with empty content in the browser when
+searching for devices and running reports. This should be fixed, now.
+
+A new configuration setting ignore_interface_types has been added.
+
 == 2.049006
 
 Containerised deployments into Heroku are now possible, as the `PORT`
