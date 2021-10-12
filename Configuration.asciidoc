@@ -1852,6 +1852,22 @@ will in turn also not be discovered.
 
 '''
 
+==== `ignore_interface_types`
+
+Value: List of Strings. Default: Empty List.
+
+List of types of interface that should be skipped on discovery. For example:
+
+[source,yaml,indent=0]
+ignore_interface_types:
+  - 'CPU'
+
+It is a global setting so perhaps not that useful. Each Device Class in
+SNMP::Info has the `i_ignore()` method which might be a better option for more
+targetted filtering of interfaces.
+
+'''
+
 ==== `ignore_notpresent_types`
 
 Value: List of Strings. Default:
