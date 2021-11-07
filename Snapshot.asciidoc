@@ -1,0 +1,78 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 1
+
+toc::[]
+
+The snapshot feature takes a complete SNMP image of a device and saves it in
+the Netdisco database. This can be shared with a developer to help with
+troubleshooting, or loaded into Netdisco and browsed within the web interface.
+
+WARNING: Importing data from another user is a HUGE security risk. Netdisco
+will process and render this data. Take extreme care!
+
+WARNING: Sharing data might expose private information from your devices. Only
+share snapshots with those you trust to act responsibly.
+
+== Take a Snapshot
+
+In the web interface: Log in as an admin user. Go to the Details tab for any
+device, click the Snapshot drop-down menu, then click Create. A job will be
+queued to take the snapshot.
+
+At the command-line: run `netdisco-do snapshot`. This takes the snapshot
+immediately unless you use the `--enqueue` option.
+
+Once the snapshot has been taken and stored, the Snapshot drop-down button in
+Device Details tab will be green, instead of blue. The snapshot is stored in
+the database, and when you delete a device it deletes the snapshot too.
+
+== Share a Snapshot
+
+In the web interface: Log in as an admin user. Go to the Details tab for any
+device, check the Snapshot button is green. Click the Snapshot drop-down and
+select Download.
+
+At the command-line: run `netdisco-do snapshot` with the `-p yes` option
+(mnemonic: persist). The snapshot file will be saved in a `snapshots` folder
+within Netdisco's `logs` folder, and named with the IP of the device. It is
+not necessary to run this command twice -- the taking and sharing can be done
+in one step.
+
+Sharing of the snapshot file is left as an exercise to the reader ;-).
+
+== Develop with a Snapshot
+
+Take the shared file, with the name as the IP of the device, and put it in a
+`snapshots` folder within Netdisco's `logs` folder. Create a pseudo device
+with the same IP address (the other settings don't matter, including layers).
+
+Such a pseudo device, with the snapshot file, will now respond to any Netdisco
+poller command, for example `discover` or `netdisco-do show`.
+
+== Browse the SNMP Data
+
+Run the `netdisco-do loadmibs` command. It might take a couple of minutes.
+
+Make sure you have run the 'Develop with a Snapshot' step above, already.
+
+At the command-line: run `netdisco-do snapshot` with the `-e yes` option
+(mnemonic: examine).
+
+In the web interface: Log in as an admin user. Go to the SNMP tab for the
+device to browse and search within the captured data.
+
+== Caveats
+
+This is a new feature. It could be that some Netdisco polling work fails on
+the snapshot because it's not mimicing correctly. Should this happen, please
+open an issue.
+

@@ -9,6 +9,7 @@ Netdisco
   - [[Environment Variables]]
 - [[API]]
 - [[Hooks]]
+- [Snapshot a Device](https://github.com/netdisco/netdisco/wiki/Snapshot)
 - [[Troubleshooting]]
 - [[Install Tips]]
 - [[Vendor Tips]]
