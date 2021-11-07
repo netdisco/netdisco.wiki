@@ -55,8 +55,11 @@ Take the shared file, with the name as the IP of the device, and put it in a
 `snapshots` folder within Netdisco's `logs` folder. Create a pseudo device
 with the same IP address (the other settings don't matter, including layers).
 
-Such a pseudo device, with the snapshot file, will now respond to any Netdisco
-poller command, for example `discover` or `netdisco-do show`.
+Such a pseudo device, with an IP matching a snapshot file, will now respond to
+any Netdisco poller command, for example `discover` or `netdisco-do show`.
+
+To indicate the device is actually pseudo (even after it takes on all
+properties of the cloned device), the device name is highlighted yellow.
 
 == Browse the SNMP Data
 
