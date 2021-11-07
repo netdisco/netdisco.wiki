@@ -9,7 +9,6 @@ Netdisco
   - [[Environment Variables]]
 - [[API]]
 - [[Hooks]]
-- [Snapshot a Device](https://github.com/netdisco/netdisco/wiki/Snapshot)
 - [[Troubleshooting]]
 - [[Install Tips]]
 - [[Vendor Tips]]
@@ -20,6 +19,7 @@ Netdisco
 - [[BSD Install]]
 - [[SystemD]]
 - [[Network Map]]
+- [Snapshots](https://github.com/netdisco/netdisco/wiki/Snapshot)
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
 - [[Developing]]
 - [[Web Plugins]]
