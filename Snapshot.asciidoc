@@ -27,8 +27,8 @@ share snapshots with those you trust to act responsibly.
 In the web interface: Log in as an admin user. Go to the Details tab for any
 device, click the Snapshot drop-down menu, then click Create. A job will be
 queued to take the snapshot. Refresh the page sometime later and the Snapshot
-button will be green to indicate the file is ready. Clock the Click the
-Snapshot drop-down and and select Download.
+button will be green to indicate the file is ready. Click the Snapshot
+drop-down again, and select Download.
 
 At the command-line: run `netdisco-do snapshot` with the `-p yes` option
 (mnemonic: persist). The snapshot file will be saved in a `snapshots` folder
