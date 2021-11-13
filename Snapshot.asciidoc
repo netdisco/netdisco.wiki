@@ -53,7 +53,7 @@ properties of the cloned device), the device name is highlighted yellow.
 Run the `netdisco-do loadmibs` command. It might take a couple of minutes.
 
 You can browse data for a foreign device by following the 'Develop with a
-Snapshot' steps above, first.  Otherwise the following also will work for one
+Snapshot' steps above, first.  Otherwise the following will also work for one
 of your own devices.
 
 At the command-line, run `netdisco-do snapshot` with the `-e yes` option
