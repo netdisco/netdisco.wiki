@@ -22,30 +22,17 @@ will process and render this data. Take extreme care!
 WARNING: Sharing data might expose private information from your devices. Only
 share snapshots with those you trust to act responsibly.
 
-== Take a Snapshot
-
-In the web interface: Log in as an admin user. Go to the Details tab for any
-device, click the Snapshot drop-down menu, then click Create. A job will be
-queued to take the snapshot.
-
-At the command-line: run `netdisco-do snapshot`. This takes the snapshot
-immediately unless you use the `--enqueue` option.
-
-Once the snapshot has been taken and stored, the Snapshot drop-down button in
-Device Details tab will be green, instead of blue. The snapshot is stored in
-the database, and when you delete a device it deletes the snapshot too.
-
 == Share a Snapshot
 
 In the web interface: Log in as an admin user. Go to the Details tab for any
-device, check the Snapshot button is green. Click the Snapshot drop-down and
-select Download.
+device, click the Snapshot drop-down menu, then click Create. A job will be
+queued to take the snapshot. Refresh the page sometime later and the Snapshot
+button will be green to indicate the file is ready. Clock the Click the
+Snapshot drop-down and and select Download.
 
 At the command-line: run `netdisco-do snapshot` with the `-p yes` option
 (mnemonic: persist). The snapshot file will be saved in a `snapshots` folder
-within Netdisco's `logs` folder, and named with the IP of the device. It is
-not necessary to run this command twice -- the taking and sharing can be done
-in one step.
+within Netdisco's `logs` folder, and named with the IP of the device.
 
 Sharing of the snapshot file is left as an exercise to the reader ;-).
 
@@ -65,12 +52,14 @@ properties of the cloned device), the device name is highlighted yellow.
 
 Run the `netdisco-do loadmibs` command. It might take a couple of minutes.
 
-Make sure you have run the 'Develop with a Snapshot' step above, already.
+You can browse data for a foreign device by following the 'Develop with a
+Snapshot' steps above, first.  Otherwise the following also will work for one
+of your own devices.
 
-At the command-line: run `netdisco-do snapshot` with the `-e yes` option
+At the command-line, run `netdisco-do snapshot` with the `-e yes` option
 (mnemonic: examine).
 
-In the web interface: Log in as an admin user. Go to the SNMP tab for the
+In the web interface, log in as an admin user. Go to the SNMP tab for the
 device to browse and search within the captured data.
 
 == Caveats
