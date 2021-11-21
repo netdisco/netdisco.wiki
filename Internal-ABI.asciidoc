@@ -19,6 +19,10 @@ of new device and driver support.
 
 === Nodes
 
+Drivers shall populate `vars` as below in the `main` phase.
+
+The data structure is a list of hash references.
+
 [source,perl,indent=0]
 ----
 vars->{'v4arps'} = [
