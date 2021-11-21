@@ -22,6 +22,7 @@ Netdisco
 - [Share, Browse SNMP data](https://github.com/netdisco/netdisco/wiki/Snapshot)
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
 - [[Developing]]
+- [[Internal ABI]]
 - [[Web Plugins]]
 - [[Backend Plugins]]
   - [[Worker Cookbook]]
