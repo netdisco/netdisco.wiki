@@ -21,17 +21,24 @@ of new device and driver support.
 
 [source,perl,indent=0]
 ----
-vars->{'v4arps'} = {
-  node => 'aa:bb:cc:00:11:22',     # required
-  ip   => '192.0.2.1',             # required
-  dns  => 'hostname.example.com',  # optional
-};
+vars->{'v4arps'} = [
+  {
+    node => 'aa:bb:cc:00:11:22',      # required
+    ip   => '192.0.2.1',              # required
+    dns  => 'hostname1.example.com',  # optional
+  },
+  {
+    node => 'aa:bb:cc:00:11:33',
+    ip   => '192.0.2.2',
+    dns  => 'hostname2.example.com',
+  },
+];
 
-vars->{'v6arps'} = {
+vars->{'v6arps'} = [ {
   node => 'aa:bb:cc:00:11:22',
   ip   => '2001:0db8:85a3:0000:0000:8a2e:0370:7334',
   dns  => 'hostname.example.com',
-};
+} ];
 ----
 
 
