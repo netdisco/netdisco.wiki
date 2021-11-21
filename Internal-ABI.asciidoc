@@ -19,6 +19,8 @@ of new device and driver support.
 
 === Nodes
 
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Worker/Plugin/Arpnip/Nodes.pm
+
 Drivers shall populate `vars` as below in the `main` phase.
 
 The data structure is a list of hash references.
