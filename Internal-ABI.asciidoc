@@ -19,16 +19,19 @@ of new device and driver support.
 
 === Nodes
 
-Uses `store` phase and `App::Netdisco::Util::Node::store_arp()` so
-all that's needed is to populate `vars->{'v4arps'}` and `vars->{'v64arps'}`.
-
-This structure is:
-
 [source,perl,indent=0]
 ----
-{
-}
+vars->{'v4arps'} = {
+  node => 'aa:bb:cc:00:11:22',
+  ip   => '192.0.2.1',
+  dns  => 'hostname.example.com',
+};
+
+vars->{'v4arps'} = {
+  node => 'aa:bb:cc:00:11:22',
+  ip   => '192.0.2.1',
+  dns  => 'hostname.example.com',
+};
 ----
 
-=== Hooks
 
