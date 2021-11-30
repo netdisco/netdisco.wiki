@@ -54,7 +54,7 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.051000
+== 2.052000
 
 This release adds a new SSH Collector target for ASA devices which can use
 Contexts to retrieve ARP tables from each virtual router running on the ASA.
