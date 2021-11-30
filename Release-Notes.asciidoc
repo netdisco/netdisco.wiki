@@ -54,6 +54,26 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.051000
+
+This release adds a new SSH Collector target for ASA devices which can use
+Contexts to retrieve ARP tables from each virtual router running on the ASA.
+
+To make use of the new Collector, change your `platform` from `ASA` to
+`ASAContext` and let the developers know if it works! (then the old ASA
+platform can be retired.)
+
+== 2.051000
+
+This release brings many improvements to pseudo devices. You can now set
+various fields such as the location and contact, and port descriptions.
+
+Also in this release, a new feature to gather a complete SNMP Walk of a
+device. Use this to share with developers for feature improvements, or browse
+the SNMP data in your Netdisco web interface, or assign to a pseudo device:
+
+https://github.com/netdisco/netdisco/wiki/Snapshot
+
 == 2.050000
 
 This release sees the end of support for Internet Explorer. MS Edge browser
