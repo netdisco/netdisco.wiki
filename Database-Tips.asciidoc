@@ -110,6 +110,30 @@ should you leave out the idle filter you might see a lot of connections _waiting
 this just means there is an active connection and postgresql is waiting for the client's
 next command.
 
+== polling mysteriously stuck or very large admin/device_skip tables and indexes
+Some users reported large amounts of entries in these two tables, sometimes to an extent that interferes with polling or available disk space.
+
+Both `admin` and `device_skip` only contain temporary data, and can be reinitialized like so:
+```
+    
+     $ sudo systemctl stop netdisco-backend       
+    
+     $ netdisco-do psql
+    
+    
+    netdisco=> truncate table admin;
+    TRUNCATE TABLE
+    netdisco=> truncate table device_skip;
+    TRUNCATE TABLE
+    netdisco=> reindex table admin;
+    REINDEX
+    netdisco=> reindex table device_skip;
+    REINDEX
+
+     $ sudo systemctl start netdisco-backend       
+
+```
+
 
 = Reinitialize database
 == Deleting all tables and indexes
