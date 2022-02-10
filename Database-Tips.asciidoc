@@ -115,6 +115,8 @@ Due to the database usage pattern of Netdisco, the database might encounter "ind
 
 To find affected tables, use https://wiki.postgresql.org/wiki/Show_database_bloat[this query]. Problematic tables will have high ibloat and wastedibytes values. To rewrite the indexes of an affected table, use e.g. `netdisco-do psql -e 'reindex table concurrently node_ip'`.
 
+It's also an option to reindex the whole database: `netdisco-do psql -e 'reindex database concurrently netdisco'`
+
 
 == polling mysteriously stuck or very large admin/device_skip tables and indexes
 Some users reported large amounts of entries in these two tables, sometimes to an extent that interferes with polling or available disk space.
