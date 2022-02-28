@@ -16,11 +16,11 @@ The snapshot feature takes a complete SNMP image of a device and saves it in
 the Netdisco database. This can be shared with a developer to help with
 troubleshooting, or loaded into Netdisco and browsed within the web interface.
 
-WARNING: Importing data from another user is a HUGE security risk. Netdisco
-will process and render this data. Take extreme care!
-
 WARNING: Sharing data might expose private information from your devices. Only
 share snapshots with those you trust to act responsibly.
+
+WARNING: Importing data from another user is a security risk. Netdisco
+will process and render this data. Take extreme care!
 
 == Share a Snapshot
 
