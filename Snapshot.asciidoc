@@ -50,7 +50,7 @@ properties of the cloned device), the device name is highlighted yellow.
 
 == Browse the SNMP Data
 
-Run the `netdisco-do loadmibs` command. It might take a couple of minutes.
+Run the `netdisco-do loadmibs` command. It might take a couple of minutes, and you only need to do this once.
 
 You can browse data for a foreign device by following the 'Develop with a
 Snapshot' steps above, first.
