@@ -55,7 +55,7 @@ Run the `netdisco-do loadmibs` command. It might take a couple of minutes, and y
 You can browse data for a foreign device by following the 'Develop with a
 Snapshot' steps above, first.
 
-For a local device: at the command-line, run `netdisco-do snapshot` with the `-e yes` option
+At the command-line, run `netdisco-do snapshot` with the `-e yes` option
 (mnemonic: examine).
 
 In the web interface, log in as an admin user. Go to the SNMP tab for the
