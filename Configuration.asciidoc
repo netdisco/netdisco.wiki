@@ -1460,10 +1460,6 @@ in this list. See <<access-control-lists>> for what you can use here.
 
 Value: List of Strings. Default: Empty list.
 
-Obsolete: use <<discover_phones>> and <<discover_waps>> instead.
-
-https://github.com/netdisco/netdisco/wiki/Release-Notes#2-040004
-
 Place regular expression patterns here to exclude the discovery of certain
 devices based on the CDP/LLDP device type information.
 
