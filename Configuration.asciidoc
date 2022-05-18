@@ -1461,7 +1461,7 @@ in this list. See <<access-control-lists>> for what you can use here.
 Value: List of Strings. Default: Empty list.
 
 Place regular expression patterns here to exclude the discovery of certain
-devices based on the CDP/LLDP device type information.
+devices based on their advertised CDP/LLDP device type information.
 
 See also the <<discover_phones>> and <<discover_waps>> settings if you want to
 suppress discovery of these types of devices more easily.
@@ -1473,9 +1473,10 @@ suppress discovery of these types of devices more easily.
 Value: Boolean. Default: True.
 
 Tells Netdisco whether to allow discovery of devices which seem to be wireless
-access points, based on their advertised CDP/LLDP system information. The
-specific strings to match are held (and may be changed) in the <<wap_platforms>>
-setting.
+access points, based on their advertised CDP/LLDP system information.
+
+The specific strings to match are held (and may be changed) in the
+<<wap_capabilities>> and <<wap_platforms>> settings.
 
 '''
 
@@ -1484,8 +1485,10 @@ setting.
 Value: Boolean. Default: False.
 
 Tells Netdisco whether to allow discovery of devices which seem to be phones,
-based on their advertised CDP/LLDP system information. The specific strings to
-match are held (and may be changed) in the <<phone_platforms>> setting.
+based on their advertised CDP/LLDP system information.
+
+The specific strings to match are held (and may be changed) in the
+<<phone_capabilities>> and <<phone_platforms>> settings.
 
 '''
 
@@ -1561,8 +1564,12 @@ Similar to `macsuck_no_vlan`, but allows specifying the device root
 Value: Single item or list of Network Identifiers or Device Properties.
 Default: Empty List.
 
-Similar to `macsuck_no`, but instead of skipping nodes on this device, they
-are allowed to gather on the upstream device port. Useful for devices which
+Similar to `macsuck_no`, in that it is a list of devices not to be visited
+for macsuck. However the difference is that instead of also skipping all the
+nodes on the device (and reporting "possible uplink"), nodes are allowed to
+gather on the upstream device port.
+
+This is  useful for devices which
 can be discovered by Netdisco but do not provide a MAC address table via SNMP.
 See <<access-control-lists>> for what you can use here.
 
@@ -1572,10 +1579,11 @@ See <<access-control-lists>> for what you can use here.
 
 Value: List of Strings. Default: None.
 
+A different approach to `macsuck_unsupported`. The macsuck job is not avoided,
+but still the nodes are allowed to gather on the upstream device port.
+
 Place regular expression patterns here to skip macsuck of certain devices
-based on the CDP/LLDP device type information they advertise. MAC addresses
-will be allowed to gather on the upstream device port, as in the
-`macsuck_unsupported` setting. For example:
+based on the CDP/LLDP device type information they advertise. For example:
 
 [source,yaml,indent=0]
  macsuck_unsupported_type:
