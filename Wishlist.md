@@ -38,3 +38,4 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 * [topology handling improvements](../issues/608)
 * [attempt to map vlan to IP subnet](../issues/756)
 * [Telnet transport](../issues/817)
+* [automation of pseudo device](../issues/881)
