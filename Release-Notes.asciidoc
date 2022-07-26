@@ -54,6 +54,39 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.052009
+
+New option in Device Ports view to show VLAN names instead of numbers.
+
+New feature to renumber devices through the web, found under Device Details.
+
+VLANs 1002-1005 are ignored in the Port VLAN Mismatch report.
+
+Device Ports options Inventory Data and Detailed Inventory are renamed to be
+Remote Inventory and Remote Advertisement respectively.
+
+Also several bug fixes.
+
+== 2.052008
+
+A new `netdisco-do` action `addpseudodevice` to add a Pseudo Device at
+the command line, for example:
+
+ ~/bin/netdisco-do addpseudodevice -d 192.0.2.1 -e fakerouter -p 10
+
+== 2.052007
+
+This release will now also check `macsuck_unsupported` config to avoid
+unnecessary macsuck jobs.
+
+When Netdisco knows it is not permitted to poll a device, a new 'Neighbor
+Forbidden' icon is shown in the Device Ports view. This is most commonly
+used for `discover_waps` and/or `discover_phones` config.
+
+== 2.052006
+
+This release adds a new SSH Collector target for Aruba devices.
+
 == 2.052000
 
 This release adds a new SSH Collector target for ASA devices which can use
