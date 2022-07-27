@@ -54,6 +54,15 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.052010
+
+The web feature to renumber a device is now named "Change IP" on the button.
+This feature also now offers all existing device interface IPs as renumber
+targets as well as allowing entry of a new IP.
+
+The IP Inventory Report has a separate column for NetBIOS name. Previously
+the NetBIOS name was put into the DNS column (hiding the FQDN), arguably wrong.
+
 == 2.052009
 
 New option in Device Ports view to show VLAN names instead of numbers.
