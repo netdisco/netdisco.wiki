@@ -54,6 +54,45 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.053003
+
+The workflow for API authentication (Bearer) tokens has changed slightly. If
+you try to Login and an existing token is still valid, that current token will
+be returned to you and the timer for `api_token_lifetime` will be restarted.
+
+== 2.053002
+
+SNMP browser is a LOT faster since this release.
+
+For the two new Device Ports view options (VLAN names and hiding VLAN
+1002-1005) you can switch them on all the time using configuration in
+`deployment.yml`:
+
+[source,yaml,indent=0]
+sidebar_defaults:
+  device_ports:
+    p_vlan_names: { default: checked }
+    p_hide1002:   { default: checked }
+
+The Port VLAN Mismatch report also respects this option to hide VLAN
+1002-1005.
+
+== 2.053001
+
+Added FortiOS SSH collector for `arpnip`.
+
+== 2.053000
+
+New option in Device Ports view to hide VLANs 1002-1005.
+
+Cisco VLAN subinterfaces are now shown in the Device Ports view related to
+their parent physical interface, similar to how aggregated links are shown.
+
+== 2.052011
+
+The order of the Device Ports columns has changed. Take note if you use CSV
+download.
+
 == 2.052010
 
 The web feature to renumber a device is now named "Change IP" on the button.
