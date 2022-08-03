@@ -30,13 +30,16 @@ queued to take the snapshot. Refresh the page sometime later and the Snapshot
 button will be green to indicate the file is ready. Click the Snapshot
 drop-down again, and select Download.
 
-At the command-line: run `netdisco-do snapshot` with the `-p yes` option
+Or, at the command-line: run `netdisco-do snapshot` with the `-p yes` option
 (mnemonic: persist). The snapshot file will be saved in a `snapshots` folder
 within Netdisco's `logs` folder, and named with the IP of the device.
 
 Sharing of the snapshot file is left as an exercise to the reader ;-).
 
 == Develop with a Snapshot
+
+This process is if you have been sent a snapshot file and need to introduce
+it to your Netdisco installation as a new device.
 
 Take the shared file, with the name as the IP of the device, and put it in a
 `snapshots` folder within Netdisco's `logs` folder. Create a pseudo device
@@ -50,10 +53,14 @@ properties of the cloned device), the device name is highlighted yellow.
 
 == Browse the SNMP Data
 
-Run the `netdisco-do loadmibs` command. It might take a couple of minutes, and you only need to do this once.
+This process works both for real, local devices, or those where you have
+been sent a snapshot file. You can browse the SNMP data of the device.
 
-You can browse data for a foreign device by following the 'Develop with a
-Snapshot' steps above, first.
+Run the `netdisco-do loadmibs` command. It might take a couple of minutes, and
+you only need to do this once (and each time you update netdisco-mibs).
+
+If the device is not actually running locally to you, follow the 'Develop with
+a Snapshot' steps above.
 
 At the command-line, run `netdisco-do snapshot` with the `-e yes` option
 (mnemonic: examine).
