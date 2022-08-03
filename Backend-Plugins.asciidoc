@@ -177,8 +177,8 @@ not used by Netdisco and is reserved for your own post-processing workers.
 Some stages hold off writing to the database until the `store` phase, and so
 the `late` phase exists as a second user phase so you have access to data pre
 and post writing to the database. Any
-https://github.com/netdisco/netdisco/wiki/Configuration[Hooks] defined on the
-action are also run in the `late` phase.
+https://github.com/netdisco/netdisco/wiki/Hooks[Hooks] defined on the action
+are also run in the `late` phase.
 
 * `driver` (string)
 
