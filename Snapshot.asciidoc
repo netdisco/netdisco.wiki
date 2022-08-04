@@ -70,6 +70,11 @@ device to browse and search within the captured data.
 
 == Caveats
 
+Only the branches and leaves that are actually returned by the device's
+SNMP agent are displayed. That is, there are thousands of MIB entries for
+features on many devices; you will only see in the tree what the device
+SNMP agent returns to Netdisco's SNMP walk.
+
 This is a new feature. It could be that some Netdisco polling work fails on
 the snapshot because it's not mimicing correctly. Should this happen, please
 open an issue.
