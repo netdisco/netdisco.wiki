@@ -54,6 +54,15 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.053004
+
+If you use the SNMP Browser you should run `~/bin/netdisco-do loadmibs` after
+updating to this release.
+
+The SNMP Browser will now show all MIB branches, not just the ones with data
+from the device. However it will now colour branches and leaves to show you
+where there is data.
+
 == 2.053003
 
 The workflow for API authentication (Bearer) tokens has changed slightly. If
