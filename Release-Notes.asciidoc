@@ -54,6 +54,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.053006
+
+If you use the SNMP Browser you must download a new `netdisco-mibs` bundle (as
+part of `netdisco-deploy`), then run `~/bin/netdisco-do loadmibs` again.
+
 == 2.053004
 
 If you use the SNMP Browser you should run `~/bin/netdisco-do loadmibs` after
