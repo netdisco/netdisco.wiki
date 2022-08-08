@@ -14,7 +14,7 @@ toc::[]
 
 The snapshot feature takes a complete SNMP image of a device and saves it in
 the Netdisco database. This can be shared with a developer to help with
-troubleshooting, or loaded into Netdisco and browsed within the web interface.
+troubleshooting, or browsed within the web interface.
 
 WARNING: Sharing data might expose private information from your devices. Only
 share snapshots with those you trust to act responsibly.
@@ -59,27 +59,17 @@ been sent a snapshot file. You can browse the SNMP data of the device.
 Run the `netdisco-do loadmibs` command. It might take a couple of minutes, and
 you only need to do this once (and each time you update netdisco-mibs).
 
-If the device is not actually running locally to you, follow the 'Develop with
-a Snapshot' steps above.
+In the web interface: Creating a snapshot in the web interface (as in 'Share
+a Snapshot', above) will load the data for browsing.
 
-At the command-line, run `netdisco-do snapshot` with the `-e yes` option
-(mnemonic: examine).
+Or, at the command line: Follow the 'Develop with a Snapshot' steps above.
+Then run `netdisco-do snapshot` with the `-e yes` option (mnemonic: examine).
 
 In the web interface, log in as an admin user. Go to the SNMP tab for the
 device to browse and search within the captured data.
 
 == Caveats
 
-Only the branches and leaves that are actually returned by the device's
-SNMP agent are displayed. That is, there are thousands of MIB entries for
-features on many devices; you will only see in the tree what the device
-SNMP agent returns to Netdisco's SNMP walk.
-
 Only the branches and leaves of MIBs in the netdisco-mibs bundle are shown.
 That is, even if your device returns data for a table or leaf, the browser
 cannot display it unless the MIB is included in netdisco-mibs.
-
-This is a new feature. It could be that some Netdisco polling work fails on
-the snapshot because it's not mimicing correctly. Should this happen, please
-open an issue.
-
