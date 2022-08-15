@@ -56,17 +56,16 @@ properties of the cloned device), the device name is highlighted yellow.
 This process works both for real, local devices, or those where you have
 been sent a snapshot file. You can browse the SNMP data of the device.
 
-Run the `netdisco-do loadmibs` command. It might take a couple of minutes, and
-you only need to do this once (and each time you update netdisco-mibs).
-
 In the web interface: Creating a snapshot in the web interface (as in 'Share
 a Snapshot', above) will load the data for browsing.
 
-Or, at the command line: Follow the 'Develop with a Snapshot' steps above.
+Or, at the command line: Run the `netdisco-do loadmibs` command. It might
+take a couple of minutes, and you only need to do this once (and each time
+you update netdisco-mibs). Follow the 'Develop with a Snapshot' steps above.
 Then run `netdisco-do snapshot` with the `-e yes` option (mnemonic: examine).
 
-In the web interface, log in as an admin user. Go to the SNMP tab for the
-device to browse and search within the captured data.
+To browse data, log in to the web interface as an admin user. Go to the
+SNMP tab for the device to browse and search within the captured data.
 
 == Caveats
 
