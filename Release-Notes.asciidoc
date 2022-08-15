@@ -54,6 +54,23 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.054000
+
+A new setting `discover_routed_neighbors` exists which defaults to `true`. You
+can disable this (`false`) to prevent adding routing protocol (BGP, etc) next-hops
+to the job queue for discovery.
+
+A new device ports view column to show the SNMP interface index (`ifIndex`) is
+available. 
+
+A change in how the built-in DNS Stub Resolver initialises itself should improve
+on some missing data on some systems. Open a ticket if you see any adverse effect.
+
+== 2.053007
+
+You can now do all the SNMP browser steps from the web - no need to visit CLI
+to `loadmibs` or `snapshot -e yes` any more.
+
 == 2.053006
 
 If you use the SNMP Browser you must download a new `netdisco-mibs` bundle (as
