@@ -1501,6 +1501,15 @@ discover jobs for a device.
 
 '''
 
+==== `discover_routed_neighbors`
+
+Value: Boolean. Default: `true`.
+
+Netdisco will create `discover` jobs for the next-hop routers known for each
+routing protocol (BGP, OSPF, IS-IS, EIGRP). Set this to `false` to skip the operation.
+
+'''
+
 ==== `macsuck_no`
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
