@@ -54,6 +54,25 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.055000
+
+A new setting `macsuck_no_deviceport` has been added to suppress Node gathering
+in macsuck on specific ports of specific devices. Note that when enabled for the
+first time, Nodes do not disappear from the web interface - they need to expire.
+Immediate expiry will be addressed in a future patch.
+
+The Port VLANs Mismatch report has been updated with more information and showing
+which VLANs are present only on each side.
+
+The Node Search (by IP or MAC) layout has been updated, with descriptive text
+improved and colouring of latest Node sightings.
+
+The Undiscovered Neighbors report now shows the DNS of the remote undiscovered
+device.
+
+Neighbors advertising management addresses in `fe80::/10` will now be discovered,
+previously they were suppressed.
+
 == 2.054000
 
 A new setting `discover_routed_neighbors` exists which defaults to `true`. You
