@@ -18,7 +18,7 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 - [ ] [Front Panel View](../issues/9)
 - [ ] [Printer Statistics](../issues/10)
 - [ ] [Finding a Node in realtime](../issues/13)
-- [ ] [cron-less continuous polling](../issues/14)
+- [x] [cron-less continuous polling](../issues/14)
 - [ ] [PING from workers / queue / poller enhancements](../issues/17)
 - [ ] [Add SNMP trap-receiver](../issues/18)
 - [ ] [Separate Web and Daemon dependencies](../issues/19)
