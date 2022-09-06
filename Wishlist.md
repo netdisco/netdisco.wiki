@@ -1,5 +1,8 @@
 We suggest you [create an issue](../issues/new) describing the feature request. You can close the issue (maintainers will still get an email announcing it). Then make a link to the closed issue, below:
 
+- [ ] #290
+- [ ] #620
+
 * [email alert on port status change](../issues/290)
 * [accept ACLs in schedule config](../issues/580)
 * [configurable neighbor depth on the netmap](../issues/620)
