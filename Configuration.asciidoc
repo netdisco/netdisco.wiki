@@ -68,9 +68,6 @@ solution since changes to the `config.yml` in the netdisco distribution might no
 be picked up. It is on our radar to make this work. Check the
 link:../issues/440[issue tracker ticket] and our link:./Wishlist[wishlist] for this.
 
-
-
-
 ==== Dictionary
 Key/Value pairs (like Perl Hash) using `{key1: val1, key2: val2}` on one line or
 `key: value` on separate lines, e.g.:
@@ -100,17 +97,26 @@ single item or YAML list of items, which can contain:
  - hostname.example.com
  - 192.0.2.1
  - '2001:db8::/32'
++
+When matching device layer 3 interfaces, the IP address of the interface can
+be used here.
 
 * IP address range, using a hyphen on the last octet/hextet, and no whitespace:
 +
 [source,yaml,indent=0]
  - 192.0.2.1-10
++
+When matching device layer 3 interfaces, the IP address of the interface can
+be used here, otherwise it is the device's canonical IP.
 
 * Regular expression in YAML format (no enforced anchors) which will match the
 device DNS name (using a fresh DNS lookup, so works on new discovery), e.g.:
 +
 [source,yaml,indent=0]
  - !!perl/regexp ^sep0.*$
++
+When matching device layer 3 interfaces, the IP address of the interface can
+be used here.
 
 * "```property:regexp```" to match against any device property, such as `model`
 or `vendor`. Devices not yet discovered have only the `ip` field available,
@@ -123,7 +129,7 @@ table] may be used. For example:
 +
 Regular expressions must match the complete value (begin/end anchors are
 enforced and do not need to be included). When matching a device's interface,
-"```port:regexp```" is also an option (see `device_identity`).
+any field from the `device_port` or `device_ip` tables are available.
 
 * "```group:groupname```" to reference the "```groupname```" group from the
 `host_groups` setting. This is a way to either include ACLs in other ACLs, or
@@ -280,6 +286,45 @@ example:
 Note that `tag` is _required_ and maps to the `database` key if you use the
 Generic Reports feature (see "<<reports>>", below), or becomes the Dancer
 database schema name if you program the Plugin directly.
+
+'''
+
+==== `tenant_databases`
+
+Value: List of Database Configuration dictionaries. Default: None.
+
+This setting enables a single Netdisco web frontend to connect to multiple
+databases. For example, if you have network zones and separate pollers and
+databases for each zone, or you have tenant Netdisco installations each with
+their own databases, you can use one web frontend to query them all.
+
+Obviously, each database must be a complete and up to date deployment of
+Netdisco's own schema, created using `netdisco-deploy`.
+
+Enabling the setting adds a menu at the right of the Netdisco web titlebar
+(next to the username) which can be used to switch tenancy. For example:
+
+[source,yaml,indent=0]
+tenant_databases:
+  - tag: offices
+    displayname: Offices
+    name: offices_db
+    host: 192.0.2.1
+    user: oliver
+    pass: letmein
+  - tag: datacenter
+    displayname: 'Data Center'
+
+The two required fields are `tag` which is used in URL paths, and
+`displayname` which is used in the web interface to refer to the tenancy.
+
+The other fields (`name`, `host`, `user`, `pass`) are exactly as you have used
+in the main `database` configuraion. If you omit `name` then the `tag` is used
+as the database name (as in the example above).
+
+Netdisco must still have the main `database` configuration set, which is still
+used for your web interface login. This "tenant" will also appear in the list,
+named "```Default```".
 
 === Web Frontend
 
@@ -594,6 +639,9 @@ sidebar_defaults:
   search_node:
     mac_format:
       default: Microsoft
+  device_ports:
+      p_vlan_names: { default: checked }
+      p_hide1002:   { default: checked }
 
 Note that not all sidebar fields are specified in `sidebar_defaults`, and if
 one is missing you'd like to see, please contact the Netdisco developers.
@@ -912,6 +960,34 @@ Value: String. Default: none.
 Set to the URL of an image file which will be displayed alongside the `Log
 In` form.
 
+'''
+
+=== `hide_deviceports`
+
+Value: Dictionary of Access Control List mappings. Default: None.
+
+This works very similarly to `ignore_deviceports` except that it simply hides
+them from the web interface Device Ports list, instead of ignoring them
+completely. The ports are still used for `macsuck` and show up in searaches.
+
+This setting can be used where some devices have a lot of interfaces which are
+potentially used but not in service at your site. You can hide the interfaces
+but change this configuration and show them when they become interesting. For
+example:
+
+[source,yaml,indent=0]
+hide_deviceports:
+  'vendor:juniper':
+    - 'group:__LOOPBACK_WITH_NO_IP__'
+    - 'port:.+\.0'
+    - 'port:irb(?:\.\d+)?'
+    - 'port:lsi(?:\.\d+)?'
+    - 'port:vtep(?:\.\d+)?'
+    - 'type:other'
+
+There is a new tickbox in the Device Ports sidebar which controls hiding, and
+it defaults to "on" (hiding).
+
 === Netdisco Core
 
 ==== `host_groups`
@@ -987,9 +1063,9 @@ canonical identity. The format of Access Control Lists is described in
 <<access-control-lists>>.
 
 In general, because the key of a dictionary must be a simple text string, you
-can use hostname, IP prefix, device properties, and group references to match
-devices. Regular expressions and combinations of device attributes should be
-placed in a `host_groups` entry and referenced by name. For example:
+can use hostname, IP prefix, device properties, and host group references to
+match devices. Regular expressions and combinations of device attributes
+should be placed in a `host_groups` entry and referenced by name. For example:
 
 [source,yaml,indent=0]
 ----
@@ -1535,7 +1611,7 @@ Value: Boolean. Default: `false`.
 
 Set to macsuck all VLANs, not just the ones that are being used on ports.
 This is a debug option. Set this if you think that the option of not
-macsucking VLANs that aren't in use on device ports is some how interfering.
+macsucking VLANs that aren't in use on device ports is somehow interfering.
 
 '''
 
@@ -1565,6 +1641,60 @@ Value: List of "IP:vlan-number" or "IP:vlan-name". Default: Empty List.
 
 Similar to `macsuck_no_vlan`, but allows specifying the device root
 (canonical) IP, in order to restrict VLAN skipping only to some devices.
+
+'''
+
+==== `macsuck_no_deviceports`
+
+Value: Dictionary of Access Control List mappings. Default: None.
+
+This setting allows you to suppress `macsuck` on specific ports on specific
+devices. That is, nodes (laptops, workstations, printers, etc) on these ports
+will not be gathered, and hence unseen by Netdisco.
+
+Note that when enabled for the first time, Nodes do not disappear from the web
+interface -- they need to expire. Immediate expiry will be addressed in a
+future patch.
+
+The setting is a dictionary where each key is an Access Control List matching
+a device, and the corresponding value is another Access Control List matching
+the device's ports to avoid for `macsuck`. The format of the Access Control
+Lists is described in <<access-control-lists>>.
+
+In general, because the key of a dictionary must be a simple text string, you
+can use hostname, IP prefix, device properties, and host group references to
+match devices. Regular expressions and combinations of device attributes
+should be placed in a `host_groups` entry and referenced by name. For example:
+
+[source,yaml,indent=0]
+----
+ host_groups:
+   backbone_devices:
+     - 'op:and'
+     - 'vendor:arista'
+     - 'model:.*(?i:DCS7508).*'
+ 
+ macsuck_no_deviceports:
+   'group:backbone_devices':
+     - 'type:other'
+     - 'vlan:100'
+   '192.0.2.1': 'port:(?i)TenGigabitEthernet.+'
+----
+
+During "macsuck" jobs, Netdisco will find all entries in
+`macsuck_no_deviceports` where the _key_ matches the device in some way. For
+those entries, the device's ports are tested in turn against the entry's
+_value_. If any port matches, then the nodes on the port are ignored.
+
+When using an Access Control List for the value (port selection), as well as
+the options described in <<access-control-lists>> you can use any port or
+interface IP field in Netdisco, using "```fieldname:regexp```" to match.
+
+Remember that all <<access-control-lists>> have an implicit "OR" condition -
+any of their entries matching will cause the whole list to match.  If you need
+very specific matching on devices, use a host group of several properties
+together with the "```op:and```" modifier to require that all items in the list
+match the device.
 
 '''
 
@@ -1824,72 +1954,115 @@ platforms this can double the discovery time.
 
 '''
 
-==== `ignore_interfaces`
+==== `ignore_deviceports`
 
-Value: List of Strings. Default:
+Value: Dictionary of Access Control List mappings. Default:
 
 [source,yaml,indent=0]
-ignore_interfaces:
-  - 'EOBC'
-  - 'unrouted VLAN(?: \d+)?'
-  - 'StackPort'
-  - 'Control Plane Interface'
-  - 'SPAN (S|R)P Interface'
-  - 'StackSub-.*'
-  - 'StackPort\d+'
-  - 'netflow'
-  - 'Vlan\d+-mpls layer'
-  - 'BRI\S+-Bearer Channel'
-  - 'BRI\S+-Physical'
-  - 'BRI\S+-Signalling'
-  - 'BRI\S+-Signaling'
-  - 'Embedded-Service-Engine\d+\/\d+'
-  - 'Virtual-Template\d+'
-  - 'Virtual-Access\d+'
-  - '(E|T)\d \d\/\d\/\d'
-  - 'InLoopback0'
-  - 'NULL\d'
-  - 'Register-Tunnel\d'
-  - 'Blade-Aggregation\d'
-  - 'M-GigabitEthernet\d\/\d\/\d'
-  - 'Ethernet(?:-| )QOS Packet Scheduler'
-  - 'Ethernet(?:-| )WFP (?:802\.3|Native) MAC Layer Lightweight Filter'
-  - 'ii\d\/\d\/\d+'
+host_groups:
+  __IGNORE_INTERFACES__:
+    - 'port:EOBC'
+    - 'port:unrouted VLAN(?: \d+)?'
+    - 'port:StackPort'
+    - 'port:Control Plane Interface'
+    - 'port:SPAN (S|R)P Interface'
+    - 'port:StackSub-.*'
+    - 'port:StackPort\d+'
+    - 'port:netflow'
+    - 'port:Vlan\d+-mpls layer'
+    - 'port:BRI\S+-Bearer Channel'
+    - 'port:BRI\S+-Physical'
+    - 'port:BRI\S+-Signalling'
+    - 'port:BRI\S+-Signaling'
+    - 'port:Embedded-Service-Engine\d+\/\d+'
+    - 'port:Virtual-Template\d+'
+    - 'port:Virtual-Access\d+'
+    - 'port:(E|T)\d \d\/\d\/\d'
+    - 'port:InLoopback0'
+    - 'port:NULL\d'
+    - 'port:Register-Tunnel\d'
+    - 'port:Blade-Aggregation\d'
+    - 'port:M-GigabitEthernet\d\/\d\/\d'
+    - 'port:Ethernet(?:-| )QOS Packet Scheduler'
+    - 'port:Ethernet(?:-| )WFP (?:802\.3|Native) MAC Layer Lightweight Filter'
+    - 'port:ii\d\/\d\/\d+'
+  __IGNORE_INTERFACE_TYPES__: []
+  __NOTPRESENT_TYPES__:
+    - 'type:ethernetCsmacd'
+    - 'type:tunnel'
+    - 'type:ieee8023adLag'
+  __IGNORE_NOTPRESENT_TYPES__:
+    - 'op:and'
+    - 'up:notPresent'
+    - 'group:__NOTPRESENT_TYPES__'
+ignore_deviceports:
+  'group:__ANY__':
+    - 'group:__IGNORE_INTERFACES__'
+    - 'group:__IGNORE_INTERFACE_TYPES__'
+    - 'group:__IGNORE_NOTPRESENT_TYPES__'
+  'vendor:juniper':
+    - 'subnet:128\.0\.0\.0/2'
+    - 'port:.+\.1638\d'
+    - 'port:.+\.3276\d'
 
-If present, device ports whose names match fully any of the items in this list
-will be ignored by the discovery process. As with other regular expressions
-these are case sensitive by default.
+This setting allows you to ignore on specific ports on specific devices. That
+is, these ports will never show up in Netdisco. For a more gentle approach see
+also the `hide_deviceports` setting.
 
-Note this may have side effects - connected devices and nodes on those ports
-will in turn also not be discovered.
+Note this setting can have side effects - connected devices and nodes on those
+ports will in turn also not be discovered.
+
+The setting is a dictionary where each key is an Access Control List matching
+a device, and the corresponding value is another Access Control List matching
+the device's ports to ignore. The format of the Access Control Lists is
+described in <<access-control-lists>>.
+
+In general, because the key of a dictionary must be a simple text string, you
+can use hostname, IP prefix, device properties, and host group references to
+match devices. Regular expressions and combinations of device attributes
+should be placed in a `host_groups` entry and referenced by name.
+
+During "discover" jobs, Netdisco will find all entries in `ignore_deviceports`
+where the _key_ matches the device in some way. For those entries, the
+device's ports are tested in turn against the entry's _value_. If any port
+matches, then the nodes on the port are ignored.
+
+When using an Access Control List for the value (port selection), as well as
+the options described in <<access-control-lists>> you can use any port or
+interface IP field in Netdisco, using "```fieldname:regexp```" to match. This
+allows you to ignore layer 3 interfaces as well as layer 2 ports.
+
+Remember that all <<access-control-lists>> have an implicit "OR" condition -
+any of their entries matching will cause the whole list to match.  If you need
+very specific matching on devices, use a host group of several properties
+together with the "```op:and```" modifier to require that all items in the list
+match the device.
+
+'''
+
+==== `ignore_interfaces`
+
+Value: List of Strings. Default: see `ignore_deviceports`.
+
+If you apply configuration here, it will replace the default
+`__IGNORE_INTERFACES__` host group as shown in `ignore_deviceports`.
 
 '''
 
 ==== `ignore_interface_types`
 
-Value: List of Strings. Default: Empty List.
+Value: List of Strings. Default: None, see `ignore_deviceports`.
 
-List of types of interface that should be skipped on discovery. For example:
+Perhaps not that useful in practice, as it would apply globally to all devices.
 
-[source,yaml,indent=0]
-ignore_interface_types:
-  - 'CPU'
-
-It is a global setting so perhaps not that useful. Each Device Class in
-SNMP::Info has the `i_ignore()` method which might be a better option for more
-targetted filtering of interfaces.
+If you apply configuration here, it will replace the default
+`__IGNORE_INTERFACE_TYPES` host group as shown in `ignore_deviceports`.
 
 '''
 
 ==== `ignore_notpresent_types`
 
-Value: List of Strings. Default:
-
-[source,yaml,indent=0]
-ignore_notpresent_types:
-  - 'ethernetCsmacd'
-  - 'tunnel'
-  - 'ieee8023adLag'
+Value: List of Strings. Default: see `ignore_deviceports`.
 
 Some devices have interfaces which have status `notPresent`, instead of the
 normal `Up` or `Down`. Since these interfaces are not actually present in the device
@@ -1898,6 +2071,9 @@ also fully matches with any type in this setting, then the interface will be ign
 by the discovery process.
 
 This behaviour has currently only been seen on CiscoSB devices.
+
+If you apply configuration here, it will replace the default
+`__NOTPRESENT_TYPES__` host group as shown in `ignore_deviceports`.
 
 '''
 

@@ -54,15 +54,59 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.057002
+
+Setting `macsuck_no_deviceport` is renamed to `macsuck_no_deviceports`.
+
+== 2.057000
+
+A new setting `tenant_databases` allows one Netdisco web frontend to be used
+to access the data in multiple Netdisco databases. For example if you have
+network zones each with an independent poller and their own PostgreSQL
+database, then one web frontend can view them all.
+
+Enabling the setting adds a menu at the right of the Netdisco web titlebar
+(next to the username) which can be used to switch tenancy. See the
+https://github.com/netdisco/netdisco/wiki/Configuration#tenant_databases[Configuration guide]
+for further details and limitations.
+
+A note has been added to the Configuration guide about how to enable VLAN
+names and hiding of VLANs 1002-1005 by default. See the
+https://github.com/netdisco/netdisco/wiki/Configuration#sidebar_defaults[sidebar_defaults]
+section for details.
+
+== 2.056000
+
+Access Control Lists capabilities have been expanded in two ways. You can now
+match an empty field using the "```fieldname:regexp```" syntax except just
+write "```fieldname:```". When matching device ports or interfaeces you now
+have access to all the fields in the `device_port` and `device_ip` database
+tables -- such as `alias:`, and `type:`.
+
+A new setting `ignore_deviceports` has been added to give more expression and
+control over the device interfaces which Netdisco ignores. The setting is a
+map of ACLs to match devices with ACLs matching interfaces. As a special
+feature, the IP address, DNS name, and Subnet of the interface may also be
+matched on.  See the https://github.com/netdisco/netdisco/wiki/Configuration#ignore_interfaces[Configuration guide]
+for details and limitations.
+
+A new setting `hide_deviceports` has been added which hides interfaces from
+the web view while still allowing them to be discovered. This can be used
+where some devices have a lot of interfaces which are potentially used but not
+in service at your site. You can hide the interfaces but change this
+configuration and show them when they become interesting. See the
+https://github.com/netdisco/netdisco/wiki/Configuration#hide_interfaces[Configuration guide]
+for details and limitations.
+
 == 2.055000
 
-A new setting `macsuck_no_deviceport` has been added to suppress Node gathering
-in macsuck on specific ports of specific devices. Note that when enabled for the
-first time, Nodes do not disappear from the web interface - they need to expire.
-Immediate expiry will be addressed in a future patch.
+A new setting `macsuck_no_deviceports` has been added to suppress Node
+gathering in macsuck on specific ports of specific devices. Note that when
+enabled for the first time, Nodes do not disappear from the web interface -
+they need to expire.  Immediate expiry will be addressed in a future patch.
 
-The Port VLANs Mismatch report has been updated with more information and showing
-which VLANs are present only on each side.
+The Port VLANs Mismatch report has been updated with more information and
+showing which VLANs are present only on each side.
 
 The Node Search (by IP or MAC) layout has been updated, with descriptive text
 improved and colouring of latest Node sightings.
@@ -70,20 +114,21 @@ improved and colouring of latest Node sightings.
 The Undiscovered Neighbors report now shows the DNS of the remote undiscovered
 device.
 
-Neighbors advertising management addresses in `fe80::/10` will now be discovered,
-previously they were suppressed.
+Neighbors advertising management addresses in `fe80::/10` will now be
+discovered, previously they were suppressed.
 
 == 2.054000
 
 A new setting `discover_routed_neighbors` exists which defaults to `true`. You
-can disable this (`false`) to prevent adding routing protocol (BGP, etc) next-hops
-to the job queue for discovery.
+can disable this (`false`) to prevent adding routing protocol (BGP, etc)
+next-hops to the job queue for discovery.
 
 A new device ports view column to show the SNMP interface index (`ifIndex`) is
 available. 
 
-A change in how the built-in DNS Stub Resolver initialises itself should improve
-on some missing data on some systems. Open a ticket if you see any adverse effect.
+A change in how the built-in DNS Stub Resolver initialises itself should
+improve on some missing data on some systems. Open a ticket if you see any
+adverse effect.
 
 == 2.053007
 
