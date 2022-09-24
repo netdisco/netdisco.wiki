@@ -967,13 +967,13 @@ In` form.
 
 '''
 
-=== `hide_deviceports`
+==== `hide_deviceports`
 
 Value: Dictionary of Access Control List mappings. Default: None.
 
 This works very similarly to `ignore_deviceports` except that it simply hides
 them from the web interface Device Ports list, instead of ignoring them
-completely. The ports are still used for `macsuck` and show up in searaches.
+completely. The ports are still used for `macsuck` and show up in searches.
 
 This setting can be used where some devices have a lot of interfaces which are
 potentially used but not in service at your site. You can hide the interfaces
@@ -2061,7 +2061,7 @@ Value: List of Strings. Default: None, see `ignore_deviceports`.
 Perhaps not that useful in practice, as it would apply globally to all devices.
 
 If you apply configuration here, it will replace the default
-`__IGNORE_INTERFACE_TYPES` host group as shown in `ignore_deviceports`.
+`__IGNORE_INTERFACE_TYPES__` host group as shown in `ignore_deviceports`.
 
 '''
 
