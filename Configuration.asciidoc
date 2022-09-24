@@ -319,12 +319,17 @@ The two required fields are `tag` which is used in URL paths, and
 `displayname` which is used in the web interface to refer to the tenancy.
 
 The other fields (`name`, `host`, `user`, `pass`) are exactly as you have used
-in the main `database` configuraion. If you omit `name` then the `tag` is used
+in the main `database` configuration. If you omit `name` then the `tag` is used
 as the database name (as in the example above).
 
-Netdisco must still have the main `database` configuration set, which is still
-used for your web interface login. This "tenant" will also appear in the list,
-named "```Default```".
+Netdisco MUST still have the main `database` configuration set, which is used
+for your web interface login. This "tenant" will also appear in the list,
+and is named "```Default```".
+
+The Netdisco API will also work with tenants and you can query the data at any
+tenant. To view the URLs, visit `.../swagger-ui` within one tenant. Remember
+though that authentication and API keys all still come from your Default
+tenant as configured in `database` settings.
 
 === Web Frontend
 
