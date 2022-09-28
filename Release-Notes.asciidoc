@@ -79,7 +79,7 @@ section for details.
 
 Access Control Lists capabilities have been expanded in two ways. You can now
 match an empty field using the "```fieldname:regexp```" syntax except just
-write "```fieldname:```". When matching device ports or interfaeces you now
+write "```fieldname:```". When matching device ports or interfaces you now
 have access to all the fields in the `device_port` and `device_ip` database
 tables -- such as `alias:`, and `type:`.
 
@@ -98,6 +98,27 @@ configuration and show them when they become interesting. See the
 https://github.com/netdisco/netdisco/wiki/Configuration#hide_interfaces[Configuration guide]
 for details and limitations.
 
+=== Incompatible Changes
+
+If you are using `ignore_interfaces` in your config then the new acl matching
+code requires you to make a change: you will need to prefix every entry in your list with ´port:´
+so where you might had something like
+
+[source,yaml,indent=0]
+----
+ignore_interfaces:
+  - 'EOBC'
+  - 'unrouted VLAN(?: \d+)?'
+----
+
+this now needs to be written as
+
+[source,yaml,indent=0]
+----
+ignore_interfaces:
+  - 'port:EOBC'
+  - 'port:unrouted VLAN(?: \d+)?'
+----
 == 2.055000
 
 A new setting `macsuck_no_deviceports` has been added to suppress Node
