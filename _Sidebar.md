@@ -16,7 +16,8 @@ Netdisco
 - [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
 
 ### Other Documentation
-- [[BSD Install]]
+- [[FreeBSD Install]]
+- [[openbsd install]]
 - [[SystemD]]
 - [[Network Map]]
 - [Share, Browse SNMP data](https://github.com/netdisco/netdisco/wiki/Snapshot)
