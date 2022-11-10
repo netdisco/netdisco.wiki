@@ -23,8 +23,9 @@ On `systemd`-based systems please see
 https://github.com/netdisco/netdisco/wiki/SystemD[the systemd guide].
 
 On BSD systems please see
-https://github.com/netdisco/netdisco/wiki/BSD-Install[our BSD tips], and
-submit patches against the
+https://github.com/netdisco/netdisco/wiki/FreeBSD-Install[our FreeBSD tips],
+as well as https://github.com/netdisco/netdisco/wiki/openbsd-install[our OpenBSD tips],
+and submit patches against the
 https://metacpan.org/pod/Daemon::Control[Daemon::Control] distribution.
 
 == Easy install script on Ubuntu
