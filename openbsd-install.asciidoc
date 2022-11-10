@@ -122,5 +122,7 @@ https://metacpan.org/pod/App::Netdisco#Installation
 the web framework has been seen to only listen on ipv6 on dual stack machines, to force
 it to listen on ipv4 only use:
 
-`export IPV=4`
-`~/bin/netdisco-web start`
+```
+export IPV=4
+~/bin/netdisco-web start
+```
