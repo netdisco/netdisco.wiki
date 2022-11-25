@@ -54,6 +54,30 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.059000
+
+API endpoints and `netdisco-do` option to submit arpnip and macsuck results.
+
+For example, https://github.com/rc9000/ntcsuck is an ansible playbook to fetch
+MAC address tables, parse them with ntc-templates/textfsm, and store in
+Netdisco using the REST API.
+
+== 2.058000
+
+PortAccessEntity (802.1X NAC) attributes are collected into the database. They
+are not yet displayed in the web interface.
+
+== 2.057008
+
+Every macsuck, Netdisco will now update port up/down status to latest values.
+
+Fixes an issue with the web server not auto-restarting more than once after
+the deployment.yml config file is edited.
+
+== 2.057006
+
+Adds Cisco Firepower support to the SSH-based ARP table collector.
+
 == 2.057002
 
 Setting `macsuck_no_deviceport` is renamed to `macsuck_no_deviceports`.
