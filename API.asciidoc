@@ -278,8 +278,13 @@ apply sanity checking to the content, as well as filtering nodes which are on
 other devices. The `body` of the request must be a JSON formatted list of your
 node/port associations (see examples below).
 
-You can also submit the same data to `netdisco-do` by passing a filename to
-the `-p` option (with the choice to act immediately or `--enqueue` a job).
+Netdisco will ignore configured limits on the execution of `macsuck`:
+`macsuck_no` ,`macsuck_only`, `macsuck_unsupported`, `macsuck_min_age`, and
+whether the given Device reports layer 2 capability.
+
+You can also submit the same data to `netdisco-do macsuck` by passing a
+filename to the `-p` option (with the choice to act immediately or `--enqueue`
+a job).
 
 ==== Perl
 
@@ -381,6 +386,90 @@ r = requests.get('http://localhost:5000/api/v1/object/vlan/123/nodes',
 
 # pretty print the JSON stucture
 print(json.dumps(r.json(), indent=2, sort_keys=True))
+----
+
+=== Submit MAC-IP associations (ARP table)
+
+This endpoint is the equivalent of `arpnip`. It queues a job for a backend
+worker to associate your supplied MAC-IP pairs.
+
+You can submit a "raw" ARP table pulled from a device. Netdisco will apply
+sanity checking to the content.  The `body` of the request must be a JSON
+formatted list of your MAC-IP pairs (see examples below).
+
+Netdisco will ignore configured limits on the execution of `arpnip`:
+`arpnip_no` ,`arpnip_only`, `arpnip_min_age`, and whether the given Device
+reports layer 3 capability.
+
+Strictly speaking, any device IP can be used in the resource endpoint (path).
+The device IP is only used for logging. You can create a pseudo device and use
+that to submit any MAC-IP data into Netdisco.
+
+You can also submit the same data to `netdisco-do arpnip` by passing a
+filename to the `-p` option (with the choice to act immediately or `--enqueue`
+a job).
+
+==== Perl
+
+[source,perl,indent=0]
+----
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
+
+$ua->on(start => sub {
+  my ($ua, $tx) = @_;
+  $tx->req->headers->header(Accept => 'application/json');
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
+});
+
+my $arpstable = [
+  { mac => 'a0:00:00:00:00:11', ip => '192.168.0.11' },
+  { mac => 'a0:00:00:00:00:12', ip => '192.168.0.12' }
+];
+
+my $resp = $ua->put('http://localhost:5000/api/v1/object/device/192.0.2.1/arps'
+                    => json => $arpstable);
+
+# will be 200 OK or 400 for some error
+say $resp->code;
+----
+
+==== Python
+
+[source,python,indent=0]
+----
+import json
+import requests
+
+arpstable = [
+  { mac => "a0:00:00:00:00:11", ip => "192.168.0.11" },
+  { mac => "a0:00:00:00:00:12", ip => "192.168.0.12" } ]
+
+r = requests.put('http://localhost:5000/api/v1/object/device/192.0.2.1/arps',
+                 headers={'Accept': 'application/json',
+                          'Content-Type': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'},
+                 data=json.dumps(arpstable))
+
+# will be 200 OK or 400 for some error
+print(r.status_code)
+----
+
+==== cURL
+
+[source,bash,indent=0]
+----
+cat > /path/to/arp/table.json
+[
+  { mac => "a0:00:00:00:00:11", ip => "192.168.0.11" },
+  { mac => "a0:00:00:00:00:12", ip => "192.168.0.12" }
+]
+^D
+
+curl -X PUT -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -d "@/path/to/mac/address/table.json"
+            http://localhost:5000/api/v1/object/device/192.0.2.1/arps
 ----
 
 === Run a Report
