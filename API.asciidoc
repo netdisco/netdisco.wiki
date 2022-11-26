@@ -13,9 +13,12 @@ endif::[]
 toc::[]
 
 Since version 2.45 Netdisco has included an API which provides read-only
-access to data, searching, and report results. You can call the API using
-standard toolchain techniques such as `curl`, Perl's `Mojo::UserAgent`,
-or Python's `requests` module, and all data is retured in JSON structures.
+access to data, searching, and report results. Since version 2.59 there
+are methods to write ARP table and MAC address table data into Netdisco.
+
+You can call the API using standard toolchain techniques such as `curl`,
+Perl's `Mojo::UserAgent`, or Python's `requests` module, and all data is
+submitted and retured in JSON structures.
 
 All endpoints are documented and can be tested in your browser under the
 `/swagger-ui` path of your installation (for example
@@ -38,6 +41,7 @@ nodes, just the same as from the top titlebar in the web interface.
 
 Within the Objects category you can retrieve rows from Netdisco's database
 tables, and their relations, such as devices, ports, and nodes on the ports.
+Here you can also submit ARP table and MAC address table data to Netdisco.
 
 Within the Reports category is every report available in Netdisco, both the
 canned ones we supply and any custom reports you have added to your own
@@ -48,10 +52,9 @@ the internals of Netdisco's web user interface and we've not implemented a
 separate, consistent, API. You can easily test endpoints in your web browser
 (see below) to determine the returned data structures.
 
-Notably missing from the API are any read-write operations, and any of the
-reports which are limited to admin users; patches welcome.  Bug reports are
-welcome, too, as there might be data configurations we couldn't test in the
-API development.
+Notably missing from the API are reports which are limited to admin users;
+patches welcome.  Bug reports are welcome, too, as there might be data
+configurations we couldn't test in the API development.
 
 == Endpoint Documentation and Testing
 
@@ -72,7 +75,7 @@ enter the API key into the *APIKeyHeader* form and click *Authorize*.
 
 The `/swagger-ui` interface is now ready for use and you can try any endpoint.
 The documentation shows parameters and their data types for all endpoints, and
-will show the API request made as well as example code for the curl utility.
+will show the API request made as well as example code for the cURL utility.
 
 == Client Authentication
 
@@ -129,7 +132,7 @@ print( r.json()['api_key'] )
 # will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
 ----
 
-==== curl
+==== cURL
 [source,bash,indent=0]
 ----
 curl -X POST -H "Accept: application/json" http://localhost:5000/login -u username
@@ -177,7 +180,7 @@ print(r.json()[0]['ip'])
 # will emit something like: 192.0.2.1
 ----
 
-==== curl
+==== cURL
 [source,bash,indent=0]
 ----
 curl -X POST \
@@ -263,6 +266,82 @@ r = requests.get('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes',
 
 # pretty print the JSON stucture
 print(json.dumps(r.json(), indent=2, sort_keys=True))
+----
+
+=== Submit Nodes (MAC address table) on a Device
+
+This endpoint is the equivalent of `macsuck`. It queues a job for a backend
+worker to associate your supplied node data with a device and its ports. 
+
+You can submit a "raw" mac-address table pulled from a device. Netdisco will
+apply sanity checking to the content, as well as filtering nodes which are on
+other devices. The `body` of the request must be a JSON formatted list of your
+node/port associations (see examples below).
+
+You can also submit the same data to `netdisco-do` by passing a filename to
+the `-p` option (with the choice to act immediately or `--enqueue` a job).
+
+==== Perl
+
+[source,perl,indent=0]
+----
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
+
+$ua->on(start => sub {
+  my ($ua, $tx) = @_;
+  $tx->req->headers->header(Accept => 'application/json');
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
+});
+
+my $macaddresstable = [
+  { mac => '00:03:00:44:44:01', port => 'GigabitEthernet2/1', vlan => '2' },
+  { mac => '00:03:00:33:33:02', port => 'TenGigabitEthernet3/1' }
+];
+
+my $resp = $ua->put('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes'
+                    => json => $macaddresstable);
+
+# will be 200 OK or 400 for some error
+say $resp->code;
+----
+
+==== Python
+
+[source,python,indent=0]
+----
+import json
+import requests
+
+macaddresstable = [
+    { "mac": "00:03:00:44:44:01", "port": "GigabitEthernet2/1", "vlan": "2" },
+    { "mac": "00:03:00:33:33:02", "port": "TenGigabitEthernet3/1" } ]
+
+r = requests.put('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes',
+                 headers={'Accept': 'application/json',
+                          'Content-Type': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'},
+                 data=json.dumps(macaddresstable))
+
+# will be 200 OK or 400 for some error
+print(r.status_code)
+----
+
+==== cURL
+
+[source,bash,indent=0]
+----
+cat > /path/to/mac/address/table.json
+[
+  { "mac": "00:03:00:44:44:01", "port": "GigabitEthernet2/1", "vlan": "2" },
+  { "mac": "00:03:00:33:33:02", "port": "TenGigabitEthernet3/1" }
+]
+^D
+
+curl -X PUT -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -d "@/path/to/mac/address/table.json"
+            http://localhost:5000/api/v1/object/device/192.0.2.1/nodes
 ----
 
 === Get all Nodes in a VLAN
