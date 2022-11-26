@@ -271,7 +271,8 @@ print(json.dumps(r.json(), indent=2, sort_keys=True))
 === Submit Nodes (MAC address table) on a Device
 
 This endpoint is the equivalent of `macsuck`. It queues a job for a backend
-worker to associate your supplied node data with a device and its ports. 
+worker to associate your supplied node data with a device (or pseudo device)
+and its ports. 
 
 You can submit a "raw" mac-address table pulled from a device. Netdisco will
 apply sanity checking to the content, as well as filtering nodes which are on
