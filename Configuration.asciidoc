@@ -331,6 +331,8 @@ tenant. To view the URLs, visit `.../swagger-ui` within one tenant. Remember
 though that authentication and API keys all still come from your Default
 tenant as configured in `database` settings.
 
+'''
+
 ==== `custom_fields`
 
 Value: List of setting dictionaries under the `device` and `device_port` keys.
