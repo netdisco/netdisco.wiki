@@ -54,6 +54,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.060000
+
+While this release does contain changes for the new `custom_fields` feature,
+it is not fully working, yet.
+
 == 2.059001
 
 From this release Netdisco will enable "layer 2" support on a device after any
