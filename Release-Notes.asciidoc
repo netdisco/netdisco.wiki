@@ -56,6 +56,8 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 == 2.060000
 
+You must have minimum PostgreSQL version 9.6 from this release.
+
 While this release does contain changes for the new `custom_fields` feature,
 it is not fully working, yet.
 
