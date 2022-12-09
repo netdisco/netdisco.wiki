@@ -54,16 +54,6 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.060000
-
-Netdisco now supports custom fields (or attributes) on devices and device
-ports. With the `custom_fields` setting you can add fields and control whether
-they are visible in the web interface and also editable in the web interface.
-
-The fields are returned in API object GET methods for devices and device ports
-within the `custom_fields` key. A future release will allow set/update from
-netdisco-do and the API.
-
 == 2.059001
 
 From this release Netdisco will enable "layer 2" support on a device after any
