@@ -54,12 +54,21 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.060001
+
+Netdisco now supports custom fields (or attributes) on devices and device
+ports. With the `custom_fields` setting you can add fields and control whether
+they are visible in the web interface and also editable in the web interface.
+You do not have to make any changes to the database schema for this, it is
+automatically managed.
+
+The fields are returned in API object GET methods for devices and device ports
+within the `custom_fields` key. A future release will allow set/update from
+netdisco-do and the API.
+
 == 2.060000
 
 You must have minimum PostgreSQL version 9.6 from this release.
-
-While this release does contain changes for the new `custom_fields` feature,
-it is not fully working, yet.
 
 == 2.059001
 
