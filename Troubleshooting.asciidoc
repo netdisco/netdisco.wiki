@@ -17,7 +17,7 @@ toc::[]
 The two basic components in Netdisco's world are Nodes and Devices.
 
 === Devices
-these are your network hardware, such as routers, switches, and firewalls.
+These are your network hardware, such as routers, switches, and firewalls.
 
 Devices respond to SNMP, and therefore can report useful information about
 themselves such as interfaces, operating system, IP addresses, as well as
@@ -32,7 +32,7 @@ connections to each other. If they aren't, you'll need to configure manual
 topology within the web interface (or simply have standalone Devices).
 
 === Nodes
-these are the end-stations connected to devices, such as workstations, servers,
+These are the end-stations connected to devices, such as workstations, servers,
 printers, and telephones.
 
 Nodes, on the other hand, are passive as far as Netdisco is concerned. The
