@@ -24,7 +24,7 @@ more information.
 
 == Minimum PostgreSQL version
 
-The current minimum version supported by Netdisco is 9.6. We note also that
+The current minimum version working with Netdisco is 9.6. We note also that
 version 11 is the
 https://www.postgresql.org/support/versioning/[current oldest release maintained]
 by the PostgreSQL project.
