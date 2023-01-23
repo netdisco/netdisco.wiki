@@ -68,3 +68,26 @@ Produce a summary of the number of ports of each different speed.
        GROUP BY speed
        ORDER BY total
 ```
+
+= Device Report
+== Device Uptime
+  Produce a report of device uptime
+
+```yaml
+reports: 
+  - tag: uptime 
+    label: 'Uptime' 
+    columns: 
+      - {name: 'Device Name'} 
+      - {uptime: 'Uptime'} 
+    query: | 
+      SELECT name, 
+      FORMAT ('%s Years,%s Weeks,%s Days,%s Hours,%s Minutes', 
+      (uptime /100 /60 /60 /24 /7 /52), 
+      (uptime /100 /60 /60 /24 /7 % 52), 
+      (uptime /100 /60 /60 /24 % 7), 
+      (uptime /100 /60 /60 % 24), 
+      (uptime /100 /60 % 60)) AS uptime 
+      FROM device 
+      ORDER BY name 
+```
