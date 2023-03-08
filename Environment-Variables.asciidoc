@@ -68,6 +68,14 @@ Default: 5432
 
 TCP port on which PostgreSQL is listening.
 
+==== `NETDISCO_DB_TENANT`
+
+Default: netdisco
+
+Use one of your named tenant databases for `netdisco-{do,deploy,db-deploy}`.
+So, in a way, this is shorthand for the above five options if you've
+configured the `tenant_databases` setting.
+
 ==== `NETDISCO_RO_COMMUNITY`
 
 Default (only when `device_auth` is unset): "public"
