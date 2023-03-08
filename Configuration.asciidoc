@@ -1544,7 +1544,7 @@ snmp_field_protection:
 
 '''
 
-=== `net_snmp_options`
+==== `net_snmp_options`
 
 Value: Dictionary of configuration options to net-snmp's SNMP::Session.
 Default: None.
