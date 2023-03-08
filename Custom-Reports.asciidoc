@@ -14,7 +14,7 @@ toc::[]
 
 Here is a page of community-contributed custom reports.
 
-Add them to the `reports` section of your `deployment.yml`.  When the file is saved, the backend process will notice and reload.  Any parsing errors will be written to the logfile.  In order to see the additions, you will need to restart the web frontend.
+Add them to the `reports` section of your `deployment.yml`.  When the file is saved, the backend process will notice and reload.  Any parsing errors will be written to the logfile.  In order to see the additions, you will need to refresh in your browser.
 
 By default, added reports will appear in the "My Reports" category.  To place into one of the other standard categories, add something like:
 
