@@ -30,9 +30,10 @@ queued to take the snapshot. Refresh the page sometime later and the Snapshot
 button will be green to indicate the file is ready. Click the Snapshot
 drop-down again, and select Download.
 
-Or, at the command-line: run `netdisco-do snapshot` with the `-p yes` option
-(mnemonic: persist). The snapshot file will be saved in a `snapshots` folder
-within Netdisco's `logs` folder, and named with the IP of the device.
+Or, at the command-line: run `netdisco-do snapshot -d x.x.x.x` with the `-p
+yes` option (mnemonic: persist). The snapshot file will be saved in a
+`snapshots` folder within Netdisco's `logs` folder, and named with the IP of
+the device.
 
 Sharing of the snapshot file is left as an exercise to the reader ;-).
 
@@ -42,22 +43,19 @@ This process is if you have been sent a snapshot file and need to introduce
 it to your Netdisco installation as a new device.
 
 Take the shared file, with the name as the IP of the device, and put it in a
-`snapshots` folder within Netdisco's `logs` folder. Create a pseudo device
-with the same IP address (the other settings don't matter, including layers).
+`snapshots` folder within Netdisco's `logs` folder. Run a `discover` job on
+the device (or any other, like `netdisco-do show`).
 
-Such a pseudo device, with an IP matching a snapshot file, will now respond to
-any Netdisco poller command, for example `discover` or `netdisco-do show`.
-
-To indicate the device is actually pseudo (even after it takes on all
-properties of the cloned device), the device name is highlighted yellow.
+Discovery will create a pseudo device in Netdisco, albeit with all properties
+of the cloned device. You can see that the device name is highlighted yellow.
 
 == Browse the SNMP Data
 
 This process works both for real, local devices, or those where you have
 been sent a snapshot file. You can browse the SNMP data of the device.
 
-In the web interface: Creating a snapshot in the web interface (as in 'Share
-a Snapshot', above) will load the data for browsing.
+In the web interface: Create a device snapshot in the web interface (as in
+'Share a Snapshot', above) to load the data for browsing.
 
 Or, at the command line: Run the `netdisco-do loadmibs` command. It might
 take a couple of minutes, and you only need to do this once (and each time
