@@ -101,3 +101,27 @@ reports:
       FROM device 
       ORDER BY name 
 ```
+
+== Device Last Discovery Greater Than
+
+Report devices which were last discovered more than some time ago.
+
+The time limit is configurable inside the query.
+
+```yaml
+   - tag: last_discovery_gt
+     label: 'Device last discovery > 2 months'
+     columns:
+       - { ip: IP}
+       - { dns: DNS }
+       - { serial: Serial }
+       - { vendor: Vendor }
+       - { os: OS }
+       - { os_ver: 'OS Version' }
+       - { last_discover: 'Last discovered' }
+     query: |
+       SELECT ip, dns, serial, vendor, os, os_ver, last_discover
+         FROM device
+         WHERE last_discover < (now() - interval '2 month')
+         ORDER BY last_discover
+```
