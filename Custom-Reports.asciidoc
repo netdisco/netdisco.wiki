@@ -16,13 +16,16 @@ Here is a page of community-contributed custom reports.
 
 Add them to the `reports` section of your `deployment.yml`.  When the file is saved, the backend process will notice and reload.  Any parsing errors will be written to the logfile.  In order to see the additions, you will need to refresh in your browser.
 
-By default, added reports will appear in the "My Reports" category.  To place into one of the other standard categories, add something like:
+Unless specified otherwise, added reports will appear in the "My Reports" category.  The examples below suggest the category you may wish to locate them in.
+
+= Port Reports
+Suggested for each of these to add:
 
 ```yaml
     category: Port
 ```
+after the `label:` line.
 
-= Port Reports
 == Ports that are down, Admin Up, for 2 months
 Contributed by Miha Kralj on the mailing list.
 
@@ -70,8 +73,15 @@ Produce a summary of the number of ports of each different speed.
 ```
 
 = Device Report
+
+Suggested for each of these to add:
+```yaml
+    category: Device
+```
+after the `label:` line.
+
 == Device Uptime
-  Produce a report of device uptime
+Produce a report of device uptime
 
 ```yaml
 reports: 
