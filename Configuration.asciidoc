@@ -1539,6 +1539,21 @@ snmp_field_protection:
 
 '''
 
+=== `net_snmp_options`
+
+Value: Dictionary of configuration options to net-snmp's SNMP::Session.
+Default: None.
+
+Any entries in this setting will be added to the instantiation of the
+SNMP::Session instance for SNMP connections. Settings will override those
+provided by Netdisco. Enable debug at command line (`netdisco-do -D`) to
+see the options provided to SNMP::Session.
+
+Unfortunately the most useful option, `clientAddr`, is only available at
+the net-snmp command line 😞.
+
+'''
+
 
 ==== `devices_no`
 
