@@ -12,6 +12,8 @@ Netdisco
 - [[Troubleshooting]]
 - [[Install Tips]]
 - [[Vendor Tips]]
+- [[Database Tips]]
+- [[Custom Reports]]
 - [[Release Notes]]
 - [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
 
@@ -30,8 +32,6 @@ Netdisco
 - [[Docker Workflow]]
 - [[Job Queue]]
 - [[Wishlist]]
-- [[Database Tips]]
-- [[Custom Reports]]
 - [[Node names / NetBIOS]]
 - [sshcollector Deprecation](https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation)
 
