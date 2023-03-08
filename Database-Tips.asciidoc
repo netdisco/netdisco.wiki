@@ -13,15 +13,15 @@ endif::[]
 toc::[]
 
 = *Database tips and requirements*
-Netdisco's database uses PostgreSQL.
-It has multiple tables but they are not connected with each other via foreign
-key constraints. Therefore there is duplicated information.
+Netdisco's database uses PostgreSQL.  It has multiple tables but they are not
+connected with each other via foreign key constraints. Therefore there is
+duplicated information.
 
-⚠️ since netdisco release *2.043000* you need postgresql *9.4* or later.
+⚠️ since netdisco release *2.060000* you need postgresql *9.6* or later.
 
-while older versions will mostly work but there will be subtle breakage which is
-hard to troubleshoot. for example the troubleshooting queries mentioned below
-need at least postgresql 9.2
+While older versions will mostly work but there will be subtle breakage which
+is hard to troubleshoot. A warning is displayed in System Information tab if
+you're running a risky version.
 
 = Connecting
 == via psql command
