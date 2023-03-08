@@ -14,7 +14,8 @@ toc::[]
 
 Here is a page of community-contributed custom reports.
 
-Add them to the `reports` section of your `deployment.yml`.  When the file is saved, the backend process will notice and reload.  Any parsing errors will be written to the logfile.  In order to see the additions, you will need to refresh in your browser.
+Add them to the `reports:` section of your `deployment.yml`.  Be careful to ensure you follow YAML rules and correctly indent with whitespace.
+When the file is saved, the backend process will notice and reload.  Any parsing errors will be written to the logfile.  In order to see the additions, you will need to refresh in your browser.
 
 Unless specified otherwise, added reports will appear in the "My Reports" category.  The examples below suggest the category you may wish to locate them in.
 
@@ -32,7 +33,6 @@ Contributed by Miha Kralj on the mailing list.
 This means that ports are not used for at least 2 months and for security reasons should be shut down.
 The time range is configurable inside the query.
 ```yaml
-reports:
   - tag: portsdown_adminup_period
     label: 'Port down, Admin Up - 2 months'
     columns:
@@ -59,11 +59,11 @@ reports:
 Produce a summary of the number of ports of each different speed.
 
 ```yaml
-   - tag: port_speeds
-     label: 'Port Speeds'
-     columns:
-       - {total: 'Count'}
-       - {speed: 'Speed'}
+  - tag: port_speeds
+    label: 'Port Speeds'
+    columns:
+      - {total: 'Count'}
+      - {speed: 'Speed'}
      query: |
        SELECT count(*) AS total, speed
          FROM device_port
@@ -84,7 +84,6 @@ after the `label:` line.
 Produce a report of device uptime.
 
 ```yaml
-reports: 
   - tag: uptime 
     label: 'Uptime' 
     columns: 
@@ -109,19 +108,19 @@ Report devices which were last discovered more than some time ago.
 The time limit is configurable inside the query.
 
 ```yaml
-   - tag: last_discovery_gt
-     label: 'Device last discovery > 2 months'
-     columns:
-       - { ip: IP}
-       - { dns: DNS }
-       - { serial: Serial }
-       - { vendor: Vendor }
-       - { os: OS }
-       - { os_ver: 'OS Version' }
-       - { last_discover: 'Last discovered' }
-     query: |
-       SELECT ip, dns, serial, vendor, os, os_ver, last_discover
-         FROM device
-         WHERE last_discover < (now() - interval '2 month')
-         ORDER BY last_discover
+  - tag: last_discovery_gt
+    label: 'Device last discovery > 2 months'
+    columns:
+      - { ip: IP}
+      - { dns: DNS }
+      - { serial: Serial }
+      - { vendor: Vendor }
+      - { os: OS }
+      - { os_ver: 'OS Version' }
+      - { last_discover: 'Last discovered' }
+    query: |
+      SELECT ip, dns, serial, vendor, os, os_ver, last_discover
+        FROM device
+        WHERE last_discover < (now() - interval '2 month')
+        ORDER BY last_discover
 ```
