@@ -81,7 +81,7 @@ Suggested for each of these to add:
 after the `label:` line.
 
 == Device Uptime
-Produce a report of device uptime
+Produce a report of device uptime.
 
 ```yaml
 reports: 
