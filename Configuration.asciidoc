@@ -334,8 +334,6 @@ from your Default tenant as configured in `database` settings.
  https://netdisco2-demo.herokuapp.com/login
  https://netdisco2-demo.herokuapp.com/t/demo/api/v1/search/device?q= ...
 
-To view the API URLs, visit `.../swagger-ui` within one tenant.
-
 '''
 
 ==== `custom_fields`
