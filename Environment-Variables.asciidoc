@@ -173,6 +173,10 @@ Any changes to Netdisco's database made during the running action will be
 rolled back. Note that this does not apply to changes to the job queue, which
 happen outside of worker actions.
 
+Also works for the command-line `netdisco-{deploy,db-deploy}` scripts, with
+the exception of initial Schema installation in the database (the `dbix_class_schema_versions`
+table and first two versions).
+
 === Internal use
 
 These environment variables are used in some places by netdisco internally and
