@@ -521,6 +521,8 @@ Various endpoints to manage the Job Queue, including listing the jobs,
 submitting jobs, deleting jobs. Because it's possible to filter results on the
 backend server, you can also get a list of the active backend server names.
 
+For all these endpoints, the API user must be an `admin` user of Netdisco.
+
 The endpoints to GET a list of jobs or DELETE jobs take query string
 parameters to filter: `device`, `port`, `action`, `status`, `username`,
 `userip`, `backend`.
@@ -572,25 +574,33 @@ example:
 ----
 [
   {
-    "action": "discover",
+    "action": "macsuck",
     "device": "192.0.2.1"
+  },
+  {
+    "action": "discoverall"
   }
 ]
 ----
+
+Jobs submitted this way will override any deferral count which would normally
+suppress SNMP after connection failures.
 
 `POST http://localhost:5000/api/v1/queue/jobs`
 
 ==== Empty the queue
 
 Takes query string parameters as described above, to filter results. When
-no fields are given to filter, it will empty the queue.
+no parameters are given to filter, it will empty the queue and any Skip List
+deferrals hints.
 
 `DELETE http://localhost:5000/api/v1/queue/jobs`
 
 ==== Remove jobs for a specific device
 
 An alternative to the endpoint above (`/queue/jobs`) to more easily
-delete a specific device's jobs.
+delete a specific device's jobs. Also clears any Skip Listdeferral hints for
+the device (i.e. the number of SNMP connect failures).
 
 `DELETE http://localhost:5000/api/v1/object/device/192.0.2.1/jobs`
 
