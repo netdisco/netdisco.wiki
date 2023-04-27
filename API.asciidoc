@@ -15,6 +15,7 @@ toc::[]
 Since version 2.45 Netdisco has included an API which provides read-only
 access to data, searching, and report results. Since version 2.59 there
 are methods to write ARP table and MAC address table data into Netdisco.
+Since version 2.61.1 you can manage the job queue content via the API.
 
 You can call the API using standard toolchain techniques such as `curl`,
 Perl's `Mojo::UserAgent`, or Python's `requests` module, and all data is
@@ -30,9 +31,9 @@ Specification, then download `/swagger.json` from your Netdisco installation
 
 == Overview of the API
 
-There are four categories of endpoint: General, Search, Objects, and Reports.
-Broadly the API follows the pages and tabs of the web user interface (as it
-was retrofitted and this was the easiest way).
+There are five categories of endpoint: General, Search, Objects, Reports, and
+Queue.  Broadly the API follows the pages and tabs of the web user interface
+(as it was retrofitted and this was the easiest way).
 
 Within the General category are the login and logout endpoints.
 
@@ -46,6 +47,9 @@ Here you can also submit ARP table and MAC address table data to Netdisco.
 Within the Reports category is every report available in Netdisco, both the
 canned ones we supply and any custom reports you have added to your own
 installation (all custom reports automagically become API endpoints).
+
+Withi the Queue category are endpoints to list, submit, and delete some or all
+of the queued jobs, as well as list the active backend daemon names.
 
 Data structures returned from the endpoints vary, as they are simply wrapping
 the internals of Netdisco's web user interface and we've not implemented a
@@ -510,4 +514,90 @@ r = requests.get('http://localhost:5000/api/v1/report/device/portutilization',
 # pretty print the JSON stucture
 print(json.dumps(r.json(), indent=2, sort_keys=True))
 ----
+
+=== Job Queue Management
+
+Various endpoints to manage the Job Queue, including listing the jobs,
+submitting jobs, deleting jobs. Because it's possible to filter results on the
+backend server, you can also get a list of the active backend server names.
+
+The endpoints to GET a list of jobs or DELETE jobs take query string
+parameters to filter: `device`, `port`, `action`, `status`, `username`,
+`userip`, `backend`.
+
+The endpoint to GET the list of jobs also takes a `limit` query string
+parameter to set the maximum number of jobs returned, that defaults to 50 or
+the configuration setting `jobs_qdepth`.
+
+==== List the jobs in the queue
+
+Takes query string parameters as described above, to filter results.
+
+`GET http://localhost:5000/api/v1/queue/jobs`
+
+Returns a list of dictionaries describing the jobs, with some sugar fields,
+for example:
+
+[source,json,indent=0]
+----
+[
+  {
+    "job": 1061,
+    "action": "discover",
+    "device": "192.0.2.1",
+    "subaction": null,
+    "port": null,
+    "status": "done",
+    "entered": "2023-04-27 16:23:13.545341",
+    "entered_stamp": "2023-04-27 16:23",
+    "started": "2023-04-27 16:23:14",
+    "started_stamp": "2023-04-27 16:23",
+    "finished": "2023-04-27 16:23:15",
+    "finished_stamp": "2023-04-27 16:23",
+    "debug": null,
+    "userip": "127.0.0.1",
+    "username": "admin",
+    "log": "Ended discover for 192.0.2.1",
+    "device_key": null
+  }
+]
+----
+
+==== Submit one or more jobs to the queue
+
+Provide in the HTTP BODY a list of dictionaries that describe the job(s). For
+example:
+
+[source,json,indent=0]
+----
+[
+  {
+    "action": "discover",
+    "device": "192.0.2.1"
+  }
+]
+----
+
+`POST http://localhost:5000/api/v1/queue/jobs`
+
+==== Empty the queue
+
+Takes query string parameters as described above, to filter results. When
+no fields are given to filter, it will empty the queue.
+
+`DELETE http://localhost:5000/api/v1/queue/jobs`
+
+==== Remove jobs for a specific device
+
+An alternative to the endpoint above (`/queue/jobs`) to more easily
+delete a specific device's jobs.
+
+`DELETE http://localhost:5000/api/v1/object/device/192.0.2.1/jobs`
+
+==== Get the names of the running backend daemons
+
+Usually these are fully qualified domain names of the hosts running
+netdisco-backend. Can be used in a filter on `/queue/jobs`.
+
+`GET http://localhost:5000/api/v1/queue/backends`
 
