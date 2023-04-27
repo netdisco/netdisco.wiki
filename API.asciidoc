@@ -276,7 +276,7 @@ print(json.dumps(r.json(), indent=2, sort_keys=True))
 
 This endpoint is the equivalent of `macsuck`. It queues a job for a backend
 worker to associate your supplied node data with a device (or pseudo device)
-and its ports. 
+and its ports. API user must be a Netdisco `admin` to call this endpoint.
 
 You can submit a "raw" mac-address table pulled from a device. Netdisco will
 apply sanity checking to the content, as well as filtering nodes which are on
@@ -396,7 +396,8 @@ print(json.dumps(r.json(), indent=2, sort_keys=True))
 === Submit MAC-IP associations (ARP table)
 
 This endpoint is the equivalent of `arpnip`. It queues a job for a backend
-worker to associate your supplied MAC-IP pairs.
+worker to associate your supplied MAC-IP pairs. API user must be a Netdisco
+`admin` to call this endpoint.
 
 You can submit a "raw" ARP table pulled from a device. Netdisco will apply
 sanity checking to the content.  The `body` of the request must be a JSON
