@@ -67,11 +67,10 @@ Expire job).
 
 == 2.061001
 
-New API endpoints for job queue management - get jobs list, delete some or
-all jobs, submit jobs, and get backend worker host names.
-
-Deleting all jobs for a device also clears any "skiplist" memory from previous
-SNMP timeouts, so Netdisco will try to poll the device again.
+New API endpoints for job queue management - get jobs list, delete some or all
+jobs, submit jobs, and get backend worker host names. See
+https://github.com/netdisco/netdisco/wiki/API#job-queue-management[the API
+docs] for details and examples.
 
 == 2.061000
 
