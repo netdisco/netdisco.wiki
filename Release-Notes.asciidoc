@@ -26,11 +26,12 @@ more information.
 
 The current minimum version working with Netdisco is 9.6. We note also that
 version 11 is the
-https://www.postgresql.org/support/versioning/[current oldest release maintained]
-by the PostgreSQL project.
+https://www.postgresql.org/support/versioning/[current oldest release
+maintained] by the PostgreSQL project.
 
 In general, we always recommend that all users run the latest available minor
-release for whatever major version is in use. It will be faster and more reliable.
+release for whatever major version is in use. It will be faster and more
+reliable.
 
 == Migrating from Netdisco 1.x
 
@@ -54,6 +55,58 @@ continue to use the cron jobs (poller) from Netdisco 1.
 daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
+
+== 2.062000
+
+A major refactor of the ACL parsing and handling code in this release, to
+support upcoming new features and remove some confusion. Please report any
+apparent bugs as GitHub issues.
+
+New Hook has been added for Device being deleted (through web, CLI, or the
+Expire job).
+
+== 2.061001
+
+New API endpoints for job queue management - get jobs list, delete some or
+all jobs, submit jobs, and get backend worker host names.
+
+Deleting all jobs for a device also clears any "skiplist" memory from previous
+SNMP timeouts, so Netdisco will try to poll the device again.
+
+== 2.061000
+
+New ACL settings `ignore_layers`, `force_macsuck`, `force_arpnip` allow
+forcing Netdisco to attempt gathering MAC and IP tables from devices
+regardless of what the device claims to support in "Layers" (sysServices).
+
+Any custom report with bind parameters can have a sidebar to allow users to
+edit or submit the parameters (in plain text fields), with `show_sidebar:
+true`.
+
+Searching for nodes now works with FQDN which, surprisingly, was not
+previously supported.
+
+== 2.060008
+
+A new report showing IP addresses configured on multiple devices has been
+added.
+
+A new report Recently Added Devices shows, well, the most recently added
+devices.
+
+Report menu items are now alphabetically sorted.
+
+You can now add custom Net-SNMP configuration in the `net_snmp_options`
+setting.
+
+New environment variable `NETDISCO_DB_TENANT` can be used to make
+`netdisco-do` and `netdisco-deploy` operate on a configured tenant database.
+
+== 2.060006
+
+In the Device Port details web interface, CSV, and API's JSON, the Duplex
+field has been separated into configured and running fields (similar to
+speed).
 
 == 2.060001
 

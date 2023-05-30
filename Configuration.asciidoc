@@ -839,6 +839,13 @@ expressions]:
  # then
  # http://localhost:5000/report/serials?module_type=.*Chassis(N.*|WsC3750x48P).*
 
+===== `show_sidebar` (optional)
+
+Set to true, and when `bind_params` is in use, a sidebar will be shown in the
+web interface where users can submit values for the paramers. The fields are
+plain text boxes and do not validate data, so might result in (a safe) SQL
+failure.
+
 '''
 
 ==== `system_reports`
@@ -1666,6 +1673,26 @@ routing protocol (BGP, OSPF, IS-IS, EIGRP). Set this to `false` to skip the oper
 
 '''
 
+==== `ignore_layers`
+
+Value: List of Network Identifiers or Device Properties. Default: Empty List.
+
+Devices matching the list will always have `macsuck`, `arpnip` and `nbtstat`
+jobs run, regardless of what capabilities they actually report in "Layers"
+(sysServices). See <<access-control-lists>> for what you can use here.
+
+'''
+
+==== `force_macsuck`
+
+Value: List of Network Identifiers or Device Properties. Default: Empty List.
+
+Devices matching the list will always have `macsuck` and `nbtstat` jobs run,
+regardless of what capabilities they actually report in "Layers"
+(sysServices). See <<access-control-lists>> for what you can use here.
+
+'''
+
 ==== `macsuck_no`
 
 Value: List of Network Identifiers or Device Properties. Default: Empty List.
@@ -1827,6 +1854,16 @@ Value: Number. Default: 0.
 
 Sets the minimum amount of time in seconds which must elapse between any two
 macsuck jobs for a device.
+
+'''
+
+==== `force_arpnip`
+
+Value: List of Network Identifiers or Device Properties. Default: Empty List.
+
+Device matching the list will always have an `arpnip` job run, regardless of
+what capabilities they actually report in "Layers" (sysServices). See
+<<access-control-lists>> for what you can use here.
 
 '''
 
