@@ -79,11 +79,10 @@ forcing Netdisco to attempt gathering MAC and IP tables from devices
 regardless of what the device claims to support in "Layers" (sysServices).
 
 Any custom report with bind parameters can have a sidebar to allow users to
-edit or submit the parameters (in plain text fields), with `show_sidebar:
-true`.
+edit or submit the parameters (in plain text fields) by adding `show_sidebar`.
 
 Searching for nodes now works with FQDN which, surprisingly, was not
-previously supported.
+previously the case.
 
 == 2.060008
 
@@ -103,9 +102,8 @@ New environment variable `NETDISCO_DB_TENANT` can be used to make
 
 == 2.060006
 
-In the Device Port details web interface, CSV, and API's JSON, the Duplex
-field has been separated into configured and running fields (similar to
-speed).
+The Duplex field In the Device Port details web interface, CSV, and API's JSON
+has been separated into configured and running fields (similar to speed).
 
 == 2.060001
 
