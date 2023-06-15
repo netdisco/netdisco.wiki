@@ -4,6 +4,6 @@ We welcome commercial businesses to offer paid support for Netdisco, either for 
 
 If you are a commercial business wishing to offer these services, please add your company name, website link, and a short text (150 words) summarising the offer. The Netdisco Developer Team does not endorse any specific business and this page is provided for information only.
 
-## [ACME hosting solutions (example)](www.example.com)
-(example) We offer remote management of your on-premises Netdisco installation as well as development of support for new network device vendors.
+## ACME hosting solutions (example)
+(example) We offer remote management of your on-premises Netdisco installation as well as development of support for new network device vendors. Our website is at www.example.com.
 
