@@ -90,6 +90,12 @@ will show the API request made as well as example code for the cURL utility.
 Using the API programatically requires a single login step, which returns an
 API key for use with the data endpoints.
 
+The API works fully with 
+https://github.com/netdisco/netdisco/wiki/Configuration#tenant_databases[tenancies].
+However, all Authentication happens against your Default tenant and all and
+API keys also come from your Default tenant, as configured in database
+settings.
+
 From your web client code, POST to the `/login` endpoint with *Accept*
 `application/json`, and pass any user's
 username and password in an HTTP Basic Authentication header. You will get
@@ -122,6 +128,21 @@ that take effect.
 When testing the API with the Swagger interface when `trust_x_remote_user` is
 emabled, you will see an additional optional field for the `X-REMOTE_USER`
 HTTP Header. This overrides any log in or API token provided.
+
+== Tenancy Support
+
+The API works fully with
+https://github.com/netdisco/netdisco/wiki/Configuration#tenant_databases[tenancies].
+However, all Authentication happens against your Default tenant and all and
+API keys also come from your Default tenant, as configured in database
+settings.
+
+You can browse the Swagger interface for a tenant by following the link in the
+user menu (when viewing any tenant). API endpoints for tenants are prefixed with
+`/t/tenantname` as in the example below:
+
+`https://localhost:5000/t/demo/api/v1/search/device?q= ...`
+
 
 == Client Code Examples
 

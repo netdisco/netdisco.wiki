@@ -327,12 +327,16 @@ for your web interface login. This "tenant" will also appear in the list,
 and is named "```Default```".
 
 The Netdisco API will also work with tenants and you can query the data at any
-tenant. Prefix the path part of API URLs with `/t/tenantname` as in the
-example below. Remember though that authentication and API keys all still come
-from your Default tenant as configured in `database` settings.
+tenant. However, all Authentication happens against your Default tenant and
+all and API keys also come from your Default tenant, as configured in database
+settings.
 
- https://netdisco2-demo.herokuapp.com/login
- https://netdisco2-demo.herokuapp.com/t/demo/api/v1/search/device?q= ...
+You can browse the Swagger interface for a tenant by following the link in the
+user menu (when viewing any tenant). API endpoints for tenants are prefixed with
+`/t/tenantname` as in the example below:
+
+  https://localhost:5000/t/demo/api/v1/search/device?q= ...
+
 
 '''
 
