@@ -2241,6 +2241,7 @@ Value: List of Strings. Default:
 
 [source,yaml,indent=0]
  phone_platforms:
+   - '(?i:phone)'
    - '(?i:mitel.5\d{3})'
 
 Regular expressions to match the Platform field received within neighbor
