@@ -1738,8 +1738,20 @@ VLAN which is not defined in the VLAN database.
 
 ==== `macsuck_no_vlan`
 
-Value: List of VLAN names or numbers. Default: fddi-default,
-token-ring-default,fddinet-default,trnet-default.
+Value: List of VLAN names or numbers. Default:
+
+[source,yaml,indent=0]
+ macsuck_no_vlan:
+   - 'SAM-vlan-appliance-management'
+   - 'SAM-vlan-boot'
+   - 'SAM-vlan-management'
+   - 'fcoe-vsan-4048'
+   - 'fddi-default'
+   - 'fddinet-default'
+   - 'token-ring-default'
+   - 'trbrf-default'
+   - 'trcrf-default'
+   - 'trnet-default'
 
 On some devices, per-VLAN macsuck will timeout with specific VLAN numbers. You
 can put those numbers (or their names) into this list to have them skipped.
