@@ -114,9 +114,10 @@ Netdisco supports the setting `no_auth` to disable authentication, and also
 `trust_remote_user` and `trust_x_remote_user` to delegate the authentication
 to another service (for example Apache proxy).
 
-The API supports these settings, however also supports a full login cycle at
-the same time. That is, even with these settings enabled, a user can use API
-keys in the `Authorization` HTTP Header as desribed above.
+The API supports these settings, and they will always override any log-in
+operation the user attemps. That is, the user is not prevented from logging in
+to the API, however it will be the permissions of the delegated or guest user
+that take effect.
 
 When testing the API with the Swagger interface when `trust_x_remote_user` is
 emabled, you will see an additional optional field for the `X-REMOTE_USER`
@@ -630,9 +631,9 @@ example:
 Jobs submitted this way will override any deferral count which would normally
 suppress SNMP after connection failures.
 
-A list of the possible job actions is
-https://github.com/netdisco/netdisco/blob/master/share/config.yml#L471[available
-here].
+A list of the possible job actions and options is available by running the
+`netdisco-do` CLI application without parameters and reading the documentation
+shown.
 
 ==== Empty the queue
 
