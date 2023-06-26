@@ -56,6 +56,16 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.062005
+
+This release fixes a but in ACL parsing whereby for "prop:value" rules, the
+"op:and" rule would not work. Sorry about that.
+
+The bug created some cosmetic effects such as ports appearing on devices when
+they should be hidden. For this reason all users are recommended to upgrade
+(if you are running 2.062000 already), even if you're not using "op:and" in
+ACLs.
+
 == 2.062000
 
 A major refactor of the ACL parsing and handling code in this release, to
