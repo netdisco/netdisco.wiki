@@ -23,7 +23,8 @@ submitted and retured in JSON structures.
 
 All endpoints are documented and can be tested in your browser under the
 `/swagger-ui` path of your installation (for example
-http://localhost:5000/swagger-ui).
+http://localhost:5000/swagger-ui). There is a link to this in the user's
+menu in the Netdisco titlebar (which works for tenanices as well).
 
 If you can programatically generate client libraries for an OpenAPI 2.0
 Specification, then download `/swagger.json` from your Netdisco installation
@@ -49,7 +50,9 @@ canned ones we supply and any custom reports you have added to your own
 installation (all custom reports automagically become API endpoints).
 
 Withi the Queue category are endpoints to list, submit, and delete some or all
-of the queued jobs, as well as list the active backend daemon names.
+of the queued jobs, as well as list the active backend daemon names. There
+are many actions not available directly as API endpoints which can be done
+using a queued job (a good example is to delete a device).
 
 Data structures returned from the endpoints vary, as they are simply wrapping
 the internals of Netdisco's web user interface and we've not implemented a
@@ -64,7 +67,8 @@ configurations we couldn't test in the API development.
 
 All endpoints are documented and can be tested in your browser under the
 `/swagger-ui` path of your installation (for example
-http://localhost:5000/swagger-ui).
+http://localhost:5000/swagger-ui). There is a link to this in the user's
+menu in the Netdisco titlebar (which works for tenanices as well).
 
 You need to log in at `/swagger-ui` to test the endpoints.  First click the
 *Authorize* button at the top right and log in as any user, using the *Basic
@@ -95,9 +99,28 @@ Now when using any API endpoint, pass the key in the `Authorization` HTTP
 Header, in plain text (optionally prefixed by "```Apikey ```").
 
 You can also use the "```netdisco-do getapikey -e <username>```" command at
-the CLI to get an API key for any user. All API keys are valid for the value
-of the `api_token_lifetime` setting, which defaults to one hour (3600
-seconds).
+the CLI to get an API key for any user.
+
+All API keys are valid for the value of the `api_token_lifetime` setting,
+which defaults to one hour (3600 seconds).
+
+If you log in or call `getapikey` and an existing key is in place and still
+valid, it is returned and the lifetime counter is reset for another
+`api_token_lifetime` amount.
+
+== Access when using Delegated or Disabled Authentication
+
+Netdisco supports the setting `no_auth` to disable authentication, and also
+`trust_remote_user` and `trust_x_remote_user` to delegate the authentication
+to another service (for example Apache proxy).
+
+The API supports these settings, however also supports a full login cycle at
+the same time. That is, even with these settings enabled, a user can use API
+keys in the `Authorization` HTTP Header as desribed above.
+
+When testing the API with the Swagger interface when `trust_x_remote_user` is
+emabled, you will see an additional optional field for the `X-REMOTE_USER`
+HTTP Header. This overrides any log in or API token provided.
 
 == Client Code Examples
 
@@ -231,6 +254,24 @@ r = requests.get('http://localhost:5000/api/v1/object/device/192.0.2.1',
 
 # pretty print the JSON stucture
 print(json.dumps(r.json(), indent=2, sort_keys=True))
+----
+
+=== Delete a Device
+
+This is done by submitting a job named `delete` using the queue management API
+endpoints as documented below. If you wish to keep nodes, pass a true value to
+the `port` parameter (mnemonic: preserve).
+
+`POST http://localhost:5000/api/v1/queue/jobs`
+
+[source,json,indent=0]
+----
+[
+  {
+    "action": "delete",
+    "device": "192.0.2.1"
+  }
+]
 ----
 
 === Get all Nodes on a Device
@@ -534,9 +575,9 @@ the configuration setting `jobs_qdepth`.
 
 ==== List the jobs in the queue
 
-Takes query string parameters as described above, to filter results.
-
 `GET http://localhost:5000/api/v1/queue/jobs`
+
+Takes query string parameters as described above, to filter results.
 
 Returns a list of dictionaries describing the jobs, with some sugar fields,
 for example:
@@ -568,6 +609,8 @@ for example:
 
 ==== Submit one or more jobs to the queue
 
+`POST http://localhost:5000/api/v1/queue/jobs`
+
 Provide in the HTTP BODY a list of dictionaries that describe the job(s). For
 example:
 
@@ -587,29 +630,31 @@ example:
 Jobs submitted this way will override any deferral count which would normally
 suppress SNMP after connection failures.
 
-`POST http://localhost:5000/api/v1/queue/jobs`
+A list of the possible job actions is
+https://github.com/netdisco/netdisco/blob/master/share/config.yml#L471[available
+here].
 
 ==== Empty the queue
+
+`DELETE http://localhost:5000/api/v1/queue/jobs`
 
 Takes query string parameters as described above, to limit its effect. When
 no parameters are given to filter, it will empty the queue and any Skip List
 deferrals hints.
 
-`DELETE http://localhost:5000/api/v1/queue/jobs`
-
 ==== Remove jobs for a specific device
+
+`DELETE http://localhost:5000/api/v1/object/device/192.0.2.1/jobs`
 
 An alternative to the endpoint above (`/queue/jobs`) to more easily
 delete a specific device's jobs. Also clears any Skip List deferral hints for
 the device (i.e. the number of SNMP connect failures). Also takes the same
 query string parameters as described above, to limit its effect.
 
-`DELETE http://localhost:5000/api/v1/object/device/192.0.2.1/jobs`
-
 ==== Get the names of the running backend daemons
+
+`GET http://localhost:5000/api/v1/queue/backends`
 
 Usually these are fully qualified domain names of the hosts running
 netdisco-backend. Can be used in a filter on `/queue/jobs`.
-
-`GET http://localhost:5000/api/v1/queue/backends`
 
