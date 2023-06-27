@@ -17,6 +17,10 @@ Here is a page of community-contributed custom reports.
 Add them to the `reports:` section of your `deployment.yml`.  Be careful to ensure you follow YAML rules and correctly indent with whitespace.
 When the file is saved, the backend process will notice and reload.  Any parsing errors will be written to the logfile.  In order to see the additions, you will need to refresh in your browser.
 
+Remember to back up your deployment.yml before making any changes!
+
+The 'yamllint' validator can be invaluable for exactly locating anything that will cause YAML parsing errors. You may find it beneficial to craft your report in a seperate file, ensure it validates, and then paste it into deployment.yml
+
 Unless specified otherwise, added reports will appear in the "My Reports" category.  The examples below suggest the category you may wish to locate them in.
 
 = Port Reports
