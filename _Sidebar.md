@@ -16,6 +16,7 @@ Netdisco
 - [[Custom Reports]]
 - [[Release Notes]]
 - [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
+- [[Commercial Support]]
 
 ### Other Documentation
 - [[FreeBSD Install]]
