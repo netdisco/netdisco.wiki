@@ -30,6 +30,8 @@ Unless specified otherwise, added reports will appear in the "My Reports"
 category.  The examples below suggest the category you may wish to locate them
 in.
 
+The full specification for `reports:` setting is https://github.com/netdisco/netdisco/wiki/Configuration#reports[here in the configuration guide].
+
 = Port Reports
 
 == Ports that are down, Admin Up, for 2 months
