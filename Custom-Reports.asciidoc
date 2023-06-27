@@ -14,31 +14,34 @@ toc::[]
 
 Here is a page of community-contributed custom reports.
 
-Create a `reports:` section of your `deployment.yml` and add the reports under it.  Be careful to ensure you follow YAML rules and correctly indent with whitespace.
-When the file is saved, the backend process will notice and reload.  Any parsing errors will be written to the logfile.  In order to see the additions, you will need to refresh in your browser.
+Create a `reports:` section of your `deployment.yml` and add the reports under
+it.  Be careful to ensure you follow YAML rules and correctly indent with
+whitespace.  When the file is saved, the web frontend process will notice and
+reload. Reload your browser page to see the changes.
 
-Remember to back up your deployment.yml before making any changes!
+Remember to back up your `deployment.yml` before making any changes!
 
-The 'yamllint' validator can be invaluable for exactly locating anything that will cause YAML parsing errors. You may find it beneficial to craft your report in a seperate file, ensure it validates, and then paste it into deployment.yml
+The 'yamllint' validator can be invaluable for exactly locating anything that
+will cause YAML parsing errors. You may find it beneficial to craft your
+report in a seperate file, ensure it validates, and then paste it into
+`deployment.yml`.
 
-Unless specified otherwise, added reports will appear in the "My Reports" category.  The examples below suggest the category you may wish to locate them in.
+Unless specified otherwise, added reports will appear in the "My Reports"
+category.  The examples below suggest the category you may wish to locate them
+in.
 
 = Port Reports
-Suggested for each of these to add:
-
-```yaml
-    category: Port
-```
-after the `label:` line.
 
 == Ports that are down, Admin Up, for 2 months
 Contributed by Miha Kralj on the mailing list.
 
-This means that ports are not used for at least 2 months and for security reasons should be shut down.
-The time range is configurable inside the query.
+The use case is that ports not used for at least two months should be shut down
+for security reasons. The time range is configurable inside the query.
+
 ```yaml
   - tag: portsdown_adminup_period
     label: 'Port down, Admin Up - 2 months'
+    category: Port
     columns:
       - { host: Device_name}
       - { ip: ip}
@@ -65,6 +68,7 @@ Produce a summary of the number of ports of each different speed.
 ```yaml
   - tag: port_speeds
     label: 'Port Speeds'
+    category: Port
     columns:
       - {total: 'Count'}
       - {speed: 'Speed'}
@@ -78,18 +82,13 @@ Produce a summary of the number of ports of each different speed.
 
 = Device Report
 
-Suggested for each of these to add:
-```yaml
-    category: Device
-```
-after the `label:` line.
-
 == Device Uptime
 Produce a report of device uptime.
 
 ```yaml
   - tag: uptime 
     label: 'Uptime' 
+    category: Device
     columns: 
       - {name: 'Device Name'} 
       - {uptime: 'Uptime'} 
@@ -114,6 +113,7 @@ The time limit is configurable inside the query.
 ```yaml
   - tag: last_discovery_gt
     label: 'Device last discovery > 2 months'
+    category: Device
     columns:
       - { ip: IP}
       - { dns: DNS }
