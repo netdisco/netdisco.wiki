@@ -4,6 +4,13 @@ We welcome commercial businesses to offer paid support for Netdisco, both for ho
 
 If you are a commercial business wishing to offer these services, please add your company name, website link, and a short text (150 words) summarising the offer. The Netdisco Developer Team does not endorse any specific business and this page is provided for information only.
 
+## netnea ag
+
+We are a consulting company based in Bern, Switzerland and are using, recommending, improving and supporting Netdisco since 2012.  We have set up multiple large installations for enterprise and government customers with 5000+ routers and switches.
+Schedule permitting, we are available for support as well as to develop features, integrations and fixes. 
+
+Please find our contact details at https://www.netnea.com.
+
 ## ACME hosting solutions (example)
 (example) We offer remote management of your on-premises Netdisco installation as well as development of support for new network device vendors. Our website is at www.example.com.
 
