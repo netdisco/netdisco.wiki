@@ -56,6 +56,18 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.063001
+
+This release fixes four security vulnerabilities which were kindly highlighted
+by a security researcher.
+
+The issues have a Severity rating of "Medium" and relate to the web frontend
+only, and specifically validation of output data causing unexpected browser
+behaviour. There is no risk to your stored data, servers, or network devices.
+
+The issues have been present in Netdisco for a very long time, so it is likely
+you are affected and upgrade is recommended if possible.
+
 == 2.063000
 
 A new setting `portctl_by_role` allows Role Based Access Control on the Port
