@@ -947,6 +947,10 @@ Alternatively you can specify a set of ports for one or more devices:
      '192.0.2.1': 'port:1/1/1'
    theseportsonalldevices:
      'group:__ANY__': 'port:GigabitEthernet[12]/0/(?:15|16)'
+   setofports:
+     'group:__ANY__':
+       - 'port:1/1/1'
+       - 'port:1/1/2'
 
 In the User Management admin panel, as well as "Off" and "Enabled (any port)",
 you'll also see each role name (`justthisport`, etc) as options for the Port
