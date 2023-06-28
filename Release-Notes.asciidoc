@@ -56,6 +56,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.063000
+
+A new setting `portctl_by_role` allows Role Based Access Control on the Port
+Control features.
+
 == 2.062005
 
 This release fixes a bug in ACL parsing whereby the "op:and" rule would not

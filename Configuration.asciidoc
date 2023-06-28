@@ -918,6 +918,48 @@ This setting has no effect when `portctl_nameonly` below is set to true.
 
 '''
 
+==== `portctl_by_role`
+
+Value: Dictionary of role name to ACL mappings. Default: None.
+
+Use this setting to limit which devices and ports a user is able to use "Port
+Control" features on (such as up/down status, change name, change vlan).
+
+You can create a role name, and map that to an Access Control List which
+describes either a set of devices or a set of ports on one or more devices.
+Then in the User Management admin panel, a role can be assigned to a user.
+
+The simplest forms are to use a set of devices either in a named ACL group or
+as a list, as below:
+
+[source,yaml,indent=0]
+ portctl_by_role:
+   alldevicespermitted: 'group:__ANY__'
+   somedevicesonly:
+     - '192.0.2.1'
+     - '192.0.2.2'
+
+Alternatively you can specify a set of ports for one or more devices:
+
+[source,yaml,indent=0]
+ portctl_by_role:
+   justthisport:
+     '192.0.2.1': 'port:1/1/1'
+   theseportsonalldevices:
+     'group:__ANY__': 'port:GigabitEthernet[12]/0/(?:15,16)'
+
+In the User Management admin panel, as well as "Off" and "Enabled (any port)",
+you'll also see each role name (`justthisport`, etc) as options for the Port
+Control field.
+
+After changing a user's role, please ask them to refresh their browser fully
+so that the Netdisco web interface can take into account the new permissions.
+
+The other "Port Control" access settings (`portctl_no`, `portctl_only`, etc)
+will also be respected and take prescedence over this setting.
+
+'''
+
 ==== `portctl_no`
 
 Value: Single item or list of Network Identifiers or Device Properties.
