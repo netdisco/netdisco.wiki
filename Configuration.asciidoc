@@ -925,7 +925,7 @@ Value: Dictionary of role name to ACL mappings. Default: None.
 Use this setting to limit which devices and ports a user is able to use "Port
 Control" features on (such as up/down status, change name, change vlan).
 
-You can create a role name, and map that to an Access Control List which
+You can create a role name, and map that to an <<access-control-lists>> which
 describes either a set of devices or a set of ports on one or more devices.
 Then in the User Management admin panel, a role can be assigned to a user.
 
@@ -946,7 +946,7 @@ Alternatively you can specify a set of ports for one or more devices:
    justthisport:
      '192.0.2.1': 'port:1/1/1'
    theseportsonalldevices:
-     'group:__ANY__': 'port:GigabitEthernet[12]/0/(?:15,16)'
+     'group:__ANY__': 'port:GigabitEthernet[12]/0/(?:15|16)'
 
 In the User Management admin panel, as well as "Off" and "Enabled (any port)",
 you'll also see each role name (`justthisport`, etc) as options for the Port
@@ -957,6 +957,11 @@ so that the Netdisco web interface can take into account the new permissions.
 
 The other "Port Control" access settings (`portctl_no`, `portctl_only`, etc)
 will also be respected and take prescedence over this setting.
+
+Limitation: current implementation does not restrict by Port Control function
+(set up/down status, change name, change vlan, etc). All Port Control features
+are available to the user on the permitted device ports, notwithstanding the
+`portctl_nameonly` and other settings.
 
 '''
 
