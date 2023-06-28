@@ -960,8 +960,8 @@ will also be respected and take prescedence over this setting.
 
 Limitation: current implementation does not restrict by Port Control function
 (set up/down status, change name, change vlan, etc). All Port Control features
-are available to the user on the permitted device ports, notwithstanding the
-`portctl_nameonly` and other settings.
+are available to the user on the permitted device ports, within limits of the
+`portctl_nameonly` and other global settings.
 
 '''
 
