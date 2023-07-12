@@ -101,6 +101,13 @@ Default (for docker images only): "discover"
 DNS domain name (same as `domain_suffix` configuration). Additionally accepts
 `discover` as an instruction for Netdisco to try to work out the DNS domain.
 
+==== `NETDISCO_SNMP_BULKWALK_OFF`
+
+Default: unset
+
+Set this to a true value to disable SNMP Bulkwalk feature. Overrides (and the
+same as) Netdisco's `bulkwalk_off` setting.
+
 ==== `PORT`
 
 Default: unset
