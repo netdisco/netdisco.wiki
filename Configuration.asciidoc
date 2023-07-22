@@ -380,18 +380,55 @@ the "port control" role to allow this. On hitting "Enter" the changed field is
 immediately updated in the database.
 
 The `hidden` setting will hide the field in the web interface (Device Details
-or Ports tab). It's not very useful right now, but will be when, in a future
-release, we have `netdisco-do` and API update methods for custom fields.
+or Ports tab).
 
 Specifically for Device Port fields, you can add a `default` setting (boolean)
 for whether the column is included in defaults ("checked") or not, and a
 `position` setting for where in the set of columns it should go: "left", "mid"
 or "right".
 
-Caveat: when you first write into a custom field on either a device or a port,
-the database gets the field added. If you then remove the configuration above,
-the field remains in the database. At the moment there is no way to clean this
-up other than to delete the device and start again.
+When a device is re-discovered (usually once a day), any custom fields which
+are no longer referenced in this configuration setting will be removed.
+
+Users with Port Control or Admin rights can also update custom fields through
+the API (see
+https://github.com/netdisco/netdisco/wiki/API#job-queue-management[API
+documentation] for an example.
+
+Custom fields can be matched in Access Control Lists using a
+`cf:fieldname:value` rule.
+
+'''
+
+==== `tags`
+
+Value: List of ACL mappings under the `device` and `device_port` keys.
+Default: None.
+
+Assigns textual tags to Devices or Device Ports. The tags can be any text.
+Tags are shown in the web interface and returned in API calls as an array type
+on devices and ports.
+
+Configuration is a mapping of tag name to Access Control List (matching either
+the Device only or Device Ports). For example:
+
+[source,yaml,indent=0]
+custom_fields:
+  device:
+    'BACKUP': 'group:backup_these_devices'
+  device_port:
+    'NO_MONITOR':
+      'group:monitored_devices': 'TenGigabitEthernet1/0/[12]'
+
+In the above example, the group of devices matching the `backup_these_devices`
+ACL will be assigned the "BACKUP" tag. The ports `TenGigabitEthernet1/0/1`
+and `TenGigabitEthernet1/0/2` on devices matching the `monitored_devices` ACL
+will be assigned the "NO_MONITOR" tag.
+
+Devices and Device Ports can have more than one tag assigned. Tags are
+refreshed to match configuration on each re-discovery (so, once per day).
+
+Tags can be matched in Access Control Lists using a `tag:tagname` rule.
 
 '''
 
@@ -1036,6 +1073,15 @@ CAUTION: Turning off uplinks will take out chunks of your network.
 
 '''
 
+==== `portctl_topology`
+
+Value: Boolean. Default: `false`.
+
+Set to true to allow Port Control users to also update the Manual Topology
+connection for a Device Port.
+
+'''
+
 ==== `port_control_reasons`
 
 Value: Dictionary of Strings. Default:
@@ -1571,6 +1617,21 @@ Value: Number. Default: 2.
 Number of times to retry connecting to a device before giving up.
 
 '''
+
+==== `snmp_try_slow_connect`
+
+Value: Boolean. Default: true.
+
+Set this to `false` to avoid slow and repeated SNMP connection attempts.
+
+For SNMP connections where there is no cached (known-working) configuration,
+Netdisco will try all available configurations. It will first try them with
+aggressive/fast `snmptimeout` and `snmpretries` and then try again but slower.
+
+If your network is reliable and you expect a lot of failed discoveries (for
+example you're attempting to discover a large IP prefix in one go), then you
+can set this to `false` and avoid backend workers being tied up with slow
+SNMP retries.
 
 ==== `snmp_remoteport`
 
