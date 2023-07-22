@@ -88,7 +88,7 @@ colon character). For example:
 === Access Control Lists
 
 Access Control Lists (ACLs) appear in many places in the configuration file,
-used to select or exclude devices or hosts for certain settings. ACLs are a
+used to select or exclude devices or ports for certain settings. ACLs are a
 single item or YAML list of items, which can contain:
 
 * Hostname, IP address, IP prefix (i.e. subnet), such as:
@@ -97,39 +97,39 @@ single item or YAML list of items, which can contain:
  - hostname.example.com
  - 192.0.2.1
  - '2001:db8::/32'
-+
-When matching device layer 3 interfaces, the IP address of the interface can
-be used here.
 
 * IP address range, using a hyphen on the last octet/hextet, and no whitespace:
 +
 [source,yaml,indent=0]
  - 192.0.2.1-10
-+
-When matching device layer 3 interfaces, the IP address of the interface can
-be used here, otherwise it is the device's canonical IP.
 
 * Regular expression in YAML format (no enforced anchors) which will match the
 device DNS name (using a fresh DNS lookup, so works on new discovery), e.g.:
 +
 [source,yaml,indent=0]
  - !!perl/regexp ^sep0.*$
-+
-When matching device layer 3 interfaces, the IP address of the interface can
-be used here.
 
-* "```property:regexp```" to match against any device property, such as `model`
-or `vendor`. Devices not yet discovered have only the `ip` field available,
-otherwise any field in the database's
-https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/DB/Result/Device.pm[device
-table] may be used. For example:
+* "```property:regexp```" to match against any device or device port property,
+such as `model`, `vendor` or `port` (for port name). Devices not yet discovered
+have only the `ip` field available. For example:
 +
 [source,yaml,indent=0]
  - 'vendor:cisco'
 +
 Regular expressions must match the complete value (begin/end anchors are
-enforced and do not need to be included). When matching a device's interface,
-any field from the `device_port` or `device_ip` tables are available.
+enforced and do not need to be included).
+
+* "```cf:fieldname:regexp```" to match a custom field from the `custom_fields`
+setting. For example:
++
+[source,yaml,indent=0]
+ - 'cf:patch:33-[AB]-yy'
++
+Regular expressions must match the complete value (begin/end anchors are
+enforced and do not need to be included).
+
+* "```tag:tagname```" to match a tag from the `tags` setting. The match is
+exact and case sensitive.
 
 * "```group:groupname```" to reference the "```groupname```" group from the
 `host_groups` setting. This is a way to either include ACLs in other ACLs, or
@@ -144,14 +144,22 @@ does _not_ match the device or IP being assessed. Note, however, that the
 first match in an ACL wins (because the default mode is "OR"), so take care
 with the order of items or include "```op:and```" in the ACL if appropriate. 
 
-To match any device, use the special "```group:\__ANY__```". To match no devices use "```!group:\__ANY__```". To
-match only IPv4 addresses use "```0.0.0.0/0```", and for IPv6 addresses
-"```::/0```". 
+To match any device, use the special "```group:\__ANY__```". To match no
+devices use "```!group:\__ANY__```". To match only IPv4 addresses use
+"```0.0.0.0/0```", and for IPv6 addresses "```::/0```". 
+
+It should be clear from settings documentation whether you're matching a
+Device or a Device Port. Hostnames, IP addresses, address ranges, and DNS name
+regexp will do the right thing: matching the device canonical IP or the Layer
+3 interface IP depending on context. If you wish to be explicit, the property
+for a device ip is `ip` and the property for a Layer 3 interface address is
+`alias`.
 
 Configuration settings in Netdisco that take an Access Control List (most of
-the "```*_no```" and "```*_only```" settings, and "```only```" settings) can accept
-either a YAML list of the above items, or merely a single item. This is useful
-if you create a `host_groups` entry and wish to reference that as the ACL:
+the "```*_no```" and "```*_only```" settings, and "```only```" settings) can
+accept either a YAML list of the above items, or merely a single item. This is
+useful if you create a `host_groups` entry and wish to reference that as the
+ACL:
 
 [source,yaml,indent=0]
 devices_no: 'group:router_loopbacks'
@@ -392,7 +400,7 @@ are no longer referenced in this configuration setting will be removed.
 
 Users with Port Control or Admin rights can also update custom fields through
 the API (see
-https://github.com/netdisco/netdisco/wiki/API#job-queue-management[API
+https://github.com/netdisco/netdisco/wiki/API#update-a-custom-field[API
 documentation] for an example.
 
 Custom fields can be matched in Access Control Lists using a
@@ -405,25 +413,24 @@ Custom fields can be matched in Access Control Lists using a
 Value: List of ACL mappings under the `device` and `device_port` keys.
 Default: None.
 
-Assigns textual tags to Devices or Device Ports. The tags can be any text.
-Tags are shown in the web interface and returned in API calls as an array type
-on devices and ports.
+Assigns textual tags to Devices or Device Ports.  Tags are shown in the web
+interface and returned in API calls as an array type on devices and ports.
 
 Configuration is a mapping of tag name to Access Control List (matching either
 the Device only or Device Ports). For example:
 
 [source,yaml,indent=0]
-custom_fields:
+tags:
   device:
     'BACKUP': 'group:backup_these_devices'
   device_port:
-    'NO_MONITOR':
-      'group:monitored_devices': 'TenGigabitEthernet1/0/[12]'
+    'NO MONITOR 👀🚫':
+      'group:monitored_devices': 'port:TenGigabitEthernet1/0/[12]'
 
 In the above example, the group of devices matching the `backup_these_devices`
-ACL will be assigned the "BACKUP" tag. The ports `TenGigabitEthernet1/0/1`
+ACL will be assigned the "```BACKUP```" tag. The ports `TenGigabitEthernet1/0/1`
 and `TenGigabitEthernet1/0/2` on devices matching the `monitored_devices` ACL
-will be assigned the "NO_MONITOR" tag.
+will be assigned the "```NO MONITOR 👀🚫```" tag.
 
 Devices and Device Ports can have more than one tag assigned. Tags are
 refreshed to match configuration on each re-discovery (so, once per day).

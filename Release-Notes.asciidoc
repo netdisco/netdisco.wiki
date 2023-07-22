@@ -67,11 +67,11 @@ Access Control Lists can now match on "tag" names and "custom field" values.
 
 Users with Port Control or Admin rights can now update a custom field on a
 device or device port through the API (see the
-https://github.com/netdisco/netdisco/wiki/API#job-queue-management[API
+https://github.com/netdisco/netdisco/wiki/API#update-a-custom-field[API
 documentation] for an example).
 
 When a device is re-discovered (usually once a day), any custom fields which
-are no longer referenced in this configuration setting will now be removed.
+are no longer referenced in the configuration will now be removed.
 
 == 2.063004
 

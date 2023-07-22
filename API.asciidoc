@@ -672,9 +672,8 @@ So as you can see the `action` is the custom field name prefixed by "cf_" and
 the value goes in the `subaction` field. If you want to set a custom field on
 a port, then simply add the `port` to the JSON dictionary.
 
-Custom fields must be configured in the `deployment.yml` of the web frontend
-to be accepted for update. Users with either Port Control or Admin rights can
-call this API endpoint.
+Custom fields must exist in the app configuration to be accepted for update.
+Users with either Port Control or Admin rights can call this API endpoint.
 
 [source,json,indent=0]
 ----
