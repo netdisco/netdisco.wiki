@@ -56,6 +56,38 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.064000
+
+Netdisco now supports text "tags" on devices and device ports. With the new
+`tags` setting you define the tag name and Access Control Lists matching
+devices or device ports which will get that tag added at Discover time. Tags
+are visible in the web interface and returned in API object GET methods.
+
+Access Control Lists can now match on "tag" names and "custom field" values.
+
+It is now possible to update a custom field on a device or device port through
+the API (see the https://github.com/netdisco/netdisco/wiki/API#job-queue-management[API documentation]
+for an example).
+
+== 2.063004
+
+Access Control List "property:value" can now contain an IPv6 address in
+the "value" part. Remember this is an anchored regular expression.
+
+== 2.063002
+
+New environment variable `NETDISCO_SNMP_BULKWALK_OFF` does the same as the
+`bulkwalk_off` setting (that is, disables SNMP bulk walk).
+
+Manual Topology changes are no longer available to Port Control users by
+default. You can use the `portctl_topology` setting to enable access.
+
+Previously `netdisco-do` with `--enqueue` would not queue more than 512 jobs
+at once, but the new `--force` option overrides this.
+
+Netdisco initial device discovery is now much faster when there are multiple
+SNMP community configurations to try.
+
 == 2.063001
 
 This release fixes four security vulnerabilities which were kindly highlighted
