@@ -1328,7 +1328,7 @@ Please *rename or copy* your environment file:
 
  mv ~/environments/development.yml ~/environments/deployment.yml
 
-= General Notices
+=== General Notices
 
 The installation is now relocatable outside of a user's home directory by
 setting the `NETDISCO_HOME` environment variable. This defaults to your own
