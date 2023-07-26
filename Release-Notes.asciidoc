@@ -56,6 +56,12 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.064001
+
+This is a bug fix release which will be needed if you're seeing a lot of extra
+port aggregate (etherchannel, port-channel) or VLAN information in your Device
+Ports view.
+
 == 2.064000
 
 Netdisco now supports text "tags" on devices and device ports. With the new
