@@ -148,8 +148,7 @@ You can help by adding something like this in cron once a week:
  reindex table concurrently node;
  reindex table concurrently node_ip;
 
-= Reinitialize database
-== Database Backups
+= Database Backups
 
 We recommend you backup the Netdisco database regularly. You could put the
 following commands into a shell script and call it nightly from `cron`:
@@ -162,6 +161,7 @@ following commands into a shell script and call it nightly from `cron`:
 This will keep 30 days of backups. You don't need to stop Netdisco during the
 backup.
 
+= Reinitialize database
 
 == Deleting all tables and indexes
 ```sql
