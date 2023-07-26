@@ -138,7 +138,7 @@ Both `admin` and `device_skip` only contain temporary data, and can be reinitial
 
 ```
 
-= Database Disk Usage
+== Database Disk Usage
 
 Due to the high churn (turnover) on the database, PostgreSQL might not have
 change to auto-vacuum and reindex efficiently.
@@ -148,7 +148,7 @@ You can help by adding something like this in cron once a week:
  reindex table concurrently node;
  reindex table concurrently node_ip;
 
-= Database Backups
+== Database Backups
 
 We recommend you backup the Netdisco database regularly. You could put the
 following commands into a shell script and call it nightly from `cron`:
