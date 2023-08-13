@@ -37,10 +37,12 @@ queued to take the snapshot. Refresh the page sometime later and the Snapshot
 button will be green to indicate the file is ready. Click the Snapshot
 drop-down again, and select Download.
 
-Or, at the command-line: run `netdisco-do snapshot -d x.x.x.x` with the `-p
-file` option (mnemonic: persist). The snapshot file will be saved in a
-`snapshots` folder within Netdisco's `logs` folder, and named with the IP of
-the device.
+Or, at the command-line:
+
+ ~/bin/netdisco-do snapshot -d x.x.x.x -p file
+
+The snapshot file will be saved in a `snapshots` folder within Netdisco's
+`logs` folder, and named with the IP of the device.
 
 Sharing of the snapshot file is left as an exercise to the reader ;-).
 
@@ -55,7 +57,7 @@ the device IP.
 
 Discovery will create a pseudo device in Netdisco with all properties
 of the cloned device. You can run `~/bin/netdisco-do show` for any data in the
-snapshot.
+snapshot, and of course browse the MIB Objects in the web.
 
 == Browse the SNMP Data
 
@@ -63,7 +65,7 @@ This process works both for real, local devices, or those where you have
 been sent a snapshot file. You can browse the SNMP data of the device.
 
 Follow the 'Share a Snapshot' steps above and the browsing data is installed.
-If you import a Snapshot as in 'Develope with a Snapshot', the same happens.
+If you import a Snapshot as in 'Develop with a Snapshot', the same happens.
 
 To browse data, log in to the web interface as an admin user. Go to the
 SNMP tab for the device to browse and search within the captured data.
