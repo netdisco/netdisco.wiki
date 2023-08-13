@@ -584,6 +584,25 @@ of hosts to the `server` key instead:
    server: ['server1.example.com', 'server2.example.com']
    secret: 'letmein'
 
+Optionally, you can provide a timeout value and Vendor Specific Attributes
+(VSAs):
+
+[source,yaml,indent=0]
+ radius:
+   server: ['server1.example.com', 'server2.example.com']
+   secret: 'letmein'
+   timeout: 30
+   vsa:
+     - name: Class
+       value: Netdisco
+     - name: 101
+       value: Netdisco
+       type: string
+       vendor: 123
+
+The default `timeout` is 15 seconds. VSA support allows for the attributes
+`name`, `type`, `value`, `vendor` and `tag`, and none are required.
+
 '''
 
 ==== `ldap`

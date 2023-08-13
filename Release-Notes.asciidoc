@@ -56,6 +56,12 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.065001
+
+Adds support for RADIUS timeout and VSAs. Also the RADIUS attributes
+`h323-return-code` and `Digest-Attributes` are no longer sent with the access
+request. You can of course add them back in using the new VSA support.
+
 == 2.065000
 
 In this release the `netdisco-do show` command has been rewritten and the
