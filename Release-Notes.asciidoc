@@ -56,6 +56,20 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.065000
+
+In this release the `netdisco-do show` command has been rewritten and the
+options are now changed. In particular a MIB Object (leaf) from a specific MIB
+can be requested, and the MIB will be loaded if needed. This is independent of
+the Device Class being used. Please see the documentation (run the command or
+run `perldoc bin/netdisco-do`) for details.
+
+Also the `snapshot` functionality has been rewritten, partly to be more robust
+and efficient but also to support the import of an snmpwalk as an alternative
+to Netdisco's own snapshot data. See
+https://github.com/netdisco/netdisco/wiki/Snapshot[the snapshot documentation]
+for details.
+
 == 2.064001
 
 This is a bug fix release which will be needed if you're seeing a lot of extra

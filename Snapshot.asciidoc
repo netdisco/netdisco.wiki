@@ -22,6 +22,13 @@ share snapshots with those you trust to act responsibly.
 WARNING: Importing data from another user is a security risk. Netdisco
 will process and render this data. Take extreme care!
 
+== Before Starting
+
+You need to load an SNMP MIB dataset into your database, once only. This is
+done automatically if you request a snapshot in the web interface, or at the
+command-line please run: `~/bin/netdisco-do loadmibs` (it will take a couple
+of minutes to run). You can repeat this each time you update `netdisco-mibs`.
+
 == Share a Snapshot
 
 In the web interface: Log in as an admin user. Go to the Details tab for any
@@ -31,7 +38,7 @@ button will be green to indicate the file is ready. Click the Snapshot
 drop-down again, and select Download.
 
 Or, at the command-line: run `netdisco-do snapshot -d x.x.x.x` with the `-p
-yes` option (mnemonic: persist). The snapshot file will be saved in a
+file` option (mnemonic: persist). The snapshot file will be saved in a
 `snapshots` folder within Netdisco's `logs` folder, and named with the IP of
 the device.
 
@@ -44,26 +51,47 @@ it to your Netdisco installation as a new device.
 
 Take the shared file, with the name as the IP of the device, and put it in a
 `snapshots` folder within Netdisco's `logs` folder. Run a `discover` job on
-the device (or any other, like `netdisco-do show`).
+the device IP.
 
-Discovery will create a pseudo device in Netdisco, albeit with all properties
-of the cloned device. You can see that the device name is highlighted yellow.
+Discovery will create a pseudo device in Netdisco with all properties
+of the cloned device. You can run `~/bin/netdisco-do show` for any data in the
+snapshot.
 
 == Browse the SNMP Data
 
 This process works both for real, local devices, or those where you have
 been sent a snapshot file. You can browse the SNMP data of the device.
 
-In the web interface: Create a device snapshot in the web interface (as in
-'Share a Snapshot', above) to load the data for browsing.
-
-Or, at the command line: Run the `netdisco-do loadmibs` command. It might
-take a couple of minutes, and you only need to do this once (and each time
-you update netdisco-mibs). Follow the 'Develop with a Snapshot' steps above.
-Then run `netdisco-do snapshot` with the `-e yes` option (mnemonic: examine).
+Follow the 'Share a Snapshot' steps above and the browsing data is installed.
+If you import a Snapshot as in 'Develope with a Snapshot', the same happens.
 
 To browse data, log in to the web interface as an admin user. Go to the
 SNMP tab for the device to browse and search within the captured data.
+
+== `snmpwalk` Support
+
+In place of the Snapshot file you can also import the output of an `snmpwalk`
+or `snmpbulkwalk` command. Sometimes this is more reliable or more complete
+than using Netdisco's builtin Snapshot, although it might be slower.
+
+Use the options `-ObentU` on the `snmpwalk` or `snmpbulkwalk` command, like so:
+
+ snmpwalk -v 2c -c public -ObentU 192.0.2.1 .1
+
+== Capture additional MIB Objects
+
+When Netdisco takes a Snapshot it only captures the MIB Objects for the
+specific device class already used (such as `SNMP::Info::Layer3::Arista`). You
+can request additional MIBs with the `-e` parameter to `netdisco-do snapshot`.
+
+This parameter takes a comma-separated list and supports three types of item:
+MIB names (the file name in netdisco-mibs), MIB vendor (in netdisco-mibs, will
+load all the MIBs within), or SNMP::Info class (loads all MIBs needed).
+
+ ~/bin/nedisco-do snapshot -d 192.0.2.1 -e SNMP::Info::Layer3::Arista
+ ~/bin/nedisco-do snapshot -d 192.0.2.1 -e PICA-PRIVATE-MIB
+ ~/bin/nedisco-do snapshot -d 192.0.2.1 -e cisco,net-snmp
+ ~/bin/nedisco-do snapshot -d 192.0.2.1 -e SNMP::Info::Layer3,PICA-PRIVATE-MIB,net-snmp
 
 == Caveats
 
