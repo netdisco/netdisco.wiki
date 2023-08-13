@@ -68,7 +68,7 @@ In this release the `netdisco-do show` command has been rewritten and the
 options are now changed. In particular a MIB Object (leaf) from a specific MIB
 can be requested, and the MIB will be loaded if needed. This is independent of
 the Device Class being used. Please see the documentation (run the command or
-run `perldoc bin/netdisco-do`) for details.
+run `perldoc bin/netdisco-do` or https://metacpan.org/pod/netdisco-do#show[read online here]) for details.
 
 Also the `snapshot` functionality has been rewritten, partly to be more robust
 and efficient but also to support the import of an snmpwalk as an alternative
