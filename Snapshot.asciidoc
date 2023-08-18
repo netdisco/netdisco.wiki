@@ -31,6 +31,14 @@ of minutes to run). You can repeat this each time you update `netdisco-mibs`.
 
 == Share a Snapshot
 
+The best snapshot to share is a complete `snmpwalk` of the device, like this:
+
+ snmpwalk -v 2c -c public -ObentU 192.0.2.1 .1
+
+You can try `snmpbulkwalk` which might be faster. The problem is that this
+sometimes is not successful. Netdisco can also take a snapshot using a different
+process, as described below, but it is not as complete as the `snmpwalk`.
+
 In the web interface: Log in as an admin user. Go to the Details tab for any
 device, click the Snapshot drop-down menu, then click Create. A job will be
 queued to take the snapshot. Refresh the page sometime later and the Snapshot
