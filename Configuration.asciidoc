@@ -215,6 +215,8 @@ TIP: if you wish to use different usernames for running netdisco & connecting to
 best to set `host` to a hostname or ip address. see https://metacpan.org/pod/DBD::Pg#connect[DBD::Pg]
 for details.
 
+TIP: the host field can also contain other attributes that can go into a Postgres connection string, e.g. to connect on a custom port to the first writeable replica in a cluster: `host: 'pg1.example.org,pg2.example.org;port=5433;target_session_attrs=read-write'`
+
 === General Settings
 
 ==== `log`
