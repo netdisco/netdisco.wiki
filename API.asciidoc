@@ -183,6 +183,7 @@ print( r.json()['api_key'] )
 # will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
 ----
 
+[discrete]
 ==== cURL
 [source,bash,indent=0]
 ----
@@ -233,6 +234,7 @@ print(r.json()[0]['ip'])
 # will emit something like: 192.0.2.1
 ----
 
+[discrete]
 ==== cURL
 [source,bash,indent=0]
 ----
@@ -410,6 +412,7 @@ r = requests.put('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes',
 print(r.status_code)
 ----
 
+[discrete]
 ==== cURL
 
 [source,bash,indent=0]
@@ -538,6 +541,7 @@ r = requests.put('http://localhost:5000/api/v1/object/device/192.0.2.1/arps',
 print(r.status_code)
 ----
 
+[discrete]
 ==== cURL
 
 [source,bash,indent=0]
