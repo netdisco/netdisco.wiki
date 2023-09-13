@@ -8,7 +8,7 @@ endif::[]
 
 :toc: macro
 :toc-title:
-:toclevels: 2
+:toclevels: 3
 
 toc::[]
 
@@ -152,6 +152,7 @@ This is an HTTP *POST* action, and you must specify the *Accept* header
 (`application/json`) so that Netdisco knows you want an API key (rather than a
 cookie).
 
+[discrete]
 ==== Perl
 
 [source,perl,indent=0]
@@ -168,6 +169,7 @@ say $ua->post('http://username:password@localhost:5000/login' =>
 # will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
 ----
 
+[discrete]
 ==== Python
 
 [source,python,indent=0]
@@ -191,6 +193,7 @@ Enter host password for user 'username':
 
 === Search for a Device
 
+[discrete]
 ==== Perl
 
 [source,perl,indent=0]
@@ -215,6 +218,7 @@ say $ua->get('http://localhost:5000/api/v1/search/device' => form =>
 # will emit something like: 192.0.2.1
 ----
 
+[discrete]
 ==== Python
 
 [source,python,indent=0]
@@ -241,6 +245,7 @@ curl -X POST \
 
 === Get Device details
 
+[discrete]
 ==== Perl
 
 [source,perl,indent=0]
@@ -264,6 +269,7 @@ use Data::Printer;
 p $device;
 ----
 
+[discrete]
 ==== Python
 
 [source,python,indent=0]
@@ -298,6 +304,7 @@ the `port` parameter (mnemonic: preserve).
 
 === Get all Nodes on a Device
 
+[discrete]
 ==== Perl
 
 [source,perl,indent=0]
@@ -321,6 +328,7 @@ use Data::Printer;
 p $nodes;
 ----
 
+[discrete]
 ==== Python
 
 [source,python,indent=0]
@@ -354,6 +362,7 @@ You can also submit the same data to `netdisco-do macsuck` by passing a
 filename to the `-p` option (with the choice to act immediately or `--enqueue`
 a job).
 
+[discrete]
 ==== Perl
 
 [source,perl,indent=0]
@@ -379,6 +388,7 @@ my $resp = $ua->put('http://localhost:5000/api/v1/object/device/192.0.2.1/nodes'
 say $resp->code;
 ----
 
+[discrete]
 ==== Python
 
 [source,python,indent=0]
@@ -419,6 +429,7 @@ curl -X PUT -H "Accept: application/json" \
 
 === Get all Nodes in a VLAN
 
+[discrete]
 ==== Perl
 
 [source,perl,indent=0]
@@ -442,6 +453,7 @@ use Data::Printer;
 p $nodes;
 ----
 
+[discrete]
 ==== Python
 
 [source,python,indent=0]
@@ -478,6 +490,7 @@ You can also submit the same data to `netdisco-do arpnip` by passing a
 filename to the `-p` option (with the choice to act immediately or `--enqueue`
 a job).
 
+[discrete]
 ==== Perl
 
 [source,perl,indent=0]
@@ -503,6 +516,7 @@ my $resp = $ua->put('http://localhost:5000/api/v1/object/device/192.0.2.1/arps'
 say $resp->code;
 ----
 
+[discrete]
 ==== Python
 
 [source,python,indent=0]
@@ -543,6 +557,7 @@ curl -X PUT -H "Accept: application/json" \
 
 === Run a Report
 
+[discrete]
 ==== Perl
 
 [source,perl,indent=0]
@@ -565,6 +580,7 @@ use Data::Printer;
 p $results;
 ----
 
+[discrete]
 ==== Python
 
 [source,python,indent=0]
