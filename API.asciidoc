@@ -26,6 +26,10 @@ All endpoints are documented and can be tested in your browser under the
 http://localhost:5000/swagger-ui). There is a link to this in the user's
 menu in the Netdisco titlebar (which works for tenanices as well).
 
+You can explore the API on a live demo at
+https://netdisco2-demo.herokuapp.com/swagger-ui/?url=/swagger.json. There is
+no need to log in on that page.
+
 If you can programatically generate client libraries for an OpenAPI 2.0
 Specification, then download `/swagger.json` from your Netdisco installation
 (for example http://localhost:5000/swagger.json).
