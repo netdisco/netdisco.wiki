@@ -162,8 +162,7 @@ use Mojo::UserAgent;
 my $ua = Mojo::UserAgent->new(max_redirects => 2);
 say $ua->post('http://username:password@localhost:5000/login' =>
               {Accept => 'application/json'})
-       ->result
-       ->json
+       ->result->json
        ->{api_key};
 
 # will emit something like: 9d8ff4b68dbedb804c90e9b375eea48a
@@ -211,8 +210,7 @@ $ua->on(start => sub {
 
 say $ua->get('http://localhost:5000/api/v1/search/device' => form =>
              {dns => 'mydevicename.example.com'})
-       ->result
-       ->json
+       ->result->json
        ->[0]   # search returns a list (possibly empty) of matches
        ->{ip}; # the ip field of the device is the primary key
 
@@ -428,6 +426,92 @@ curl -X PUT -H "Accept: application/json" \
             -H "Content-Type: application/json" \
             -d "@/path/to/mac/address/table.json"
             http://localhost:5000/api/v1/object/device/192.0.2.1/nodes
+----
+
+=== Find a Node on a Device Port
+
+If you have a MAC address or IP address of a Node, you can find the Device
+Port where it's currently connected (or was last seen).
+
+If you have the IP, it requires two searches: the first search is needed to
+resolve the IP to a MAC, and the second finds the Switch Port for the MAC. For
+example:
+
+[source,bash,indent=0]
+----
+① http://localhost:5000/api/v1/search/node?q=172.16.1.101
+② http://localhost:5000/api/v1/search/node?q=00%3A03%3A00%3A11%3A11%3A01
+----
+
+[discrete]
+==== Perl
+
+[source,perl,indent=0]
+----
+use feature 'say';
+use Mojo::UserAgent;
+my $ua = Mojo::UserAgent->new(max_redirects => 2);
+
+$ua->on(start => sub {
+  my ($ua, $tx) = @_;
+  $tx->req->headers->header(Accept => 'application/json');
+  $tx->req->headers->header(Authorization => '9d8ff4b68dbedb804c90e9b375eea48a');
+});
+
+my $mac = $ua->get('http://localhost:5000/api/v1/search/node' => form =>
+             {q => '172.16.1.101'})
+             ->result->json
+             ->{macs} # the IP might be associated with multiple MAC addresses
+             ->[0]    # search returns a list (possibly empty) of matches
+             ->{mac}; # the mac address
+
+my $port = $ua->get('http://localhost:5000/api/v1/search/node' => form =>
+            {q => $mac})
+              ->result->json
+              ->{sightings} # the MAC might be associated with multiple ports
+              ->[0];        # search returns a list (possibly empty) of matches
+
+say $port->{switch}; # the device IP
+say $port->{port};   # the device port
+----
+
+[discrete]
+==== Python
+
+[source,python,indent=0]
+----
+import requests
+r = requests.get('http://localhost:5000/api/v1/search/node',
+                 headers={'Accept': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'},
+                 params={'q': '172.16.1.101'})
+
+mac = r.json()['macs'][0]['mac']
+
+r = requests.get('http://localhost:5000/api/v1/search/node',
+                 headers={'Accept': 'application/json',
+                          'Authorization': '9d8ff4b68dbedb804c90e9b375eea48a'},
+                 params={'q': mac})
+
+device = r.json()['sightings'][0]['switch']
+port   = r.json()['sightings'][0]['port']
+----
+
+[discrete]
+==== cURL
+[source,bash,indent=0]
+----
+curl -X POST \
+-H "Accept: application/json" \
+-H "Authorization: 9d8ff4b68dbedb804c90e9b375eea48a" \
+"http://localhost:5000/api/v1/search/device?q=172.16.1.101"
+# will emit the full JSON reply for IP search
+
+curl -X POST \
+-H "Accept: application/json" \
+-H "Authorization: 9d8ff4b68dbedb804c90e9b375eea48a" \
+"http://localhost:5000/api/v1/search/device?q=00:03:00:11:11:01"
+# will emit the full JSON reply for MAC search
 ----
 
 === Get all Nodes in a VLAN
