@@ -974,6 +974,23 @@ Records.
 
 '''
 
+==== `inventory_collapse_threshold`
+
+Value: Number. Default: 0.
+
+When there are more than this number of platforms or releases in the
+inventory, the collapsing feature is enabled so that long lists are collapsed
+down. If the value is zero (the default) then the feature is enabled. For
+example set to 5.
+
+When enabled, there are two other settings,
+`inventory_platforms_collapse_threshold` and
+`inventory_releases_collapse_threshold` which control the number of platforms
+or releases respectively above which they are collapsed. They default to 5,
+each.
+
+'''
+
 ==== `vlanctl`
 
 Value: Boolean. Default: `true`.
