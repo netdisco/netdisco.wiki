@@ -56,6 +56,18 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.066000
+
+This release adds a feture to compact the Inventory listing if it's too long
+for you. Read the
+https://github.com/netdisco/netdisco/wiki/Configuration#inventory_collapse_threshold[inventory_collapse_threshold]
+configuration to find how to enable it.
+
+In this release the Backend server will start and be ready to process jobs
+much more quickly, especially if you have a large installation with many
+devices. Only the "walk/all" jobs will not run until some initialization steps
+have completed in the background.
+
 == 2.065001
 
 Adds support for RADIUS timeout and VSAs. Also the RADIUS attributes
