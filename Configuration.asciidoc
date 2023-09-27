@@ -2580,6 +2580,7 @@ details.
 
 The https://metacpan.org/pod/distribution/App-Netdisco/bin/netdisco-do[netdisco-do]
 parameters of `device`, `port`, and `extra` may be added to any scheduled action.
+
 You can schedule the same action several times by using a different title, and
 adding the `action` key. This also allows selection of specific action stages. For
 example:
@@ -2587,21 +2588,54 @@ example:
 [source,yaml,indent=0]
 schedule:
   # standard schedule
-  macsuck:
-    when: 20 * * * *
+  macwalk:
+    when: '50 * * * *'
   # duplicate that action for increased frequency for a specific device
   macsuck_specific:
     action: macsuck
-    when: 15,45 * * * *
-    device: 192.0.2.1
+    when: '15,45 * * * *'
+    device: '192.0.2.1'
   # run a specific stage of an action
   refresh_neighbors:
     action: 'discover::neighbors'
-    when: 20 8,11,14,17 * * *
+    when: '20 8,11,14,17 * * *'
   # provide additional arguments
   psql:
     when: '5 7 * * *'
     extra: 'COPY (SELECT COUNT (*) FROM user_log) TO STDOUT WITH CSV HEADER'
+
+If an IP prefix (subnet) is given for the `device` field then it will be expanded
+to one job for each of the included IP addresses (ignoring what devices are known).
+A more efficient way of running a scheduled job on a range of devices is to use the
+"only/no" ACL config as shown below, which would target only known devices.
+
+You can add <<access-control-lists>> to limit a schedule to specific known
+devices. This uses the `only` and `no` fields as below, which can be added to
+any action or aliased action. However you should not use this with the "walk"
+actions (discoverall, macwalk, arpwalk), but directly on the action itself
+(i.e., discover, macsuck, arpnip).
+
+[source,yaml,indent=0]
+schedule:
+  # macsuck known devices in this IP prefix more frequently
+  # which is more efficient than using `device` field with IP prefix
+  macsuck_extra:
+    action: macsuck
+    when: '15,45 * * * *'
+    only: '192.0.2.0/24'
+  # following config is basically the equivalent of arpnip_no on this device
+  arpwalk: null
+  arpwalk_excluding_one:
+    action: arpnip
+    when: '20 * * * *'
+    no: '192.0.2.1'
+
+A couple of caveats with use of ACLs: First, it's usually  best to use the
+global "no" and "only" settings like `discover_no` (etc), and leave the
+default schedule alone. Second, if you run multiple backend poller servers
+which can access the same devices, you must keep any `schedule` config using
+ACLs synchronisd (i.e., the same) on these backends including any action alias
+names (otherwise the job runs for all devices and ignores the ACL).
 
 This setting used to be called `housekeeping`. The `expire` action used to be
 called `expiry`.
