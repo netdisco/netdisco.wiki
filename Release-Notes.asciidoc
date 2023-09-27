@@ -56,7 +56,7 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.067001
+== 2.067000
 
 Beginning this release you can now add ACLs to scheduled job configuration,
 in order to limit a schedule instruction to a subset of devices (selected

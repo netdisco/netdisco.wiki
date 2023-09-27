@@ -2578,9 +2578,6 @@ Note that unspecified "```when```" fields default to "all" (i.e. "```*```").
 See https://metacpan.org/pod/Algorithm::Cron[Algorithm::Cron] for further
 details.
 
-The https://metacpan.org/pod/distribution/App-Netdisco/bin/netdisco-do[netdisco-do]
-parameters of `device`, `port`, and `extra` may be added to any scheduled action.
-
 You can schedule the same action several times by using a different title, and
 adding the `action` key. This also allows selection of specific action stages. For
 example:
@@ -2603,6 +2600,9 @@ schedule:
   psql:
     when: '5 7 * * *'
     extra: 'COPY (SELECT COUNT (*) FROM user_log) TO STDOUT WITH CSV HEADER'
+
+The https://metacpan.org/pod/distribution/App-Netdisco/bin/netdisco-do[netdisco-do]
+parameters of `device`, `port`, and `extra` may be added to any scheduled action.
 
 If an IP prefix (subnet) is given for the `device` field then it will be expanded
 to one job for each of the included IP addresses (ignoring what devices are known).
