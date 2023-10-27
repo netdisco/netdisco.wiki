@@ -1,0 +1,111 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+This page is a guide to running Netdisco latest version from git
+repository - what is known as the bleeding edge.
+
+Typically this is quite stable, and run in operation at some sites by
+the developers.
+
+Nevertheless, please take care and take regular database backups if
+the data is important to you.
+
+== Installation
+
+Follow the Dependencies steps exactly as on the install guide:
+https://metacpan.org/pod/App::Netdisco#Dependencies
+
+Make a directory for the code:
+
+[source,bash,indent=0]
+----
+su - netdisco
+mkdir git
+cd git
+----
+
+Clone the git repository for Netdisco:
+
+[source,bash,indent=0]
+----
+git clone https://github.com/netdisco/netdisco.git
+----
+
+(If you have a git account you can use their SSH links instead. If you want
+to write patches for Netdisco please contact us on IRC for commit access.)
+
+Clone the git repository for SNMP::Info:
+
+[source,bash,indent=0]
+----
+git clone https://github.com/netdisco/snmp-info.git
+----
+
+Now you will run an adjusted version of the "cpanm" command from the public
+install guide, to instead use the git repo:
+
+[source,bash,indent=0]
+----
+cd netdisco
+curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 --installdeps .
+----
+
+Note that we are _not_ going to symlink any binaries to `~netdisaco/bin`.
+
+Finally, we need to make some symlinks, so that when Netdisco loads
+SNMP::Info it picks the git repo:
+
+[source,bash,indent=0]
+----
+cd ~/perl5/lib/perl5/SNMP
+rm -rf Info Info.pm
+
+ln -s ~/git/snmp-info/lib/SNMP/Info
+ln -s ~/git/snmp-info/lib/SNMP/Info.pm
+----
+
+You're now all set to run Netdisco from the git repo.
+
+== Operation
+
+Finish your setup by following the Confiuration step in the install guide:
+https://metacpan.org/pod/App::Netdisco#Configuration
+
+Now, for initialisation and running Netdisco, it's all done from the git repo:
+
+[source,bash,indent=0]
+----
+cd ~/git/netdisco
+
+./bin/netdisco-deploy
+./bin/netdisco-web start
+./bin/netdisco-backend start
+----
+
+You can also run the web frontend and the backend in the foreground at your
+command prompt:
+
+[source,bash,indent=0]
+----
+cd ~/git/netdisco
+
+plackup -R share,lib,/home/netdisco/environments ./bin/netdisco-web-fg
+./bin/netdisco-backend-fg
+----
+
+Season to taste, with environment variables such as `DBIC_TRACE` or
+`NETDISCO_DB_TENANT` or `ND2_SINGLE_WORKER` or `ND2_DB_ROLLBACK`.
+
+Have fun, and patches welcome!
+

@@ -15,6 +15,7 @@ Netdisco
 - [[Database Tips]]
 - [[Custom Reports]]
 - [[Release Notes]]
+- [[Bleeding Edge]]
 - [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
 - [[Commercial Support]]
 
