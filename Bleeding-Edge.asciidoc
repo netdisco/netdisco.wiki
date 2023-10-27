@@ -54,7 +54,7 @@ cd ~/git
 git clone https://github.com/netdisco/snmp-info.git
 ----
 
-Now you will run an adjusted version of the "cpanm" command from the public
+Now you will run an adjusted version of the `cpanm` command from the public
 install guide, to instead use the git repo:
 
 [source,bash,indent=0]
@@ -63,7 +63,7 @@ cd ~/git/netdisco
 curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 --installdeps .
 ----
 
-Note that we are _not_ going to symlink any binaries to `~netdisaco/bin`.
+Note that we are _not_ going to symlink any binaries to `~netdisco/bin`.
 
 Finally, we need to make some symlinks, so that when Netdisco loads
 SNMP::Info it picks the git repo:
@@ -103,7 +103,7 @@ command prompt:
 ----
 cd ~/git/netdisco
 
-plackup -R share,lib,/home/netdisco/environments ./bin/netdisco-web-fg
+~/bin/localenv plackup -R share,lib,/home/netdisco/environments ./bin/netdisco-web-fg
 ./bin/netdisco-backend-fg
 ----
 
@@ -115,6 +115,7 @@ Have fun, and patches welcome!
 == Updating
 
 If you `git pull` to update the repository, remember also to update SNMP::Info
-and also to run `netdisco-deploy` in case the database schema changes. Restart
-any background daemons (the foreground web daemon will auto-restart).
+git repo and also to run `netdisco-deploy` in case the database schema
+changes. Restart any background daemons (the foreground web daemon will
+auto-restart).
 
