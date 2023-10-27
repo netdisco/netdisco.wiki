@@ -39,6 +39,7 @@ Clone the git repository for Netdisco:
 
 [source,bash,indent=0]
 ----
+cd ~/git
 git clone https://github.com/netdisco/netdisco.git
 ----
 
@@ -49,6 +50,7 @@ Clone the git repository for SNMP::Info:
 
 [source,bash,indent=0]
 ----
+cd ~/git
 git clone https://github.com/netdisco/snmp-info.git
 ----
 
@@ -57,7 +59,7 @@ install guide, to instead use the git repo:
 
 [source,bash,indent=0]
 ----
-cd netdisco
+cd ~/git/netdisco
 curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 --installdeps .
 ----
 
@@ -88,9 +90,10 @@ Now, for initialisation and running Netdisco, it's all done from the git repo:
 ----
 cd ~/git/netdisco
 
-./bin/netdisco-deploy
-./bin/netdisco-web start
-./bin/netdisco-backend start
+# ./bin/netdisco-deploy
+# ./bin/netdisco-web start
+# ./bin/netdisco-backend start
+# ./bin/netdisco-do ....
 ----
 
 You can also run the web frontend and the backend in the foreground at your
