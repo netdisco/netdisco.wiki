@@ -112,3 +112,9 @@ Season to taste, with environment variables such as `DBIC_TRACE` or
 
 Have fun, and patches welcome!
 
+== Updating
+
+If you `git pull` to update the repository, remember also to update SNMP::Info
+and also to run `netdisco-deploy` in case the database schema changes. Restart
+any background daemons (the foreground web daemon will auto-restart).
+
