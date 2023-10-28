@@ -54,6 +54,14 @@ cd ~/git
 git clone https://github.com/netdisco/snmp-info.git
 ----
 
+Clone the git repository for Netdisco MIBs:
+
+[source,bash,indent=0]
+----
+cd ~/git
+git clone https://github.com/netdisco/netdisco-mibs.git
+----
+
 Now you will run an adjusted version of the `cpanm` command from the public
 install guide, to instead use the git repo:
 
@@ -65,11 +73,14 @@ curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 --installdeps 
 
 Note that we are _not_ going to symlink any binaries to `~netdisco/bin`.
 
-Finally, we need to make some symlinks, so that when Netdisco loads
-SNMP::Info it picks the git repo:
+Finally, we need to make some symlinks, for Netdisco MIBs, and so that when
+Netdisco loads SNMP::Info it picks the git repo:
 
 [source,bash,indent=0]
 ----
+cd
+ln -s ~/git/netdisco-mibs
+
 cd ~/perl5/lib/perl5/SNMP
 rm -rf Info Info.pm
 
@@ -90,9 +101,12 @@ Now, for initialisation and running Netdisco, it's all done from the git repo:
 ----
 cd ~/git/netdisco
 
+# skip the MIBs download if you pulled the git repository, as above
 # ./bin/netdisco-deploy
+
 # ./bin/netdisco-web start
 # ./bin/netdisco-backend start
+
 # ./bin/netdisco-do ....
 ----
 
@@ -114,8 +128,7 @@ Have fun, and patches welcome!
 
 == Updating
 
-If you `git pull` to update the repository, remember also to update SNMP::Info
-git repo and also to run `netdisco-deploy` in case the database schema
-changes. Restart any background daemons (the foreground web daemon will
-auto-restart).
+If you `git pull` to update the repositories (all of them), remember also to
+run `netdisco-deploy` in case the database schema changes. Restart any
+background daemons (the foreground web daemon will auto-restart).
 
