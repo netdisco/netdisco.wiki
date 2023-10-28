@@ -31,7 +31,7 @@ Netdisco
 - [[Web Plugins]]
 - [[Backend Plugins]]
   - [[Worker Cookbook]]
-- [[Docker Workflow]]
+- [[Containers]]
 - [[Job Queue]]
 - [[Wishlist]]
 - [[Node names / NetBIOS]]
