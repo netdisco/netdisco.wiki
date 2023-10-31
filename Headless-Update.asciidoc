@@ -1,0 +1,55 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+This page is a guide to updating Netdisco in an automated way.
+
+Obviously the `netdisco-deploy` script cannot be used because it requires
+interactive answers. Under the hood, it is doing some simple tasks which
+can be run individually in, say, ansible.
+
+Most of this comes from the containerised Netdisco build config:
+
+https://github.com/netdisco/netdisco-docker/blob/master/netdisco-postgresql/netdisco-updatedb.sh
+
+For all these tasks run them as the `netdisco` user on your system.
+
+== Update DB Schema
+
+[source,bash,indent=0]
+----
+~netdisco/bin/netdisco-db-deploy
+----
+
+== Update OUI data
+
+[source,bash,indent=0]
+----
+curl -O https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/oui.sql
+
+psql netdisco -c 'DELETE FROM oui'
+psql netdisco -f ./oui.sql
+----
+
+== Update MIBs
+
+[source,bash,indent=0]
+----
+cd ~netdisco
+rm -rf netdisco-mibs
+
+curl -sL https://api.github.com/repos/netdisco/netdisco-mibs/releases/latest | \
+  grep browser_download_url | xargs printf "curl -sL %s\n" | tail -1 | \
+  sh | tar --strip-components=1 -zxf -
+----
+

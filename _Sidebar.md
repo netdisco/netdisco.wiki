@@ -15,7 +15,6 @@ Netdisco
 - [[Database Tips]]
 - [[Custom Reports]]
 - [[Release Notes]]
-- [[Bleeding Edge]]
 - [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
 - [[Commercial Support]]
 
@@ -23,6 +22,8 @@ Netdisco
 - [[FreeBSD Install]]
 - [[openbsd install]]
 - [[SystemD]]
+- [[Bleeding Edge]]
+- [[Headless Update]]
 - [[Network Map]]
 - [Share, Browse SNMP data](https://github.com/netdisco/netdisco/wiki/Snapshot)
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
