@@ -12,6 +12,12 @@ endif::[]
 
 toc::[]
 
+== Aruba Model 6000
+
+SNMP failed error without the following config on the device:
+
+ snmp-server vrf default
+
 == Neighbor Relations on Juniper EX
 
 The LLDP configuration should look like:
