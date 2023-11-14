@@ -35,10 +35,9 @@ For all these tasks run them as the `netdisco` user on your system.
 
 [source,bash,indent=0]
 ----
-curl -O https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/oui.sql
+curl -O https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/manufacturer.sql
 
-psql netdisco -c 'DELETE FROM oui'
-psql netdisco -f ./oui.sql
+psql netdisco -f ./manufacturer.sql
 ----
 
 == Update MIBs

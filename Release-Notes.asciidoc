@@ -56,6 +56,38 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.070000
+
+This release contains a major change to how MAC address OUI information is
+stored and processed. The IEEE changed OUI formats from being 24-bits (of
+the 48-bit MAC address) to either 24, 28, or 36 bits long.
+
+When you update Netdisco to release 2.070000 you _must_ do an OUI update
+`netdisco-deploy` as well as the usual DB schema update. If you work offline
+you can find the https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/manufacturer.sql[new format OUI data here]
+and also read https://github.com/netdisco/netdisco/wiki/Headless-Update[Headless Update].
+
+If you integrate or extend Netdisco using any `oui` field or relation then
+please dig around to learn about the replacement `manufacturer` fields and
+relations instead. Feel free to https://github.com/netdisco/netdisco/issues/new[open a ticket]
+to ask for help.
+
+== 2.069000
+
+New network map features to show "neighbor cloud" or L2 hops depth (Neighbors
+tab on the Device view). These features are hidden if you have more than 1000
+devices in your database, but that threshold is configurable.
+
+Easily link to external web sites from Device Details tab and Node results
+(MAC or IP) with the `external_links` configuration.  Links will dynamically
+include the relevant device or node IP or MAC address. These are set in your
+Netdisco configuration file and no coding is required.
+
+The `netdisco-do` utility `-d` parameter now accepts a file name with one IP
+or Hostname per line.
+
+API method has been added to show device neighbors (`.../device/:ip/neighbors`).
+
 == 2.068000
 
 This release has a rewritten web job queue viewer.
