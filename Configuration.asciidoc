@@ -523,11 +523,16 @@ MAC address. Similarly you can create links for IP addresses (v4 and v6) by
 specifying `for_ip: true` and then `[% node %]` is the IP address. If you wish
 you can specify both.
 
+Also for Nodes, you can set `mac_format` to one of 'IEEE', 'Cisco', 'Microsoft',
+or 'Sun'. The default is 'IEEE' format (like `aa:bb:cc:11:22:33`).
+
 For Device hyperlinks, the device canonical IP address is substitued in the
 `[% device %]` part of the `url` template.
 
 Actually, you can use any other variable which the web templates have access.
 Explore and take a look (for example https://github.com/netdisco/netdisco/blob/master/share/views/ajax/device/details.tt[the Device Details tab template]).
+Note that the `node` and `device` special variables are automatically escaped
+for including in a URL.
 
 ''''
 
