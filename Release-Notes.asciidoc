@@ -63,7 +63,7 @@ stored and processed. The IEEE changed OUI formats from being 24-bits (of
 the 48-bit MAC address) to either 24, 28, or 36 bits long.
 
 When you update Netdisco to release 2.070000 you _must_ do an OUI update
-`netdisco-deploy` as well as the usual DB schema update. If you work offline
+from `netdisco-deploy` as well as the usual DB schema update. If you work offline
 you can find the https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/manufacturer.sql[new format OUI data here]
 and also read https://github.com/netdisco/netdisco/wiki/Headless-Update[Headless Update].
 

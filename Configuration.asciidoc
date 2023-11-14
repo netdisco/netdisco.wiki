@@ -489,6 +489,48 @@ Set this to `false` to disable the device autocomplete in the main navbar.
 
 '''
 
+==== `external_links`
+
+Value: Fixed key dictionary of lists of configuration stanza. Default: None.
+
+Easily create hyperlinks to external web sites from Device Details tab and
+Node results (MAC or IP). Links will dynamically include the relevant device
+or node IP or MAC address. No coding is required.
+
+[source,yaml,indent=0]
+ external_links:
+   node:
+     - url: 'https://my.wifi.manager.example.com/search?node=[% node %]'
+       displayname: 'WiFi Manager'
+       for_mac: true       # either this, or `for_ip`, are required
+       mac_format: 'Cisco' # optional
+     - url: 'https://my.ddi.example.com/search?host=[% node %]'
+       displayname: 'DNS Manager'
+       for_ip: true
+   device:
+     - url: 'https://my.dcim.example.com/search?node=[% device %]'
+       displayname: 'DCIM System'
+
+For each entry in the above configuration (example) Netdisco will add a
+hyperlink to the Node search results page, or the Device Details tab.
+
+Each link has a required `url` field which is a template that includes the
+`node` or `device`. The link text on the page is the `displayname` field.
+
+For Node search results, you can create links for MAC addresses by specifying
+`for_mac: true`, and then the `[% node %]` substitution in your link is the
+MAC address. Similarly you can create links for IP addresses (v4 and v6) by
+specifying `for_ip: true` and then `[% node %]` is the IP address. If you wish
+you can specify both.
+
+For Device hyperlinks, the device canonical IP address is substitued in the
+`[% device %]` part of the `url` template.
+
+Actually, you can use any other variable which the web templates have access.
+Explore and take a look (for example https://github.com/netdisco/netdisco/blob/master/share/views/ajax/device/details.tt[the Device Details tab template]).
+
+''''
+
 ==== `suggest_guest`
 
 Value: Boolean. Default: `false`.
