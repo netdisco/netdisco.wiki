@@ -58,6 +58,15 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 == 2.070000
 
+[WARNING]
+There is a small bug in this release - please run the additional command
+below after updating but before running `netdisco-deploy`. If you have already
+run `netdisco-deploy` (and seen the error) you can still run this command
+and re-run `netdisco-deploy`. Sorry about that!
+
+[source,bash,indent=0]
+ ln -s ~/perl5/bin/{localenv,netdisco-*} ~/bin/
+
 This release contains a major change to how MAC address OUI information is
 stored and processed. The IEEE changed OUI formats from being 24-bits (of
 the 48-bit MAC address) to either 24, 28, or 36 bits long.
