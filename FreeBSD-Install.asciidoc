@@ -27,7 +27,13 @@ netdisco can be installed with all dependencies via the net-mgmt/netdisco port
 
 Then use `su -l netdisco` to use netdisco commands.
 
-`netdisco-deploy` for upgrades or new deployment, all netdisco commands will be accessible without `/bin/`.
+If you want to deploy postgresql on the same host, `pkg install postgresqlXX-server` (where XX is the same version as postgresqlXX-client already installed), then follow the install message.
+
+`netdisco-deploy` for upgrades or new deployment, all netdisco commands will be accessible without `~/bin/` prefix.
+
+To enable rc script: `sysrc netdisco_enable=YES`, then `service netdisco start` to launch netdisco web frontend on port 5000 without reboot.
+
+Alternatively, you can follow this page to install manually.
 
 == Ports Installs
 
