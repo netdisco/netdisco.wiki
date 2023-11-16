@@ -23,9 +23,11 @@ You could also look at the following guide for FreeBSD 11: http://www.davidbolto
 == Using netdisco package
 
 netdisco can be installed with all dependencies via the net-mgmt/netdisco port
-`pkg install netdisco` will install all dependencies but postgresql server.
+`pkg install netdisco` will install all dependencies *but postgresql server*.
 
-Then use `su -l netdisco` to install
+Then use `su -l netdisco` to use netdisco commands.
+
+`netdisco-deploy` for upgrades or new deployment, all netdisco commands will be accessible without `/bin/`.
 
 == Ports Installs
 
