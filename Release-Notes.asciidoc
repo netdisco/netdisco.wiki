@@ -56,6 +56,19 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.070002
+
+This release fixes a bug when clicking the button to empty the Job Queue
+then Netdisco would stop processing some kinds of jobs.
+
+Also this release is a new setting `skip_modules` which is an ACL for a
+set of devices from which Netdisco will not gather chassis module parts
+(from the Entity MIB).
+
+Also in this release a slight change of behavior in `netdisco-do`: it will
+not make as many checks on the sanity of the passed device(s), leaving that
+instead to the Job Action itself. Success/Error outcome will be unchanged.
+
 == 2.070001
 
 This is an essential bug fix release onto 2.070000 if you installed that.

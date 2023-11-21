@@ -2283,12 +2283,27 @@ it.
 
 '''
 
+==== `skip_modules`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: Empty List.
+
+IP addresses in the list will not have chassis modules gathered (from Entity
+MIB) during device discovery.  See <<access-control-lists>> for what you can
+use here.
+
+See also the `store_modules` global setting.
+
+'''
+
 ==== `store_modules`
 
 Value: Boolean. Default: `true`.
 
 Set to false to skip the module inventory on device discovery. On some
 platforms this can double the discovery time.
+
+See also the `skip_modules` ACL for per-device control.
 
 '''
 
