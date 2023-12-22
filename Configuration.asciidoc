@@ -521,10 +521,10 @@ For example:
        displayname: 'DNS Manager'
        for_ip: true
    device:
-     - url: 'https://my.dcim.example.com/search?node=[% device %]'
+     - url: 'https://my.dcim.example.com/search?host=[% device %]'
        displayname: 'DCIM System'
    device_port:
-     - url: 'https://my.dcim.example.com/search?node=[% device %]'
+     - url: 'https://my.monitoring.example.com/search?host=[% device %]&port=[% port %]'
        displayname: 'DCIM System'
 
 For each entry in the configuration Netdisco will add a hyperlink on the Node
@@ -544,6 +544,7 @@ Also for Nodes, you can set `mac_format` to one of 'IEEE', 'Cisco', 'Microsoft',
 or 'Sun'. The default is 'IEEE' format (like `aa:bb:cc:11:22:33`).
 
 For Device hyperlinks, the following preset fields are available:
+
 * `device` - canonical IP address
 * `fqdn` - DNS resolution of the canonical IP
 * `sysname` - device SNMP System Name
@@ -553,6 +554,7 @@ For Device hyperlinks, the following preset fields are available:
 * Any Device Custom Field prefixed by `cf_`
 
 For Device Port hyperlinks, the following preset fields are available:
+
 * `device` - device canonical IP address
 * `fqdn` - DNS resolution of the device canonical IP
 * `sysname` - device SNMP System Name
