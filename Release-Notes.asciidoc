@@ -56,6 +56,24 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.071000
+
+External Links feature has several new preset fields (including access to Custom
+Fields) on Device Links, and also Device Ports can now have External Links.
+
+In this release some of the built-in reports (in the Reports menu) have been
+renamed or recategorised. Several new reports have also been added.
+
+The IP Subnets report will start by showing all Subnets before you pick one.
+
+Custom Reports with `_searchable` parameter will now create search links on
+any IPv4, IPv6, and MAC addresses anywhere in the field content.
+
+Custom Reports can now return an SQL Array type which will be split over lines.
+
+You can add a friendly name/alias to the Default database tenancy (`displayname`
+field under `database`).
+
 == 2.070002
 
 This release fixes a bug when clicking the button to empty the Job Queue

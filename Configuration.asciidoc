@@ -178,6 +178,7 @@ database:
   user: 'changeme'
   pass: 'changeme'
   #host: 'localhost'
+  #displayname: 'Backbone'
 ```
 
 ===== `name`
@@ -204,7 +205,7 @@ caveats.
 
 Value: String. Default: empty
 
-with default settings in https://www.postgresql.org/docs/13/auth-pg-hba-conf.html[pg_hba.conf]
+With default settings in https://www.postgresql.org/docs/13/auth-pg-hba-conf.html[pg_hba.conf]
 the following will apply:
 
 * when not filled out netdisco will use `peer` type authentication
@@ -216,6 +217,15 @@ best to set `host` to a hostname or ip address. see https://metacpan.org/pod/DBD
 for details.
 
 TIP: the host field can also contain other attributes that can go into a Postgres connection string, e.g. to connect on a custom port to the first writeable replica in a cluster: `host: 'pg1.example.org,pg2.example.org;port=5433;target_session_attrs=read-write'`
+
+===== `displayname`
+
+Value: String. Default: "Default"
+
+This optional field is used if you also configure `tenant_databases` and
+provides a name for the default database (also the one used for authentication).
+
+'''
 
 === General Settings
 
@@ -334,7 +344,8 @@ as the database name (as in the example above).
 
 Netdisco MUST still have the main `database` configuration set, which is used
 for your web interface login. This "tenant" will also appear in the list,
-and is named "```Default```".
+and is named "```Default```" or you can use the `displayname` field under
+`database` setting to have something else.
 
 The Netdisco API will also work with tenants and you can query the data at any
 tenant. However, all Authentication happens against your Default tenant and
@@ -493,9 +504,11 @@ Set this to `false` to disable the device autocomplete in the main navbar.
 
 Value: Fixed key dictionary of lists of configuration stanza. Default: None.
 
-Easily create hyperlinks to external web sites from Device Details tab and
-Node results (MAC or IP). Links will dynamically include the relevant device
-or node IP or MAC address. No coding is required.
+Easily create hyperlinks to external web sites from Node Search results (MAC
+or IP), Device Details tab, or Device Ports tab.  Links will dynamically
+include the relevant device or node IP or MAC address. No coding is required.
+
+For example:
 
 [source,yaml,indent=0]
  external_links:
@@ -510,12 +523,16 @@ or node IP or MAC address. No coding is required.
    device:
      - url: 'https://my.dcim.example.com/search?node=[% device %]'
        displayname: 'DCIM System'
+   device_port:
+     - url: 'https://my.dcim.example.com/search?node=[% device %]'
+       displayname: 'DCIM System'
 
-For each entry in the above configuration (example) Netdisco will add a
-hyperlink to the Node search results page, or the Device Details tab.
+For each entry in the configuration Netdisco will add a hyperlink on the Node
+search results page, or the Device Details tab, or a Device Port row.
 
 Each link has a required `url` field which is a template that includes the
-`node` or `device`. The link text on the page is the `displayname` field.
+`node` or `device` and/or `port`. The link text shown on the page is the
+`displayname` field.
 
 For Node search results, you can create links for MAC addresses by specifying
 `for_mac: true`, and then the `[% node %]` substitution in your link is the
@@ -526,13 +543,29 @@ you can specify both.
 Also for Nodes, you can set `mac_format` to one of 'IEEE', 'Cisco', 'Microsoft',
 or 'Sun'. The default is 'IEEE' format (like `aa:bb:cc:11:22:33`).
 
-For Device hyperlinks, the device canonical IP address is substitued in the
-`[% device %]` part of the `url` template.
+For Device hyperlinks, the following preset fields are available:
+* `device` - canonical IP address
+* `fqdn` - DNS resolution of the canonical IP
+* `sysname` - device SNMP System Name
+* `mac` - device MAC address
+* `serial` - device serial number
+* `hostname` - the `fqdn` without its `domain_suffix`
+* Any Device Custom Field prefixed by `cf_`
+
+For Device Port hyperlinks, the following preset fields are available:
+* `device` - device canonical IP address
+* `fqdn` - DNS resolution of the device canonical IP
+* `sysname` - device SNMP System Name
+* `hostname` - the `fqdn` without its `domain_suffix`
+* `port` - port name
+* `mac` - port's MAC address
+* `ifindex` - port's SNMP Interface Index
+* Any Device Port Custom Field prefixed by `cf_`
 
 Actually, you can use any other variable which the web templates have access.
 Explore and take a look (for example https://github.com/netdisco/netdisco/blob/master/share/views/ajax/device/details.tt[the Device Details tab template]).
-Note that the `node` and `device` special variables are automatically escaped
-for including in a URL.
+Note that the preset fields listed above are automatically escaped for
+including in a URL.
 
 ''''
 
@@ -859,6 +892,12 @@ directory of Netdisco's home area. The script can access `$config` for its
 configuration and `@data` for the retrieved data. It should return a list of
 munged data.
 
+If any column content contains an IPv4, IPv6, or MAC address, you can ask
+Netdisco to add search hyperlinks on the results.
+
+If any column content is an SQL Array type, Netdisco will split it over
+multiple lines when displaying in the web.
+
 Within the tree you can provide each of the keys below:
 
 ===== `tag`
@@ -873,8 +912,8 @@ Title for the Report.
 
 List of single-key dictionaries which map database column (field) name to
 table heading. Optionally add a "```_searchable```" key with true value to the
-dictionary (as in the example above) to request a hyperlink on the table cell
-to Netdisco's global search.
+dictionary (as in the example above) to request a hyperlink to Netdisco's global
+search on any IPv4, IPv6, or MAC address in the table cell.
 
 ===== `query`
 
@@ -882,6 +921,14 @@ SQL which returns the data. Make sure that the columns are named the same as
 the keys of the `columns` or `query_columns` configuration. Note the way the
 SQL is specified in the example above, using the pipe symbol and then
 indenting the query text.
+
+If you want to display a Device name but don't know if it has a DNS entry, try
+this `COALESCE` trick:
+
+[source,yaml,indent=0]
+ query: |
+   SELECT ip, COALESCE(NULLIF(dns,''), NULLIF(name,''), '(none)') AS devname
+    FROM ...
 
 ===== `category` (optional)
 
@@ -923,37 +970,14 @@ For example:
 
 However, the URL parameter name does not need to match the SQL field name.
 
-Of course any PostgreSQL feature such as
-https://www.postgresql.org/docs/9.4/functions-matching.html#FUNCTIONS-LIKE[like
-parameters] may be used:
+Default values for bind parameters can be provided by using `COALESCE` in
+the query. For example:
 
 [source,yaml,indent=0]
  query: |
-   SELECT d.name, dm.ip, dm.serial, dm.type
-     FROM device_module dm
-     LEFT JOIN device d USING (ip)
-     WHERE dm.type ilike ? and dm.serial != ''
-   ORDER BY name, type, serial
- bind_params: ['module_type']
- 
- # would enable:
- # http://localhost:5000/report/serials?module_type=%chassis%
-
-Including
-https://www.postgresql.org/docs/9.4/functions-matching.html#FUNCTIONS-POSIX-REGEXP[regular
-expressions]:
-
-[source,yaml,indent=0]
-    query: |
-      SELECT d.name, dm.ip, dm.serial, dm.type
-        FROM device_module dm
-        LEFT JOIN device d USING (ip)
-        WHERE dm.type ~* ? and dm.serial != ''
-      ORDER BY name, type, serial
-    bind_params: ['module_type']
- 
- # then
- # http://localhost:5000/report/serials?module_type=.*Chassis(N.*|WsC3750x48P).*
+   SELECT ... FROM ...
+   WHERE creation > (LOCALTIMESTAMP - COALESCE(NULLIF(?,''), '2 months')::interval)
+ bind_params: ['since']
 
 ===== `show_sidebar` (optional)
 
