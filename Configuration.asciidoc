@@ -525,7 +525,7 @@ For example:
        displayname: 'DCIM System'
    device_port:
      - url: 'https://my.monitoring.example.com/search?host=[% device %]&port=[% port %]'
-       displayname: 'DCIM System'
+       displayname: 'Traffic Monitoring System'
 
 For each entry in the configuration Netdisco will add a hyperlink on the Node
 search results page, or the Device Details tab, or a Device Port row.
