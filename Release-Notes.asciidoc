@@ -60,6 +60,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 The `vlanctl` setting has been renamed to `portctl_native_vlan`.
 
+This release has rewritten Port Control access control logic in both the web
+interface and the jobs running to do the work. If you use the port control
+features please review your configuration and test, and let us know of any
+issues. Many thanks.
+
 === Removed Features
 
 The `portctl_vlans` setting has been removed. It claimed to prevent port
@@ -69,7 +74,7 @@ functionality is already handled by the `portctl_uplinks` setting.
 === Changed Behaviours
 
 Device Ports that have multiple tagged VLANs are now marked as potential
-uplinks. The effect of this is cosmetic in the web interface and also the
+uplinks. The effect of this is cosmetic in the web interface but also the
 up/down port control function will be restricted on such ports.
 
 == 2.071000
