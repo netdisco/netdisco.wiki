@@ -1064,15 +1064,6 @@ each.
 
 '''
 
-==== `vlanctl`
-
-Value: Boolean. Default: `true`.
-
-Set to false to prevent users from changing the default VLAN on an interface.
-This setting has no effect when `portctl_nameonly` below is set to true.
-
-'''
-
 ==== `portctl_by_role`
 
 Value: Dictionary of role name to ACL mappings. Default: None.
@@ -1115,13 +1106,13 @@ Control field.
 After changing a user's role, please ask them to refresh their browser fully
 so that the Netdisco web interface can take into account the new permissions.
 
-The other "Port Control" access settings (`portctl_no`, `portctl_only`, etc)
-will also be respected and take prescedence over this setting.
+This setting is the only port control ACL which can prevent a port description
+change (that is, it overrides `portctl_nameonly`).
 
 Limitation: current implementation does not restrict by Port Control function
 (set up/down status, change name, change vlan, etc). All Port Control features
 are available to the user on the permitted device ports, within limits of the
-`portctl_nameonly` and other global settings.
+other port control settings.
 
 '''
 
@@ -1154,11 +1145,23 @@ Set to true to limit port control action to only changing the interface name
 
 '''
 
+==== `portctl_native_vlan`
+
+Value: Boolean. Default: `true`.
+
+Set to false to prevent users from changing the default VLAN on an interface.
+This setting has no effect when `portctl_nameonly` below is set to true.
+
+This setting was formerly named `vlanctl`.
+
+'''
+
 ==== `portctl_nowaps`
 
 Value: Boolean. Default: `false`.
 
-Set to true to make sure a wirelss AP port never can be turned off/on.
+Set to true to make sure a wirelss AP port never can be turned off/on or its
+PoE status changed.
 
 '''
 
@@ -1166,17 +1169,8 @@ Set to true to make sure a wirelss AP port never can be turned off/on.
 
 Value: Boolean. Default: `false`.
 
-Set to true to make sure an IP Phone port never can be turned off/on.
-
-'''
-
-==== `portctl_vlans`
-
-Value: Boolean. Default: `false`.
-
-Set to true to allow Netdisco to be able to disable VLAN trunk interfaces.
-
-CAUTION: Turning off a VLAN trunk link could take out most of your network.
+Set to true to make sure an IP Phone port never can be turned off/on or its
+PoE status changed.
 
 '''
 
@@ -1184,8 +1178,11 @@ CAUTION: Turning off a VLAN trunk link could take out most of your network.
 
 Value: Boolean. Default: `false`.
 
-Set to true to allow Netdisco to be able to disable Uplinks. (Router
-Interfaces too)
+Set to true to allow Netdisco to be able to disable Uplinks.
+
+Netdisco uses many heuristics to reveal uplinks, including looking for VLAN
+subinterfaces, ports tagging multiple VLANs, or ports with multipl MAC
+addresses connected.
 
 CAUTION: Turning off uplinks will take out chunks of your network.
 
