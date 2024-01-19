@@ -68,14 +68,7 @@ issues. Many thanks.
 === Removed Features
 
 The `portctl_vlans` setting has been removed. It claimed to prevent port
-up/down status change on a "VLAN trunk" port, but was actually broken. Its
-functionality is already handled by the `portctl_uplinks` setting.
-
-=== Changed Behaviours
-
-Device Ports that have multiple tagged VLANs are now marked as potential
-uplinks. The effect of this is cosmetic in the web interface but also the
-up/down port control function will be restricted on such ports.
+up/down status change on a "VLAN trunk" port, but was actually broken.
 
 == 2.071000
 
