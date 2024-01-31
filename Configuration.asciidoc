@@ -858,6 +858,9 @@ sidebar_defaults:
   device_ports:
       p_vlan_names: { default: checked }
       p_hide1002:   { default: checked }
+  device_netmap:
+    too_many_devices:
+      default: 2500
 
 Note that not all sidebar fields are specified in `sidebar_defaults`, and if
 one is missing you'd like to see, please contact the Netdisco developers.
