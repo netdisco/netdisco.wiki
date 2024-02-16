@@ -161,6 +161,25 @@ enter a statement for each active VLAN on the device:
  snmp-server group myv3group v3 priv context vlan-3
  ... etc
 
+
+== SNMPv3 on Cisco with non-standard priv algorithms
+
+Several of Cisco's operating systems support additional encryption
+methods, sometimes depending on the hashing algorithm used. If you have
+issues with your Cisco device with a combination of "SHA" and "AES256"/"AES192"
+you should try and change the this to "AES256C" or "AES192C" in your
+device_auth.
+
+(your net-snmp will need to be at least version 5.9.1 and compiled
+with the option `--enable-blumenthal-aes`).
+
+see:
+
+* https://github.com/net-snmp/net-snmp/blob/75f2aedd88ff0d42a99bd2e29aed749012334bad/snmplib/snmpusm.c#L198-L202
+* https://github.com/net-snmp/net-snmp/issues/267#issuecomment-777614540
+* https://github.com/netdisco/netdisco/issues/962#issuecomment-1379001329
+
+
 == Linux SNMP Service (Agent)
 
 Install the `snmpd` (SNMP agent) and `lldpd` (neighbor discovery) packages.
