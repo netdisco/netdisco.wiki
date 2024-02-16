@@ -1546,7 +1546,11 @@ https://metacpan.org/pod/SNMP[SNMP] library).
 
 The default SNMPv3 authentication security method is MD5, and the default
 encryption protocol is DES, with AES or AES256 being common alternatives. Note
-that you cannot have `priv` without `auth`.
+that you cannot have `priv` without `auth`. The supported methods on your
+system depend on the Net-SNMP package provided, either consult the manual
+for `snmpcmd` or check the SNMP::Info docs (todo netdisco/snmp-info#515).
+Cisco specific configuration can be found
+https://github.com/netdisco/netdisco/wiki/Vendor-Tips#snmpv3-on-cisco-with-non-standard-priv-algorithms[here].
 
 On some device platforms SNMPv3 contexts are used to macsuck each VLAN. For
 this you usually configure a common context "prefix", with Netdisco's default
