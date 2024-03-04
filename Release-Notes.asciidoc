@@ -25,7 +25,7 @@ more information.
 == Minimum PostgreSQL version
 
 The current minimum version working with Netdisco is 9.6. We note also that
-version 11 is the
+version 12 is the
 https://www.postgresql.org/support/versioning/[current oldest release
 maintained] by the PostgreSQL project.
 
@@ -176,6 +176,8 @@ request. You can of course add them back in using the new VSA support.
 
 == 2.065000
 
+=== Changed Behaviors
+
 In this release the `netdisco-do show` command has been rewritten and the
 options are now changed. In particular a MIB Object (leaf) from a specific MIB
 can be requested, and the MIB will be loaded if needed. This is independent of
@@ -320,7 +322,9 @@ netdisco-do and the API.
 
 == 2.060000
 
-You must have minimum PostgreSQL version 9.6 from this release.
+=== Incompatible Changes
+
+You must PostgreSQL version 9.6 or later for this release.
 
 == 2.059001
 
