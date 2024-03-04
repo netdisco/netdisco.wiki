@@ -324,7 +324,7 @@ netdisco-do and the API.
 
 === Incompatible Changes
 
-You must PostgreSQL version 9.6 or later for this release.
+You must have PostgreSQL version 9.6 or later for this release.
 
 == 2.059001
 
