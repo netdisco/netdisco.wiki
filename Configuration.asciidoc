@@ -1903,12 +1903,32 @@ discover jobs for a device.
 
 '''
 
+==== `discover_neighbors`
+
+Value: Boolean. Default: `true`.
+
+Netdisco will create `discover` jobs for undiscovered neighbors. Set this to `false` to skip the operation.
+
+'''
+
 ==== `discover_routed_neighbors`
 
 Value: Boolean. Default: `true`.
 
 Netdisco will create `discover` jobs for the next-hop routers known for each
-routing protocol (BGP, OSPF, IS-IS, EIGRP). Set this to `false` to skip the operation.
+routing protocol (BGP, OSPF, IS-IS, EIGRP). Set this to `false` to skip the operation. 
+
+'''
+
+==== `skip_neighbors`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: Empty List.
+
+IP addresses in the list will not have undiscovered neighbors added to the discovery queue.  
+See <<access-control-lists>> for what you can use here.
+
+See also the `discover_neighbors` global setting.
 
 '''
 
