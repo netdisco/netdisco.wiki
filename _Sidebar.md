@@ -9,6 +9,7 @@ Netdisco
   - [[Environment Variables]]
 - [[API]]
 - [[Hooks]]
+- [[Cookbook]]
 - [[Troubleshooting]]
 - [[Install Tips]]
 - [[Vendor Tips]]
