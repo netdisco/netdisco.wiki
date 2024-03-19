@@ -1,0 +1,42 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+This is a cookbook of solutions for Netdisco.
+
+= Discovery
+
+== Ping Sweep
+
+Netdisco includes a worker which can ping sweep an IP prefix (subnet) - any
+devices responding will have a job queued for discovery.
+
+[source,bash,indent=0]
+~netdisco/bin/netdisco-do pingsweep -d 192.0.2.0/24 --enqueue
+
+As the default ping timeout is 0.1 seconds, this job will take about
+254*0.1=25.4 seconds to complete. Scanning a /16 network takes up to two hours.
+
+To schedule this regularly, say, once a week, add the following config:
+
+[source,yaml,indent=0]
+schedule:
+  pingsweep:
+    device: '192.0.2.0/24'
+    when:
+      wday: 'sun'
+      hour: '14'
+      min:  '05'
+
+'''
+
