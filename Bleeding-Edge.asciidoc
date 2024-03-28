@@ -40,7 +40,7 @@ Clone the git repository for Netdisco:
 [source,bash,indent=0]
 ----
 cd ~/git
-git clone https://github.com/netdisco/netdisco.git
+git clone git@github.com:netdisco/netdisco.git
 ----
 
 (If you have a git account you can use their SSH links instead. If you want
@@ -51,7 +51,7 @@ Clone the git repository for SNMP::Info:
 [source,bash,indent=0]
 ----
 cd ~/git
-git clone https://github.com/netdisco/snmp-info.git
+git clone git@github.com:netdisco/snmp-info.git
 ----
 
 Clone the git repository for Netdisco MIBs:
@@ -59,7 +59,7 @@ Clone the git repository for Netdisco MIBs:
 [source,bash,indent=0]
 ----
 cd ~/git
-git clone https://github.com/netdisco/netdisco-mibs.git
+git clone git@github.com:netdisco/netdisco-mibs.git
 ----
 
 Now you will run an adjusted version of the `cpanm` command from the public
