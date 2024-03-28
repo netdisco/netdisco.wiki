@@ -43,7 +43,7 @@ cd ~/git
 git clone git@github.com:netdisco/netdisco.git
 ----
 
-(If you have a git account you can use their SSH links instead. If you want
+(If you don't have a git account you can use their HTTPS links instead. If you want
 to write patches for Netdisco please contact us on IRC for commit access.)
 
 Clone the git repository for SNMP::Info:
