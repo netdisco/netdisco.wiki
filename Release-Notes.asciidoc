@@ -56,9 +56,56 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.076005
+
+SSH-based macsuck is now added for the NX-OS Platform.
+
+New setting `thousands_separator` to allow localisation of the separator used in
+large numbers, e.g. "1,234,567" or "1.234.567".
+
+== 2.076000
+
+Setting `expire_devices` can now contain a time value for named ACL groups.
+
+Introduction of SSH-based macsuck (using the same flow as arpnip which we had for
+a long time), for IOS platform only.
+
+== 2.075003
+
+Node or interface MAC addresses belonging to "randomized ranges" are now reported
+as such for their Vendor.
+
+== 2.075002
+
+VTP Mode is gathered from Cisco devices and displayed in device details tab.
+
+== 2.075001
+
+Netdisco tracks the origin router of MAC-IP mappings (ARP table entries), and displays
+the reporting router in a Node search.
+
+If you want to construct a history of Node-IP sightings, look into the `seen_on_router_first`
+and `seen_on_router_last` columns in the `node_ip` table.
+
+== 2.074000
+
+A `pingsweep` job and Ping Sweep functionality is added as an alternative to use of
+neighbor protocols (LLDP, CDP, etc). Netdisco will ping an IP prefix and set a
+discover job running for any address which responds.
+
+== 2.073000
+
+New settings `skip_neighbors` and `discover_neighbors` are added to control
+Netdisco's automatic neighbor discovery. The latter is a global switch on neighbor
+discovery, the former is an ACL to suppress discovery of neighbors of some devices.
+
 == 2.072000
 
+In the API, ports now have a new endpoint `port_vlans` to return list of VLANs.
+
 The `vlanctl` setting has been renamed to `portctl_native_vlan`.
+
+The `portctl_vlans` setting has been deprecated - use `portctl_uplinks` instead.
 
 This release has rewritten Port Control access control logic in both the web
 interface and the jobs running to do the work. If you use the port control
