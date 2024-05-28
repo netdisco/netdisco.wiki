@@ -40,6 +40,8 @@ discover the device because it has no basic SNMP support, then create a
 Pseudo Device (via the Admin menu in the web interface) and click the "3"
 under Services to make sure the pseudo device will be enabled for Arpnip.
 
+Supported platforms for SSH collection can be identified by viewing the "SSHCollector" entries listed at https://metacpan.org/dist/App-Netdisco
+
 Now running `netdisco-do arpnip -d 192.0.2.1` will execute a SSH
 connection to your device, and fully replace `netdisco-sshcollector`.
 
