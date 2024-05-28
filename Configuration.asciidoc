@@ -1003,7 +1003,7 @@ This is Netdisco's internal version of the `reports` setting. Do not touch.
 
 ==== `jobqueue_refresh`
 
-Value: Integer Number. Default: 10.
+Value: Integer Number. Default: 5.
 
 Number of seconds between reloads of the Job Queue panel in the web interface.
 
