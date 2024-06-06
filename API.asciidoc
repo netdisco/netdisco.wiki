@@ -147,6 +147,16 @@ user menu (when viewing any tenant). API endpoints for tenants are prefixed with
 
 `https://localhost:5000/t/demo/api/v1/search/device?q= ...`
 
+== Any `netdisco-do` command via the API
+
+Although the individual `netdisco-do` commands (actions) do not have their own API
+endpoints, they are all available to be run, using the queue submit feature.
+
+You can see the list of actions here https://metacpan.org/dist/App-Netdisco/view/bin/netdisco-do
+
+Use the queue job submit API endpoint documented below to submit a job. Although
+this goes onto the backend's job queue, the job is processed immediately (or next
+available opportunity).
 
 == Client Code Examples
 
