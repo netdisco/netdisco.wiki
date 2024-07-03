@@ -141,7 +141,7 @@ Both `admin` and `device_skip` only contain temporary data, and can be reinitial
 == Database Disk Usage
 
 Due to the high churn (turnover) on the database, PostgreSQL might not have
-change to auto-vacuum and reindex efficiently.
+chance to auto-vacuum and reindex efficiently.
 
 You can help by adding something like this in cron once a week:
 
