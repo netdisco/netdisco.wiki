@@ -130,3 +130,36 @@ The time limit is configurable inside the query.
         WHERE last_discover < (now() - interval '2 month')
         ORDER BY last_discover
 ```
+
+== Subnets Configured on Devices
+
+Reports what devices have subnets configured with their vlan description and vlan id
+
+```yaml
+- tag: SubnetsConfiguredOnDevices
+    category: IP
+    label: 'Subnets Configured on Devices'
+    columns:
+      - {Subnet: 'Subnet'}
+      - {Description: 'Description'}
+      - {VLANID: 'VLAN ID'}
+      - {DeviceNameConfigured: 'Device Name Configured'}
+    query: |
+      SELECT DISTINCT
+          CAST(s.net AS TEXT) AS Subnet,
+          dp.name AS Description,
+          COALESCE(dp.vlan, di.port) AS VLANID,
+          d.name AS DeviceNameConfigured
+      FROM
+          subnets s
+      JOIN
+          device_ip di ON s.net = di.subnet
+      JOIN
+         device d ON di.ip = d.ip
+      JOIN
+         device_port dp ON di.ip = dp.ip AND dp.port LIKE '%lan%' AND dp.port = di.port
+      WHERE
+         s.net IS NOT NULL
+      ORDER BY
+          Subnet, Description, VLANID, DeviceNameConfigured
+```
