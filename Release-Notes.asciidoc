@@ -58,8 +58,10 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 == 2.077000
 
-This feature release includes an integration written in Python. Consequently you
-*must* have `python3` installed *before* upgrading.
+This feature release includes an integration written in Python. Consequently...
+
+[WARNING]
+You *must* have `python3` installed *before* upgrading.
 
 Luckily the OS package for `python3` is usually called `python3`, so go ahead and
 install that with your local package manager (`yum`, `dnf`, `apt-get`, `zypper`, etc).
