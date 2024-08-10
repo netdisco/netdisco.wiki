@@ -56,6 +56,16 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.077000
+
+This feature release includes an integration written in Python. Consequently...
+
+PLEASE ENSURE python3 IS INSTALLED ON YOUR SYSTEM BEFORE UPGRADING
+
+== 2.076006
+
+This is a bug fix release and recommended update.
+
 == 2.076005
 
 SSH-based macsuck is now added for the NX-OS Platform.
