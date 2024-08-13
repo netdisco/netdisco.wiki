@@ -68,6 +68,11 @@ Luckily the OS package for `python3` is usually called `python3`, so go ahead an
 install that with your local package manager (`yum`, `dnf`, `apt-get`, `zypper`, etc).
 
 Test it's working with: `python3 --version`
+
+If installation fails, you can recover by running:
+`curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco@2.076006`.
+
+You can also disable Python extensions by adding `enable_python_worklets: false` to your configuration.
 ////
 
 == 2.076006
