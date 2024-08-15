@@ -69,9 +69,11 @@ install that with your local package manager (`yum`, `dnf`, `apt-get`, `zypper`,
 Test it's working with: `python3 --version`
 
 If installation fails, you can recover by running:
-`curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco@2.076006`.
 
-You can also disable Python extensions by adding `enable_python_worklets: false` to your configuration.
+[source,bash,indent=0]
+curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco@2.076006
+
+You can also disable Python extensions by configuring `enable_python_worklets: false`.
 
 == 2.076006
 
