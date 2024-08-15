@@ -56,7 +56,7 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.077000
+== 2.077004
 
 This feature release includes an integration written in Python. Consequently...
 
