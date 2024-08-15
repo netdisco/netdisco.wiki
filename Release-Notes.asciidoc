@@ -56,7 +56,6 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-////
 == 2.077000
 
 This feature release includes an integration written in Python. Consequently...
@@ -73,7 +72,6 @@ If installation fails, you can recover by running:
 `curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco@2.076006`.
 
 You can also disable Python extensions by adding `enable_python_worklets: false` to your configuration.
-////
 
 == 2.076006
 
