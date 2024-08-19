@@ -30,9 +30,11 @@ Netdisco
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
 - [[Developing]]
 - [[Internal ABI]]
+  - [[Python Extensions]]
 - [[Web Plugins]]
 - [[Backend Plugins]]
   - [[Worker Cookbook]]
+  - [[Python Worklets]]
 - [[Containers]]
 - [[Job Queue]]
 - [[Wishlist]]
