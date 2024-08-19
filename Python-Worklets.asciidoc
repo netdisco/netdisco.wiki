@@ -235,7 +235,7 @@ Submit a log message, which is printed if Netdisco's `log` setting is `debug`.
 [source,python,indent=2]
 ----
 from netdisco.util.worklet import debug
-debug('nothing to see here, please move along')
+debug(f'target: {file_to_lint}')
 ----
 
 In the debug log, the worklet is also indicated by lines showing the
@@ -253,6 +253,42 @@ process ID of the worklet.
 
 == Cookbook
 
+=== Handling Drivers
+
+Netdisco orders the worklets as it ever did - the Python ones are no different
+to Perl. Netdisco merges all worklets it finds according to their config.
+
+If you use a `driver` name they're prioritised (direct, cli, snmp), and the
+first that returns `done` status wins. It's OK not to specify a `driver`, of
+course.
+
 === Perl code before Python code
 
+Anything put into `vars()` will appear in the Stash. So, you could use an `early` phase
+worker to gather data from the database to pass to Python.
+
+[source,perl,indent=2]
+----
+vars->{'file_to_lint'} ||= '/path/to/file.yaml';
+----
+
+[source,python,indent=2]
+----
+c.stash.get('file_to_lint')
+----
+
 === Python code before Perl code
+
+Anything put into the Stash will appear back in `vars()` after the worklet
+finishes. So, you can gather data from a device then stash it for saving to
+the database in a Perl `store` worklet.
+
+[source,python,indent=2]
+----
+c.stash.set('python_ver', platform.python_version())
+----
+
+[source,perl,indent=2]
+----
+$row->update({ python_ver => vars->{'python_ver'} })
+----
