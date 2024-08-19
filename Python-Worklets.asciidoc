@@ -193,10 +193,26 @@ log_level = c.setting('log')
 The `device_auth` setting is always limited before executing a worklet to
 just the entries that match the device/platform/driver.
 
-=== `debug` Logging
+=== Worklet Status
 
-Submit a log message, which is printed if the `log` setting is `debug`.
-The message is prefixed with the process ID of the worklet.
+Each worklet can record a status and log message in Netdisco. The status can be
+"done", "defer", "info", or "error".
+
+[source,python,indent=2]
+----
+from netdisco.util.worklet import context as c
+if found_issues:
+    c.status.error('Lint errors, view with --debug')
+else:
+    c.status.done('Linted OK')
+----
+
+Worklets in `check` phase must PASS (status "done") or the job will be aborted.
+It's fine not to set a status.
+
+=== Debug Logging
+
+Submit a log message, which is printed if Netdisco's `log` setting is `debug`.
 
 [source,python,indent=2]
 ----
@@ -205,7 +221,8 @@ debug('nothing to see here, please move along')
 ----
 
 In the debug log, the worklet is also indicated by lines showing the
-Python subprocess starting and stopping:
+Python subprocess starting and stopping. The message is prefixed with the
+process ID of the worklet.
 
 [source,shell,indent=2]
 ----
@@ -214,16 +231,6 @@ Python subprocess starting and stopping:
 [74831] 2024-08-19 18:31:50 debug [74836] target: /Users/oliver/environments/deployment.yml
 [74831] 2024-08-19 18:31:50 debug ↩ 🐍 returned from linter.main pid 74836 exit 0
 [74831] 2024-08-19 18:31:50 debug ⬅ (done) Linted OK
-----
-
-=== Worklet Status
-
-Very important for worklets! Returns a status and log message. The status can
-be "done", "defer", "info", "error" or you can leave it blank.
-
-[source,python,indent=2]
-----
-.
 ----
 
 == Cookbook
