@@ -30,7 +30,9 @@ cli, etc.).
   written by a Perl worklet running in the `store` phase. There's no help in
   Python for accessing the Netdisco database (yet).
 * Efficiency - each Python worklet is called in its own subprocess, which
-  is a bit slow. Use the Stash to pass data between them.
+  is a bit slow if there are many. Use the Stash to pass data between them.
+* Data size - Netdisco vars and config must not be greater than 128KB at
+  worklet start. Passing back more data in the stash is not affected.
 
 == Quick Examples
 
@@ -80,6 +82,11 @@ to let Netdisco load your Python files. However, they are not automatically disc
 
 Configure the `extra_python_worker_plugins` setting to tell Netdisco about your
 worklets. It's a list, of the module names (with dot separators), and one tweak for drivers.
+
+You can implement whole backend jobs in Python, or just add some worklets in Python to
+a backend job already implemented in Perl. Netdisco ensures worklets are called in the
+right order (by phase, namespace, driver priority, etc.).
+
 The `linter` example above is configured as:
 
 [source,yaml,indent=2]
@@ -88,7 +95,7 @@ extra_python_worker_plugins:
   - 'linter.main'
 ----
 
-The more complex `arpnip` job would be configured as:
+The more complex `arpnip` job would in theory be configured as:
 
 [source,yaml,indent=2]
 ----
@@ -101,17 +108,22 @@ extra_python_worker_plugins:
   - 'arpnip.hooks.late'
 ----
 
+If you add entries with local worklets to `extra_python_worker_plugins` they're
+merged with the built-in ones from `python_worker_plugins`.
+
 == File Names
 
 Metadata, including the job, phase, and driver of the worklet is encoded in
-the worklet file name. Again, the `linter` example:
+the worklet file name.
+
+Again, the `linter` example:
 
 [source,bash,indent=2]
 ----
 netdisco/worklet/linter/main.py
 ----
 
-The generic model for naming is this:
+The model for Python worklet naming is:
 
 [source,bash,indent=2]
 ----
@@ -139,18 +151,20 @@ netdisco/worklet/arpnip/hooks/late.py
 
 == Worklet Helper Module
 
-You have a helper module which provides a "context" god-object instance with
-convenience functions for writing worklets.
+Integration with the Netdisco application is via a "context" god-object instance
+with several convenience functions:
 
 [source,python,indent=2]
 ----
 from netdisco.util.worklet import debug, context as c
 ----
 
+You can import context as `context` or `c` - either will work.
+
 === Job Metadata
 
 Read-only access to Job parameters, such as action, device, subaction (or the
-extra alias), and port.
+"extra" alias of subaction), and port.
 
 [source,python,indent=2]
 ----
@@ -178,6 +192,8 @@ and the two are synchronised. That is, entries in `vars` will appear in the
 Stash in Python, and those added by Python workers will appear back in `vars`
 afterwards.
 
+If `vars` is larger than 128KB before the worklet starts, Netdisco will die.
+
 === Configuration Settings
 
 Read-only access to Netdisco configuration settings at the time the worklet
@@ -191,7 +207,9 @@ log_level = c.setting('log')
 ----
 
 The `device_auth` setting is always limited before executing a worklet to
-just the entries that match the device/platform/driver.
+just the entries that match the worklet device/platform/driver.
+
+If `config` is larger than 128KB before the worklet starts, Netdisco will die.
 
 === Worklet Status
 
@@ -208,7 +226,7 @@ else:
 ----
 
 Worklets in `check` phase must PASS (status "done") or the job will be aborted.
-It's fine not to set a status.
+For any other phase, it doesn't matter. It's fine not to set a status.
 
 === Debug Logging
 
