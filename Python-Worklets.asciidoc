@@ -24,31 +24,42 @@ worker. Netdisco jobs are made up from many worklets that activate at different
 phases of a worker (early, main, late, etc.) and for different drivers (snmp,
 cli, etc.).
 
-== Missing Features
+== Limitations
 
 * Database connection - you need to pass data back in the `stash` to be
   written by a Perl worklet running in the `store` phase. There's no help in
-  Python for accessing the Netdisco database.
+  Python for accessing the Netdisco database (yet).
+* Efficiency - each Python worklet is called in its own subprocess, which
+  is a bit slow. Use the Stash to pass data between them.
 
-== Quick Example
+== Quick Examples
+
+[source,python,indent=2]
+----
+# file netdisco/worklet/stats/early.py
+import platform
+from netdisco.util.worklet import context as c
+
+def main():
+    c.stash.set('python_ver', platform.python_version())
+    c.status.info('stashed Python version')
+
+if __name__ == '__main__':
+    main()
+----
 
 [source,python,indent=2]
 ----
 # file netdisco/worklet/linter/main.py
-
-import yamllint
-from yamllint.config import YamlLintConfig
 from netdisco.util.worklet import debug, context as c
 
 def main():
-    yaml_config = YamlLintConfig('{extends: relaxed, rules: {empty-lines: disable}}')
     target = c.job.subaction or c.stash.get('file_to_lint')
     debug('target: ' + target)
 
+    # do some work
     found_issues = False
-    for p in yamllint.linter.run(open(target), yaml_config):
-        found_issues = True
-        debug(f'{p.line}: ({p.rule}) {p.desc}')
+    debug(f'{p.line}: ({p.rule}) {p.desc}')
 
     if found_issues:
         c.status.error('Lint errors, view with --debug')
@@ -59,26 +70,56 @@ if __name__ == '__main__':
     main()
 ----
 
+== Files Location
+
+The Python `netdisco` module is a namespace module as described in
+https://peps.python.org/pep-0420/[PEP-420].
+
+Use the https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH[`PYTHONPATH` environment variable]
+to let Netdisco load your Python files. However, they are not automatically discovered.
+
+Configure the `extra_python_worker_plugins` setting to tell Netdisco about your
+worklets. It's a list, of the module names (with dot separators), and one tweak for drivers.
+The `linter` example above is configured as:
+
+[source,yaml,indent=2]
+----
+extra_python_worker_plugins:
+  - 'linter.main'
+----
+
+The more complex `arpnip` job would be configured as:
+
+[source,yaml,indent=2]
+----
+extra_python_worker_plugins:
+  - 'arpnip.check'
+  - 'arpnip.nodes.early'
+  - 'arpnip.nodes.main': ['direct', 'cli', 'snmp']
+  - 'arpnip.subnets.main': ['snmp']
+  - 'arpnip.nodes.store'
+  - 'arpnip.hooks.late'
+----
 
 == File Names
 
-For Perl worklets, Netdisco can introspect some of the bahaviour from code,
-such as the phase and driver. For Python worklets, this isn't the case,
-so you have to encode this in the file name. Here's an example:
+Metadata, including the job, phase, and driver of the worklet is encoded in
+the worklet file name. Again, the `linter` example:
 
 [source,bash,indent=2]
 ----
 netdisco/worklet/linter/main.py
 ----
 
-This is the `main` phase of the `linter` job. The model is this:
+The generic model for naming is this:
 
 [source,bash,indent=2]
 ----
-netdisco/worklet/<job name>
-                /<optional namespace components>
-                /<phase>
-                /<optional driver>.py
+netdisco/worklet/<job name> (required)
+                /<optional>/<namespace>/<components>/...
+                /<phase>    (required)
+                /<optional driver>
+                .py         (required)
 ----
 
 Another example, this time all the worklets for the `arpnip` job:
@@ -90,39 +131,11 @@ netdisco/worklet/arpnip/nodes/early.py
 netdisco/worklet/arpnip/nodes/main/direct.py
 netdisco/worklet/arpnip/nodes/main/cli.py
 netdisco/worklet/arpnip/nodes/main/snmp.py
-netdisco/worklet/arpnip/store.py
 netdisco/worklet/arpnip/subnets/main/snmp.py
+netdisco/worklet/arpnip/store.py
 netdisco/worklet/arpnip/hooks/late.py
 ----
 
-== Files Location
-
-The Python `netdisco` module is a namespace module as described in https://peps.python.org/pep-0420/[PEP-420]. This means you do _not_ have an `__init__.py` module. Just the `.py` files as above.
-
-Use the https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH[`PYTHONPATH` environment variable] to let Netdisco find your Python files. However, they are not
-automatically discovered.
-
-Configure the `extra_python_worker_plugins` setting to tell Netdisco about your
-worklets. It's a list, of the module names (with dot separators), and one tweak for drivers. The `linter` example above is configured as:
-
-[source,yaml,indent=2]
-----
-extra_python_worker_plugins:
-  - 'linter.main'
-----
-
-The `arpnip` example above is configured as:
-
-[source,yaml,indent=2]
-----
-extra_python_worker_plugins:
-  - 'arpnip.check'
-  - 'arpnip.nodes.early'
-  - 'arpnip.nodes.main': ['direct', 'cli', 'snmp']
-  - 'arpnip.nodes.store'
-  - 'arpnip.subnets.main': ['snmp']
-  - 'arpnip.hooks.late'
-----
 
 == Worklet Helper Module
 
@@ -134,44 +147,79 @@ convenience functions for writing worklets.
 from netdisco.util.worklet import debug, context as c
 ----
 
-=== Job metadata
+=== Job Metadata
+
+Read-only access to Job parameters, such as action, device, subaction (or the
+extra alias), and port.
 
 [source,python,indent=2]
 ----
+from netdisco.util.worklet import context as c
 device = c.job.device
+port   = c.job.port
+# etc...
 ----
 
-=== `vars` stash
+=== Stash
 
-In Perl worklets the `vars()` cache is used to hold data for the lifetime of the
-worker job, and used for passing data between worklets. It's particularly useful
-when different drivers can gather data their own way, and then a single `store`
-routine writes it to the database.
-
-Unfortunately in Python `vars` is a keyword so we call it `stash` instead
+The stash provides a way to pass data between all the worklets, both Perl
+and Python. It is a dictionary, and will throw KeyError if an entry isn't
+found.
 
 [source,python,indent=2]
 ----
+from netdisco.util.worklet import context as c
 filename = c.stash.get('file_to_lint')
+c.stash.set('new_filename', '/path/to/config.yaml')
 ----
 
-
+If you're also writing Perl worklets, this is analogous to the `vars` cache,
+and the two are synchronised. That is, entries in `vars` will appear in the
+Stash in Python, and those added by Python workers will appear back in `vars`
+afterwards.
 
 === Configuration Settings
 
+Read-only access to Netdisco configuration settings at the time the worklet
+is executed. It is a dictionary, and will throw KeyError if an entry isn't
+found. You cannot modify the runtime configuration.
+
 [source,python,indent=2]
 ----
-.
+from netdisco.util.worklet import context as c
+log_level = c.setting('log')
 ----
+
+The `device_auth` setting is always limited before executing a worklet to
+just the entries that match the device/platform/driver.
 
 === `debug` Logging
 
+Submit a log message, which is printed if the `log` setting is `debug`.
+The message is prefixed with the process ID of the worklet.
+
 [source,python,indent=2]
 ----
-.
+from netdisco.util.worklet import debug
+debug('nothing to see here, please move along')
+----
+
+In the debug log, the worklet is also indicated by lines showing the
+Python subprocess starting and stopping:
+
+[source,shell,indent=2]
+----
+[74831] 2024-08-19 18:31:50 debug ⮕ worker PythonShim linter.main p0
+[74831] 2024-08-19 18:31:50 debug ↪ 🐍 dispatching to linter.main
+[74831] 2024-08-19 18:31:50 debug [74836] target: /Users/oliver/environments/deployment.yml
+[74831] 2024-08-19 18:31:50 debug ↩ 🐍 returned from linter.main pid 74836 exit 0
+[74831] 2024-08-19 18:31:50 debug ⬅ (done) Linted OK
 ----
 
 === Worklet Status
+
+Very important for worklets! Returns a status and log message. The status can
+be "done", "defer", "info", "error" or you can leave it blank.
 
 [source,python,indent=2]
 ----
