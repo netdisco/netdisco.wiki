@@ -31,42 +31,23 @@ cli, etc.).
   Python for accessing the Netdisco database (yet).
 * Efficiency - each Python worklet is called in its own subprocess, which
   is a bit slow if there are many. Use the Stash to pass data between them.
-* Data size - Netdisco vars and config must not be greater than 128KB at
-  worklet start. Passing back more data in the stash is not affected.
+* Data size - Netdisco vars and config must not be greater than 128KB each at
+  worklet start. Passing back more data in the stash is not a problem.
+* Worklet Priority - No support for `priority` workerconf setting, instead
+  you must use only `driver`.
 
-== Quick Examples
+== Simple Example
 
 [source,python,indent=2]
 ----
 # file netdisco/worklet/stats/early.py
 import platform
-from netdisco.util.worklet import context as c
-
-def main():
-    c.stash.set('python_ver', platform.python_version())
-    c.status.info('stashed Python version')
-
-if __name__ == '__main__':
-    main()
-----
-
-[source,python,indent=2]
-----
-# file netdisco/worklet/linter/main.py
 from netdisco.util.worklet import debug, context as c
 
 def main():
-    target = c.job.subaction or c.stash.get('file_to_lint')
-    debug('target: ' + target)
-
-    # do some work
-    found_issues = False
-    debug(f'{p.line}: ({p.rule}) {p.desc}')
-
-    if found_issues:
-        c.status.error('Lint errors, view with --debug')
-    else:
-        c.status.done('Linted OK')
+    c.stash.set('python_ver', platform.python_version())
+    debug(f'asked Python for its version')
+    c.status.info('stashed Python version')
 
 if __name__ == '__main__':
     main()
@@ -148,6 +129,13 @@ netdisco/worklet/arpnip/store.py
 netdisco/worklet/arpnip/hooks/late.py
 ----
 
+Note that in Perl, several worklets can be bundled into the same Package file.
+In Python, each worklet is in its own file.
+
+== Worklet Entrypoint
+
+We use the `if +__name__+ == '+__main__+':` idiom to enter the worklet, as in
+the examples.
 
 == Worklet Helper Module
 
