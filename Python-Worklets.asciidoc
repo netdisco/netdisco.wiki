@@ -257,11 +257,14 @@ worker to gather data from the database to pass to Python.
 
 [source,perl,indent=2]
 ----
+# App/NetdiscoX/Worker/Plugin/MyJob.pm
+# phase => early
 vars->{'file_to_lint'} ||= '/path/to/file.yaml';
 ----
 
 [source,python,indent=2]
 ----
+# netdisco/worklet/myjob/main.py
 c.stash.get('file_to_lint')
 ----
 
@@ -273,10 +276,13 @@ the database in a Perl `store` worklet.
 
 [source,python,indent=2]
 ----
+# netdisco/worklet/myjob/main.py
 c.stash.set('python_ver', platform.python_version())
 ----
 
 [source,perl,indent=2]
 ----
+# App/NetdiscoX/Worker/Plugin/MyJob.pm
+# phase => store
 $row->update({ python_ver => vars->{'python_ver'} })
 ----
