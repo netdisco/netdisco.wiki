@@ -132,6 +132,9 @@ netdisco/worklet/arpnip/hooks/late.py
 Note that in Perl, several worklets can be bundled into the same Package file.
 In Python, each worklet is in its own file.
 
+Also there is no equivalent of Perl's "NetdiscoX" package namespace (so far).
+Just put your Python worklets into the "netdisco" module namespace.
+
 == Worklet Entrypoint
 
 We use the `if +__name__+ == '+__main__+':` idiom to enter the worklet, as in
