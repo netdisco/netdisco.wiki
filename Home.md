@@ -20,7 +20,7 @@ See the demo at: [https://netdisco2-demo.herokuapp.com/](https://netdisco2-demo.
 
 ##  Installation
 
-Netdisco is written in Perl and is self-contained apart from the PostgreSQL database, so is very easy to install and runs well on any linux or unix system. Please check out the [installation instructions](https://metacpan.org/pod/App::Netdisco) on CPAN.
+Netdisco is written in Perl and Python and self-contained apart from the PostgreSQL database, so is very easy to install and runs well on any linux or unix system. Please check out the [installation instructions](https://metacpan.org/pod/App::Netdisco) on CPAN.
 
 We also have [docker images](https://github.com/netdisco/netdisco-docker) if you prefer.
 
