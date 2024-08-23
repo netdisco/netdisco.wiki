@@ -1,0 +1,28 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== Introduction
+
+== Testing
+
+[source,bash,indent=2]
+----
+% cd git/netdisco/share/python/netdisco
+% poetry run run_worklet netdisco worklet stats early | base64 -d
+{"status": "info", "log": "stashed Python version", "vars": {"python_ver": "3.12.5"}}
+
+% export ND2_VARS='{"file_to_lint":"/Users/oliver/environments/deployment.yml"}'
+% poetry run run_worklet netdisco worklet linter main | base64 -d
+{"status": "done", "log": "Linted OK", "vars": {}}
+----
