@@ -54,7 +54,8 @@ if __name__ == '__main__':
 == Worklets Configuration
 
 Configure the `extra_python_worker_plugins` setting to tell Netdisco about your
-worklets. It's a list of the module names (with dot separators).
+worklets. It's a list of the module names (with dot separators). The order of entries
+is not significant.
 
 You can implement whole backend jobs in Python, or just add some worklets in Python to
 a backend job already implemented in Perl. Netdisco ensures worklets are called in the
