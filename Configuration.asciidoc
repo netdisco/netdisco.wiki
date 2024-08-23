@@ -2905,7 +2905,7 @@ called `netdiscox` or whatever you set `extra_python_worker_package_namespace`
 to, followed by the directory `worklet`.
 
 Use the https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH[`PYTHONPATH` environment variable]
-to let Netdisco load your Python files.
+to let Netdisco find and load your Python files.
 
 '''
 
@@ -2913,8 +2913,16 @@ to let Netdisco load your Python files.
 
 Value: String. Default: "netdiscox"
 
-The Python https://peps.python.org/pep-0420/[Namespace Package] where
+The Python https://peps.python.org/pep-0420/[namespace package] where
 user-supplied worklets are found.
+
+'''
+
+==== `enable_python_worklets`
+
+Value: Boolean. Default: true
+
+Set this to `false` if you wish to disable the whole Python worklet subsystem.
 
 '''
 
