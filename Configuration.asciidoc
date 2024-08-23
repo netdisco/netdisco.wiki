@@ -1050,6 +1050,16 @@ Records.
 
 '''
 
+==== `thousands_separator`
+
+Value: String. Default: None.
+
+Set to a separator for displaying large numbers, for example "," would 
+configure Netdisco to display one million as "1,000,000". In some locales
+the preference is "." instead.
+
+'''
+
 ==== `inventory_collapse_threshold`
 
 Value: Number. Default: 0.
@@ -2232,10 +2242,24 @@ nodes are archived if they're not in the device tables at the time of polling.
 
 ==== `expire_devices`
 
-Value: Number of Days. Default: 60
+Value: Number of days OR mapping of ACL to number of days. Default: 60
 
 Devices that have not been refreshed in this number of days will be removed.
 All nodes connected to this device will be removed as well.
+
+The setting can take a number, which is then used for all devices. Or, you
+can provide a mapping of ACL group to number, to apply different values to
+different groups of devices. If your ACL groups are not exhaustive, then
+some devices won't be expired, ever.
+
+The default is equivalent to:
+
+[source,yaml,indent=2]
+----
+expire_devices:
+  'group:__ANY__': 60
+----
+
 
 '''
 
@@ -2840,6 +2864,57 @@ You can prefix module names with `X::`, and Netdisco will prepend
 `App::NetdiscoX::Worker::Plugin::` to the entry. For example,
 `X::ConfigBackup` will load the `App::NetdiscoX::Worker::Plugin::ConfigBackup`
 module.
+
+'''
+
+==== `python_worker_plugins`
+
+Value: List of Modules. Default: List of bundled plugin names.
+
+Netdisco's worker plugin system allows you to alter, add to, remove, or
+override, stages of the backend daemon's activity.  Plugins can be distributed
+independently from Netdisco and are an alternative to source code patches.
+This setting is the list of Plugins which are used in the default Netdisco
+distribution.
+
+TIP: See the https://github.com/netdisco/netdisco/wiki/Python-Worklets[Python
+Worklets] documentation for how to write and manage backend worker actions.
+
+If you only want to add to the default list then use the
+`extra_python_worker_plugins` setting, below, which allows the Netdisco developers to
+update default `worker_plugins` in a future release.
+
+Any change should go into your local `deployment.yml` configuration file. If
+you want to view the default settings, see the `share/config.yml` file in the
+App::Netdisco distribution.
+
+'''
+
+==== `extra_python_worker_plugins`
+
+Value: List of Modules. Default: Empty List.
+
+This setting is used if you want to add new plugins but not change the set
+enabled by default. The order of the entries is _not_ significant.
+
+TIP: See the https://github.com/netdisco/netdisco/wiki/Python-Worklets[Python
+Worklets] documentation for how to write and manage backend worker actions.
+
+Netdisco will load worklets from a https://peps.python.org/pep-0420/[namespace package]
+called `netdiscox` or whatever you set `extra_python_worker_package_namespace`
+to, followed by the directory `worklet`.
+
+Use the https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH[`PYTHONPATH` environment variable]
+to let Netdisco load your Python files.
+
+'''
+
+==== `extra_python_worker_package_namespace`
+
+Value: String. Default: "netdiscox"
+
+The Python https://peps.python.org/pep-0420/[Namespace Package] where
+user-supplied worklets are found.
 
 '''
 
