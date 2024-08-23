@@ -26,15 +26,13 @@ cli, etc.).
 
 == Limitations
 
-* Database connection - you need to pass data back in the `stash` to be
-  written by a Perl worklet running in the `store` phase. There's no help in
-  Python for accessing the Netdisco database (yet).
+* Database connection - there's no help in Python for accessing the Netdisco
+  database (yet). You need to pass data back in the `stash` to be
+  written by a Perl worklet running in the `store` phase.
 * Efficiency - each Python worklet is called in its own subprocess, which
   is a bit slow if there are many. Use the Stash to pass data between them.
 * Data size - Netdisco vars and config must not be greater than 128KB each at
-  worklet start. Passing back more data in the stash is not a problem.
-* Worklet Priority - No support for `priority` workerconf setting, instead
-  you must use only `driver`.
+  worklet start. Passing _back_ more data in the stash is not a problem.
 
 == Simple Example
 
@@ -53,30 +51,26 @@ if __name__ == '__main__':
     main()
 ----
 
-== Files Location
-
-The Python `netdisco` module is a namespace module as described in
-https://peps.python.org/pep-0420/[PEP-420].
-
-Use the https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH[`PYTHONPATH` environment variable]
-to let Netdisco load your Python files. However, they are not automatically discovered.
+== Worklets Configuration
 
 Configure the `extra_python_worker_plugins` setting to tell Netdisco about your
-worklets. It's a list, of the module names (with dot separators), and one tweak for drivers.
+worklets. It's a list of the module names (with dot separators).
 
 You can implement whole backend jobs in Python, or just add some worklets in Python to
 a backend job already implemented in Perl. Netdisco ensures worklets are called in the
 right order (by phase, namespace, driver priority, etc.).
 
-The `linter` example above is configured as:
+The action, phase, and driver of the worklet can be encoded in the module name.
+
+So, the `stats` example above is configured as:
 
 [source,yaml,indent=2]
 ----
 extra_python_worker_plugins:
-  - 'linter.main'
+  - 'stats.early'
 ----
 
-The more complex `arpnip` job would in theory be configured as:
+The more complex `arpnip` job could in theory be configured as:
 
 [source,yaml,indent=2]
 ----
@@ -84,24 +78,51 @@ extra_python_worker_plugins:
   - 'arpnip.check'
   - 'arpnip.nodes.early'
   - 'arpnip.nodes.main': ['direct', 'cli', 'snmp']
-  - 'arpnip.subnets.main': ['snmp']
+  - 'arpnip.subnets.main.snmp'
   - 'arpnip.nodes.store'
   - 'arpnip.hooks.late'
 ----
 
+You can avoid repeating the same action and phase for multiple drivers by
+providing a list of drivers as in the `arpnip` example, above. Note that
+they are still separate module files.
+
+For additional configuration on a worklet, such as `priority` or ACLs, instead
+provide a dictionary with settings:
+
+[source,yaml,indent=2]
+----
+extra_python_worker_plugins:
+  - 'arpnip.nodes.extra.main':
+      priority: 250
+      only: ['vendor:cisco', 'os:ios-xr']
+----
+
+Any settings provided this way will override what's in the module name. Only
+the job and phase are required in the module name, and it must of course be
+unique.
+
 If you add entries with local worklets to `extra_python_worker_plugins` they're
 merged with the built-in ones from `python_worker_plugins`.
 
-== File Names
+== Files Location and Naming
+
+Use the https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH[`PYTHONPATH` environment variable]
+to let Netdisco load your Python files. However, they are not automatically
+discovered - see above for the `extra_python_worker_plugins` setting.
+
+Netdisco will load worklets from a https://peps.python.org/pep-0420/[namespace package]
+called `netdiscox` or whatever you set `extra_python_worker_package_namespace`
+to, followed by the directory `worklet`.
 
 Metadata, including the job, phase, and driver of the worklet is encoded in
 the worklet file name.
 
-Again, the `linter` example:
+For example the `linter` worklet lives in the filesystem at:
 
 [source,bash,indent=2]
 ----
-netdisco/worklet/linter/main.py
+.../PYTHONPATH/netdisco/worklet/linter/main.py
 ----
 
 The model for Python worklet naming is:
@@ -109,9 +130,10 @@ The model for Python worklet naming is:
 [source,bash,indent=2]
 ----
 netdisco/worklet/<job name> (required)
-                /<optional>/<namespace>/<components>/...
+                /<optional>/<job-stage>/<components>/...
                 /<phase>    (required)
                 /<optional driver>
+                /<optional>/<namespace>/<components>/...
                 .py         (required)
 ----
 
@@ -131,9 +153,6 @@ netdisco/worklet/arpnip/hooks/late.py
 
 Note that in Perl, several worklets can be bundled into the same Package file.
 In Python, each worklet is in its own file.
-
-Also there is no equivalent of Perl's "NetdiscoX" package namespace (so far).
-Just put your Python worklets into the "netdisco" module namespace.
 
 == Worklet Entrypoint
 
