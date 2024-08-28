@@ -70,7 +70,7 @@ You *must* have `python3` installed *before* upgrading. Python 3.9+ is required.
 Luckily the OS package for `python3` is usually called `python3`, so go ahead and
 install that with your local package manager (`yum`, `dnf`, `apt-get`, `zypper`, etc).
 
-Test it's working with: `python3 --version`
+Test it's working with: `python3 --version`. Make sure you have 3.9+.
 
 If installation fails, you can recover by running:
 
