@@ -65,7 +65,7 @@ This feature release adds an SSH collector implementation for Python worklets.
 This feature release includes an integration written in Python. Consequently...
 
 [WARNING]
-You *must* have `python3` installed *before* upgrading.
+You *must* have `python3` installed *before* upgrading. Python 3.9+ is required.
 
 Luckily the OS package for `python3` is usually called `python3`, so go ahead and
 install that with your local package manager (`yum`, `dnf`, `apt-get`, `zypper`, etc).
