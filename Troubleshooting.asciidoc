@@ -80,6 +80,38 @@ types `discoverall`, `macwalk`, `arpwalk`, and `nbtwalk` will enqueue one
 corresponding single-device job for each known device. The Netdisco backend
 daemon will then process the queue (in a random order).
 
+== `Can't connect to TCP port 5000 on ::`
+
+This is a problem with binding to server's IP address, which reports IPv6
+capability, if you are only using an IPv4 address.
+
+In the netdisco logs, `~/logs/netdisco-web.log`, you will see:
+
+```
+2024/08/29-14:55:55 Starman::Server (type Net::Server::PreFork) starting! pid(3862)
+Resolved [*]:5000 to [::]:5000, IPv6
+Not including resolved host [0.0.0.0] IPv4 because it will be handled by [::] IPv6
+Binding to TCP port 5000 on host :: with IPv6
+2024/08/29-14:55:55 Can't connect to TCP port 5000 on :: [Invalid argument]
+  at line 66 in file /home/netdisco/perl5/lib/perl5/Net/Server/Proto/TCP.pm
+```
+
+This is resolved by setting the environment variable `IPV` to `4`,
+before starting netdisco-web:
+
+```
+$ export IPV=4
+$ /home/netdisco/bin/netdisco-web start
+```
+
+The content of IPV can be checked by:
+
+```
+$ printenv | grep IPV
+```
+
+It is advisable to set the IPV environment variable in your `netdisco` user's .bashrc source script.
+
 == My Device details look all wrong!
 
 See the tips at https://github.com/netdisco/netdisco/wiki/Vendor-Tips[Vendor
