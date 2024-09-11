@@ -221,6 +221,27 @@ Add the following to your configuration:
 
  table_pagesize: -1
 
+== Python 
+
+As of version 2.077011, Python 3.9+ is required. Here are some tips if you encounter `Installing Alien::poetry failed.` errors:
+
+If you have multiple Python versions, make sure the one you want to use is first in PATH, or pass a modified PATH to the cpanm installer:
+
+     PATH=/opt/python-3.11/bin/:$PATH cpanm App::Netdisco
+
+On Ubuntu 22.04, it is reported that installing the venv-package is required:
+
+    apt-get install python3.10-venv
+
+On enterprise proxies, Poetry might not use the system CA bundle. This can be rectified by passing SSL_CERT_FILE and REQUESTS_CA_BUNDLE (example for SLES):
+
+    REQUESTS_CA_BUNDLE=/var/lib/ca-certificates/ca-bundle.pem SSL_CERT_FILE=/var/lib/ca-certificates/ca-bundle.pem ./perl5/bin/localenv cpanm --notest App::Netdisco
+
+
+To downgrade to the last version that doesn't have this requirement:
+
+    curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco@2.076006
+
 == Further Reading...
 
 Other ways to run and host the web application can be found in the
