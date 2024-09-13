@@ -58,25 +58,25 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 == 2.079001
 
-A security issue in one of Netdisco's dependencies makes this a recommended
+A security issue in one of Netdisco's Python dependencies makes this a recommended
 upgrade. Python's `pyca/cryptography` library had a vulnerable OpenSSL.
 
 This release also brings improvements to `netdisco-do show` and Custom Fields.
+
+A new `snmp_object` parameter is added to Device Custom Field settings. Passing
+any SNMP leaf name will make Netdisco retrieve data and populate the field.
+See the Configuration Guide for details.
 
 Adding `--quiet` to `netdisco-do show` will cause it to emit a compact JSON
 representation of the data, instead of pretty printing the data structure.
 
 There is support for Device Custom Fields to contain JSON arrays, which are
-rendered in the web interface as a list of items.
+rendered in the web interface as a list of items. See the Configuration Guide.
 
 When using `netdisco-do` to update a Custom Field (with action `cf_<fieldname>`)
 you can pipe the field value on standard input with parameters `--quiet --extra '-'`.
 This is to support values that would cause the operating system to reject a long
 command-line invocation.
-
-The above allow implementation of a new `snmp_object` parameter for Device
-Custom Field settings. Passing an SNMP leaf name will make Netdisco retrieve data
-and populate the field. See the Configuration Guide for details.
 
 == 2.078000
 
