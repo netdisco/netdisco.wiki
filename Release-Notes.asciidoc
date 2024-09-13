@@ -56,6 +56,19 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.079001
+
+This feature release brings improvements to `netdisco-do show` and Custom Fields.
+
+Adding `--quiet` to `netdisco-do show` will cause it to emit a compact JSON
+representation of the data, instead of pretty printing the data structure.
+
+There is support for Device Custom Fields to contain JSON arrays, which are
+rendered in the web interface as a list of items.
+
+When using `netdisco-do` to update a Custom Field (with action `cf_<fieldname>`)
+you can pipe the content on standard input with parameters `--quiet --extra '-'`
+
 == 2.078000
 
 This feature release adds an SSH collector implementation for Python worklets.
