@@ -58,7 +58,10 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 == 2.079001
 
-This feature release brings improvements to `netdisco-do show` and Custom Fields.
+A security issue in one of Netdisco's dependencies makes this a recommended
+upgrade. Python's `pyca/cryptography` library had a vulnerable OpenSSL.
+
+This release also brings improvements to `netdisco-do show` and Custom Fields.
 
 Adding `--quiet` to `netdisco-do show` will cause it to emit a compact JSON
 representation of the data, instead of pretty printing the data structure.
