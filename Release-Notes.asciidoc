@@ -67,7 +67,9 @@ There is support for Device Custom Fields to contain JSON arrays, which are
 rendered in the web interface as a list of items.
 
 When using `netdisco-do` to update a Custom Field (with action `cf_<fieldname>`)
-you can pipe the content on standard input with parameters `--quiet --extra '-'`
+you can pipe the field value on standard input with parameters `--quiet --extra '-'`.
+This is to support values that would cause the operating system to reject a long
+command-line invocation.
 
 == 2.078000
 
