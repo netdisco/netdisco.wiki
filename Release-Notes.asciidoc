@@ -74,6 +74,10 @@ you can pipe the field value on standard input with parameters `--quiet --extra 
 This is to support values that would cause the operating system to reject a long
 command-line invocation.
 
+The above allow implementation of a new `snmp_object` parameter for Device
+Custom Field settings. Passing an SNMP leaf name will make Netdisco retrieve data
+and populate the field. See the Configuration Guide for details.
+
 == 2.078000
 
 This feature release adds an SSH collector implementation for Python worklets.
