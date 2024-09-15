@@ -409,11 +409,12 @@ The `hidden` setting will hide the field in the web interface (Device Details
 or Ports tab).
 
 Specifically for Device fields, Netdisco can retrieve an SNMP object
-leaf or table column into the field. Add an `snmp_object` setting which can be
-a method from `SNMP::Info` or an SNMP object, optionally qualified with a MIB.
-Netdisco automatically handles the object returning a single value or a table
-column. The content of `snmp_object` should be similar to what's passed in
-`-e` for `netdisco-do show`, for example:
+leaf or table column into the field. To use this feature you must have the
+https://jqlang.github.io/jq/[jq] utility installed. Add an `snmp_object`
+setting which can be a method from `SNMP::Info` or an SNMP object, optionally
+qualified with a MIB. Netdisco automatically handles the object returning a
+single value or a table column. The content of `snmp_object` should be
+similar to what's passed in `-e` for `netdisco-do show`, for example:
 
 [source,bash,indent=0]
 ~/bin/netdisco-do show -d 192.0.2.1 -e sysName
