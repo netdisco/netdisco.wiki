@@ -381,6 +381,8 @@ custom_fields:
       editable: true
     - name: 'warranty'
       hidden: true
+    - name: 'contacts'
+      json_list: true
     - name: 'imei'
       label: 'IMEI'
       snmp_object: 'CISCO-WAN-3G-MIB::c3gImei'
