@@ -172,36 +172,35 @@ If you followed the installation instructions, then you should have set the
 database connection parameters to match those of your local system. That is,
 the database `name`, `host`, `user` and `pass`.
 
-```yaml
+[source,yaml,indent=0]
 database:
   name: 'netdisco'
   user: 'changeme'
   pass: 'changeme'
   #host: 'localhost'
   #displayname: 'Backbone'
-```
 
-===== `name`
+==== `name`
 
 Value: String. Default: `netdisco`
 
 name of the database you want netdisco to connect to.
 
-===== `user`
+==== `user`
 
 Value: String. Default: `changeme`
 
 username used to connect to the database. see `host` for
 caveats.
 
-===== `pass`
+==== `pass`
 
 Value: String. Default: `changeme`
 
 password used to connect to the database. see `host` for
 caveats.
 
-===== `host`
+==== `host`
 
 Value: String. Default: empty
 
@@ -218,7 +217,7 @@ for details.
 
 TIP: the host field can also contain other attributes that can go into a Postgres connection string, e.g. to connect on a custom port to the first writeable replica in a cluster: `host: 'pg1.example.org,pg2.example.org;port=5433;target_session_attrs=read-write'`
 
-===== `displayname`
+==== `displayname`
 
 Value: String. Default: "Default"
 
@@ -367,8 +366,9 @@ Value: List of setting dictionaries under the `device` and `device_port` keys.
 Default: None.
 
 Activates custom fields (or attributes) on Devices or Device Ports in which
-you can store arbitrary data (text format). You do NOT have to make any
-changes to the database schema for this, it is automatically managed.
+you can store arbitrary data (text or JSON array). You do NOT have to make any
+changes to the database schema for this, it is automatically managed. Netdisco
+can also retrieve specified SNMP objects into a custom field.
 
 Configuration is a list of field settings for either Device or Device Ports.
 For example:
@@ -381,6 +381,9 @@ custom_fields:
       editable: true
     - name: 'warranty'
       hidden: true
+    - name: 'imei'
+      label: 'IMEI'
+      snmp_object: 'CISCO-WAN-3G-MIB::c3gImei'
   device_port:
     - name: 'patch'
       editable: true
@@ -402,6 +405,21 @@ immediately updated in the database.
 
 The `hidden` setting will hide the field in the web interface (Device Details
 or Ports tab).
+
+Specifically for Device fields, Netdisco can retrieve an SNMP object
+leaf or table column into the field. Add an `snmp_object` setting which can be
+a method from `SNMP::Info` or an SNMP object, optionally qualified with a MIB.
+Netdisco automatically handles the object returning a single value or a table
+column. The content of `snmp_object` should be similar to what's passed in
+`-e` for `netdisco-do show`, for example:
+
+[source,bash,indent=0]
+~/bin/netdisco-do show -d 192.0.2.1 -e sysName
+~/bin/netdisco-do show -d 192.0.2.1 -e CISCO-WAN-3G-MIB::c3gImei
+
+Use of `snmp_object` implies `editable: false` and `json_list: true`. The
+`json_list` boolean setting for a device custom field can be used if you're
+inserting your own data and wish it to be displayed as a list in the web.
 
 Specifically for Device Port fields, you can add a `default` setting (boolean)
 for whether the column is included in defaults ("checked") or not, and a
