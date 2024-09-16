@@ -95,8 +95,9 @@ https://www.postgresql.org/docs/9.5/functions-json.html[JSON operators] to
 retrieve the JSON field as a column. Nothing very fancy, there.
 
 However, Netdisco can also render lists of items. This is done by embedding
-JSON inside the custom field (as text), then converting on the way out, into
-a PostgreSQL ARRAY, which Netdisco accepts. The example below does this.
+a JSON Array inside the custom field (as text), then converting on the way
+out, into a PostgreSQL ARRAY, which Netdisco accepts. The example below
+does this.
 
 For extra shiny, the example is also populating the custom fields with
 SNMP Objects each time the device is discovered. This bit is, of course,
