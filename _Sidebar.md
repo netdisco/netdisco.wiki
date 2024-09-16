@@ -3,7 +3,6 @@
 Netdisco
 ========
 
-- [[Home]]
 - **[[Configuration]]** ⚙
   - [[Environment Variables]]
 - [[API]]
@@ -20,7 +19,7 @@ Netdisco
 - [[Bleeding Edge]]
 - [[Headless Update]]
 
-### Concepts
+### Concepts
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
 - [[Node names / NetBIOS]]
 
@@ -38,7 +37,7 @@ Netdisco
 - [[Wishlist]]
 - [sshcollector Deprecation](https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation)
 
-### Developing
+### Developing
 - [[Developing]]
 - [[Internal ABI]]
   - [[Python Extensions]]
