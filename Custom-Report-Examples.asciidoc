@@ -87,7 +87,8 @@ reports:
 
 === Custom Fields in a Query
 
-An example of accessing Custom Fields in the query.
+An example of accessing https://github.com/netdisco/netdisco/wiki/Configuration#custom_fields[Custom Fields]
+in the query.
 
 If your custom field is just a text string, use the regular PostgreSQL
 https://www.postgresql.org/docs/9.5/functions-json.html[JSON operators] to
