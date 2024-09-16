@@ -223,24 +223,33 @@ Add the following to your configuration:
 
 == Python 
 
-As of version 2.077011, Python 3.9+ is required. Here are some tips if you encounter `Installing Alien::poetry failed.` errors:
+As of version 2.077011, Python 3.9+ is required.
 
-If you have multiple Python versions, make sure the one you want to use is first in PATH, or pass a modified PATH to the cpanm installer:
+The installation will fail if you have an old Python. The failure will be in
+the Alien::poetry module.
 
-     PATH=/opt/python-3.11/bin/:$PATH cpanm App::Netdisco
+If you have multiple Python versions, make sure the one you want to use is
+first in PATH, or pass a modified PATH to the cpanm installer, for example:
 
-On Ubuntu 22.04, it is reported that installing the venv-package is required:
+  PATH=/opt/python-3.11/bin/:$PATH cpanm App::Netdisco
 
-    apt-get install python3.10-venv
+On Ubuntu 22.04 (and probably other Debian-based systems), `venv` package
+is also required:
 
-On enterprise proxies, Poetry might not use the system CA bundle. This can be rectified by passing SSL_CERT_FILE and REQUESTS_CA_BUNDLE (example for SLES):
+  apt-get install python3-venv
 
-    REQUESTS_CA_BUNDLE=/var/lib/ca-certificates/ca-bundle.pem SSL_CERT_FILE=/var/lib/ca-certificates/ca-bundle.pem ./perl5/bin/localenv cpanm --notest App::Netdisco
+If you access the internet through an enterprise proxy, the download of
+`python-poetry` may fail due to a mismatch in TLS Certificate Authority.
+This can be rectified by passing SSL_CERT_FILE and REQUESTS_CA_BUNDLE,
+for example (with SLES):
 
+  REQUESTS_CA_BUNDLE=/var/lib/ca-certificates/ca-bundle.pem \
+    SSL_CERT_FILE=/var/lib/ca-certificates/ca-bundle.pem \
+    ./perl5/bin/localenv cpanm --notest App::Netdisco
 
-To downgrade to the last version that doesn't have this requirement:
+If all else fails, you can downgrade to a version without Python:
 
-    curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco@2.076006
+  curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco@2.076006
 
 == Further Reading...
 
