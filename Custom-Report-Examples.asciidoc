@@ -91,7 +91,7 @@ An example of accessing Custom Fields in the query. This example also uses field
 the content is JSON Array and converts that to a list; Netdisco renders PostgreSQL lists.
 
 [IMPORTANT]
-For this magic to work, you have to install the `jq` utility on your Netdisco backend
+If using `snmp_object` magic, you have to install the `jq` utility on your Netdisco backend
 server, either with an OS package or from upstream https://jqlang.github.io/jq/download/[here].
 
 [source,yaml,indent=0]
