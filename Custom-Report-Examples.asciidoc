@@ -32,15 +32,16 @@ in.
 
 The full specification for `reports:` setting is https://github.com/netdisco/netdisco/wiki/Configuration#reports[here in the configuration guide].
 
-= Port Reports
+== Port Reports
 
-== Ports that are down, Admin Up, for 2 months
+=== Ports that are down, Admin Up, for 2 months
 Contributed by Miha Kralj on the mailing list.
 
 The use case is that ports not used for at least two months should be shut down
 for security reasons. The time range is configurable inside the query.
 
-```yaml
+[source,yaml,indent=0]
+reports:
   - tag: portsdown_adminup_period
     label: 'Port down, Admin Up - 2 months'
     category: Port
@@ -61,13 +62,13 @@ for security reasons. The time range is configurable inside the query.
         AND device_port.port NOT LIKE '%Vlan%'
         AND (device.last_discover - (device.uptime - device_port.lastchange) /
         100 * interval '1 second') < (now() - interval '2 month') 
-```
 
-== Port speeds summary
+=== Port speeds summary
 
 Produce a summary of the number of ports of each different speed.
 
-```yaml
+[source,yaml,indent=0]
+reports:
   - tag: port_speeds
     label: 'Port Speeds'
     category: Port
@@ -80,14 +81,14 @@ Produce a summary of the number of ports of each different speed.
          WHERE up = 'up'
        GROUP BY speed
        ORDER BY total
-```
 
-= Device Report
+== Device Reports
 
-== Device Uptime
+=== Device Uptime
 Produce a report of device uptime.
 
-```yaml
+[source,yaml,indent=0]
+reports:
   - tag: uptime 
     label: 'Uptime' 
     category: Device
@@ -104,15 +105,15 @@ Produce a report of device uptime.
       (uptime /100 /60 % 60)) AS uptime 
       FROM device 
       ORDER BY name 
-```
 
-== Device Last Discovery Greater Than
+=== Device Last Discovery Greater Than
 
 Report devices which were last discovered more than some time ago.
 
 The time limit is configurable inside the query.
 
-```yaml
+[source,yaml,indent=0]
+reports:
   - tag: last_discovery_gt
     label: 'Device last discovery > 2 months'
     category: Device
@@ -129,37 +130,36 @@ The time limit is configurable inside the query.
         FROM device
         WHERE last_discover < (now() - interval '2 month')
         ORDER BY last_discover
-```
 
-== Subnets Configured on Devices
+=== Subnets Configured on Devices
 
 Reports what devices have subnets configured with their vlan description and vlan id
 
-```yaml
-- tag: SubnetsConfiguredOnDevices
-  category: IP
-  label: 'Subnets Configured on Devices'
-  columns:
-    - {Subnet: 'Subnet'}
-    - {Description: 'Description'}
-    - {VLANID: 'VLAN ID'}
-    - {DeviceNameConfigured: 'Device Name Configured'}
-  query: |
-    SELECT DISTINCT
-        CAST(s.net AS TEXT) AS Subnet,
-        dp.name AS Description,
-        COALESCE(dp.vlan, di.port) AS VLANID,
-        d.name AS DeviceNameConfigured
-    FROM
-        subnets s
-    JOIN
-        device_ip di ON s.net = di.subnet
-    JOIN
-       device d ON di.ip = d.ip
-    JOIN
-       device_port dp ON di.ip = dp.ip AND dp.port LIKE '%lan%' AND dp.port = di.port
-    WHERE
-       s.net IS NOT NULL
-    ORDER BY
-        Subnet, Description, VLANID, DeviceNameConfigured
-```
+[source,yaml,indent=0]
+reports:
+  - tag: SubnetsConfiguredOnDevices
+    category: IP
+    label: 'Subnets Configured on Devices'
+    columns:
+      - {Subnet: 'Subnet'}
+      - {Description: 'Description'}
+      - {VLANID: 'VLAN ID'}
+      - {DeviceNameConfigured: 'Device Name Configured'}
+    query: |
+      SELECT DISTINCT
+          CAST(s.net AS TEXT) AS Subnet,
+          dp.name AS Description,
+          COALESCE(dp.vlan, di.port) AS VLANID,
+          d.name AS DeviceNameConfigured
+      FROM
+          subnets s
+      JOIN
+          device_ip di ON s.net = di.subnet
+      JOIN
+        device d ON di.ip = d.ip
+      JOIN
+        device_port dp ON di.ip = dp.ip AND dp.port LIKE '%lan%' AND dp.port = di.port
+      WHERE
+        s.net IS NOT NULL
+      ORDER BY
+          Subnet, Description, VLANID, DeviceNameConfigured
