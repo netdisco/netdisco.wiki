@@ -4,30 +4,41 @@ Netdisco
 ========
 
 - [[Home]]
-- [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
 - **[[Configuration]]** ⚙
   - [[Environment Variables]]
 - [[API]]
-- [[Hooks]]
 - [[Cookbook]]
-- [[Troubleshooting]]
-- [[Install Tips]]
-- [[Vendor Tips]]
-- [[Database Tips]]
-- [[Custom Reports]]
-- [[Release Notes]]
-- [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
-- [[Commercial Support]]
 
-### Other Documentation
+### Installing
+- [[Release Notes]]
+- [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
+- [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
+- [[Install Tips]]
 - [[FreeBSD Install]]
 - [[openbsd install]]
 - [[SystemD]]
 - [[Bleeding Edge]]
 - [[Headless Update]]
+
+### Concepts
+- [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
+- [[Node names / NetBIOS]]
+
+### Tips and Tricks
+- [[Troubleshooting]]
+- [[Vendor Tips]]
+- [[Database Tips]]
+- [[Commercial Support]]
+
+### Features
+- [[Hooks]]
+- [[Custom Reports]]
 - [[Network Map]]
 - [Share, Browse SNMP data](https://github.com/netdisco/netdisco/wiki/Snapshot)
-- [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
+- [[Wishlist]]
+- [sshcollector Deprecation](https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation)
+
+### Developing
 - [[Developing]]
 - [[Internal ABI]]
   - [[Python Extensions]]
@@ -37,9 +48,6 @@ Netdisco
   - [[Python Worklets]]
 - [[Containers]]
 - [[Job Queue]]
-- [[Wishlist]]
-- [[Node names / NetBIOS]]
-- [sshcollector Deprecation](https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation)
 
 ### External Links
 - [Demo](https://netdisco2-demo.herokuapp.com/)
