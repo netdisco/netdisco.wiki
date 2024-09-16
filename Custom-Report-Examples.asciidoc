@@ -95,8 +95,8 @@ Take care over the use of "`\?`" in the SQL query - it is required to avoid conf
 between the "?" JSON operator, and bind parameters.
 
 [IMPORTANT]
-For this magic to work, it is required to install the `jq` utility on your Netdisco
-backend server, either with an OS package or from upstream https://jqlang.github.io/jq/download/[here].
+For this magic to work, you have to install the `jq` utility on your Netdisco backend
+server, either with an OS package or from upstream https://jqlang.github.io/jq/download/[here].
 
 [source,yaml,indent=0]
 custom_fields:
