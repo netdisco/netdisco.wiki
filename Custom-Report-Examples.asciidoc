@@ -103,7 +103,6 @@ custom_fields:
     - name: 'c3gGsmNetwork'
       label: 'GSM Network'
       snmp_object: 'CISCO-WAN-3G-MIB::c3gGsmNetwork'
-      
 reports:
   - tag: cisco_cellular_routers
     label: 'Cisco Cellular Routers'
