@@ -4,7 +4,7 @@ Netdisco
 ========
 
 - **[[Configuration]]** ⚙
-  - [[Environment Variables]]
+- [[Environment Variables]]
 - [[API]]
 - [[Cookbook]]
 
@@ -20,6 +20,7 @@ Netdisco
 - [[Headless Update]]
 
 ### Concepts
+- [[Concepts]]
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
 - [[Node names / NetBIOS]]
 
