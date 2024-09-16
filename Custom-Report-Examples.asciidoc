@@ -90,9 +90,13 @@ reports:
 An example of accessing Custom Fields in the query. This example also uses fields where
 the content is JSON Array and converts that to a list; Netdisco renders PostgreSQL lists.
 
-[WARNING]
+[CAUTION]
 Take care over the use of "`\?`" in the SQL query - it is required to avoid confusion
 between the "?" operator and bind parameters.
+
+[IMPORTANT]
+Install the `jq` utility on your Netdisco backend server, either with an OS package or
+from upstream https://jqlang.github.io/jq/download/[here].
 
 [source,yaml,indent=0]
 custom_fields:
