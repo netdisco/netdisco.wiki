@@ -32,7 +32,7 @@ Netdisco
 
 ### Features
 - [[Hooks]]
-- [[Custom Reports]]
+- [[Custom Report Examples]]
 - [[Network Map]]
 - [Share, Browse SNMP data](https://github.com/netdisco/netdisco/wiki/Snapshot)
 - [[Wishlist]]
