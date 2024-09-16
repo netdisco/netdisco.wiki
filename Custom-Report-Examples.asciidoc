@@ -87,12 +87,24 @@ reports:
 
 === Custom Fields in a Query
 
-An example of accessing Custom Fields in the query. This example also uses fields where
-the content is JSON Array and converts that to a list; Netdisco renders PostgreSQL lists.
+An example of accessing Custom Fields in the query.
+
+If your custom field is just a text string, use the regular PostgreSQL
+https://www.postgresql.org/docs/9.5/functions-json.html[JSON operators] to
+retrieve the JSON field as a column. Nothing very fancy, there.
+
+However, Netdisco can also render lists of items. This is done by embedding
+JSON inside the custom field (as text), then converting on the way out, into
+a PostgreSQL ARRAY, which Netdisco accepts. The example below does this.
+
+For extra shiny, the example is also populating the custom fields with
+SNMP Objects each time the device is discovered. This bit is, of course,
+optional.
 
 [IMPORTANT]
 If using `snmp_object` magic, you have to install the `jq` utility on your Netdisco backend
 server, either with an OS package or from upstream https://jqlang.github.io/jq/download/[here].
+This is already done in the Netdisco container releases!
 
 [source,yaml,indent=0]
 custom_fields:
