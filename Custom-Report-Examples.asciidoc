@@ -32,56 +32,6 @@ in.
 
 The full specification for `reports:` setting is https://github.com/netdisco/netdisco/wiki/Configuration#reports[here in the configuration guide].
 
-== Port Reports
-
-=== Ports that are down, Admin Up, for 2 months
-Contributed by Miha Kralj on the mailing list.
-
-The use case is that ports not used for at least two months should be shut down
-for security reasons. The time range is configurable inside the query.
-
-[source,yaml,indent=0]
-reports:
-  - tag: portsdown_adminup_period
-    label: 'Port down, Admin Up - 2 months'
-    category: Port
-    columns:
-      - { host: Device_name}
-      - { ip: ip}
-      - { port: Port}
-      - { name: Description}
-      - { status: Status}
-      - { status_admin: 'Status Admin'}
-      - { last_change: 'Last change'}
-    query: |
-      SELECT device.name AS host, device_port.ip, device_port.port, device_port.name, device_port.up AS status, device_port.up_admin AS status_admin,
-        to_char((device.last_discover - (device.uptime - device_port.lastchange) / 100 * interval '1 second'), 'YYYY-MM-DD HH24:MI:SS') as last_change from device_port
-      LEFT JOIN device ON device_port.ip = device.ip
-      WHERE device_port.up = 'down'
-        AND device_port.up_admin = 'up'
-        AND device_port.port NOT LIKE '%Vlan%'
-        AND (device.last_discover - (device.uptime - device_port.lastchange) /
-        100 * interval '1 second') < (now() - interval '2 month') 
-
-=== Port speeds summary
-
-Produce a summary of the number of ports of each different speed.
-
-[source,yaml,indent=0]
-reports:
-  - tag: port_speeds
-    label: 'Port Speeds'
-    category: Port
-    columns:
-      - {total: 'Count'}
-      - {speed: 'Speed'}
-     query: |
-       SELECT count(*) AS total, speed
-         FROM device_port
-         WHERE up = 'up'
-       GROUP BY speed
-       ORDER BY total
-
 == Device Reports
 
 === Device Uptime
@@ -105,6 +55,8 @@ reports:
       (uptime /100 /60 % 60)) AS uptime 
       FROM device 
       ORDER BY name 
+
+'''
 
 === Device Last Discovery Greater Than
 
@@ -130,6 +82,33 @@ reports:
         FROM device
         WHERE last_discover < (now() - interval '2 month')
         ORDER BY last_discover
+
+'''
+
+=== Custom Fields in a Query
+
+An example of accessing Custom Fields in the query. This example also uses fields where
+the content is JSON Array and converts that to a list; Netdisco renders PostgreSQL lists.
+
+[source,yaml,indent=0]
+reports:
+  - tag: cisco_cellular_routers
+    label: 'Cisco Cellular Routers'
+    category: Device
+    columns:
+      - { devname: 'Name' }
+      - { ip: 'Device IP', _searchable: true }
+      - { carrier: 'Carrier Network' }
+      - { imei: 'IMEI' }
+    query: |
+      SELECT COALESCE(NULLIF(dns,''), NULLIF(name,''), '') AS devname, ip,
+        ARRAY(SELECT json_array_elements_text((custom_fields ->> 'c3gGsmNetwork')::json))::text[] AS carrier,
+        ARRAY(SELECT json_array_elements_text((custom_fields ->> 'c3gImei')::json))::text[] AS imei
+      FROM device
+      WHERE custom_fields \? 'c3gGsmNetwork' OR custom_fields \? 'c3gImei'
+      ORDER BY ip ASC
+
+'''
 
 === Subnets Configured on Devices
 
@@ -163,3 +142,59 @@ reports:
         s.net IS NOT NULL
       ORDER BY
           Subnet, Description, VLANID, DeviceNameConfigured
+
+'''
+
+== Port Reports
+
+=== Ports that are down, Admin Up, for 2 months
+Contributed by Miha Kralj on the mailing list.
+
+The use case is that ports not used for at least two months should be shut down
+for security reasons. The time range is configurable inside the query.
+
+[source,yaml,indent=0]
+reports:
+  - tag: portsdown_adminup_period
+    label: 'Port down, Admin Up - 2 months'
+    category: Port
+    columns:
+      - { host: Device_name}
+      - { ip: ip}
+      - { port: Port}
+      - { name: Description}
+      - { status: Status}
+      - { status_admin: 'Status Admin'}
+      - { last_change: 'Last change'}
+    query: |
+      SELECT device.name AS host, device_port.ip, device_port.port, device_port.name, device_port.up AS status, device_port.up_admin AS status_admin,
+        to_char((device.last_discover - (device.uptime - device_port.lastchange) / 100 * interval '1 second'), 'YYYY-MM-DD HH24:MI:SS') as last_change from device_port
+      LEFT JOIN device ON device_port.ip = device.ip
+      WHERE device_port.up = 'down'
+        AND device_port.up_admin = 'up'
+        AND device_port.port NOT LIKE '%Vlan%'
+        AND (device.last_discover - (device.uptime - device_port.lastchange) /
+        100 * interval '1 second') < (now() - interval '2 month') 
+
+'''
+
+=== Port speeds summary
+
+Produce a summary of the number of ports of each different speed.
+
+[source,yaml,indent=0]
+reports:
+  - tag: port_speeds
+    label: 'Port Speeds'
+    category: Port
+    columns:
+      - {total: 'Count'}
+      - {speed: 'Speed'}
+     query: |
+       SELECT count(*) AS total, speed
+         FROM device_port
+         WHERE up = 'up'
+       GROUP BY speed
+       ORDER BY total
+
+'''
