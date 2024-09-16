@@ -90,7 +90,20 @@ reports:
 An example of accessing Custom Fields in the query. This example also uses fields where
 the content is JSON Array and converts that to a list; Netdisco renders PostgreSQL lists.
 
+[WARNING]
+Take care over the use of "`\?`" in the SQL query - it is required to avoid confusion
+between the "?" operator and bind parameters.
+
 [source,yaml,indent=0]
+custom_fields:
+  device:
+    - name: 'c3gImei'
+      label: 'IMEI Number'
+      snmp_object: 'CISCO-WAN-3G-MIB::c3gImei'
+    - name: 'c3gGsmNetwork'
+      label: 'GSM Network'
+      snmp_object: 'CISCO-WAN-3G-MIB::c3gGsmNetwork'
+      
 reports:
   - tag: cisco_cellular_routers
     label: 'Cisco Cellular Routers'
