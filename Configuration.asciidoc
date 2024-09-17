@@ -386,6 +386,7 @@ custom_fields:
     - name: 'imei'
       label: 'IMEI'
       snmp_object: 'CISCO-WAN-3G-MIB::c3gImei'
+      only: 'group:cellular_routers'
   device_port:
     - name: 'patch'
       editable: true
@@ -422,7 +423,10 @@ similar to what's passed in `-e` for `netdisco-do show`, for example:
 
 Use of `snmp_object` implies `editable: false` and `json_list: true`. The
 `json_list` boolean setting for a device custom field can be used if you're
-inserting your own data and wish it to be displayed as a list in the web.
+inserting your own data and wish it to be displayed as a list in the web. To
+avoid gathering data for all devices, add `only` or `no` ACL settings to the
+`custom_field` as in the example. Note that the field is still added to all
+devices, just that the gathering is restricted by the ACL.
 
 Specifically for Device Port fields, you can add a `default` setting (boolean)
 for whether the column is included in defaults ("checked") or not, and a
@@ -585,7 +589,7 @@ For Device Port hyperlinks, the following preset fields are available:
 * `ifindex` - port's SNMP Interface Index
 * Any Device Port Custom Field prefixed by `cf_`
 
-Actually, you can use any other variable which the web templates have access.
+Actually, you can use any other variable to which the web templates have access.
 Explore and take a look (for example https://github.com/netdisco/netdisco/blob/master/share/views/ajax/device/details.tt[the Device Details tab template]).
 Note that the preset fields listed above are automatically escaped for
 including in a URL.
