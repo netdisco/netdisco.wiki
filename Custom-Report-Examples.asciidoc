@@ -109,14 +109,22 @@ server, either with an OS package or from upstream https://jqlang.github.io/jq/d
 This is already done in the Netdisco container releases!
 
 [source,yaml,indent=0]
+....
+host_groups:
+  cellular_routers:
+    - '192.0.2.1'
+
 custom_fields:
   device:
     - name: 'c3gImei'
       label: 'IMEI Number'
       snmp_object: 'CISCO-WAN-3G-MIB::c3gImei'
+      only: 'group:cellular_routers'
     - name: 'c3gGsmNetwork'
       label: 'GSM Network'
       snmp_object: 'CISCO-WAN-3G-MIB::c3gGsmNetwork'
+      only: 'group:cellular_routers'
+
 reports:
   - tag: cisco_cellular_routers
     label: 'Cisco Cellular Routers'
@@ -136,8 +144,9 @@ reports:
          AND json_array_length((custom_fields ->> 'c3gGsmNetwork')::json) > 0)
         OR
         (custom_fields \? 'c3gImei'
-         AND json_array_length((custom_fields ->> 'c3gImei')::json)c3gImei > 0)
+         AND json_array_length((custom_fields ->> 'c3gImei')::json) > 0)
       ORDER BY ip ASC
+....
 
 [CAUTION]
 Take care over the use of "`\?`" in the SQL query - it is required to avoid confusion
