@@ -131,7 +131,12 @@ reports:
         ARRAY(SELECT json_array_elements_text((custom_fields ->> 'c3gGsmNetwork')::json))::text[] AS carrier,
         ARRAY(SELECT json_array_elements_text((custom_fields ->> 'c3gImei')::json))::text[] AS imei
       FROM device
-      WHERE custom_fields \? 'c3gGsmNetwork' OR custom_fields \? 'c3gImei'
+      WHERE
+        (custom_fields \? 'c3gGsmNetwork'
+         AND json_array_length((custom_fields ->> 'c3gGsmNetwork')::json) > 0)
+        OR
+        (custom_fields \? 'c3gImei'
+         AND json_array_length((custom_fields ->> 'c3gImei')::json)c3gImei > 0)
       ORDER BY ip ASC
 
 [CAUTION]
