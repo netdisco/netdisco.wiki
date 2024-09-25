@@ -36,5 +36,17 @@ schedule:
       hour: '14'
       min:  '05'
 
+= Excluding IP range from discovery, with exceptions
+
+This will exclude an IP range from discovery, but allow you to specify exceptions in case there are devices in that range which do need to be discovered. (Credit to ollyg for regex)
+
+[source,yaml,indent=0]
+discover_no:
+  - 'op:and'
+  - 'ip:10\.202\.\d+\.\d+'
+  - '!10.202.44.60'
+
+
+
 '''
 
