@@ -39,3 +39,6 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 - [ ] [attempt to map vlan to IP subnet](../issues/756)
 - [ ] [Telnet transport](../issues/817)
 - [x] [automation of pseudo device](../issues/881)
+- [ ] [](../issues/)
+- [ ] [](../issues/)
+- [ ] [](../issues/)
