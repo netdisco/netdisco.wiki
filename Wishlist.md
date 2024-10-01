@@ -48,3 +48,4 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 - [ ] [more logging status codes](../issues/1169)
 - [ ] [power supply and fan status for switch stacks and virtual chassis](../issues/1017)
 - [ ] [Custom Fields - Nodes](../issues/1159)
+- [ ] [show all port links in netmap](../issues/1097)
