@@ -59,9 +59,12 @@ relationships to Netdisco. Use the `show` command to troubleshoot this:
 
 == Netdisco Jobs
 
-Please read the section above, if you've not yet done so.
+Netdisco has four principal job types.
 
-Netdisco has four principal job types:
+The actions as named below will operate on one device only. Complementary job
+types `discoverall`, `macwalk`, `arpwalk`, and `nbtwalk` will enqueue one
+corresponding single-device job for each known device. The Netdisco backend
+daemon will then process the queue (in a random order).
 
 === discover
 
@@ -82,11 +85,6 @@ Gather MAC to IP mappings from known Devices reporting layer 3 capability.
 === nbtstat
 
 Poll a Node to obtain its NetBIOS name.
-
-The actions as named above will operate on one device only. Complementary job
-types `discoverall`, `macwalk`, `arpwalk`, and `nbtwalk` will enqueue one
-corresponding single-device job for each known device. The Netdisco backend
-daemon will then process the queue (in a random order).
 
 '''
 
