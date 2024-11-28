@@ -40,6 +40,12 @@ or
 
 Which you use will depend on the device OS version.
 
+== CDP advertised IP on Cisco
+
+To set the management IP advertised over CDP, use this command:
+
+ cdp mgmt-address ipv4 1.2.3.4
+
 == snmpbulkwalk and d-link
 
 we have received reports that newer d-link devices (dgs 1100 series) don't
