@@ -56,12 +56,24 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.080002
+== 2.081000
 
-The process for a "headless update" (installing without using interactive
-`netdisco-deploy` script) has changed. Please see the
-https://github.com/netdisco/netdisco/wiki/Headless-Update[Headless Update]
-Wiki page for details.
+For sites deploying with a https://github.com/netdisco/netdisco/wiki/Headless-Update[Headless Update]
+we have a new single SQL file to update device OUI and other data. This replaces
+`manufacturers.sql` and any other SQL file. See the Wiki page for details.
+
+If Netdisco encounters an unknown device Vendor or Model, it'll try to look up
+the proper name/model in a large cache of Products. The cache is maintained in
+the cloud, updated once per week, and downloaded when you run `netdisco-deploy`.
+
+== 2.080003
+
+This release fixes several bugs, including one for device renumbering to another
+IP address on the same device, and some web crash, custom report, and Hook bugs.
+
+There is a new Device Inventory report as an alternative to the main Inventory.
+
+There is ssh-collector (ARP table) support for Aruba Controllers.
 
 == 2.079001
 
