@@ -35,9 +35,9 @@ For all these tasks run them as the `netdisco` user on your system.
 
 [source,bash,indent=0]
 ----
-curl -O https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/manufacturer.sql
+curl -O https://raw.githubusercontent.com/netdisco/upstream-sources/master/bootstrap/netdisco-lookup-tables.sql
 
-psql netdisco -f ./manufacturer.sql
+psql netdisco -f ./netdisco-lookup-tables.sql
 ----
 
 == Update MIBs
