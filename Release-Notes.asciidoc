@@ -56,6 +56,13 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.080002
+
+The process for a "headless update" (installing without using interactive
+`netdisco-deploy` script) has changed. Please see the
+https://github.com/netdisco/netdisco/wiki/Headless-Update[Headless Update]
+Wiki page for details.
+
 == 2.079001
 
 A security issue in one of Netdisco's Python dependencies makes this a recommended
