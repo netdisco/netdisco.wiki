@@ -18,7 +18,7 @@ This is a cookbook of tips, tricks, features and solutions for Netdisco.
 
 = 🔵 Intermediate
 
-= Excluding IP range from discovery, with exceptions
+== Excluding IP range from discovery, with exceptions
 
 This will exclude an IP range from discovery, but allow you to specify exceptions in case there are devices in that range which do need to be discovered. (Credit to ollyg for regex)
 
@@ -32,7 +32,7 @@ discover_no:
 
 = 🔴 Advanced
 
-= Ping Sweep
+== Ping Sweep
 
 Netdisco includes a worker which can ping sweep an IP prefix (subnet) - any
 devices responding will have a job queued for discovery.
