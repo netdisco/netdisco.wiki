@@ -32,7 +32,7 @@ discover_no:
 
 = 🔴 Advanced
 
-== Ping Sweep
+== Device discovery using Ping sweep
 
 Netdisco includes a worker which can ping sweep an IP prefix (subnet) - any
 devices responding will have a job queued for discovery.
