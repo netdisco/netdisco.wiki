@@ -24,10 +24,6 @@ worker. Netdisco jobs are made up from many worklets that activate at different
 phases of a worker (early, main, late, etc.) and for different drivers (snmp,
 cli, etc.).
 
-== Limitations
-
-* Netdisco config must not be greater than 128KB at worklet start.
-
 == Simple Example
 
 [source,python,indent=2]
@@ -197,8 +193,6 @@ and the two are synchronised. That is, entries in `vars` will appear in the
 Stash in Python, and those added by Python workers will appear back in `vars`
 afterwards.
 
-If `vars` is larger than 128KB before the worklet starts, Netdisco will die.
-
 === Configuration Settings
 
 Read-only access to Netdisco configuration settings at the time the worklet
@@ -213,8 +207,6 @@ log_level = c.setting('log')
 
 The `device_auth` setting is always limited before executing a worklet to
 just the entries that match the worklet device/platform/driver.
-
-If `config` is larger than 128KB before the worklet starts, Netdisco will die.
 
 === Worklet Status
 
