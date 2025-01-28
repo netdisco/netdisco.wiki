@@ -26,13 +26,7 @@ cli, etc.).
 
 == Limitations
 
-* Database connection - there's no help in Python for accessing the Netdisco
-  database (yet). You need to pass data back in the `stash` to be
-  written by a Perl worklet running in the `store` phase.
-* Efficiency - each Python worklet is called in its own subprocess, which
-  is a bit slow if there are many. Use the Stash to pass data between them.
-* Data size - Netdisco vars and config must not be greater than 128KB each at
-  worklet start. Passing _back_ more data in the stash is not a problem.
+* Netdisco config must not be greater than 128KB at worklet start.
 
 == Simple Example
 
