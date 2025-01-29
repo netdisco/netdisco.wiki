@@ -28,7 +28,8 @@ eyJzdGF0dXMiOiAiaW5mbyIsICJsb2ciOiAic3Rhc2hlZCBQeXRob24gdmVyc2lvbiIsICJzdGFzaCI6
 {"status": "info", "log": "stashed Python version", "stash": {"python_ver": "3.12.5"}}%
 
 % export ND2_VARS='{"file_to_lint":"/Users/oliver/environments/deployment.yml"}'
-% poetry run run_worklet linter netdisco.worklet.linter.main
+% poetry run run_worklet -
+netdisco.worklet.linter.main
 eyJzdGF0dXMiOiAiZXJyb3IiLCAibG9nIjogIkxpbnQgZXJyb3JzLCB2aWV3IHdpdGggLS1kZWJ1ZyIsICJzdGFzaCI6IHt9fQ==
 .
 
