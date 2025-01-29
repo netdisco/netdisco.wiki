@@ -16,8 +16,6 @@ toc::[]
 
 Since version 2.077009 Netdisco has support for backend worker components
 written in Python. This document is a guide to implementing such components.
-There is a separate document which covers the technical implementation inside
-Netdisco.
 
 A "worklet" is plug-in code that does some functionality inside a backend
 worker. Netdisco jobs are made up from many worklets that activate at different
@@ -34,7 +32,7 @@ from netdisco.util.worklet import debug, context as c
 
 def main():
     c.stash.set('python_ver', platform.python_version())
-    debug(f'asked Python for its version')
+    debug('python version is: ' + c.stash.get('python_ver'))
     c.status.info('stashed Python version')
 
 if __name__ == '__main__':
@@ -91,7 +89,7 @@ extra_python_worker_plugins:
 
 Any settings provided this way will override what's in the module name. Only
 the job and phase are required in the module name, and it must of course be
-unique.
+unique (you can add some namespace components at the end to achieve this).
 
 If you add entries with local worklets to `extra_python_worker_plugins` they're
 merged with the built-in ones from `python_worker_plugins`.
@@ -106,7 +104,7 @@ Netdisco will load worklets from a https://peps.python.org/pep-0420/[namespace p
 called `netdiscox` or whatever you set `extra_python_worker_package_namespace`
 to, followed by the directory `worklet`.
 
-Metadata, including the job, phase, and driver of the worklet is encoded in
+Metadata, including the job, phase, and driver of the worklet are encoded in
 the worklet file name.
 
 For example the `linter` worklet lives in the filesystem at:
@@ -145,6 +143,21 @@ netdisco/worklet/arpnip/hooks/late.py
 Note that in Perl, several worklets can be bundled into the same Package file.
 In Python, each worklet is in its own file.
 
+One more example; a worklet added to target a very specific situation could
+have the following configuration and filename to make it unique:
+
+[source,yaml,indent=2]
+----
+python_worker_plugins:
+  - 'discover.nexthopneighbors.main.cli.juniper_junos':
+      only: 'route-server.ip.att.net'
+----
+
+[source,bash,indent=2]
+----
+.../PYTHONPATH/netdisco/worklet/discover/nexthopneighbors/main/cli/juniper_junos.py
+----
+
 == Worklet Entrypoint
 
 We use the `if +__name__+ == '+__main__+':` idiom to enter the worklet, as in
@@ -160,7 +173,7 @@ with several convenience functions:
 from netdisco.util.worklet import debug, context as c
 ----
 
-You can import context as `context` or `c` - either will work.
+You can import the Context as `context` or `c` - either will work. Context provides:
 
 === Job Metadata
 
@@ -190,7 +203,7 @@ c.stash.set('new_filename', '/path/to/config.yaml')
 
 If you're also writing Perl worklets, this is analogous to the `vars` cache,
 and the two are synchronised. That is, entries in `vars` will appear in the
-Stash in Python, and those added by Python workers will appear back in `vars`
+Stash in Python, and keys updated by Python workers will appear back in `vars`
 afterwards.
 
 === Configuration Settings
@@ -206,7 +219,7 @@ log_level = c.setting('log')
 ----
 
 The `device_auth` setting is always limited before executing a worklet to
-just the entries that match the worklet device/platform/driver.
+only the entries that match the worklet's device/platform/driver.
 
 === Worklet Status
 
@@ -223,7 +236,25 @@ else:
 ----
 
 Worklets in `check` phase must PASS (status "done") or the job will be aborted.
-For any other phase, it doesn't matter. It's fine not to set a status.
+For any other phase, it doesn't matter. It's fine not to set a status (or if
+in doubt, use "info" which is a neutral response). Remember that the first
+worklet of any job stage which returns "done" causes the rest to be skipped.
+
+=== Database
+
+Rudimentary access to Netdisco's database is available. This uses SQLAlchemy
+with the psycopg (version 3) driver underneath. As of writing there's no ORM
+support. The `db` variable aliases the SQLAlchemy `engine`.
+
+[source,python,indent=2]
+----
+from netdisco.util.worklet import context as c
+with c.db.begin() as conn:
+  conn.execute(
+      text("INSERT INTO some_table (x, y) VALUES (:x, :y)"),
+      [{"x": 6, "y": 8}, {"x": 9, "y": 10}],
+  )
+----
 
 === Debug Logging
 
@@ -235,17 +266,16 @@ from netdisco.util.worklet import debug
 debug(f'target: {file_to_lint}')
 ----
 
-In the debug log, the worklet is also indicated by lines showing the
-Python subprocess starting and stopping. The message is prefixed with the
-process ID of the worklet.
+In the debug log, the Python subprocess and worklets are indicated by lines as in
+the example below. Debug log messages are prefixed with the process ID of the Python
+process.
 
 [source,shell,indent=2]
 ----
-[74831] 2024-08-19 18:31:50 debug ⮕ worker PythonShim linter.main p0
-[74831] 2024-08-19 18:31:50 debug ↪ 🐍 dispatching to linter.main
-[74831] 2024-08-19 18:31:50 debug [74836] target: /Users/oliver/environments/deployment.yml
-[74831] 2024-08-19 18:31:50 debug ↩ 🐍 returned from linter.main pid 74836 exit 0
-[74831] 2024-08-19 18:31:50 debug ⬅ (done) Linted OK
+[68569] 2025-01-29 16:31:27 debug ⮕ worker PythonShim netdisco.worklet.stats.early p0
+[68569] 2025-01-29 16:31:27 debug 🐍 starting persistent Python worklet subprocess
+[68569] 2025-01-29 16:31:27 debug [68572] python version is: 3.12.5
+[68569] 2025-01-29 16:31:27 debug ⬅ (info) stashed Python version
 ----
 
 == Cookbook
@@ -261,8 +291,9 @@ course.
 
 === Perl code before Python code
 
-Anything put into `vars()` will appear in the Stash. So, you could use an `early` phase
-worker to gather data from the database to pass to Python.
+Anything put into `vars()` will appear in the Stash. So, you could use an
+`early` phase worker to gather data from devices or the database to pass
+to Python for processing.
 
 [source,perl,indent=2]
 ----
