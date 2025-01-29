@@ -148,7 +148,7 @@ have the following configuration and filename to make it unique:
 
 [source,yaml,indent=2]
 ----
-python_worker_plugins:
+extra_python_worker_plugins:
   - 'discover.nexthopneighbors.main.cli.juniper_junos':
       only: 'route-server.ip.att.net'
 ----
@@ -262,8 +262,8 @@ Submit a log message, which is printed if Netdisco's `log` setting is `debug`.
 
 [source,python,indent=2]
 ----
-from netdisco.util.worklet import debug
-debug(f'target: {file_to_lint}')
+from netdisco.util.worklet import debug, context as c
+debug('python version is: ' + c.stash.get('python_ver'))
 ----
 
 In the debug log, the Python subprocess and worklets are indicated by lines as in
