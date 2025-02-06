@@ -193,6 +193,12 @@ Default: `false`.
 Output lots of debug messages about the startup of the Python worklet
 subprocess and data transferred.
 
+==== `ND2_VARS`
+
+Default: none.
+
+Allows passing in some `vars()` content to Python worklets `stash`.
+
 === Internal use
 
 These environment variables are used in some places by netdisco internally and

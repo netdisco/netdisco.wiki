@@ -56,6 +56,33 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.083000
+
+Moved to using a new package manager for Python dependencies, making for
+more reliable upgrades, but more usefully should remove the requirement
+for Python 3.9 to be installed on your system. Netdisco will download
+a version of Python for local use at installation, if needed.
+
+== 2.082003
+
+A new sshcollector for OS/10 has been added, supporting both `macsuck` and
+`arpnip`.
+
+Adding `only` or `no` access control lists to the `custom_fields` setting
+or the `external_links` setting will show or hide the field or link in
+web pages, according to the ACL.
+
+Access control lists now have time-based control using crontab-style
+notation.
+
+The depth control is always shown on the neighbors network map panel.
+
+== 2.082002
+
+The feature to check a user's permission for port control caused confusion
+when using `netdisco-do` as the user is probably simply `netdisco`. Adding
+the `--force` option to `netdisco-do` will skip user role access controls.
+
 == 2.081000
 
 For sites deploying with a https://github.com/netdisco/netdisco/wiki/Headless-Update[Headless Update]

@@ -135,6 +135,10 @@ exact and case sensitive.
 `host_groups` setting. This is a way to either include ACLs in other ACLs, or
 re-use ACLs.
 
+* `crontab(5)` style notation for time-based restrictions. Use the combined
+format which is five or six fields, e.g. "```* * * * sun```". Beware of
+limiting too precisely as queued jobs can run anytime.
+
 * "```op:and```" to require all items to match (or not match) the provided IP or
 device. Note that this includes IP address version mismatches (v4-v6).
 
@@ -433,6 +437,9 @@ for whether the column is included in defaults ("checked") or not, and a
 `position` setting for where in the set of columns it should go: "left", "mid"
 or "right".
 
+Device and Device Port custom fields can take `only` and `no` Access Control
+Lists to control where they are available in the API and the web interface.
+
 When a device is re-discovered (usually once a day), any custom fields which
 are no longer referenced in this configuration setting will be removed.
 
@@ -548,6 +555,7 @@ For example:
    device:
      - url: 'https://my.dcim.example.com/search?host=[% device %]'
        displayname: 'DCIM System'
+       only: '192.0.2.0/24'
    device_port:
      - url: 'https://my.monitoring.example.com/search?host=[% device %]&port=[% port %]'
        displayname: 'Traffic Monitoring System'
@@ -567,6 +575,9 @@ you can specify both.
 
 Also for Nodes, you can set `mac_format` to one of 'IEEE', 'Cisco', 'Microsoft',
 or 'Sun'. The default is 'IEEE' format (like `aa:bb:cc:11:22:33`).
+
+Device and Device Port links can take `only` and `no` Access Control Lists
+to control which devices and ports they are shown on.
 
 For Device hyperlinks, the following preset fields are available:
 
