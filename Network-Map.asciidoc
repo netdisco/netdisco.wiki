@@ -63,9 +63,7 @@ A few seconds after the map has loaded and settled down, all devices are
 pinned in place. You can click one and drag it around with your mouse. To move
 multiple devices, _hold down the Shift key and click to draw a circle (lasso)
 around a set of devices_. You can then move the group by clicking one of the
-devices and dragging it. Firefox will select multiple devices via this way,
-but when moving them it will only move the device selected, not the whole
-group.
+devices and dragging it. Firefox is a little buggy.
 
 Buttons in the sidebar allow you to "release" devices (unlock icon), which
 triggers the map to try to redraw and find the best location for nodes and
@@ -73,8 +71,8 @@ links. You can do this for devices selected with a lasso, or for all devices
 at once.
 
 When viewing all devices, or specific groups of devices, you can move nodes
-around and then save positions to Netdisco's database (click "Save
-Positions"). The layout will be restored if you revisit the page another time.
+around and then save positions to Netdisco's database (click "Save").
+The layout will be restored if you revisit the page another time.
 
 == Choosing which Devices to Show
 
@@ -84,6 +82,14 @@ of details/ports/interfaces tabs) and its immediate neighbors.
 You can choose to view all devices (change the radio button in the sidebar)
 and then click "Redraw Map". Similarly, you can view specific groups of
 devices if they are configured, by selecting Host Groups or Locations.
+
+The "Neighbor Cloud" option shows all devices which are reachable from the
+current parent device, that is, the local cloud of connected devices. The
+"Neighbor Hops" option allows more dynamic selection of how far from the
+parent device the map will reach. You can restrict the devices shown using
+a VLAN ID number.
+
+If you have more than 1000 devices, some options are hidden for efficiency.
 
 === Configuring Host Groups and Display Names
 
@@ -125,13 +131,6 @@ Only groups given an alias name will be available in the network map interface
 well).
 
 == Other Options
-
-=== Filter by VLAN
-
-Enter a VLAN number into the "ID" field and click "Redraw Map" to show only
-devices where ports are configured to carry the specified VLAN. This value is
-stored when clicking "Save Positions" so you can save multiple layouts for the
-same group of devices but filtered by different VLANs.
 
 === Color Groups
 
