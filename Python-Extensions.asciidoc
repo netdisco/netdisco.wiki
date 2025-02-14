@@ -19,20 +19,14 @@ toc::[]
 [source,bash,indent=2]
 ----
 % cd git/netdisco/share/python/netdisco
-% poetry run run_worklet -
+% uv run run_worklet -
 netdisco.worklet.stats.early
-eyJzdGF0dXMiOiAiaW5mbyIsICJsb2ciOiAic3Rhc2hlZCBQeXRob24gdmVyc2lvbiIsICJzdGFzaCI6IHsicHl0aG9uX3ZlciI6ICIzLjEyLjUifX0=
+{"status": "info", "log": "stashed Python version", "stash": {"python_ver": "3.12.5"}}
 .
-
-% echo 'eyJzdGF0dXMiOiAiaW5mbyIsICJsb2ciOiAic3Rhc2hlZCBQeXRob24gdmVyc2lvbiIsICJzdGFzaCI6IHsicHl0aG9uX3ZlciI6ICIzLjEyLjUifX0=' | base64 -d
-{"status": "info", "log": "stashed Python version", "stash": {"python_ver": "3.12.5"}}%
 
 % export ND2_VARS='{"file_to_lint":"/Users/oliver/environments/deployment.yml"}'
 % poetry run run_worklet -
 netdisco.worklet.linter.main
-eyJzdGF0dXMiOiAiZXJyb3IiLCAibG9nIjogIkxpbnQgZXJyb3JzLCB2aWV3IHdpdGggLS1kZWJ1ZyIsICJzdGFzaCI6IHt9fQ==
+{"status": "error", "log": "Lint errors, view with --debug", "stash": {}}
 .
-
-% echo 'eyJzdGF0dXMiOiAiZXJyb3IiLCAibG9nIjogIkxpbnQgZXJyb3JzLCB2aWV3IHdpdGggLS1kZWJ1ZyIsICJzdGFzaCI6IHt9fQ==' | base64 -d
-{"status": "error", "log": "Lint errors, view with --debug", "stash": {}}%
 ----
