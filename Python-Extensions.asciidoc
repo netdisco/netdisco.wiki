@@ -25,7 +25,7 @@ netdisco.worklet.stats.early
 .
 
 % export ND2_VARS='{"file_to_lint":"/Users/oliver/environments/deployment.yml"}'
-% poetry run run_worklet -
+% uv run run_worklet -
 netdisco.worklet.linter.main
 {"status": "error", "log": "Lint errors, view with --debug", "stash": {}}
 .
