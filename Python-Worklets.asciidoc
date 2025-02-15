@@ -248,6 +248,7 @@ support. The `db` variable aliases the SQLAlchemy `engine`.
 
 [source,python,indent=2]
 ----
+from sqlalchemy import text
 from netdisco.util.worklet import context as c
 with c.db.begin() as conn:
   conn.execute(
