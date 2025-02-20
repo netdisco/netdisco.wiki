@@ -254,6 +254,13 @@ the name of the registration helper sub:
 [source,perl,indent=0]
  register_device_tab({tag => 'newfeature', label => 'My New Feature'});
 
+To make displaying the tab conditional on something specific to the device, add
+the `render_if` option, for example:
+
+[source,perl,indent=0]
+register_device_tab({ tag => 'snmp', label => 'SNMP',
+  render_if => sub { schema(vars->{'tenant'})->resultset('DeviceBrowser')->count() } });
+
 == CSV Response
 
 Most pages in Netdisco are a table with data. It's possible to have the
