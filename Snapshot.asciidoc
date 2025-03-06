@@ -25,7 +25,9 @@ will process and render this data. Take extreme care!
 == Before Starting
 
 You need to load an SNMP MIB dataset into your database. At the command-line
-run: `~/bin/netdisco-do loadmibs`.
+run:
+
+ ~/bin/netdisco-do loadmibs
 
 After this when you update Netdisco, the `netdisco-deploy` script will re-run
 the `loadmibs` job for you.
