@@ -24,23 +24,15 @@ will process and render this data. Take extreme care!
 
 == Before Starting
 
-You need to load an SNMP MIB dataset into your database, once only. This is
-done automatically if you request a snapshot in the web interface, or at the
-command-line please run: `~/bin/netdisco-do loadmibs` (it will take a couple
-of minutes to run). You can repeat this each time you update `netdisco-mibs`.
+You need to load an SNMP MIB dataset into your database. At the command-line
+run: `~/bin/netdisco-do loadmibs`.
+
+After this when you update Netdisco, the `netdisco-deploy` script will re-run
+the `loadmibs` job for you.
 
 == Share a Snapshot
 
-=== `snmpwalk` option
-
-The best snapshot to share is a complete `snmpwalk` of the device, like this:
-
- snmpwalk -v 2c -c public -ObentU 192.0.2.1 .1
-
-You can try `snmpbulkwalk` which might be faster. The problem is that sometimes
-a "walk" is not successful (it takes a very very long time or the output
-is too many Megabytes). Netdisco can also take a snapshot using a different
-process, as described below, but it is not as complete as the `snmpwalk`.
+You can ask Netdisco to take the snapshot or do it yourself at the command-line.
 
 === Netdisco option
 
@@ -52,10 +44,17 @@ drop-down again, and select Download.
 
 Or, at the command-line:
 
- ~/bin/netdisco-do snapshot -d x.x.x.x -p file
+ ~/bin/netdisco-do snapshot -d x.x.x.x
 
-The snapshot file will be saved in a `snapshots` folder within Netdisco's
-`logs` folder, and named with the IP of the device.
+=== `snmpwalk` option
+
+Run this command:
+
+ snmpbulkwalk -v 2c -c <community> -ObentU <device-ip> .1
+
+Sometimes a "bulkwalk" is not successful (it takes a very very long time or the
+output is too many Megabytes). You can try "snmpwalk" instead, or else use the
+Netdisco option as above.
 
 Sharing of the snapshot file is left as an exercise to the reader ;-).
 
@@ -64,9 +63,13 @@ Sharing of the snapshot file is left as an exercise to the reader ;-).
 This process is if you have been sent a snapshot file and need to introduce
 it to your Netdisco installation as a new device.
 
-Take the shared file, with the name as the IP of the device, and put it in a
+Take the shared file, rename it to the IP of the device, and put it in a
 `snapshots` folder within Netdisco's `logs` folder. Run a `discover` job on
-the device IP.
+the device IP. Enable debug (`-D`) to confirm the file is imported.
+
+ mkdir ~netdisco/logs/snapshots
+ mv ~/Downloads/snapshot-file.txt ~netdisco/logs/snapshots/x.x.x.x
+ ~/bin/netdisco-do discover -d x.x.x.x -D
 
 Discovery will create a pseudo device in Netdisco with all properties
 of the cloned device. You can run `~/bin/netdisco-do show` for any data in the
@@ -74,29 +77,10 @@ snapshot, and of course browse the MIB Objects in the web.
 
 == Browse the SNMP Data
 
-This process works both for real, local devices, or those where you have
-been sent a snapshot file. You can browse the SNMP data of the device.
-
 Follow the 'Share a Snapshot' steps above and the browsing data is installed.
 If you import a Snapshot as in 'Develop with a Snapshot', the same happens.
 
-To browse data, log in to the web interface as an admin user. Go to the
-SNMP tab for the device to browse and search within the captured data.
-
-== Capture additional MIB Objects
-
-When Netdisco takes a Snapshot it only captures the MIB Objects for the
-specific device class already used (such as `SNMP::Info::Layer3::Arista`). You
-can request additional MIBs with the `-e` parameter to `netdisco-do snapshot`.
-
-This parameter takes a comma-separated list and supports three types of item:
-MIB names (the file name in netdisco-mibs), MIB vendor (in netdisco-mibs, will
-load all the MIBs within), or SNMP::Info class (loads all MIBs needed).
-
- ~/bin/nedisco-do snapshot -d 192.0.2.1 -e SNMP::Info::Layer3::Arista
- ~/bin/nedisco-do snapshot -d 192.0.2.1 -e PICA-PRIVATE-MIB
- ~/bin/nedisco-do snapshot -d 192.0.2.1 -e cisco,net-snmp
- ~/bin/nedisco-do snapshot -d 192.0.2.1 -e SNMP::Info::Layer3,PICA-PRIVATE-MIB,net-snmp
+Go to the SNMP tab for the device to browse and search within the captured data.
 
 == Caveats
 
