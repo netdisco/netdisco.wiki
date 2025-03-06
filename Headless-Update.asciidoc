@@ -12,17 +12,13 @@ endif::[]
 
 toc::[]
 
-This page is a guide to updating Netdisco in an automated way.
+This page is a guide to updating Netdisco in an automated (non-interactive) way.
 
 Obviously the `netdisco-deploy` script cannot be used because it requires
 interactive answers. Under the hood, it is doing some simple tasks which
 can be run individually in, say, ansible.
 
-Most of this comes from the containerised Netdisco build config:
-
-https://github.com/netdisco/netdisco-docker/blob/master/netdisco-postgresql/netdisco-updatedb.sh
-
-For all these tasks run them as the `netdisco` user on your system.
+For all these tasks, run them as the `netdisco` user on your system.
 
 == Update DB Schema
 
@@ -52,3 +48,7 @@ curl -sL https://api.github.com/repos/netdisco/netdisco-mibs/releases/latest | \
   sh | tar --strip-components=1 -zxf -
 ----
 
+== Update SNMP Browser
+
+If you use the SNMP Browser (snapshots) then also run a `loadmibs` job
+immediately after updating the MIBs.
