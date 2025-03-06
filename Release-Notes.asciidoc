@@ -56,6 +56,14 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.084000
+
+The device snapshot and SNMP Browser functionality has been rewritten to
+be simpler, more efficient, and more portable.
+
+For those running a headless update and using the SNMP Browser, please run
+a `loadmibs` job after upgrading, as in the (updated) instructions.
+
 == 2.083000
 
 Moved to using a new package manager for Python dependencies, making for
