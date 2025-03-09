@@ -14,41 +14,10 @@ toc::[]
 
 == Python 
 
-As of version 2.077011, Python 3.9+ is required.
-
-The installation will fail if you have an old Python. The failure will be in
-the Alien::poetry module.
-
-If you have multiple Python versions, make sure the one you want to use is
-first in PATH, or pass a modified PATH to the cpanm installer, for example:
-
-  PATH=/opt/python-3.11/bin/:$PATH cpanm App::Netdisco
-
-On Ubuntu 22.04 (and probably other Debian-based systems), `venv` package
-is also required:
-
-  apt-get install python3-venv
-
-On some RPM-based Linux you can change the selected Python version
-
-[source,bash,indent=0]
-....
-[root@server ~]# yum -y  install python3.12 
-
-[root@server ~]# alternatives --config python3
-
-There are 2 programs which provide 'python3'.
-
-  Selection    Command
------------------------------------------------
-*+ 1           /usr/bin/python3.6
-   2           /usr/bin/python3.12
-
-Enter to keep the current selection[+], or type selection number: 2
-....
+As of version 2.077011, Python is required and will be installed if missing.
 
 If you access the internet through an enterprise proxy, the download of
-`python-poetry` may fail due to a mismatch in TLS Certificate Authority.
+`uv` may fail due to a mismatch in TLS Certificate Authority.
 This can be rectified by passing SSL_CERT_FILE and REQUESTS_CA_BUNDLE,
 for example (with SLES):
 
