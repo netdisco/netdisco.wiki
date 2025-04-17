@@ -12,13 +12,23 @@ endif::[]
 
 toc::[]
 
-This page is a guide to updating Netdisco in an automated (non-interactive) way.
+This page is a guide to installing and updating Netdisco in an automated (non-interactive) way.
 
 Obviously the `netdisco-deploy` script cannot be used because it requires
 interactive answers. Under the hood, it is doing some simple tasks which
 can be run individually in, say, ansible.
 
 For all these tasks, run them as the `netdisco` user on your system.
+
+== Netdisco Install
+
+Proceed as in the official docs.
+
+Part of this will download and install
+the `uv` Python package manager. If you don't want that download to happen:
+
+. install `uv` using your package manager
+. install Netdisco with the `ALIEN_ULTRAVIOLET_INSTALL_TYPE=system` environment variable set
 
 == Update DB Schema
 
