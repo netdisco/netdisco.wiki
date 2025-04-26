@@ -50,3 +50,4 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 - [ ] [Custom Fields - Nodes](../issues/1159)
 - [ ] [show all port links in netmap](../issues/1097)
 - [ ] [enhanced manual topology](../issues/1051)
+- [ ] [development of the network map](../issues/1274)
