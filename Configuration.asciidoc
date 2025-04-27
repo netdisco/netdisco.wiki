@@ -901,7 +901,7 @@ one is missing you'd like to see, please contact the Netdisco developers.
 
 '''
 
-=== `netmap_performance_limit_max_devices`
+==== `netmap_performance_limit_max_devices`
 
 Value: Integer. Default: 1000.
 
@@ -1307,7 +1307,7 @@ In` form.
 
 '''
 
-=== `branding_text`
+==== `branding_text`
 
 Value: String. Default: "Netdisco".
 
@@ -1343,7 +1343,7 @@ it defaults to "on" (hiding).
 
 === Netdisco Core
 
-=== `enable_nonadmin_actions`
+==== `enable_nonadmin_actions`
 
 Value: Boolean. Default: `false`.
 
@@ -1355,7 +1355,7 @@ the `nonadmin_actions` setting to choose which actions are included.
 
 '''
 
-=== `nonadmin_actions`
+==== `nonadmin_actions`
 
 Value: List of strings. Default: `[discover, arpnip, macsuck, nbtstat]`.
 
