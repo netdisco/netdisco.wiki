@@ -892,14 +892,21 @@ sidebar_defaults:
     mac_format:
       default: Microsoft
   device_ports:
+      n_ssid:       { default: null }
       p_vlan_names: { default: checked }
       p_hide1002:   { default: checked }
-  device_netmap:
-    too_many_devices:
-      default: 2500
 
 Note that not all sidebar fields are specified in `sidebar_defaults`, and if
 one is missing you'd like to see, please contact the Netdisco developers.
+
+'''
+
+=== `netmap_performance_limit_max_devices`
+
+Value: Integer. Default: 1000.
+
+The number of devices in your database, above which, Netdisco will disable
+the network neighbor map "all" and "cloud" buttons for performance reasons.
 
 '''
 
@@ -1300,6 +1307,14 @@ In` form.
 
 '''
 
+=== `branding_text`
+
+Value: String. Default: "Netdisco".
+
+Text which goes in the web header bar.
+
+'''
+
 ==== `hide_deviceports`
 
 Value: Dictionary of Access Control List mappings. Default: None.
@@ -1327,6 +1342,27 @@ There is a new tickbox in the Device Ports sidebar which controls hiding, and
 it defaults to "on" (hiding).
 
 === Netdisco Core
+
+=== `enable_nonadmin_actions`
+
+Value: Boolean. Default: `false`.
+
+Normally the buttons for "Discover", "Arpnip", "Macsuck", and "NBTStat" on
+the Device Details page are only available to admins.
+
+Set this to `true` to show and enable the buttons for non-admins. See also
+the `nonadmin_actions` setting to choose which actions are included.
+
+'''
+
+=== `nonadmin_actions`
+
+Value: List of strings. Default: `[discover, arpnip, macsuck, nbtstat]`.
+
+Which buttons and actions are available to non-admins when
+`enable_nonadmin_actions` is set `true`.
+
+'''
 
 ==== `host_groups`
 
@@ -2626,7 +2662,7 @@ Value: List of Strings. Default:
  wap_platforms:
    - '(?i:\bwap\b)'
    - 'cisco\s+AIR-[L|C]?AP'
-   - '-K9W8-'
+   - '-(?i:K9W8)-?'
 
 Regular expressions to match the Platform field received within neighbor
 discovery protocols such as CDP/FDP/LLDP. Netdisco uses this to display a
