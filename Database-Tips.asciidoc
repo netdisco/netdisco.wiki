@@ -91,6 +91,7 @@ This is cosmetic, do not worry. It happens because the database takes a while to
 and the web and backend daemons are complaining. They will later connect.
 
 Ignore the error if Netdisco seems to be functioning correctly.
+
 == postgresql.conf settings
 === track_activity_query_size = 8192
 the default maximum query string postgresql will show in it's `pg_stat_activity`
