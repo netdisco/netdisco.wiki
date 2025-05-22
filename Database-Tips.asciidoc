@@ -13,6 +13,7 @@ endif::[]
 toc::[]
 
 = *Database tips and requirements*
+
 Netdisco's database uses PostgreSQL.  It has multiple tables but they are not
 connected with each other via foreign key constraints. Therefore there is
 duplicated information.
@@ -24,7 +25,9 @@ is hard to troubleshoot. A warning is displayed in System Information tab if
 you're running a risky version.
 
 = Connecting
+
 == via psql command
+
 ```bash
 # change to database user
 netdisco$ sudo su - postgres
@@ -57,6 +60,7 @@ involve editing `pg_hba.conf` and/or using other connection strings with `psql`.
 
 
 == via netdisco-do
+
 ```bash
 ~/bin/netdisco-do psql
 ```
@@ -69,20 +73,24 @@ by the command `reset` and if will be fine again).
 = Some useful queries
 
 == Show all tables for the netdisco user
+
 ```sql
 SELECT * FROM pg_catalog.pg_tables where tableowner = 'netdisco';
 ```
 
 == Get topology with no redundancy
+
 Please see the query here, which is what Netdisco uses to draw its neighbors map:
 https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/DB/Result/Virtual/DeviceLinks.pm
 
 == Get all nodes from a device, i.e: port_mac_table
+
 ```sql
 select * from node where switch = '192.168.0.1';
 ```
 
 = Troubleshooting
+
 == Docker errors
 Sometimes you will see "connection refused" or "database is unversioned" in the logs
 while starting the docker instances.
@@ -93,15 +101,18 @@ and the web and backend daemons are complaining. They will later connect.
 Ignore the error if Netdisco seems to be functioning correctly.
 
 == postgresql.conf settings
+
 === track_activity_query_size = 8192
-the default maximum query string postgresql will show in it's `pg_stat_activity`
+
+The default maximum query string postgresql will show in it's `pg_stat_activity`
 view is 1024 byte. this will not suffice for several of our queries since they
 can contain a lot of whitespace. raising this to 8192 or higher is recommended
 for troubleshooting. do note that this is a database wide settings and you'll need
 to restart postgresql after making this change. if your database only contains
 netdisco this should not result in a performance impact.
 
-== finding hung transactions or stuck locks.
+== finding hung transactions or stuck locks
+
 ```sql
 SELECT pid, age(clock_timestamp(), query_start), usename, query, wait_event_type, wait_event, state
 FROM pg_stat_activity
@@ -116,6 +127,7 @@ this just means there is an active connection and postgresql is waiting for the 
 next command.
 
 == unreasonable database size, index bloat
+
 Due to the database usage pattern of Netdisco, the database might encounter "index bloat": indexes consisting of very sparsely populated pages that use up a lot of space. This mostly occurs in the `node` and `node_ip` tables, and autovacuum nor manualy vacuuming frees up the space. Instead, it can be necessary to perform a `REINDEX` operation.
 
 To find affected tables, use https://wiki.postgresql.org/wiki/Show_database_bloat[this query]. Problematic tables will have high ibloat and wastedibytes values. To rewrite the indexes of an affected table, use e.g. `netdisco-do psql -e 'reindex table concurrently node_ip'`.
@@ -124,6 +136,7 @@ It's also an option to reindex the whole database: `netdisco-do psql -e 'reindex
 
 
 == polling mysteriously stuck or very large admin/device_skip tables and indexes
+
 Some users reported large amounts of entries in these two tables, sometimes to an extent that interferes with polling or available disk space.
 
 Both `admin` and `device_skip` only contain temporary data, and can be reinitialized like so:
@@ -158,7 +171,9 @@ You can help by adding something like this in cron once a week:
  reindex table concurrently node_ip;
 
 = Management
+
 == Changing Password in Docker
+
  docker-compose exec netdisco-postgresql psql -U postgres
 
 and then in there
