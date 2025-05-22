@@ -82,7 +82,15 @@ https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/DB/Result/Virt
 select * from node where switch = '192.168.0.1';
 ```
 
-= troubleshooting
+= Troubleshooting
+== Docker errors
+Sometimes you will see "connection refused" or "database is unversioned" in the logs
+while starting the docker instances.
+
+This is cosmetic, do not worry. It happens because the database takes a while to start
+and the web and backend daemons are complaining. They will later connect.
+
+Ignore the error if Netdisco seems to be functioning correctly.
 == postgresql.conf settings
 === track_activity_query_size = 8192
 the default maximum query string postgresql will show in it's `pg_stat_activity`
@@ -147,6 +155,14 @@ You can help by adding something like this in cron once a week:
 
  reindex table concurrently node;
  reindex table concurrently node_ip;
+
+= Management
+== Changing Password in Docker
+ docker-compose exec netdisco-postgresql psql -U postgres
+
+and then in there
+
+ alter role netdisco password 'your new password';
 
 = Database Backups
 
