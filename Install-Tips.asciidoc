@@ -14,7 +14,8 @@ toc::[]
 
 == uv (Python) installation fails 
 
-As of version 2.077011, Python is required and will be installed if missing.
+As of version 2.077011, Python is required and will be installed using the "uv"
+application, if missing. Netdisco will download the "uv" binary from the internet.
 
 If you access the internet through an enterprise proxy, the download of
 `uv` may fail due to a mismatch in TLS Certificate Authority.
