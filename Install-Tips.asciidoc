@@ -18,7 +18,12 @@ As of version 2.077011, Python is required and will be installed if missing.
 
 If you access the internet through an enterprise proxy, the download of
 `uv` may fail due to a mismatch in TLS Certificate Authority.
-This can be rectified by passing SSL_CERT_FILE and REQUESTS_CA_BUNDLE,
+
+In that case it is recommended to install "uv" from your system's package
+repository and set the environment variable `ALIEN_ULTRAVIOLET_INSTALL_TYPE=system`
+when installing Netdisco.
+
+Alternatively use the environment variables `SSL_CERT_FILE` and `REQUESTS_CA_BUNDLE`,
 for example (with SLES):
 
   REQUESTS_CA_BUNDLE=/var/lib/ca-certificates/ca-bundle.pem \
