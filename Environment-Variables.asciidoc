@@ -12,6 +12,13 @@ endif::[]
 
 toc::[]
 
+=== Installation
+
+==== `ALIEN_ULTRAVIOLET_INSTALL_TYPE=system`
+
+Set this to prevent installation of the "uv" binary dependency, enabling you to
+install from your system's package repository.
+
 === File Locations
 
 ==== `NETDISCO_HOME`
