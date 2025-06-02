@@ -12,7 +12,7 @@ endif::[]
 
 toc::[]
 
-== Python 
+== uv (Python) installation fails 
 
 As of version 2.077011, Python is required and will be installed if missing.
 
