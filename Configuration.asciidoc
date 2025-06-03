@@ -1044,12 +1044,22 @@ the query. For example:
    WHERE creation > (LOCALTIMESTAMP - COALESCE(NULLIF(?,''), '2 months')::interval)
  bind_params: ['since']
 
+See the `show_sidebar` option below for additional bind parameter features.
+
 ===== `show_sidebar` (optional)
 
 Set to true, and when `bind_params` is in use, a sidebar will be shown in the
-web interface where users can submit values for the paramers. The fields are
-plain text boxes and do not validate data, so might result in (a safe) SQL
-failure.
+web interface where users can submit values for the paramers. The fields do
+not validate data, so might result in a (safe) SQL failure.
+
+Default values for parameters can't be extracted from the SQL but can be given
+to Netdisco by altering the `bind_parameters` configuration. It's also possible
+to provide an HTML5 form field data type to improve usability. For example:
+
+[source,yaml,indent=0]
+ bind_params:
+   - { param: 'since', default: '2 months' }
+   - { param: 'threshold', default: 10, type: 'number' }
 
 '''
 
