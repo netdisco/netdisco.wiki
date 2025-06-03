@@ -56,6 +56,34 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.086000
+
+This release has some minor but useful features and several bug fixes.
+
+The Neighbors map can now show Device Custom Fields using the new
+`netmap_custom_fields` setting.
+
+Custom Reports could already reveal bind parameters in a sidebar, but
+now the parameters can have default values and an HTML5 data type.
+
+A new report "Devices missing Model or OS" is included, and Inventory
+entries showing "unknown" Platform or Software Release will link to this
+report.
+
+On the Device Addresses tab, the IP Prefix of the layer three interface
+now has an icon 💻 linking to the IP Inventory Report for the subnet.
+
+The setting `snmp_field_protection` has been renamed to `field_protection`.
+
+Several bugs are fixed, including the Inventory "unknown" devices count
+always incorrectly being one, and Device Delete jobs not running if
+`discover_only` is used but the DNS entry for the device has been removed.
+
+== 2.085003
+
+A small enhancement to device searching means you now see all the serial
+numbers from switch stacks in search results.
+
 == 2.085000
 
 The "Netdisco" text in the web header bar can be customised with the new

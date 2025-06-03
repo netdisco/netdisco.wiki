@@ -453,6 +453,23 @@ Custom fields can be matched in Access Control Lists using a
 
 '''
 
+=== `netmap_custom_fields`
+
+Value: List of setting dictionaries under the `device` key. Default: None.
+
+This setting refers to the `custom_fields` setting entries and instructs
+Netdisco to display the field and its content in the Device Neighbors map.
+
+[source,yaml,indent=0]
+netmap_custom_fields:
+  device:
+    - 'displayname'
+    - 'imei'
+  
+There is currently no support for Device Port Custom Fields.
+
+'''
+
 ==== `tags`
 
 Value: List of ACL mappings under the `device` and `device_port` keys.
@@ -1854,7 +1871,7 @@ snmp_remoteport:
 
 '''
 
-==== `snmp_field_protection`
+==== `field_protection`
 
 Value: Dictionary of dictionaries of Network Identifiers or Device Properties.
 
@@ -1866,7 +1883,7 @@ previously returned something else.
 The default configuration is to protect the Serial Number, like so:
 
 [source,yaml,indent=0]
-snmp_field_protection:
+field_protection:
   device:
     serial: ['group:__ANY__']
 
