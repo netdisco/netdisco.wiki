@@ -73,9 +73,9 @@ then you can use the NXOS SSHCollector profile for that platform.
 Note that Netdisco at this time does not support VRFs. In particular,
 overlapping IP address spaces will not be shown in the interface.
 
-== cisco 2960 and 3750 series giving incomplete results
+== stackable cisco switches (2960/3750/9300/9400) series giving incomplete results
 
-stacked cisco switches (3750, 2960, etc) sometimes give incomplete or incorrect results. this could be due to snmp polling timeouts. while single switches tend to reply in less than a second to most requests, stacks can take their time to get a reply back. polling power values seems to be the best way to reproduce this.
+stacked cisco switches (3750, 2960, as well as the 9300/9400 series) sometimes give incomplete or incorrect results. this could be due to snmp polling timeouts. while single switches tend to reply in less than a second to most requests, stacks can take their time to get a reply back. polling power values seems to be the best way to reproduce this.
 
 to check if you are affected by this issue you can use the following command (when using bash, since this is using the bash builtin time function. if you are using another shell the output might differ. you can use gnu time instead but to override your shell function you will need to specify the full path, most likely /usr/bin/time. gnu time needs to be invoked with the -p option to produce output similar to this example.):
 
