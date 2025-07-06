@@ -17,7 +17,7 @@ toc::[]
 ==== `ALIEN_ULTRAVIOLET_INSTALL_TYPE=system`
 
 Set this to prevent installation of the "uv" binary dependency, enabling you to
-install from your system's package repository.
+install "uv" from your system's package repository.
 
 === File Locations
 
@@ -132,6 +132,15 @@ IP protocol netdisco-web will listen on. From https://metacpan.org/pod/Net::Serv
 '''
 
 === Debug Helpers
+
+==== `ANSI_COLORS_DISABLED` or `NO_COLOR`
+
+Disable colorised debug output.
+
+==== `ND2_WORKER_ROLL_CALL`
+
+Same as the `--dry-run` option to `netdisco-do`. Shows the workers that will run
+without actually executing their content.
 
 ==== `DBIC_TRACE`
 
