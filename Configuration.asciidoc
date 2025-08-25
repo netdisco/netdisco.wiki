@@ -1706,7 +1706,7 @@ Linux platform allows specification of the location of the arp utility in
  * `user`, `key_path` (to the private key) and `passphrase` for public key authentication
  * `port`, `batch_mode`, `timeout` for the ssh options of the same name
  * other options can be passed with the `-o Option=value` syntax through `ssh_master_opts`
- * [Net::OpenSSH](https://metacpan.org/pod/Net::OpenSSH) uses the `ssh` binary on the system so various other things like setting options in `.ssh/config`, using `ssh-agent` etc. will work as well   
+ * https://metacpan.org/pod/Net::OpenSSH[Net::OpenSSH] uses the `ssh` binary on the system so various other things like setting options in `.ssh/config`, using `ssh-agent` etc. will work as well   
 
 
 For drivers other than SNMP, only one stanza will be tried, and it is a fatal
