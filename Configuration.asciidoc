@@ -1636,6 +1636,14 @@ simply a friendly name used by Netdisco when referring to the configuration.
      ssh_master_opts: 
          - "-o"
          - "StrictHostKeyChecking=no" # use at your own risk!
+   - tag: sshkeyexample
+     driver: cli
+     platform: Linux
+     only: 10.10.36.11
+     username: netdisco
+     passphrase: testkey12345
+     key_path: /home/netdisco/.ssh/id_ed25519
+
 
 For SNMPv1 and SNMPv2, only the `community` key is required.  Unlike the
 global `community`/`community_rw` setting, this is not a list but a single
