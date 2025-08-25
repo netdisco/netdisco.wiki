@@ -1695,6 +1695,20 @@ to use. Each platform might add additional configuration keys (for example the
 Linux platform allows specification of the location of the arp utility in
 `arp_command`).
 
+The "CLI" driver (SSH transport) supports or requires the following attributes:
+
+ * `platform` indicates the
+https://metacpan.org/release/App-Netdisco[App::Netdisco::SSHCollector::Platform]
+to use. Each platform might add additional configuration keys (for example the
+Linux platform allows specification of the location of the arp utility in
+`arp_command`).
+ * `user` and `password` for password authentication
+ * `user`, `key_path` (to the private key) and `passphrase` for public key authentication
+ * `port`, `batch_mode`, `timeout` for the ssh options of the same name
+ * other options can be passed with the `-o Option=value` syntax through `ssh_master_opts`
+ * (Net::OpenSSH)[https://metacpan.org/pod/Net::OpenSSH] uses the `ssh` binary on the system so various other things like setting options in `.ssh/config`, using `ssh-agent` etc. will work as well   
+
+
 For drivers other than SNMP, only one stanza will be tried, and it is a fatal
 error to have more than one stanza available for a target device. For SNMP,
 all stanzas will be tried until one succeeds, or Netdisco runs out of options.
