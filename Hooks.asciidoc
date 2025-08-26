@@ -16,9 +16,6 @@ Hooks allow you to perform custom actions after some Events happen within
 Netdisco's polling engine. For example you can call the web API of another
 management software after discovering a new Device.
 
-At the moment the implementation is minimal but patches and feature requests
-are welcome.
-
 == Configuration
 
 In your `deployment.yml` file add the `hooks` entry and provide a list of
@@ -52,6 +49,14 @@ The current possible Events are:
 * `new_device` - after first successful discovery of a new device
 * `macsuck` - after successful ARP (MAC to IP mapping) table retrieval from a device
 * `arpnip` - after successful MAC address table gather from a device
+
+=== Template Text
+
+The Hook configurations support Template Toolkit for templates,
+and descriptions below will say which template varilables are available.
+
+Netdisco also adds the variable `ndo` which is the location of the local
+`netdisco-do` application, to support calling it from a Hook.
 
 === Example
 
@@ -173,14 +178,14 @@ The shell command is executed with the following additional environment:
    - type: 'exec'
      event: 'arpnip'
      with:
-       cmd: '/home/netdisco/bin/netdisco-do arpnip --enqueue --quiet -d [% ip %]'
+       cmd: '[% ndo %] arpnip --enqueue --quiet -d [% ip %]'
 
 [source,yaml,indent=0]
  hooks:
    - type: 'exec'
      event: 'arpnip'
      with:
-       cmd: ['/home/netdisco/bin/netdisco-do', 'arpnip', '--enqueue', '--quiet', '-d', '[% ip %]']
+       cmd: ['[% ndo %]', 'arpnip', '--enqueue', '--quiet', '-d', '[% ip %]']
        timeout: 5
 
 (Yes, these examples will cause `arpnip` to continuously run for any device, by
@@ -217,6 +222,21 @@ configuraiton.
  event: 'discover'
  filter:
    only: 'model:cisco'
+
+=== Custom Fields
+
+Updating a custom field from a Hook after discovery is possible:
+
+[source,yaml,indent=0]
+  custom_fields:
+    device:
+      - name: 'myfield'
+  
+  hooks:
+    - type: 'exec'
+      event: 'discover'
+      with:
+        cmd: '[% ndo %] cf_myfield --quiet --enqueue -d [% ip %] -e "newvalue"'
 
 == Event: `new_device`
 

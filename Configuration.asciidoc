@@ -1901,15 +1901,22 @@ Value: Dictionary of dictionaries of Network Identifiers or Device Properties.
 
 If a database field is listed here and the discovered device matches the
 corresponding ACL, the protection is activated. This causes Netdisco to abort the
-discover job if the device returns an empty value for the field when it had
-previously returned something else.
+discover job if the device returns an unwanted value for the field.
 
-The default configuration is to protect the Serial Number, like so:
+The default configuration is to protect the Serial Number from being blank
+on new and existing devices, like so:
 
 [source,yaml,indent=0]
 field_protection:
   device:
     serial: ['group:__ANY__']
+  new_device:
+    serial: ['group:__ANY__']
+
+As a special case, adding `snmp_class` will also protect devices from being
+assigned to the `SNMP::Info` generic device class. This might happen with
+unreliable networks where Netdisco fails to retrieve all the details to assign
+the more specific correct device class.
 
 '''
 
@@ -1928,6 +1935,16 @@ the net-snmp command line 😞.
 
 '''
 
+==== `delete_duplicate_serials`
+
+Value: Boolean.
+Default: False.
+
+If set to True, Netdisco will forcibly delete any existing devices with
+the same serial number as a device that is currently being discovered.
+It is not enabled by default but might be useful in some scenarios.
+
+'''
 
 ==== `devices_no`
 
@@ -2054,6 +2071,19 @@ IP addresses in the list will not have undiscovered neighbors added to the disco
 See <<access-control-lists>> for what you can use here.
 
 See also the `discover_neighbors` global setting.
+
+'''
+
+==== `neighbor_no_type`
+
+Value: List of regular expressions to match CDP or LLDP device type.
+Default: Empty List.
+
+If the "type" of a neighbor device on a port matches a regular expression
+in this list, it will be skipped. The neighbor will not appear on the port
+and will not be discovered.
+
+The setting is global so will apply on all ports on all devices.
 
 '''
 

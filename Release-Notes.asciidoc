@@ -56,7 +56,42 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.086000
+== 2.088000
+
+For users submitting `arpnip` or `macsuck` data directly to `netdisco-do`
+the `-e / --extra` parameter must now be used instead of `-p / --port`.
+The `-e` parameter also now supports data directly in the variable (in
+JSON format), from a local file, or from standard input.
+
+A new `neighbor_no_type` setting is implemented to specify CDP/LLDP device
+type(s) to be ignored (globally). The neighbor relation will not be added
+on a port and discovery of the neighbor will not be attempted.
+
+A new setting `delete_duplicate_serials` is implemented to forcibly
+delete any existing devices with the same serial number as a device that
+is currently being discovered. It is not enabled by default but might
+be useful in some scenarios.
+
+The path to `netdisco-do` is now available as a template variable `ndo`
+in Hooks configuration, so you can more easily call `netdisco-do` from a
+Hook. This is very useful for updating Custom Fields post-discovery.
+
+Added support for SSH transport public key authentication.
+
+== 2.087001
+
+Fixes a bug in `custom_fields` setting implementation where if you
+change the setting, the fields in Netdisco are not changed on device
+rediscovery.
+
+== 2.086003
+
+The https://github.com/netdisco/netdisco/wiki/Configuration#field_protection[SNMP Field Protection]
+feature is updated to behave differently for new devices and existing
+devices, and to support rejection of `SNMP::Info` device class. See
+the configuration settings guide for details.
+
+== 2.086002
 
 This release has some minor but useful features and several bug fixes.
 
