@@ -1678,27 +1678,19 @@ If you have SNMP connect failures, or notice that devices are not appearing in
 Netdisco, take a look at the "SNMP Connect Failures" Admin Report, and also
 the `max_deferrals` setting, below.
 
-SNMP is the default driver and does not need to be explicitly stated.  For
-other mechanisms (HTTP API, CLI, etc), each transport will have different
-settings, but the `driver` key is _required_, and usually a `username` and
-`password` as well. See the transport or driver documentation pages for
-further details. An example for SSH collection is shown above.
-
 The `action` key allows you to restrict credentials to certain actions or even
 stages of actions on the remote device, such as ARP table gathering
 (`arpnip::nodes`).
 
-The `platform` key is specific to the "CLI" driver (SSH transport) and
-indicates the
-https://metacpan.org/release/App-Netdisco[App::Netdisco::SSHCollector::Platform]
-to use. Each platform might add additional configuration keys (for example the
-Linux platform allows specification of the location of the arp utility in
-`arp_command`).
+SNMP is the default driver and does not need to be explicitly stated.  For
+other mechanisms (HTTP API, CLI, etc), each transport will have different
+settings, and the `driver` key is always _required_. An example for SSH
+collection is shown above.
 
-The "CLI" driver (SSH transport) supports or requires the following attributes:
+The "cli" driver (SSH transport) supports or requires the following settings:
 
  * `platform` indicates the
-https://github.com/netdisco/netdisco/tree/master/lib/App/Netdisco/SSHCollector/Platform[App::Netdisco::SSHCollector::Platform]
+https://github.com/netdisco/netdisco/wiki/SSH-Platforms[SSH Platform]
 to use. Each platform might add additional configuration keys (for example the
 Linux platform allows specification of the location of the arp utility in
 `arp_command`). 
