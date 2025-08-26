@@ -1,4 +1,3 @@
-# Overview
 
 These are the available modules for the "CLI" driver to collect arp-, and in rare cases mac entries, via SSH. See [device_auth](https://github.com/netdisco/netdisco/wiki/Configuration#device_auth) on how to configure SSH features.
 
