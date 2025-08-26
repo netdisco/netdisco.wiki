@@ -1698,10 +1698,10 @@ Linux platform allows specification of the location of the arp utility in
 The "CLI" driver (SSH transport) supports or requires the following attributes:
 
  * `platform` indicates the
-https://metacpan.org/release/App-Netdisco[App::Netdisco::SSHCollector::Platform]
+https://github.com/netdisco/netdisco/tree/master/lib/App/Netdisco/SSHCollector/Platform[App::Netdisco::SSHCollector::Platform]
 to use. Each platform might add additional configuration keys (for example the
 Linux platform allows specification of the location of the arp utility in
-`arp_command`).
+`arp_command`). 
  * `user` and `password` for password authentication
  * `user`, `key_path` (to the private key) and `passphrase` for public key authentication
  * `port`, `batch_mode`, `timeout` for the ssh options of the same name
