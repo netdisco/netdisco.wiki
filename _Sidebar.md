@@ -36,7 +36,7 @@ Netdisco
 - [[Network Map]]
 - [Share, Browse SNMP data](https://github.com/netdisco/netdisco/wiki/Snapshot)
 - [[Wishlist]]
-- [sshcollector Deprecation](https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation)
+- [SSHCollector Platform Modules](https://github.com/netdisco/netdisco/wiki/SSHCollector-Platforms)
 
 ### Developing
 - [[Developing]]
