@@ -56,6 +56,21 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.088002
+
+Several bug fixes which improve worker performance and fix very occasional
+issues with crashing or leaving "ghost" (half-discovered) devices in the
+database.
+
+Netdisco will reject discovery of devices not reporting "uptime".
+
+Netdisco will pin devices more tightly to their SNMP version, so if you
+want to migrate a device from SNMPv2 to SNMPv3, use the "no/only" ACL
+on the old SNMPv2 device_auth tagged stanza to block it, or remove the
+SNMPv2 stanza altogether.
+
+This release should build more reliably on OpenSuSE.
+
 == 2.088000
 
 For users submitting `arpnip` or `macsuck` data directly to `netdisco-do`
