@@ -58,6 +58,13 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 == 2.088002
 
+This release introduces stricter checks on missing essential data from your
+device. If you find discovery failing, you can work around the change with
+the following setting, but please also open a ticket with a debug discover:
+
+[source,yaml,indent=0]
+field_protection: {}
+
 Several bug fixes which improve worker performance and fix very occasional
 issues with crashing or leaving "ghost" (half-discovered) devices in the
 database.
