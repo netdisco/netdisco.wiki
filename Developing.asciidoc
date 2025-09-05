@@ -555,6 +555,32 @@ also called a "trait", which is composed into a class at run-time. This module
 allows the Daemon workers to dynamically assume different roles according to
 configuration.
 
+== Release Process (DRAFT)
+
+=== Preparation
+
+ * decide on a version, e.g. `X.XXXXXX = 2.088004`
+ * make sure Changes is up to date
+ * update `our $VERSION = 'X.XXXXXX';` in `lib/App/Netdisco.pm`
+ * if necessary, update `SNMP::Info` version or other dependencies in `Build.PL` `requires`
+
+=== Commit to start workflows
+
+[source,bash]
+----
+perl ./Build.PL
+rm MANIFEST && ./Build manifest && ./Build distmeta && ./Build distclean
+git commit -a -m 'release X.XXXXXX'
+git tag -a -m 'version X.XXXXXX' X.XXXXXX
+git push && git push --tags
+----
+
+=== Post-Workflow
+
+ * inspect workflow run and ensure CPAN, dockerhub etc. worked
+ * update the https://github.com/netdisco/netdisco/wiki/Release-Notes[Wiki release notes] with relevant info
+
+
 == developing using jetbrains products (windows, linux, macos)
 
 several http://jetbrains.com[jetbrains] products in combination with
