@@ -555,7 +555,7 @@ also called a "trait", which is composed into a class at run-time. This module
 allows the Daemon workers to dynamically assume different roles according to
 configuration.
 
-== Release Process (DRAFT)
+== Release Process
 
 === Preparation
 
@@ -570,6 +570,7 @@ configuration.
 ----
 perl ./Build.PL
 rm MANIFEST && ./Build manifest && ./Build distmeta && ./Build distclean
+git diff  # double-check if everything looks right
 git commit -a -m 'release X.XXXXXX'
 git tag -a -m 'version X.XXXXXX' X.XXXXXX
 git push && git push --tags
