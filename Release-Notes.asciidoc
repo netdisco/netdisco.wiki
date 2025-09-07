@@ -56,6 +56,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.089001
+
+Adds the `enable_field_protection` setting to disable/enable the
+`field_protection` feature. Defalts to "enabled" (true).
+
 == 2.089000
 
 Netdisco will reject discovery of devices not reporting "uptime".

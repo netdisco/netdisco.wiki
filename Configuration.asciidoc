@@ -1895,6 +1895,14 @@ snmp_remoteport:
 
 '''
 
+==== `enable_field_protection`
+
+Value: Boolean. Default: true.
+
+Change this setting to disable/enable the `field_protection` featre.
+
+'''
+
 ==== `field_protection`
 
 Value: Dictionary of dictionaries of Network Identifiers or Device Properties.
@@ -1921,17 +1929,11 @@ assigned to the `SNMP::Info` generic device class. This might happen with
 unreliable networks where Netdisco fails to retrieve all the details to assign
 the more specific correct device class.
 
-To disable this feature you need to use the following config:
+To disable this feature use the `enable_field_protection` setting.
 
-[source,yaml,indent=0]
-field_protection:
-  new_device:
-    uptime: ['!group:__ANY__']
-  device:
-    uptime: ['!group:__ANY__']
-    serial: ['!group:__ANY__']
-
-'''
+Note that due to the way configuration files are merged in Netdisco, to
+remove any of the defaults above you would need to copy the entry and
+negate the ACL, like this: `['!group:__ANY__']`.
 
 ==== `net_snmp_options`
 
