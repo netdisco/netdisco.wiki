@@ -1908,7 +1908,10 @@ on rediscovery of existing devices, like so:
 
 [source,yaml,indent=0]
 field_protection:
+  new_device:
+    uptime: ['group:__ANY__']
   device:
+    uptime: ['group:__ANY__']
     serial: ['group:__ANY__']
 
 This might be an indication of an unreliable network environment.
@@ -1917,6 +1920,16 @@ As a special case, adding `snmp_class` will also protect devices from being
 assigned to the `SNMP::Info` generic device class. This might happen with
 unreliable networks where Netdisco fails to retrieve all the details to assign
 the more specific correct device class.
+
+To disable this feature you need to use the following config:
+
+[source,yaml,indent=0]
+field_protection:
+  new_device:
+    uptime: ['!group:__ANY__']
+  device:
+    uptime: ['!group:__ANY__']
+    serial: ['!group:__ANY__']
 
 '''
 
