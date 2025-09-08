@@ -13,7 +13,6 @@ Netdisco
 - [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
 - [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
 - [[Install Tips]]
-- [[FreeBSD Install]]
 - [[openbsd install]]
 - [[SystemD]]
 - [[Bleeding Edge]]
