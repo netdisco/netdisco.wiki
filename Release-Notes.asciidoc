@@ -58,7 +58,7 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 == 2.089002
 
-Updates included SNMP::Info version
+Updates included SNMP::Info version. This greatly affects how Huawei devices and operating systems appear in the inventory, please create a github issue in case of unexpected results from that.
 
 == 2.089001
 
