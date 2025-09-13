@@ -11,9 +11,8 @@ Netdisco
 ### Installing
 - [[Release Notes]]
 - [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
-- [Docker Images](https://store.docker.com/community/images/netdisco/netdisco) ⇗
+- [Docker Images](https://hub.docker.com/r/netdisco/netdisco) ⇗
 - [[Install Tips]]
-- [[openbsd install]]
 - [[SystemD]]
 - [[Bleeding Edge]]
 - [[Headless Update]]
