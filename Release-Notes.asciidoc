@@ -25,7 +25,7 @@ more information.
 == Minimum PostgreSQL version
 
 The current minimum version working with Netdisco is 9.6. We note also that
-version 12 is the
+version 13 is the
 https://www.postgresql.org/support/versioning/[current oldest release
 maintained] by the PostgreSQL project.
 
@@ -67,6 +67,10 @@ Adds the `enable_field_protection` setting to disable/enable the
 
 == 2.089000
 
+=== changed behaviour
+
+[WARNING]
+
 Netdisco will reject discovery of devices not reporting "uptime".
 
 This release introduces stricter checks on missing essential data from your
@@ -88,6 +92,8 @@ Revert a change in release 2.088002 which introduced a serious bug.
 This release should build more reliably on OpenSuSE.
 
 == 2.088000
+
+=== changed behaviour
 
 For users submitting `arpnip` or `macsuck` data directly to `netdisco-do`
 the `-e / --extra` parameter must now be used instead of `-p / --port`.
@@ -116,6 +122,10 @@ change the setting, the fields in Netdisco are not changed on device
 rediscovery.
 
 == 2.086003
+
+=== changed behaviour
+
+[WARNING]
 
 The https://github.com/netdisco/netdisco/wiki/Configuration#field_protection[SNMP Field Protection]
 feature is updated to behave differently for new devices and existing
@@ -177,7 +187,7 @@ The `nonadmin_actions` list setting controls which are included.
 A wider range of devices are identified as wireless access points,
 including especially the Cisco 9120 range.
 
-Environment variables `NETDISCO_DB_TENANT`` and the standard PostgreSQL
+Environment variables `NETDISCO_DB_TENANT` and the standard PostgreSQL
 `PG_*` are now supported for `netdisco-do` and `netdisco-deploy` as well
 as the frontend and backend daemons.
 
@@ -237,7 +247,10 @@ There is ssh-collector (ARP table) support for Aruba Controllers.
 
 == 2.079001
 
-A security issue in one of Netdisco's Python dependencies makes this a recommended
+=== security
+
+> [CAUTION] 
+> A security issue in one of Netdisco's Python dependencies makes this a recommended
 upgrade. Python's `pyca/cryptography` library had a vulnerable OpenSSL.
 
 This release also brings improvements to `netdisco-do show` and Custom Fields.
