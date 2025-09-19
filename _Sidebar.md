@@ -15,6 +15,7 @@ Netdisco
 - [[Install Tips]]
 - [[SystemD]]
 - [[Bleeding Edge]]
+- [[openbsd install]]
 - [[Headless Update]]
 
 ### Concepts
