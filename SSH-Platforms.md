@@ -9,6 +9,7 @@ Use the value in the "Platform" column for the `platform` configuration setting 
 |--------------|---------------|----------|
 | [ACE](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::ACE) | Cisco ACE Load Balancers | Enumerate ACE contexts, uses Expect |
 | [Aruba](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::Aruba) | Aruba Switches | Simple ARP collection from Aruba switches |
+| [ArubaOS-CX](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::ArubaCX) | ArubaOS-CX modules | Simple ARP collection from ArubaOS-CX modules |
 | [ArubaCont](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::ArubaCont) | Aruba Controllers | Collects ARP from Aruba wireless controllers |
 | [ASA](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::ASA) | Cisco ASA Firewalls | IPv4 ARP and IPv6 neighbor collection, supports enable password |
 | [ASAContext](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::ASAContext) | Cisco ASA Firewalls (Multi-context) | Context-aware version of ASA, enumerates all contexts |
