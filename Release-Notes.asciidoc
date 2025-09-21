@@ -56,6 +56,33 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.090000
+
+Add ArubaOS-CX module arpnip support thanks to Jethro Binks. This is an SSH
+Collector module (see https://github.com/netdisco/netdisco/wiki/SSH-Platforms).
+
+Fix bug whereby duplicate jobs were allowed to run at the same time. It's
+OK to have queued duplicates, but running at the same time can cause
+database deadlocks.
+
+== 2.089004
+
+Fixed and improved the search for vendor and model names, reducing
+occurrences of "unknown".
+
+== 2.089003
+
+New setting to control whether the network map auto-saves device positions.
+Add this config if you wish to disable auto-save. You can safely click save
+when the spinning yellow circle at the bottom of the map turns to solid green.
+
+[source,yaml,indent=0]
+----
+sidebar_defaults:
+  device_netmap:
+    autosave: { default: null }
+----
+
 == 2.089002
 
 Updates included SNMP::Info version. This greatly affects how Huawei devices and operating systems appear in the inventory, please create a github issue in case of unexpected results from that.
