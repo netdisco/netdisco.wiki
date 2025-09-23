@@ -12,38 +12,6 @@ endif::[]
 
 toc::[]
 
-== Introduction
-
-This document is compiled from suggestions and comments on the Netdisco mail
-lists. We're grateful for the help, and if you have any additions please do
-let the project staff know.
-
-You could also look at the following guide for FreeBSD 11: http://www.davidbolton.com/?p=681.  Unfortunately the original site no longer exists, there is a copy of the text here but most of the images are missing: https://web.archive.org/web/20210116135634/http://www.davidbolton.com/?p=681
-
-== Using netdisco package
-
-netdisco can be installed with all dependencies via the https://freshports.org/net-mgmt/netdisco[net-mgmt/netdisco] port
-
-`pkg install netdisco` will install netdisco code with all dependencies and a working rc script *but postgresql server*.
-
-Then use `su -l netdisco` to use netdisco commands.
-
-All netdisco commands will be accessible without `~/bin/` prefix.
-
-If you want to deploy postgresql on the same host, `pkg install postgresqlXX-server` (where XX is the same version as postgresqlXX-client already installed), then follow the install message.
-
-=== configuration
-Config file is here: `/usr/local/etc/netdisco/environments/deployment.yml`
-
-=== Initialisation
-`netdisco-deploy` for upgrades or new deployment (as user netdisco with it's environment, `su -l netdisco` or `sudo -i netdisco -s`)
-
-=== Startup
-To enable rc script: `sysrc netdisco_enable=YES`, then `service netdisco start` to launch netdisco web frontend on port 5000 without reboot.
-
-Alternatively, you can follow the rest of this page to install latest version.
-
-== Manual install
 
 === install dependencies
 You need to `pkg install`:
