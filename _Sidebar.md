@@ -15,7 +15,7 @@ Netdisco
 - [[Install Tips]]
 - [[SystemD]]
 - [[Bleeding Edge]]
-- [[openbsd install]]
+- [FreeBSD install](https://github.com/netdisco/netdisco/wiki/FreeBSD-Install)
 - [[Headless Update]]
 
 ### Concepts
