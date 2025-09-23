@@ -3,13 +3,13 @@
 Netdisco
 ========
 
+- [[Release Notes]]
 - **[[Configuration]]** ⚙
 - [[Environment Variables]]
 - [[API]]
 - [[Cookbook]]
 
 ### Installing
-- [[Release Notes]]
 - [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
 - [Docker Images](https://hub.docker.com/r/netdisco/netdisco) ⇗
 - [[Install Tips]]
