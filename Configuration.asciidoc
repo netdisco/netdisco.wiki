@@ -1061,6 +1061,18 @@ to provide an HTML5 form field data type to improve usability. For example:
    - { param: 'since', default: '2 months' }
    - { param: 'threshold', default: 10, type: 'number' }
 
+Drop-down option lists are also supported in the sidebar with `type: list`:
+
+[source,yaml,indent=0]
+ bind_params:
+   - param: 'comp'
+     default: 'lan'
+     type: 'list'
+     options:
+       - lan
+       - wan
+       - dc
+
 '''
 
 ==== `system_reports`
