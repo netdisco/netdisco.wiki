@@ -56,6 +56,14 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.091000
+
+Two new SSH collector modules, one for Arista EOS and one for Cisco IOS-XE.
+
+== 2.090001
+
+This release adds support for drop-down lists in Custom Report sidebars.
+
 == 2.090000
 
 Add ArubaOS-CX module arpnip support thanks to Jethro Binks. This is an SSH
