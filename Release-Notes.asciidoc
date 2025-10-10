@@ -56,6 +56,29 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.091001
+
+For this release you should force a refresh of your browser cache to pick
+up new javascript (control-shift-R might work, depending on the browser).
+
+This release adds subinterface folding to the Device Ports view, which can
+be controlled with options in the Port section of the sidebar.
+
+This release also enhances the `schedule` configuration to allow IP prefixes
+in the `device` parameter and multiple `device` parameters, for example:
+
+[source,yaml,indent=0]
+----
+schedule:
+  pingsweep:
+    device:
+      - '192.0.2.0/24'
+      - '192.168.0.0/22'
+    when:
+      min: 50
+      hour: 2
+----
+
 == 2.091000
 
 Two new SSH collector modules, one for Arista EOS and one for Cisco IOS-XE.
