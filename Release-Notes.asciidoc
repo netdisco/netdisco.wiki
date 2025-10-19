@@ -56,6 +56,16 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.092000
+
+For this release you should force a refresh of your browser cache to pick
+up new javascript (control-shift-R might work, depending on the browser).
+
+This release adds the ability to manage Port Control Roles (the `portctl_role`
+setting) fully in the web interface. Any new entries with the same name as
+an existing settings file entry will override, until they're removed. Check
+out Port Control Roles under the Admin menu (and then assign to a User).
+
 == 2.091001
 
 For this release you should force a refresh of your browser cache to pick

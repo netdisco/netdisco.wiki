@@ -1132,6 +1132,26 @@ Records.
 
 '''
 
+==== `max_typeahead_rows`
+
+Value: Number. Default: 50
+
+When autocomplete (or typeahead as it's known internally) is fetching results,
+this is the maximum number of results returned by the query and to your
+browser.
+
+'''
+
+==== `subinterfaces_match`
+
+Value: Regular Expression (String). Default: '(.+)\.\d+'
+
+When Device Ports table is folding subinterfaces, it uses this regular expression
+both to identify a subinterface and to capture the name of the parent interface
+(for example `vlan.123` and `vlan`).
+
+'''
+
 ==== `thousands_separator`
 
 Value: String. Default: None.
@@ -1400,6 +1420,16 @@ Value: List of strings. Default: `[discover, arpnip, macsuck, nbtstat]`.
 
 Which buttons and actions are available to non-admins when
 `enable_nonadmin_actions` is set `true`.
+
+'''
+
+==== `job_targets_prefix`
+
+Value: List of action names. Default: `[pingsweep]`.
+
+Which actions take an IP Prefix in the `device` parameter. For these, the
+parameter is then NOT expanded to individual IP addresses having one job
+each; it is passed as-is to the job.
 
 '''
 
