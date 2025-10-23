@@ -35,6 +35,8 @@ If all else fails, you can downgrade to a version without Python:
 
   curl -L https://cpanmin.us/ | perl - --notest --local-lib ~/perl5 App::Netdisco@2.076006
 
+Or use the containerised version of Netdisco which comes with everything needed.
+
 == Init and Run Control Scripts
 
 The Netdisco applications will generate RC scripts suitable for Linux systems:
@@ -189,8 +191,9 @@ After enabling the `headers`, `proxy` and `proxy_http` modules in Apache, a
 suitable configuration would be:
 
  ProxyPreserveHost On
- ProxyPass / http://localhost:5000/ retry=0 timeout=60
+ ProxyPass / http://localhost:5000/ retry=0 timeout=60 nocanon
  ProxyPassReverse / http://localhost:5000/
+ AllowEncodedSlashes NoDecode
  
  ProxyRequests Off
  <Proxy *>
