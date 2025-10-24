@@ -56,6 +56,23 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.093001
+
+[WARNING]
+
+*IMPORTANT NOTE FOR DOCKER AND CONTAINER USERS*: please carefully read
+https://github.com/netdisco/netdisco-docker/blob/master/README.md[the
+new instructions] for running containerised Netdisco.
+
+A fix to the NXOS SSH collector.
+
+A new binary `netdisco-env` is included, which sets environment variables
+Netdisco and PostgreSQL can use, and then execs into the arguments passed.
+
+== 2.092002
+
+Very important bug fixes since 2.092000. Please upgrade if you run 2.092000.
+
 == 2.092000
 
 For this release you should force a refresh of your browser cache to pick
