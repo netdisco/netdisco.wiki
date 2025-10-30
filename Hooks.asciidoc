@@ -29,7 +29,7 @@ type of Hook and Event. The required keys are:
 
 The two optional keys are:
 
-* `with` - configuration parameters for the action type
+* `with` - configuration parameters for the Hook type
 * `filter` - options to limit when an Event is triggered
 
 If there are multiple Hooks for the same Event, they are not guaranteed to run
