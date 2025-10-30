@@ -60,7 +60,7 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 [WARNING]
 
-*ACTION REQUIRED*: Before upgrading, you must delete a file (`uv.lock`) which was previously
+*ACTION REQUIRED*: For standalone installations (not containerised). Before upgrading, you must delete a file (`uv.lock`) which was previously
 mistakenly installed with the wrong permissions:
 
 [source,bash,indent=0]
