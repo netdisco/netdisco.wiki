@@ -68,8 +68,10 @@ mistakenly installed with the wrong permissions:
 sudo rm -f ~netdisco/perl5/lib/perl5/auto/share/dist/App-Netdisco/python/netdisco/uv.lock
 ----
 
-This release brings important and essential bug fixes. Please update if you were
-running 2.093000 or later, in order to fix arpnip and Python integration.
+This release brings important and essential bug fixes for standalone and containerised versions.
+
+Please update if you were
+running 2.093000 or later, in order to fix arpnip jobs, and Python integration.
 
 == 2.094001
 
