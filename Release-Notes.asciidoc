@@ -56,6 +56,32 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.094002
+
+[WARNING]
+
+*ACTION REQUIRED*: you have to delete a file (`uv.lock`) which was previously
+mistakenly installed with the wrong permissions.
+
+[source,bash,indent=0]
+----
+sudo rm -f ~netdisco/perl5/lib/perl5/auto/share/dist/App-Netdisco/python/netdisco/uv.lock
+----
+
+This release brings important and essential bug fixes. Please update if you were
+running 2.093000 or later, in order to fix arpnip and Python integration.
+
+== 2.094001
+
+In this release when you search for a MAC address, we swapped the order of priority
+internally so that a Device Port matching will be returned first, followed by (if
+unsuccessful) the Device itself if matching. There is a drop-down to the right of
+the search box in the main title bar if you wish to be specific about it.
+
+== 2.094000
+
+This release brings container images for `linux/arm64` (in addition to `linux/amd64`).
+
 == 2.093001
 
 [WARNING]
