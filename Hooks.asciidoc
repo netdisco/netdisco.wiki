@@ -24,12 +24,12 @@ action configurations.
 Each Hook has two required keys plus optional configuration depending on the
 type of Hook and Event. The required keys are:
 
-* `type`: what Hook behaviour to run
 * `event`: which Event to subscribe
+* `type`: what Hook behaviour to run
 
 The two optional keys are:
 
-* `with` - configuration parameters for the action
+* `with` - configuration parameters for the action type
 * `filter` - options to limit when an Event is triggered
 
 If there are multiple Hooks for the same Event, they are not guaranteed to run
@@ -45,10 +45,10 @@ The current possible Hook types are:
 The current possible Events are:
 
 * `discover` - after successful discovery of a device
-* `delete` - after a device is deleted
 * `new_device` - after first successful discovery of a new device
-* `macsuck` - after successful ARP (MAC to IP mapping) table retrieval from a device
-* `arpnip` - after successful MAC address table gather from a device
+* `delete` - after a device is deleted
+* `arpnip` - after successful ARP (MAC to IP mapping) table retrieval from a device
+* `macsuck` - after successful MAC address table gather from a device
 
 === Template Text
 
