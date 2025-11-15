@@ -56,6 +56,18 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.095000
+
+[WARNING]
+
+*IMPORTANT NOTE FOR DOCKER AND CONTAINER USERS*: please carefully read
+https://hub.docker.com/r/netdisco/netdisco[the new instructions] for running
+containerised Netdisco.
+
+In particular, this release will upgrade your PostgreSQL from version 13.4
+to version 18 (if Netdisco's Compose file is managing the databse). Pay close
+attention to https://hub.docker.com/r/netdisco/netdisco[the instructions].
+
 == 2.094002
 
 [WARNING]
