@@ -14,9 +14,9 @@ toc::[]
 
 This is a cookbook of tips, tricks, features and solutions for Netdisco.
 
-= 🟢 Beginner
+= 🐥 Beginner
 
-= 🔵 Intermediate
+= 🛠️ Intermediate
 
 == Excluding IP range from discovery, with exceptions
 
@@ -30,30 +30,44 @@ discover_no:
 
 '''
 
-= 🔴 Advanced
-
 == Device discovery using Ping sweep
 
 Netdisco includes a worker which can ping sweep an IP prefix (subnet) - any
 devices responding will have a job queued for discovery.
 
 [source,bash,indent=0]
-~netdisco/bin/netdisco-do pingsweep -d 192.0.2.0/24 --enqueue
+~netdisco/bin/netdisco-do pingsweep -d 192.0.2.0/24 -d 172.20.16.1/24 --enqueue
 
 As the default ping timeout is 0.1 seconds, this job will take about
-254*0.1=25.4 seconds to complete. Scanning a /16 network takes up to two hours.
+508*0.1=50.8 seconds to complete. Scanning a /16 network takes up to two hours.
 
-To schedule this regularly, say, once a week, add the following config:
+To schedule this daily, for example, add the following config:
 
 [source,yaml,indent=0]
 schedule:
   pingsweep:
-    device: '192.0.2.0/24'
+    device:
+      - '192.0.2.0/24'
+      - '172.20.16.1/24'
     when:
-      wday: 'sun'
+      wday: '*'
       hour: '14'
       min:  '05'
 
 '''
 
-= ⚫️ Expert
+= 🥷 Advanced
+
+== Multiple Backends
+
+Typically this is done for security or network access reasons - to allow Netdisco access to IP subnets which are restricted to user/web services. All the Backend needs is access to the central PostgreSQL database (port TCP/5432).
+
+You can run as many Backend pollers as you like, all connecting to the same PostgreSQL database. They will coordinate and share the workload.
+
+1. install Netdisco on the other system in the other subnet (assume this is a second installation somewhere)
+1. configure `devices_only` or `devices_no` on all installations (see note below)
+1. only start the `netdisco-backend` (do not start `netdisco-web` if not needed)
+
+To prevent a backend trying to discover/macsuck/etc the devices outside of its subnet, use https://github.com/netdisco/netdisco/wiki/Configuration#devices_no[devices_no] or https://github.com/netdisco/netdisco/wiki/Configuration#devices_only[devices_only] ACLs on each installation.
+
+'''
