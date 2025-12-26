@@ -137,36 +137,6 @@ package App::Netdisco::Worker::Plugin::Discover::Neighbors::Routed;
 next if vars->{'queued'}->{$ip};
 ----
 
-== Override one Stage of an Action
-
-You need to:
-
-* Use the same stage namespace or a child namespace
-* Use the same phase in the sequence
-* Set a higher priority
-* Return Status `done()`
-
-So for example to override the `Arpnip::Nodes` stage, your package must be
-named `App::NetdiscoX::Worker::Plugin::Arpnip::Nodes` (or a child namespace).
-Your worker config hash must have a higher priority, either using the
-`priority` key or a `driver` key mapping to a higher priority.  Be sure to run
-at the same phase. Return `Status->done()` from your worker.
-
-[source,perl,indent=0]
-----
-package App::NetdiscoX::Worker::Plugin::Arpnip::Nodes::MyOverride;
- 
-use Dancer ':syntax';
-use App::Netdisco::Worker::Plugin;
-use aliased 'App::Netdisco::Worker::Status';
-
-register_worker({ phase => 'main', priority => 1000 }, sub {
-  return Status->done("I have completed my work!");
-});
-
-true;
-----
-
 == Add to one Stage of an Action
 
 You need to:
@@ -241,24 +211,21 @@ true;
 
 == Act on data before it hits the database
 
-This is a special case and only currently available in the `arpnip::nodes`
-action, which caches node data in `vars` and uses the `store` phase to write
-to the database.
+For `arpnip` (nodes and subnets) and `macsuck` (nodes) the data added by 
+each worklet of each driver is merged and kept in `vars` storage.
 
-This allows you to intercept the data in `vars` during the `user` phase, which
+This allows you to intercept the data during the `user` phase, which
 occurs between the `main` and `store` phases.
 
 You can simply read the cache, or even edit it, so long as you maintain the
-same data structure. Ask the Netdisco devs if you'd like this feature for any
-other actions.
+same data structure. See the https://github.com/netdisco/netdisco/wiki/Internal-ABI doc for details.
 
 == How does Worker Priority work?
 
 As you can see in the examples in this document, priority may be set
 explicitly using the `priority` key or implicitly using the `driver` key, or
 not at all (which is actually zero). Workers are run in order from highest to
-lowest priority and stop running when one priority level happens to return
-Status `done()`.
+lowest priority. All workers will be run.
 
 The mapping of `driver` to priority level is:
 
@@ -298,13 +265,12 @@ Here is the pseudocode runtime order:
 ** Run each Stage (in asciibetical order), starting with the "root" action namespace
 *** Run workers from highest priority to lowest
 **** Abort if there are `check` workers but none has returned Status `done()`
-**** Stop running when the previous higher priority level had a worker return Status `done()`
 
-This last line can be a little tricky to understand. Let's say there are
+Let's say there are
 workers available for each of the netconf, cli, and snmp drivers; that would
 be priorities 400, 200, and 100 in practice. If the user has configured
 `device_auth` settings for all drivers then Netdisco runs the priority 400
-workers (netconf) first, and if none has returned `done()` runs the priority
-200 workers (cli) next, and if none has returned `done()` runs the priority
+workers (netconf) first, then the priority
+200 workers (cli) next, then the priority
 100 workers (snmp). The result of the job overall is the best status across
-all workers, which may be `done`, `info`, `defer`, or `error`.
+all workers, which may be `error` > `done` > `defer` > `info`.

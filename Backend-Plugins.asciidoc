@@ -24,8 +24,8 @@ core plugins] themselves.
 
 == Overview
 
-Netdisco’s plugin system allows you to alter, add to, remove, or override,
-components of the backend daemon’s activity. Plugins can be distributed
+Netdisco's plugin system allows you to alter, add to, remove, or override,
+components of the backend daemon's activity. Plugins can be distributed
 independently from Netdisco to add local functionality. They also integrate
 fully with the scheduler and command-line `netdisco-do` app.
 
@@ -73,7 +73,7 @@ register a worker:
 
 [source,perl,indent=0]
  register_worker( $coderef );
- # or
+ # or
  register_worker( \%workerconf, $coderef );
 
 For example (using the second form):
@@ -81,6 +81,7 @@ For example (using the second form):
 [source,perl,indent=0]
  register_worker({
    driver => 'unifiapi',
+   # any other things like only/no ACLs, phase, title
  }, sub { "worker code here" });
 
 The `%workerconf` hashref is optional, and described below. The `$coderef` is
@@ -145,6 +146,10 @@ or `expire`.
 
 Along with your worker `$coderef` can be a `%workerconf` HASH reference. All
 settings are optional:
+
+* `title` (string)
+
+Brief text description of the worklet that is shown when debug is enabled.
 
 * Access Control Lists
 
@@ -230,13 +235,13 @@ https://metacpan.org/pod/App::Netdisco::Worker::Status[App::Netdisco::Worker::St
 helper (loaded as in the boilerplate above):
 
 [source,perl,indent=0]
- return Status->done('a success that represents the complete action');
- # or
- return Status->info('a success but not the primary goal of the action');
- # or
- return Status->defer('could not connect to device for any reason');
- # or
  return Status->error('something went wrong');
+ # or
+ return Status->done('a success that represents the complete action');
+ # or
+ return Status->defer('could not connect to device for any reason');
+ # or
+ return Status->info('a success but not the primary goal of the action');
 
 === Accessing Transports
 
@@ -280,9 +285,8 @@ priority is either given in the worker's configuration or determined from the
 driver (each driver maps to a priority value), or is zero.
 
 If there are `check` phase workers but none of them returns a `done()` status,
-then the whole action is aborted. Similarly, when higher priority workers of
-the same stage return `done()`, then lower ones are not run. The outcome of
-the action overall is then the best return value
+then the whole action is aborted. The outcome of
+the action overall is the best return value
 (https://metacpan.org/pod/App::Netdisco::Worker::Status[Status] instance) from
-all the workers that have run.
-
+all the workers that have run after the `check`` phase. All worklets are run;
+if any `error` then that is returned, otherwise `done` > `defer` > `info`.

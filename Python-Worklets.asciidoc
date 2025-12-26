@@ -235,10 +235,10 @@ else:
     c.status.done('Linted OK')
 ----
 
-Worklets in `check` phase must PASS (status "done") or the job will be aborted.
+At least one worklet in the `check` phase must PASS (status "done") or the job will be aborted.
 For any other phase, it doesn't matter. It's fine not to set a status (or if
-in doubt, use "info" which is a neutral response). Remember that the first
-worklet of any job stage which returns "done" causes the rest to be skipped.
+in doubt, use "info" which is a neutral response). Remember that if any worklet
+returns `error` the job errors out, otherwise `done` > `defer` > `info`.
 
 === Database
 
@@ -286,9 +286,8 @@ process.
 Netdisco orders the worklets as it ever did - the Python ones are no different
 to Perl. Netdisco merges all worklets it finds according to their config.
 
-If you use a `driver` name they're prioritised (direct, cli, snmp), and the
-first that returns `done` status wins. It's OK not to specify a `driver`, of
-course.
+If you use a `driver` name they're prioritised (direct, cli, snmp).
+It's OK not to specify a `driver`, of course.
 
 === Perl code before Python code
 
