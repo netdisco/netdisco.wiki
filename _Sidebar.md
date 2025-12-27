@@ -7,6 +7,8 @@ Netdisco
 - **[[Configuration]]** ⚙
 - [[Environment Variables]]
 - [[API]]
+- [[Hooks]]
+- [Custom Reports](https://github.com/netdisco/netdisco/wiki/Custom-Report-Examples)
 
 ### Installing
 - [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
@@ -32,8 +34,6 @@ Netdisco
 - [[Commercial Support]]
 
 ### Features
-- [[Hooks]]
-- [[Custom Report Examples]]
 - [[Network Map]]
 - [Share, Browse SNMP data](https://github.com/netdisco/netdisco/wiki/Snapshot)
 - [[Wishlist]]
