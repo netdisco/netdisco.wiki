@@ -1,4 +1,4 @@
-# Node names and NetBIOS
+# Indirect Node Gathering
 
 Netdisco will allow you to locate a node using its FQDN (node123.foo.org) or its NetBIOS name (NODE123).
 

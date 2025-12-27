@@ -23,12 +23,12 @@ Netdisco
 ### Concepts
 - [[Concepts]]
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
-- [[Node names / NetBIOS]]
 
 ### Tips and Tricks
 - [[Troubleshooting]]
 - [[Vendor Tips]]
 - [[Database Tips]]
+- [Node Gathering without a Router](https://github.com/netdisco/netdisco/wiki/Indirect-Node-Gathering)
 - [[Commercial Support]]
 
 ### Features
