@@ -56,6 +56,37 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.097000
+
+A new SSH collector driver for IOS-XE has been added which supports ARP
+with multi-VRF, and MAC address collection. It replaces the IOSXEMac driver.
+
+The `get_credentials` setting now supports opening a plain file and reading
+the content (or will run the target as a script, as before, if it's
+executable).
+
+== 2.096001
+
+A small new feature setting `login_banner_message` allows custom messages
+to be shown above the Log In form.
+
+== 2.096000
+
+From this release ALL device transport workers/worklets are run. Previously,
+they were run in descending priority order (Direct, API, then CLI/SSH, then
+SNMP) and the first returning "Done" (success) ended the phase+namespace
+sequence.
+
+Now, all the drivers (Direct, API, CLI/SSH, and SNMP) are run, in order,
+and results are merged. This gives us a chance to mix and match the best
+way to get different data. Either there will be an error, or the overall
+result is the "best" result (Done, Defer, Info).
+
+== 2.095003
+
+An enhancement in this release folds large lists of VLANs, MAC addresses,
+or IP addresses, on device ports, which can then be unfolded by clicking.
+
 == 2.095000
 
 [WARNING]
@@ -65,7 +96,7 @@ https://hub.docker.com/r/netdisco/netdisco[the new instructions] for running
 containerised Netdisco.
 
 In particular, this release will upgrade your PostgreSQL from version 13.4
-to version 18 (if Netdisco's Compose file is managing the databse). Pay close
+to version 18 (if Netdisco's Compose file is managing the database). Pay close
 attention to https://hub.docker.com/r/netdisco/netdisco[the instructions].
 
 == 2.094002

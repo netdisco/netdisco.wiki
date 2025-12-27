@@ -1357,12 +1357,55 @@ This setting used to be called `deviceport_vlan_membership_threshold`.
 
 '''
 
+==== `devport_ips_collapse_threshold`
+
+Value: Number. Default: 5.
+
+When there are more than this number of IP addresses associated with a MAC
+address on a device port, the list of IP addresses is folded (made collapsible).
+
+See also `devport_nodes_collapse_threshold`.
+
+'''
+
+==== `devport_nodes_collapse_threshold`
+
+Value: Number. Default: 20.
+
+When there are more than this number of MAC addresses on a device port, the
+list is folded (made collapsible).
+
+See also `devport_ips_collapse_threshold`.
+
+'''
+
+==== `devport_vlans_collapse_threshold`
+
+Value: Number. Default: 10.
+
+When there are more than this number of VLANs on a device port, the
+list is folded (made collapsible).
+
+See also `devport_nodes_collapse_threshold`.
+
+'''
+
 ==== `login_logo`
 
 Value: String. Default: none.
 
 Set to the URL of an image file which will be displayed alongside the `Log
 In` form.
+
+'''
+
+==== `login_banner_message`
+
+Value: String. Default: None.
+
+Text displayed in a box above the `Log In` form. You could use this to alert
+users of scheduled maintenance or other messages. Value is used literally,
+so you can use raw HTML (no escaping is done).
 
 '''
 
@@ -1763,18 +1806,26 @@ notice] to find out how to migrate it to `device_auth`.
 
 Value: String. Default none.
 
-An external program to run to get the authentication credentials for a given
-device.  This is useful if, for example, you have you devices already
+Provides a way to get the authentication credentials for a given
+device from an external source - either an application, or a plan text file.
+
+This is useful if, for example, you have you devices already
 configured in another NMS and you want to use that information instead of
-configuring `device_auth`.
+configuring `device_auth`. Or, you wish to keep `deployment.yml` more secure by
+not including device credentials.
 
-The command must return output in one of the following forms:
+If the value is a plain file and not executable, then Netdisco opens it
+and returns the content.
 
- community=<comma-separated list of readonly-communities>
- setCommunity=<comma-separated list of write-communities>
- { a JSON encoding of one or more device_auth stanza dictionaries }
+If the file is executable, then Netdisco runs the target.
 
-The strings "```%IP%```" and "```%HOST%```" in the command are replaced by the
+Either way, it must return output in one of the following forms:
+
+* `community=<comma-separated list of readonly-communities>`
+* `setCommunity=<comma-separated list of write-communities>`
+* `{ a JSON encoding of one or more device_auth stanza dictionaries }`
+
+The strings "```%IP%```" and "```%HOST%```" in the value are replaced by the
 IP address and the hostname (or IP address if no hostname is known) of the
 system being contacted. The string "```%MODE%```" is replaced with "read" or
 "write" depending on what Netdisco is requesting to do at the time. For
@@ -2946,6 +2997,9 @@ If an IP prefix (subnet) is given for the `device` field then it will be expande
 to one job for each of the included IP addresses (ignoring what devices are known).
 A more efficient way of running a scheduled job on a range of devices is to use the
 "only/no" ACL config as shown below, which would target only known devices.
+
+The `device` param can also be a list, instead of a single item as above, which
+has the same effect as using an IP prefix (a matrix of multiple jobs).
 
 You can add <<access-control-lists>> to limit a schedule to specific known
 devices. This uses the `only` and `no` fields as below, which can be added to
