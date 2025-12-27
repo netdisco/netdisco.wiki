@@ -7,7 +7,6 @@ Netdisco
 - **[[Configuration]]** ⚙
 - [[Environment Variables]]
 - [[API]]
-- [[Cookbook]]
 
 ### Installing
 - [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
@@ -25,6 +24,7 @@ Netdisco
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
 
 ### Tips and Tricks
+- [[Cookbook]]
 - [[Troubleshooting]]
 - [[Vendor Tips]]
 - [[Database Tips]]
