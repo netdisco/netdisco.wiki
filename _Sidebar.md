@@ -16,8 +16,8 @@ Netdisco
 - [[Install Tips]]
 - [[SystemD]]
 - [[Bleeding Edge]]
-- [FreeBSD install](https://github.com/netdisco/netdisco/wiki/FreeBSD-Install)
-- [OpenBSD install](https://github.com/netdisco/netdisco/wiki/OpenBSD-Install)
+- [FreeBSD](https://github.com/netdisco/netdisco/wiki/FreeBSD-Install)
+- [OpenBSD](https://github.com/netdisco/netdisco/wiki/OpenBSD-Install)
 - [Podman](https://github.com/netdisco/netdisco/wiki/Podman-run)
 - [[Headless Update]]
 
