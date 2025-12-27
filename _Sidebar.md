@@ -41,12 +41,14 @@ Netdisco
 
 ### Developing
 - [[Developing]]
-- [[Internal ABI]]
-  - [[Python Extensions]]
-- [[Web Plugins]]
-- [[Backend Plugins]]
-  - [[Worker Cookbook]]
+- [Data Structures](https://github.com/netdisco/netdisco/wiki/Internal-ABI)
+- Python
   - [[Python Worklets]]
+  - [[Python Extensions]]
+- Perl
+  - [[Web Plugins]]
+  - [[Backend Plugins]]
+  - [[Worker Cookbook]]
 - [[Containers]]
 - [[Job Queue]]
 
