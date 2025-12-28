@@ -14,7 +14,7 @@ toc::[]
 
 == Devices
 
-=== Troubleshooting Device Vendor
+=== Device Vendor
 
 To resolve the vendor name for a device, Netdisco will use values hard-coded
 into the `SNMP::Info` Perl library, or else it will look for
@@ -35,7 +35,7 @@ https://www.iana.org/assignments/enterprise-numbers.txt
 
 Netdisco can resolve the Enterprise Number as it has a local directory.
 
-=== Troubleshooting Device Model
+=== Device Model
 
 To resolve the model name for a device, Netdisco will use values hard-coded
 into the `SNMP::Info` Perl library, or else it will look for
@@ -69,7 +69,7 @@ or https://github.com/netdisco/netdisco-mibs/issues/new[open a ticket against th
 and wait a while until someone in the Netdisco developers team has the time/interest
 to do it for you.
 
-=== Troubleshooting Neighbor Relations
+=== Neighbor Relations
 
 If you don't see links between devices, it might be because
 they're not running a neighbor protocol (CDP or LLDP), or not reporting the
@@ -90,7 +90,7 @@ have SNMP support. Open a ticket, but be prepared to put some effort in to help.
 
 == Nodes
 
-=== Troubleshooting MAC address retrieval
+=== MAC address retrieval
 
 MAC addresses are retrieved from the SWITCHES on your network.
 
@@ -117,7 +117,7 @@ ideally also using community-based VLAN indexing.
 Otherwise, we recommend implementing a Python worker to gather via SSH (CLI) if you don't
 have SNMP support. Open a ticket, but be prepared to put some effort in to help.
 
-=== Troubleshooting IP address retrieval
+=== IP address retrieval
 
 IP addresses are retrieved from the ROUTERS on your network. This might be your
 local firewall, or whatever provides the "default gateway".

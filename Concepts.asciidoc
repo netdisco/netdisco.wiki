@@ -40,13 +40,10 @@ To prevent discovery of devices, use the `devices_no` configuration setting.
 Likewise the `devices_only` setting restricts Netdisco to only polling those
 devices.
 
-==== Troubleshooting Device Identity (vendor and model)
-
-See https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
-
-==== Troubleshooting Neighbor Relations
-
-See https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
+For new device vendor and model support, or troubleshooting neighbor discovery,
+see the
+https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery]
+page.
 
 === Nodes
 
@@ -58,13 +55,10 @@ The only job that contacts a node is nbtstat, which makes NetBIOS queries.
 Otherwise, nodes are learned about indirectly, via the MAC and ARP tables on
 devices (switches and routers).
 
-==== Troubleshooting MAC address retrieval
-
-See https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
-
-==== Troubleshooting IP address retrieval
-
-See https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
+For adding or troubleshooting MAC and IP addres retrieval support,
+see the
+https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery]
+page.
 
 '''
 
