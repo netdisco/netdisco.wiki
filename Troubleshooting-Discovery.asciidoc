@@ -89,8 +89,12 @@ be very difficult to fix, because Netdisco already uses the industry standard
 SNMP tables for LLDP/CDP, and it's a complex job to get the neighbors using
 non-standard methods.
 
-We recommend implementing a Python worker to gather via SSH (CLI) if you don't
-have SNMP support. Open a ticket, but be prepared to put some effort in to help.
+We recommend
+https://github.com/netdisco/netdisco/wiki/Python-Worklets[implementing a Python worker]
+to gather via SSH (CLI) if you don't
+have SNMP support.
+https://github.com/netdisco/netdisco/issues/new[Open a ticket],
+but be prepared to put some effort in to help.
 
 == Nodes
 
@@ -118,8 +122,12 @@ If you have a support contract for your network devices, contact the vendor and
 request that they implement industry standard MAC address retrieval for SNMP,
 ideally also using community-based VLAN indexing.
 
-Otherwise, we recommend implementing a Python worker to gather via SSH (CLI) if you don't
-have SNMP support. Open a ticket, but be prepared to put some effort in to help.
+Otherwise, we recommend
+https://github.com/netdisco/netdisco/wiki/Python-Worklets[implementing a Python worker]
+to gather via SSH (CLI) if you don't
+have SNMP support.
+https://github.com/netdisco/netdisco/issues/new[Open a ticket],
+but be prepared to put some effort in to help.
 
 === IP address retrieval
 
@@ -150,6 +158,8 @@ https://github.com/netdisco/netdisco/wiki/Indirect-IP-Gathering[set up a Linux s
 to "snoop" for IPs using `nmap`.
 
 VRF handling is still going to be difficult with SNMP, so the best remaining option might
-be to implement a Python worker to gather via SSH (CLI). Open a ticket,
+be to
+https://github.com/netdisco/netdisco/wiki/Python-Worklets[implement a Python worker]
+to gather via SSH (CLI). https://github.com/netdisco/netdisco/issues/new[Open a ticket],
 but be prepared to put some effort in to help.
 
