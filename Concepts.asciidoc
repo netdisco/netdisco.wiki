@@ -42,84 +42,29 @@ devices.
 
 ==== Troubleshooting Device Identity (vendor and model)
 
-Currently Netdisco only uses values hardcoded into the Perl `SNMP::Info` library
-or SNMP MIB tables to resolve the vendor and model names for devices.
-
-Typically, vendor names come from the Perl library. However Netdisco can look
-up the "Enterprise Number" (`sysObjectID`) in a catalogue of vendor MIBs and
-we might be lucky.
-
-Model names will come from vendor MIBs that `SNMP::Info` has loaded, or else
-Netdisco attempts to resolve the model in a catalogue of vendor MIBs and we
-might be lucky.
-
-Either way, there is _no way_ to have Netdisco "load" a MIB you provide and
-magically resolve the vendor name or model name. Sorry.
-
-Either the `SNMP::Info` library needs explicit support for the vendor and/or
-device, or you need to add the vendor MIBs to Netdisco's private cache.
-Open a ticket, but be prepared to put some effort in to help.
+See https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
 
 ==== Troubleshooting Neighbor Relations
 
-If you don't see links between devices, it might be because
-they're not running a neighbor protocol (CDP or LLDP), or not reporting the
-relationships to Netdisco, or Netdisco has no support for retrieving the info.
-
-Use the `show` command to troubleshoot this:
-
- ~/bin/netdisco-do show -d 192.0.2.1 -e c_id   # CDP/LLDP neighbor IPs
- ~/bin/netdisco-do show -d 192.0.2.1 -e c_port # CDP/LLDP neighbor local ports
-
-Get nothing? The device is not reporting, or Netdisco has no support. This may
-be very difficult to fix, because Netdisco already uses the industry standard
-SNMP tables for LLDP/CDP, and it's a complex job to get the neighbors using
-non-standard methods. Open a ticket, but be prepared to put some effort in to help.
+See https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
 
 === Nodes
 
 These are the workstations, servers, printers, and telephones. They are connected
 to the ports of devices.
 
-The only job that contacts a node is nbtstat, which makes NetBIOS queries. Nodes
-are learned about indirectly, via the MAC and ARP tables on devices (switches and
-routers).
+The only job that contacts a node is nbtstat, which makes NetBIOS queries.
 
-==== Troubleshooting MAC and IP retrieval
+Otherwise, nodes are learned about indirectly, via the MAC and ARP tables on
+devices (switches and routers).
 
-MAC addresses are polled from devices reporting Layer 2 support. You can verify
-this in the "device details" tab under Layers. Netdisco uses industry standard
-SNMP methods so if it's missing, either it's trivial to fix (Linux `snmpd`) or
-else you probably want to use the `force_macsuck` setting.
+==== Troubleshooting MAC address retrieval
 
-If the device has Layer 2 support, use the `show` command to troubleshoot:
+See https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
 
- ~/bin/netdisco-do show -d 192.0.2.1 -e fw_mac   # MAC addresses
- ~/bin/netdisco-do show -d 192.0.2.1 -e fw_port  # Ports with nodes
- ~/bin/netdisco-do show -d 192.0.2.1 -e bp_index # Bridge Ports with nodes
+==== Troubleshooting IP address retrieval
 
-Get nothing? The device is not reporting, or Netdisco has no support. This may
-be very difficult to fix in SNMP, because Netdisco already uses the industry standard
-SNMP tables for MAC addresses.
-
-We recommend implementing a Python worker to gather via SSH (CLI) if you don't
-have SNMP support. Open a ticket, but be prepared to put some effort in to help.
-
-Similarly, ARP table (the mapping of MAC addresses to IPs) requires Layer 3
-support on the device. You can check this as for Layer 2 above, and force it
-using the `force_arpnip` setting.
-
-If the device has Layer 3 support, use the `show` command to troubleshoot:
-
- ~/bin/netdisco-do show -d 192.0.2.1 -e at_paddr    # ARP entries' MAC addresses
- ~/bin/netdisco-do show -d 192.0.2.1 -e at_netaddr  # ARP entries' IP addresses
-
-Get nothing? The device is not reporting, or Netdisco has no support. This may
-be very difficult to fix in SNMP, because Netdisco already uses the industry standard
-SNMP tables for ARP tables.
-
-We recommend implementing a Python worker to gather via SSH (CLI) if you don't
-have SNMP support. Open a ticket, but be prepared to put some effort in to help.
+See https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
 
 '''
 
@@ -173,3 +118,5 @@ device should be enough to start and Netdisco will discover everything else
 all by itself. Alternatively if you have a text file with a list of IP addresses
 then you can provide that to the netdisco-do command-line utility (run
 `perldoc ~netdisco/bin/netdisco-do`).
+
+'''

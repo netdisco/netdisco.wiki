@@ -30,7 +30,7 @@ Netdisco
 - [[Troubleshooting]]
 - [[Vendor Tips]]
 - [[Database Tips]]
-- [Node Gathering without a Router](https://github.com/netdisco/netdisco/wiki/Indirect-Node-Gathering)
+- [IP Gathering without a Router](https://github.com/netdisco/netdisco/wiki/Indirect-IP-Gathering)
 - [[Commercial Support]]
 
 ### Features

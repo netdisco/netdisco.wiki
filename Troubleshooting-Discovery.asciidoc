@@ -1,0 +1,151 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== Devices
+
+=== Troubleshooting Device Vendor
+
+To resolve the vendor name for a device, Netdisco will use values hard-coded
+into the `SNMP::Info` Perl library, or else it will look for
+the "Enterprise Number" (`sysObjectID`) in a local directory.
+
+Run this command to see the Enterprise Number:
+
+  ~/bin/netdisco-do show -d 192.0.2.1 -e id
+
+Or this one as a fallback:
+
+ snmpgetnext -0bentU -v 2c -c public 192.0.2.1 .1.3.6.1.2.1.1.2
+
+It should return something like: `.1.3.6.1.2.1.1.2.0 = OID: .1.3.6.1.4.1.8072.3.2.255`.
+
+The number `8072` is the Enterprise Number, and should appear in this file:
+https://www.iana.org/assignments/enterprise-numbers.txt
+
+Netdisco can resolve the Enterprise Number as it has a local directory.
+
+=== Troubleshooting Device Model
+
+To resolve the model name for a device, Netdisco will use values hard-coded
+into the `SNMP::Info` Perl library, or else it will look for
+the `sysObjectID` in SNMP MIB files.
+
+Run this command to see the `sysObjectID`:
+
+  ~/bin/netdisco-do show -d 192.0.2.1 -e id
+
+Or this one as a fallback:
+
+ snmpgetnext -0bentU -v 2c -c public 192.0.2.1 .1.3.6.1.2.1.1.2
+
+It should return something like: `.1.3.6.1.2.1.1.2.0 = OID: .1.3.6.1.4.1.8072.3.2.255`.
+
+The number `3.2.255` is the model reference (everything coming after `.1.3.6.1.4.1.######.`).
+
+Netdisco needs a vendor's MIB file to translate this reference into the model name.
+Many vendors provide the MIBs to do that, and a large number of them are included
+with Netdisco as a local directory.
+
+However, if you still have "unknown" showing in Netdisco for the model, then
+we might need a MIB update. Unfortunately, simply "loading" the MIB will not work.
+
+If you have a support contract for your network devices, contact the vendor and
+request that they provide you with the MIB file to share with us.
+
+You can follow
+https://github.com/netdisco/netdisco-mibs/wiki/Updating-MIBs[the instructions to give us a Merge (Pull) Request to add the MIB],
+or https://github.com/netdisco/netdisco-mibs/issues/new[open a ticket against the netdisco-mibs repository]
+and wait a while until someone in the Netdisco developers team has the time/interest
+to do it for you.
+
+=== Troubleshooting Neighbor Relations
+
+If you don't see links between devices, it might be because
+they're not running a neighbor protocol (CDP or LLDP), or not reporting the
+relationships to Netdisco, or Netdisco has no support for retrieving the info.
+
+Use the `show` command to troubleshoot this:
+
+ ~/bin/netdisco-do show -d 192.0.2.1 -e c_id   # CDP/LLDP neighbor IPs
+ ~/bin/netdisco-do show -d 192.0.2.1 -e c_port # CDP/LLDP neighbor local ports
+
+Get nothing? The device is not reporting, or Netdisco has no support. This may
+be very difficult to fix, because Netdisco already uses the industry standard
+SNMP tables for LLDP/CDP, and it's a complex job to get the neighbors using
+non-standard methods.
+
+We recommend implementing a Python worker to gather via SSH (CLI) if you don't
+have SNMP support. Open a ticket, but be prepared to put some effort in to help.
+
+== Nodes
+
+=== Troubleshooting MAC address retrieval
+
+MAC addresses are retrieved from the SWITCHES on your network.
+
+MAC addresses are polled from devices reporting Layer 2 support. You can verify
+support in the "device details" tab under Layers. Netdisco uses industry standard
+SNMP `sysServices` so if it's missing, either it's trivial to fix
+(https://github.com/netdisco/netdisco/wiki/Vendor-Tips#linux-snmp-service-agent[Linux] `snmpd`)
+or else you probably want to use the `force_macsuck` setting.
+
+Once the device has Layer 2 support, use the `show` command to troubleshoot:
+
+ ~/bin/netdisco-do show -d 192.0.2.1 -e fw_mac   # MAC addresses
+ ~/bin/netdisco-do show -d 192.0.2.1 -e fw_port  # Ports with nodes
+ ~/bin/netdisco-do show -d 192.0.2.1 -e bp_index # Bridge Ports with nodes
+
+Get nothing? The device is not reporting, or Netdisco has no support. This may
+be very difficult to fix in SNMP, because Netdisco already uses the industry standard
+SNMP tables for MAC addresses.
+
+If you have a support contract for your network devices, contact the vendor and
+request that they implement industry standard MAC address retrieval for SNMP,
+ideally also using community-based VLAN indexing.
+
+Otherwise, we recommend implementing a Python worker to gather via SSH (CLI) if you don't
+have SNMP support. Open a ticket, but be prepared to put some effort in to help.
+
+=== Troubleshooting IP address retrieval
+
+IP addresses are retrieved from the ROUTERS on your network. This might be your
+local firewall, or whatever provides the "default gateway".
+
+ARP (the mapping of MAC addresses to IPs) retrieval requires Layer 3
+support on the device, which you can verify in the "device details" tab under Layers.
+Netdisco uses industry standard
+SNMP `sysServices` so if it's missing, either it's trivial to fix
+(https://github.com/netdisco/netdisco/wiki/Vendor-Tips#linux-snmp-service-agent[Linux] `snmpd`)
+or else you probably want to use the `force_arpnip` setting.
+
+Once the device has Layer 3 support, use the `show` command to troubleshoot:
+
+ ~/bin/netdisco-do show -d 192.0.2.1 -e at_paddr    # ARP entries' MAC addresses
+ ~/bin/netdisco-do show -d 192.0.2.1 -e at_netaddr  # ARP entries' IP addresses
+
+Get nothing? The device is not reporting, or Netdisco has no support. This may
+be very difficult to fix in SNMP, because Netdisco already uses the industry standard
+SNMP tables for ARP tables.
+
+If you have a support contract for your network devices, contact the vendor and
+request that they implement industry standard ARP table retrieval for SNMP.
+
+Alternatively you can
+https://github.com/netdisco/netdisco/wiki/Indirect-IP-Gathering[set up a Linux server]
+to "snoop" for IPs using `nmap`.
+
+VRF handling is still going to be difficult with SNMP, so the best remaining option might
+be to implement a Python worker to gather via SSH (CLI). Open a ticket,
+but be prepared to put some effort in to help.
+
