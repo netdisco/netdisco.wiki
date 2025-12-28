@@ -23,6 +23,7 @@ Netdisco
 
 ### Concepts
 - [[Concepts]]
+  - [[Troubleshooting Discovery]]
 - [Node Expiry](https://github.com/netdisco/netdisco/wiki/Expiry)
 
 ### Tips and Tricks
