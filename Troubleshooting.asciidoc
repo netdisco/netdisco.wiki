@@ -12,10 +12,44 @@ endif::[]
 
 toc::[]
 
+== Devices are not discovered
+
+First of all, is the backend daemon running? Run the following command at
+the CLI to check:
+
+ ~/bin/netdisco-backend status
+
+Besides reading the whole of this manual page for general tips, take a look at
+the "SNMP Connect Failures" report under the Admin menu. Any devices listed
+have had multiple SNMP connect failures, indicating a possible configuration
+error on the device or in Netdisco's configuration.
+
+== My Device details are wrong!
+
+See the tips at
+https://github.com/netdisco/netdisco/wiki/Vendor-Tips[Vendor Tips],
+or else read
+https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
+
+== Devices have the wrong names
+
+Netdisco uses neighbor protocols to discover devices and will use as the
+default identity for a device the interface IP advertised over those neighbor
+protocols. You can use the `device_identity` configuration setting to steer
+Netdisco towards using a different interface for the canonical device name.
+
+== Missing MAC or IP addresses
+
+First read the https://github.com/netdisco/netdisco/wiki/Concepts[Concepts]
+documentation. Then read
+https://github.com/netdisco/netdisco/wiki/Troubleshooting-Discovery[Troubleshooting Discovery].
+
 == `Can't connect to TCP port 5000 on ::`
 
-This is a problem with binding to server's IP address, which reports IPv6
-capability, if you are only using an IPv4 address.
+This is resolved by setting the environment variable `IPV=4`.
+
+It's a problem with binding to server's IP address, which reports IPv6
+capability, when you are only using an IPv4 address.
 
 In the netdisco logs, `~/logs/netdisco-web.log`, you will see:
 
@@ -43,39 +77,6 @@ $ printenv | grep IPV
 ```
 
 It is advisable to set the IPV environment variable in your `netdisco` user's .bashrc source script.
-
-== My Device details look all wrong!
-
-See the tips at https://github.com/netdisco/netdisco/wiki/Vendor-Tips[Vendor
-Tips], or else contact the
-https://lists.sourceforge.net/lists/listinfo/netdisco-users[mail list].
-
-== Devices are not being discovered
-
-First of all, is the backend daemon running? Run the following command at
-the CLI to check:
-
- ~/bin/netdisco-backend status
-
-Besides reading the whole of this manual page for general tips, take a look at
-the "SNMP Connect Failures" report under the Admin menu. Any devices listed
-have had multiple SNMP connect failures, indicating a possible configuration
-error on the device or in Netdisco's configuration.
-
-== Devices have the wrong names
-
-Netdisco uses neighbor protocols to discover devices and will use as the
-default identity for a device the interface IP advertised over those neighbor
-protocols. You can use the `device_identity` configuration setting to steer
-Netdisco towards using a different interface for the canonical device name.
-
-== arpnip does not work
-
-certain devices don't expose their arp tables via snmp or snmp::info does not
-support their proprietary arp mapping. for this we offer an alternative via
-ssh on certain platforms, check https://metacpan.org/release/App-Netdisco[metacpan]
-for supported platforms (those in the App::Netdisco::SSHCollector::Platform
-namespace). 
 
 == After OS update or upgrade, Netdisco fails
 
