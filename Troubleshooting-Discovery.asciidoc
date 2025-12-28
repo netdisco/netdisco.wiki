@@ -30,10 +30,14 @@ Or this one as a fallback:
 
 It should return something like: `.1.3.6.1.2.1.1.2.0 = OID: .1.3.6.1.4.1.8072.3.2.255`.
 
-The number `8072` is the Enterprise Number, and should appear in this file:
+The number `8072` is the Enterprise Number (the bit after `.1.3.6.1.4.1.`),
+and should appear in this file:
 https://www.iana.org/assignments/enterprise-numbers.txt
 
 Netdisco can resolve the Enterprise Number as it has a local directory.
+
+If the Enterprise Number is not in the above file, contact your network device
+vendor to ask them why!
 
 === Device Model
 
@@ -51,7 +55,7 @@ Or this one as a fallback:
 
 It should return something like: `.1.3.6.1.2.1.1.2.0 = OID: .1.3.6.1.4.1.8072.3.2.255`.
 
-The number `3.2.255` is the model reference (everything coming after `.1.3.6.1.4.1.######.`).
+The number `3.2.255` is the model reference (everything after `.1.3.6.1.4.1.<enterprise-number>.`).
 
 Netdisco needs a vendor's MIB file to translate this reference into the model name.
 Many vendors provide the MIBs to do that, and a large number of them are included
