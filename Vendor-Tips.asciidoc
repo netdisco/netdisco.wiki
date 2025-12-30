@@ -12,9 +12,9 @@ endif::[]
 
 toc::[]
 
-== Aruba Model CX series switches, model 6000 to 10000
+== Aruba CX series switches, model 6000 to 10000
 
-SNMP will fail if not enabled for the VRF. Most switches will only have 1 VRF, default, add this command:
+SNMP will fail if not enabled for the VRF. Most switches will only have 1 VRF, default, so add this command:
 
  snmp-server vrf default
 
