@@ -108,7 +108,13 @@ SNMP `sysServices` so if it's missing, either it's trivial to fix
 (https://github.com/netdisco/netdisco/wiki/Vendor-Tips#linux-snmp-service-agent[Linux] `snmpd`)
 or else you probably want to use the `force_macsuck` setting.
 
-Once the device has Layer 2 support, use the `show` command to troubleshoot:
+If "2" is missing from the Layers item in Device Details, test first a forced macsuck:
+
+ ~/bin/netdisco-do macsuck --force --device x.x.x.x --debug
+
+If that works, then you can use `force_macsuck` setting to work around the problem.
+
+Otherwise, use the `show` command to troubleshoot:
 
  ~/bin/netdisco-do show -d 192.0.2.1 -e fw_mac   # MAC addresses
  ~/bin/netdisco-do show -d 192.0.2.1 -e fw_port  # Ports with nodes
@@ -141,7 +147,13 @@ SNMP `sysServices` so if it's missing, either it's trivial to fix
 (https://github.com/netdisco/netdisco/wiki/Vendor-Tips#linux-snmp-service-agent[Linux] `snmpd`)
 or else you probably want to use the `force_arpnip` setting.
 
-Once the device has Layer 3 support, use the `show` command to troubleshoot:
+If "3" is missing from the Layers item in Device Details, test first a forced arpnip:
+
+ ~/bin/netdisco-do arpnip --force --device x.x.x.x --debug
+
+If that works, then you can use `force_arpnip` setting to work around the problem.
+
+Otherwise, use the `show` command to troubleshoot:
 
  ~/bin/netdisco-do show -d 192.0.2.1 -e at_paddr    # ARP entries' MAC addresses
  ~/bin/netdisco-do show -d 192.0.2.1 -e at_netaddr  # ARP entries' IP addresses
