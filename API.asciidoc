@@ -279,13 +279,13 @@ port   = r.json()['sightings'][0]['port']
 ==== cURL
 [source,bash,indent=0]
 ----
-curl -X POST \
+curl -X GET \
 -H "Accept: application/json" \
 -H "Authorization: 9d8ff4b68dbedb804c90e9b375eea48a" \
 "http://localhost:5000/api/v1/search/device?q=172.16.1.101"
 # will emit the full JSON reply for IP search
 
-curl -X POST \
+curl -X GET \
 -H "Accept: application/json" \
 -H "Authorization: 9d8ff4b68dbedb804c90e9b375eea48a" \
 "http://localhost:5000/api/v1/search/device?q=00:03:00:11:11:01"
@@ -378,7 +378,7 @@ print(r.json()[0]['ip'])
 ==== cURL
 [source,bash,indent=0]
 ----
-curl -X POST \
+curl -X GET \
 -H "Accept: application/json" \
 -H "Authorization: 9d8ff4b68dbedb804c90e9b375eea48a" \
 "http://localhost:5000/api/v1/search/device?dns=mydevice.example.com"
