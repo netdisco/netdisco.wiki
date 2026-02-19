@@ -1296,7 +1296,7 @@ Value: Boolean. Default: `false`.
 Set to true to allow Netdisco to be able to disable Uplinks.
 
 Netdisco uses many heuristics to reveal uplinks, including looking for VLAN
-subinterfaces, ports tagging multiple VLANs, or ports with multipl MAC
+subinterfaces, ports tagging multiple VLANs, or ports with multiple MAC
 addresses connected.
 
 CAUTION: Turning off uplinks will take out chunks of your network.
