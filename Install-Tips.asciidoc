@@ -112,24 +112,7 @@ local values. Note the separator character is a semicolon.
 
 == Deploy without Internet access
 
-The `netdisco-deploy` script asks for Internet access but it is possible to
-install off-line. You should download the following two files:
-
-* https://raw.githubusercontent.com/netdisco/upstream-sources/master/ieee/oui.txt
-
-* https://github.com/netdisco/netdisco-mibs/releases/latest (download link is on the page)
-
-Run the `netdisco-deploy` script but pass the OUI file name as a parameter on
-the command line, for example:
-
- ~/bin/netdisco-deploy ./oui.txt
-
-Then answer yes to questions, even though you're not connected to the
-Internet.
-
-For the MIBs you can simply extract the downloaded archive to the home
-directory of Netdisco, and change the name of the directory to
-`netdisco-mibs`.
+Please see https://github.com/netdisco/netdisco/wiki/Headless-Update
 
 == Relocating the Installation
 
