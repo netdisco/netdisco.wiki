@@ -1,0 +1,109 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 2
+
+toc::[]
+
+These data structures are accepted by Netdisco as output from platform specific
+modules or when data is passed by the user via API or `netdisco-do`.
+
+Structures are given here in YAML format for human readability. Typically they are
+passed in/out of Netdisco in JSON and handled internally in Perl or Python native
+data structures.
+
+For each model there is also a special Key Name in the VARS stash, where the data
+lives internally to Netdisco so that different drivers/modules can access it.
+
+== Arpnip
+
+=== Nodes
+
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Worker/Plugin/Arpnip/Nodes.pm
+
+VARS Names: `v4arps` for IPv4 ARP entries, `v6arps` for IPv6 Neighbors.
+
+The data structure is a list of dictionaries - one per ARP entry. The list
+of entries is not associated with any specific device. The MAC address must
+be in IEEE format.
+
+Netdisco will deduplicate on the unique (required) fields and also skip
+entries with invalid data (MAC or IP address format/type).
+
+[source,yaml,indent=0]
+----
+v4arps:
+  - node: 'aa:bb:cc:00:11:11'      # required
+    ip:   '192.0.2.1'              # required
+    dns:  'hostname1.example.com'  # optional
+    vrf:  'name'                   # optional
+  - node: 'aa:bb:cc:00:11:22'
+    ip:   '192.0.2.2'
+    dns:  'hostname2.example.com'
+    vrf:  'name'
+
+v6arps:
+  - node: 'aa:bb:cc:00:11:11'
+    ip:   '2001:0db8:85a3:0000:0000:8a2e:0370:7334'
+    dns:  'hostname1.example.com'
+    vrf:  'name'
+  - node: 'aa:bb:cc:00:11:22'
+    ip:   '2001:0db8:85a3:0000:0000:8a2e:0370:9966'
+    dns:  'hostname2.example.com'
+    vrf:  'name'
+----
+
+=== Subnets
+
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Worker/Plugin/Arpnip/Nodes.pm
+
+VARS Name: `subnets`.
+
+The data structure is a dictionary - each key is a subnet.
+
+[source,yaml,indent=0]
+----
+subnets:
+  '192.0.2.0/24':           1 # can be any positive integer value
+  '2001:0db8:85a3:0000/64': 1
+----
+
+== Macsuck
+
+=== Nodes
+
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Worker/Plugin/Macsuck/Nodes.pm
+
+VARS Name: `fwtable`.
+
+The data structure is nested dictionaries in hierarchy: VLAN Number,
+Switch Port, MAC addresses.
+
+The MAC address must be in IEEE format. The set of entries must be
+submitted for one device only. If you do not have an assigned VLAN
+number for the entry, use zero. 
+
+Netdisco will deduplicate on the unique (required) fields and also skip
+entries with invalid data (MAC address format/type, VLAN number, etc).
+
+[source,yaml,indent=0]
+----
+fwtable:
+  0:
+    'Ethernet2/10':
+      'aa:bb:cc:00:11:11':   1 # can be any positive integer value
+      'aa:bb:cc:00:11:22':   1
+  123:
+    'Ethernet1/2':
+      'dd:ee:ff:00:11:11':   1
+      'dd:ee:ff:00:11:22':   1
+    'Ethernet2/10':
+      'aa:bb:cc:00:11:11':   1 # will override the "VLAN 0" entry
+----
