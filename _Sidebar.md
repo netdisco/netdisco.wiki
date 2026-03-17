@@ -42,7 +42,7 @@ Netdisco
 
 ### Developing
 - [[Developing]]
-- [Data Structures](https://github.com/netdisco/netdisco/wiki/Internal-ABI)
+- [[Data Model]]
 - Python
   - [[Python Worklets]]
   - [[Python Extensions]]
