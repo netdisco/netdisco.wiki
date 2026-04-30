@@ -32,3 +32,5 @@ git push
 ```
 
 The build and release will take about 1 hour 30 minutes, and can be monitored here: https://github.com/netdisco/netdisco/actions/workflows/test_and_publish.yml
+
+Note that Netdisco will be released to CPAN even if the container build fails (issue in the workflow ordering), so keep an eye on that.
