@@ -1,0 +1,34 @@
+Releasing Netdisco requires adding a tag. Before that, please do the following:
+
+* Update the Changes file
+  * Run `git log --oneline`
+  * Ensure each item features in the Changes file
+  * Categories are subjective (`NEW FEATURES`, `ENHANCEMENTS`, `BUG FIXES`)
+  * Put the issue/PR numnber at the start of the line
+  * Sort lines in each category to have ascending issue/PR numbers
+  * Use today's date for the new section
+  * Semantic versioning:
+    * MAJOR version is always 2
+    * MINOR version gets incremented:
+      * when `NEW FEATURES` are added, or
+      * some breaking change, or
+      * action required by the user
+    * otherwise increment the PATCH number
+* Edit `lib/App/Netdisco.pm` and edit the `VERSION` number at the top
+* Edit Build.PL if you added/changed any Perl dependencies
+* Run the following:
+```
+perl ./Build.PL
+rm MANIFEST && ./Build manifest
+./Build distmeta
+./Build distclean
+```
+* Run `git diff` and visually check and confirm all changes are as expected
+* Run (substituting the version!):
+```
+git commit -a -m 'release 2.XXXXXX'
+git tag -a -m 'version 2.XXXXXX' 2.XXXXXX
+git push
+```
+
+The build and release will take about 1 hour 30 minutes, and can be monitored here: https://github.com/netdisco/netdisco/actions/workflows/test_and_publish.yml
