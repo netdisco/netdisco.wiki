@@ -12,7 +12,8 @@ Netdisco
 
 ### Installing
 - [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
-- [Docker Images](https://hub.docker.com/r/netdisco/netdisco) ⇗
+- [Container Images](https://hub.docker.com/r/netdisco/netdisco) ⇗
+- [Helm Charts](https://github.com/netdisco/helm-charts/blob/main/README.md) ⇗
 - [[Install Tips]]
 - [[SystemD]]
 - [[Bleeding Edge]]
