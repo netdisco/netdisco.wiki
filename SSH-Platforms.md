@@ -22,7 +22,7 @@ Use the value in the "Platform" column for the `platform` configuration setting 
 | [FreeBSD](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::FreeBSD) | FreeBSD Routers | Uses arp command, configurable arp_command path |
 | [GAIAEmbedded](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::GAIAEmbedded) | Check Point GAIA Embedded | Requires Network admin rights, configurable arp_command |
 | [IOS](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::IOS) | Cisco IOS | Standard ARP collection, includes macsuck functionality |
-| [IOSXEMac](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::IOSXEMac) | Cisco IOS-XE | Simple MAC address collection from SD-WAN devices |
+| [IOSXE](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::IOSXE) | Cisco IOS-XE | ARP and MAC address collection |
 | [IOSXR](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::IOSXR) | Cisco IOS-XR | Uses Expect, supports both 32-bit and 64-bit |
 | [Linux](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::Linux) | Linux Routers | Uses arp command, configurable arp_command path |
 | [NXOS](https://metacpan.org/pod/App::Netdisco::SSHCollector::Platform::NXOS) | Cisco NX-OS | Multi-VRF support, IPv4 ARP and IPv6 neighbor collection |
