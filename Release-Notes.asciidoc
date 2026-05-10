@@ -80,7 +80,7 @@ privileges if the script is running as root.
 New API endpoint `/api/v1/statistics` provides the current installation
 statistics like on the homepage panel; requires a logged in API user.
 
-New API endpoints `/health` and `/metrics` for monitoring or load
+New web endpoints `/health` and `/metrics` for monitoring or load
 balancing. New API endpoint `.../power_modules` for devices.
 
 The `/health` endpoint is for use with load balancers and container
