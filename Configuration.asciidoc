@@ -918,6 +918,80 @@ one is missing you'd like to see, please contact the Netdisco developers.
 
 '''
 
+==== `health_path`
+
+Value: String text. Default: None.
+
+The `/health` endpoint is for use with load balancers and container
+health probes (Docker, Kubernetes). It returns JSON with database
+and Netdisco backend status. It responds HTTP code 200 when healthy,
+and 503 when the database is unreachable.
+
+No authentication is required, so the feature must be enabled in
+your config file by providing a value to this setting:
+
+[source,yaml,indent=0]
+----
+health_path: '/health'
+----
+
+''''
+
+==== `metrics_path`
+
+Value: String text. Default: None.
+
+The  `/metrics` endpoint is for Prometheus checks to scrape inventory
+and job queue statistics. It is disabled by default and either requires
+no authentication, or is access restricted with two optional settings.
+
+The feature is enabled by providing a value to this setting:
+
+[source,yaml,indent=0]
+----
+metrics_path: '/metrics'
+----
+
+See also `metrics_token` and `metrics_allow`.
+
+''''
+
+==== `metrics_token`
+
+Value: String text. Default: None.
+
+Optional value which must be used in an "Authorization: Bearer <token>"
+HTTP Header to enable access control on the `metrics_path` Prometheus
+check endpoint.
+
+[source,yaml,indent=0]
+----
+metrics_token: 'changeme'
+----
+
+See also `metrics_path` and `metrics_allow`.
+
+''''
+
+==== `metrics_allow`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: Empty List.
+
+Optional settings which adds access control to the `metrics_path`
+Prometheus check endpoint.
+
+[source,yaml,indent=0]
+----
+metrics_allow:
+  - '127.0.0.0/8'
+  - '::1'
+----
+
+See also `metrics_path` and `metrics_token`.
+
+''''
+
 ==== `netmap_performance_limit_max_devices`
 
 Value: Integer. Default: 1000.

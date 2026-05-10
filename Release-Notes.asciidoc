@@ -56,6 +56,73 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.098005
+
+Any ACL which limits discovering devices (`discover_no`, `wap_capabilities`,
+`phone_capabilities`, `discover_no_type`, or `discover_only`) now supports
+matching on all device properties (`property:regexp` ACL entry).
+
+Whereas before you could only limit on IP or DNS, you can now limit
+discovery based on device context (SNMP fields) such as `model`, `vendor`,
+`os`, `os_ver`, `location`, etc.
+
+== 2.098003
+
+Fixes an issue which prevented hidden custom fields from being used in
+external hyperlinks.
+
+Improvements to the daemon scripts, whereby if running in foreground
+mode the logs are not redirected to files, and only attempt to drop root
+privileges if the script is running as root.
+
+== 2.098000
+
+New API endpoint `/api/v1/statistics` provides the current installation
+statistics like on the homepage panel; requires a logged in API user.
+
+New API endpoints `/health` and `/metrics` for monitoring or load
+balancing. New API endpoint `.../power_modules` for devices.
+
+The `/health` endpoint is for use with load balancers and container
+health probes (Docker, Kubernetes). It returns JSON with database
+and Netdisco backend status. It responds HTTP code 200 when healthy,
+and 503 when the database is unreachable. No authentication is
+required, so the feature must be enabled in your config file:
+
+[source,yaml,indent=0]
+----
+health_path: '/health'
+----
+
+The  `/metrics` endpoint is for Prometheus checks to scrape inventory
+and job queue statistics. It is disabled by default and either requires
+no authentication, or is access restricted with two optional settings:
+
+[source,yaml,indent=0]
+----
+metrics_path: '/metrics'
+metrics_token: 'changeme' # optional "Authorization: Bearer <token>" header
+metrics_allow:            # optional ACL
+  - '127.0.0.0/8'
+  - '::1'
+----
+
+The `/api/v1/object/device/:ip/power_modules` endpoint provides
+information about the overall POE status of a device, such as how much
+power is being drawn by nodes.
+
+The `/api/v1/object/device/:ip` object endpoint now also provides
+additional PoE information if known.
+
+== 2.097001
+
+The buttons for `macsuck`, `arpnip`, and `discover` in the web interface
+will now be disabled if configured ACLs do not permit the action for the
+device.
+
+Device enterprise and product numbers have a fallback to searching
+Netdisco's MIBs if not provided by specific device support libraries.
+
 == 2.097000
 
 A new SSH collector driver for IOS-XE has been added which supports ARP
