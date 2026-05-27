@@ -1,3 +1,5 @@
+## From your computer
+
 Releasing Netdisco requires adding a tag. Before that, please do the following:
 
 * Update the Changes file
@@ -36,3 +38,18 @@ The build and release will take about 1 hour 30 minutes, and can be monitored he
 Note that Netdisco will be released to CPAN even if the container build fails (issue in the workflow ordering), so keep an eye on that.
 
 Bonus step: for extra brownie points, update the Configuration Guide if any config settings have been added or changed: https://github.com/netdisco/netdisco/wiki/Configuration
+
+## From GitHub Codespaces
+
+1. Start a codespace in the main netdisco repo
+1. Run `curl -sL -o /tmp/cpanm https://cpanmin.us/ && chmod +x /tmp/cpanm`
+1. Run:
+```
+/tmp/cpanm --notest --verbose --local-lib=~/perl5 DBIx::ClassFile::Spec Module::Build Alien::ultraviolet ExtUtils::Config ExtUtils::Helpers ExtUtils::InstallPaths File::ShareDir Path::Class IO::Pty local::lib App::local::lib::helper
+```
+1. Then follow the regular process above, editing `Changes` and running:
+```
+~/perl5/bin/localenv perl ./Build.PL
+# followed by...
+~/perl5/bin/localenv ./Build ....
+```
