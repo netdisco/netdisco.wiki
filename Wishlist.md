@@ -22,7 +22,7 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 - [x] [PING from workers / queue / poller enhancements](../issues/17)
 - [ ] [Add SNMP trap-receiver](../issues/18)
 - [ ] [Separate Web and Daemon dependencies](../issues/19)
-- [ ] [Sidebar support for report plugins](../issues/29)
+- [x] [Sidebar support for report plugins](../issues/29)
 - [x] [Allow SSHCollector to perfom per-protocol actions](../issues/32)
 - [ ] [User Reports should create DBIC Result Classes properly](../issues/35)
 - [x] [EoL, EoS info for devices](../issues/39)
