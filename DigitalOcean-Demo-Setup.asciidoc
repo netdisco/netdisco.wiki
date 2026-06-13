@@ -14,7 +14,7 @@ toc::[]
 
 == What is DigitalOcean
 
-https://www.digitalocean.com/?utm_medium=opensource&utm_source=netdisco[DigitalOcean] is a cloud computing platform based operating globally. They kindly support Netdisco as an open source project with service credits, which we use to run the https://netdisco-demo-jyxhs.ondigitalocean.app/[demo website].
+https://www.digitalocean.com/?utm_medium=opensource&utm_source=netdisco[DigitalOcean] is a global cloud computing platform. They kindly support Netdisco as an open source project with service credits, which help to run the https://netdisco-demo-jyxhs.ondigitalocean.app/[demo instance].
 
 DigitalOcean can run VMs, Kubernetes, lambda functions, databases, and much more.
 
@@ -59,4 +59,4 @@ DigitalOcean managed databases have a simple firewall called "Trusted Sources". 
 
 Navigate to your https://cloud.digitalocean.com/databases/[databases] page, select the database, then the "Network Access" tab.
 
-Click "Add Trusted Sources" and from there add hosts. If you have a backend instance running to poll your network, add its IP address here.
+Click "Add Trusted Sources" and from there add hosts. If you have a backend instance running to poll your network, add its IP address here. Or, add your local computer to run `netdisco-deploy` and boostrap the deployment.
