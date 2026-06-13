@@ -1,0 +1,62 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== What is DigitalOcean
+
+https://www.digitalocean.com/?utm_medium=opensource&utm_source=netdisco[DigitalOcean] is a cloud computing platform based operating globally. They kindly support Netdisco as an open source project with service credits, which we use to run the https://netdisco-demo-jyxhs.ondigitalocean.app/[demo website].
+
+DigitalOcean can run VMs, Kubernetes, lambda functions, databases, and much more.
+
+== Setting up Netdisco in DigitalOcean
+
+It's easy to run the Netdisco web app and database in DigitalOcean, which is what we do for the demo. You could combine this with running the backend locally at your site.
+
+Everything is done in the DigitalOcean web interface. First we set up the database, then the web app using our prebuilt container image.
+
+== Managed Database
+
+. Go to the https://cloud.digitalocean.com/databases[Managed Databases] page and click "Create Database"
+. Select "PostgreSQL"
+. Change the version, specification or hosting region, if you wish
+. Click "Create Database Cluster"
+
+== App Platform
+
+. Go to the https://cloud.digitalocean.com/apps[App Platform] page and click "Create App"
+. Select "Container Image", then "GitHub Container Registry"
+. Enter `netdisco/netdisco` and `latest-web` as image details
+. After clicking "Next", change "Public HTTP Port" to 5000
+. Click "Attach DigitalOcean database" and select your entry
+
+If you open your https://cloud.digitalocean.com/databases/[databases] page in another tab, select the database, you'll see the username, password, and other settings.
+
+[start=6]
+. Back in your new App Platform, edit the "App-level environment variables"
+. Add environment variables for:
+  * `IPV=4`
+  * `NETDISCO_DB_HOST` (host)
+  * `NETDISCO_DB_NAME` (database)
+  * `NETDISCO_DB_PASS` (password)
+  * `NETDISCO_DB_USER` (username)
+  * `NETDISCO_DB_PORT` (port)
+. Change the specification and hosting region, if you wish
+. Click "Create app"
+
+== Managing Database Access
+
+DigitalOcean managed databases have a simple firewall called "Trusted Sources". By default, your App Platform is a trusted source.
+
+Navigate to your https://cloud.digitalocean.com/databases/[databases] page, select the database, then the "Network Access" tab.
+
+Click "Add Trusted Sources" and from there add hosts. If you have a backend instance running to poll your network, add its IP address here.
