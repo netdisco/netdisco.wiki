@@ -56,6 +56,11 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.098006
+
+If you've ever had a macsuck fail because your device returns misencoded
+MAC Addresses with an extra "06:" at the front, this release fixes that.
+
 == 2.098005
 
 Any ACL which limits discovering devices (`discover_no`, `wap_capabilities`,
