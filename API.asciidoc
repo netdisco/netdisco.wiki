@@ -205,6 +205,59 @@ Enter host password for user 'username':
 {"api_key":"9d8ff4b68dbedb804c90e9b375eea48a"}
 ----
 
+=== Permanent Token Login Workflow
+
+[source,yaml,indent=0]
+----
+# deployment.yml
+allow_permanent_tokens: true
+----
+
+[source,bash,indent=0]
+----
+# Via netdisco-do (headless/CLI)
+~/bin/netdisco-do getapikey -e grafana-user -p permanent
+
+# Via /login API (swagger UI or curl)
+curl -X POST /login -u user:pass \
+  -H 'Accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{"permanent": true, "allowed_ips": ["192.168.1.0/24"]}'
+
+# Via REST API (service account provisioning)
+curl -X POST /api/v1/user \
+  -H 'Authorization: Bearer <admin-token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"username": "grafana-svc", "permanent": true, "allowed_ips": ["10.0.0.0/8"]}'
+
+# Use the token — both formats accepted
+curl /api/v1/... -H 'Authorization: Bearer <token>'
+curl /api/v1/... -H 'Authorization: <token>'
+----
+
+=== User Management
+
+==== List users
+
+`GET http://localhost:5000/api/v1/users`
+
+List all users with roles and token status (hint, permanent flag, allowed IPs).
+
+==== Add a service account
+
+`POST http://localhost:5000/api/v1/user`
+
+Idempotent service account provisioning.
+Creates the user if absent (null password, token-auth only), issues or rotates a token, sets permanent token flag, and optionally the IP allowlist.
+
+[source,bash,indent=0]
+----
+curl -X POST /api/v1/user \
+  -H 'Authorization: Bearer <admin-token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"username": "grafana-svc", "permanent": true, "allowed_ips": ["10.0.0.0/8"]}'
+----
+
 === Find a Node on a Device Port
 
 If you have the MAC address or IP address of a Node, you can find the Device

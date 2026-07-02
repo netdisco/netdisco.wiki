@@ -95,7 +95,8 @@ A new API endpoint GET `/api/v1/queue/status` is implemented to give
 current status of the job queue (to support autoscaling environments).
 
 Users can now have permanent API tokens configured for their accounts,
-and (dummy) Bearer auth is supported.
+and (dummy) Bearer auth is supported. Permanent tokens are disabled by
+default and enabled with `allow_permanent_tokens: true` in configuration.
 
 == 2.099006
 
