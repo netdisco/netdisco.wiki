@@ -56,7 +56,48 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
-== 2.098006
+== 2.101000
+
+This release fixes a bug whereby some admin page forms were not returning
+correctly after an action (add/update/delete) was taken.
+
+New setting `snmp_fast_connect_timeout` (default 200000) is the timeout for
+an initial SNMP connection to new devices (followed by a slow pass using
+regular SNMP timeout settings `snmptimeout`).
+
+New environment variable `NETDISCO_BACKEND_NAME` to set/override the backend
+identity (default is to use DNS on the local IP address). This allows
+multiple backends to share their skiplists when operating on one queue.
+
+Port Control Roles have been reimplemented as generic named managed access
+control lists. The admin menu item "Port Control Roles" is now called
+"Access Control Lists".
+
+== 2.100000
+
+Two new environment variables: `NETDISCO_NO_SCHEDULER` has the same effect
+as setting `schedule: null` in configuration. `NETDISCO_WORKERS_TASKS` sets
+the number of backend workers, same as `workers.tasks`.
+
+New boolean setting `queue_neighbors` (default `true`) which allows neighbor
+relations to be stored for ports but any new neighbors are not queued for
+discovery.
+
+The `discover` job can take a JSON document via `extra/subaction` (`-e`)
+with some configuration overrides and two special settings. Overrides
+supported are snmptimeout, snmpretries, bulkwalk_repeaters. Setting
+`device_auth_tag_hint` allows you to pick a tag from your `device_auth`
+(falling back to regular processing) - a way to force updating cached
+credentials. Setting `skip_neighbor_queue: true` has the same effect as
+`queue_neighbors: false` in the configuration file.
+
+A new API endpoint GET `/api/v1/queue/status` is implemented to give
+current status of the job queue (to support autoscaling environments).
+
+Users can now have permanent API tokens configured for their accounts,
+and (dummy) Bearer auth is supported.
+
+== 2.099006
 
 If you've ever had a macsuck fail because your device returns misencoded
 MAC Addresses with an extra "06:" at the front, this release fixes that.
