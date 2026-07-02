@@ -101,6 +101,20 @@ Default (for docker images only): "guest"
 
 Web user configured for unauthenticated access.
 
+==== `NETDISCO_NO_SCHEDULER`
+
+Disable the backend job scheduler. Has the same effect as setting
+`schedule: null` in configuration.
+
+==== `NETDISCO_WORKERS_TASKS`
+
+Override the `workers.tasks` setting for the number of backend workers.
+
+==== `NETDISCO_BACKEND_NAME`
+
+Set or override the backend identity (instead of using DNS on the local IP).
+This allows multiple backends to share their skiplists when operating on one queue.
+
 ==== `NETDISCO_DOMAIN`
 
 Default (for docker images only): "discover"
