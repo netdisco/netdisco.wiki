@@ -715,6 +715,30 @@ The endpoint to GET the list of jobs also takes a `limit` query string
 parameter to set the maximum number of jobs returned, that defaults to 50 or
 the configuration setting `jobs_qdepth`.
 
+==== Retrieve current queue status
+
+`GET http://localhost:5000/api/v1/queue/status`
+
+Returns current state of the backend queue, for example:
+
+[source,json,indent=0]
+----
+{
+  "queued":  12,
+  "running":  4,
+  "done":   847,
+  "failed":   3,
+  "since":  "1h"
+}
+----
+
+* `queued` and `running` always reflect the current state
+* `done` and `failed` support an optional `?since= filter` (e.g. 30m, 2h, 7d) to limit counts to jobs finished within that window
+
+This is intended to be useful for automation (or monitoring) to avoid over-submitting jobs — callers can check the current queue depth before enqueuing more work, which helps limit backpressure when bulk-adding tasks (e.g. nightly discoverall runs).
+
+Complements the existing `netdisco_jobs` Prometheus metrics which expose the same counters via `/metrics`.
+
 ==== List the jobs in the queue
 
 `GET http://localhost:5000/api/v1/queue/jobs`
