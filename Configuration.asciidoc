@@ -918,6 +918,16 @@ one is missing you'd like to see, please contact the Netdisco developers.
 
 '''
 
+==== `allow_permanent_tokens`
+
+Value: boolean. Default: false.
+
+Setting to `true` enables the use of permanent access tokens. See the API
+documentation for further details.
+
+
+'''
+
 ==== `health_path`
 
 Value: String text. Default: None.
@@ -2012,6 +2022,21 @@ Forces matching devices to use SNMPv3.
 
 '''
 
+==== `snmp_fast_connect_timeout`
+
+Value: Number. Default: 200000.
+
+Micro-seconds before connection retry in
+https://metacpan.org/pod/SNMP::Session[SNMP::Session]. 1000000 micro-seconds =
+1 second.
+
+Netdisco will first attempt a fast discover of new devices, then return more
+slowly using `snmptimeout` timeout. This allows scanning large number of devices
+with some of them unavailable, without blocking the backend workers on
+undiscoverable devices.
+
+'''
+
 ==== `snmptimeout`
 
 Value: Number. Default: 3000000.
@@ -2231,7 +2256,17 @@ discover jobs for a device.
 
 Value: Boolean. Default: `true`.
 
-Netdisco will create `discover` jobs for undiscovered neighbors. Set this to `false` to skip the operation.
+Netdisco will create `discover` jobs for undiscovered neighbors and store information about
+the neighbor on device ports.
+
+'''
+
+==== `queue_neighbors`
+
+Value: Boolean. Default: `true`.
+
+Similar to `discover_neighbors` but allows the neighbor relation to be stored on the device port, and
+only skips the queueing of a discover job for the remote device.
 
 '''
 
