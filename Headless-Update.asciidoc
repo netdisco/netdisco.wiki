@@ -41,7 +41,7 @@ the `uv` Python package manager. If you don't want that download to happen:
 
 [source,bash,indent=0]
 ----
-curl -O https://raw.githubusercontent.com/netdisco/upstream-sources/master/bootstrap/netdisco-lookup-tables.sql
+curl -LO https://github.com/netdisco/upstream-sources/raw/refs/heads/master/bootstrap/netdisco-lookup-tables.sql
 
 ~netdisco/bin/netdisco-env psql -X -v ON_ERROR_STOP=0 -v ON_ERROR_ROLLBACK=on -q -f ./netdisco-lookup-tables.sql
 ----
