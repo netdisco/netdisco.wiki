@@ -56,6 +56,28 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.103000
+
+This release brings major updates for all the web frontend libraries used
+by Netdisco along with new test suites (many thanks to Eric Miller and his
+army of agents). The updates also resolve several security issues.
+
+Please https://github.com/netdisco/netdisco/issues/new[open a ticket] if
+you notice any breaking change.
+
+(details: Bootstrap 5, Font Awesome 7, DataTables 2, jQuery 3, Swagger UI 5)
+
+== 2.102000
+
+A new setting `expire_nodeip_orphans` has been added to keep Node-IP entries
+in the database even when a corresponding Node entry no longer exists.
+
+The Device Search API endpoint (`/api/v1/search/device`) (
+https://netdisco-demo-jyxhs.ondigitalocean.app/swagger-ui/?url=/swagger.json#/Search/get_api_v1_search_device[demo and docs here])
+has been updated to offer paged results. See the docs for details. As part
+of this change, the `seeallcolumns` field has been deprecated and instead
+please use `fields=all`.
+
 == 2.101000
 
 This release fixes a bug whereby some admin page forms were not returning
