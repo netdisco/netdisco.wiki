@@ -2644,6 +2644,18 @@ of days will be removed.
 
 '''
 
+==== `expire_nodeip_orphans`
+
+Value: Boolean. Default: `true`.
+
+Normally when the Expire job runs it will remove Node-IP database entries
+where there is no longer any corresponding Node (MAC address).
+
+Set this to `false` to keep Node-IP entries in the database even when a
+corresponding Node entry no longer exists.
+
+'''
+
 ==== `expire_nodeip_freshness`
 
 Value: Number of Days. Default: same as `expire_nodes` or `expire_nodes_archive`.

@@ -72,8 +72,8 @@ you notice any breaking change.
 A new setting `expire_nodeip_orphans` has been added to keep Node-IP entries
 in the database even when a corresponding Node entry no longer exists.
 
-The Device Search API endpoint (`/api/v1/search/device`) (
-https://netdisco-demo-jyxhs.ondigitalocean.app/swagger-ui/?url=/swagger.json#/Search/get_api_v1_search_device[demo and docs here])
+The Device Search API endpoint (`/api/v1/search/device`)
+(https://netdisco-demo-jyxhs.ondigitalocean.app/swagger-ui/?url=/swagger.json#/Search/get_api_v1_search_device[demo and docs here])
 has been updated to offer paged results. See the docs for details. As part
 of this change, the `seeallcolumns` field has been deprecated and instead
 please use `fields=all`.
