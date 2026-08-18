@@ -216,10 +216,16 @@ Or, if you're submitting a job in the API (`POST http://localhost:5000/api/v1/qu
 ]
 
 If you have multiple settings to override, separate them with commas for
-this `k1=v1,k2=v2` format, like "arpnip_timeout=12000,snmptimeout=5000000".
+this `k1=v1,k2=v2` format, e.g.:
 
-Any of these examples can take JSON instead of `key=value` format, like
-`'{"arpnip_timeout":12000,"snmptimeout":5000000}'`.
+[source,bash,indent=0]
+# no spaces!
+arpnip_timeout=12000,snmptimeout=5000000
+
+Any of these examples can take JSON instead of `key=value` format, e.g.:
+
+[source,json,indent=0]
+{"arpnip_timeout": 12000, "snmptimeout": 5000000}
 
 If using the `--extra` or `--port` parameters for `netdisco-do` or a job
 specification, and you wish to override configuration, you have two options.
