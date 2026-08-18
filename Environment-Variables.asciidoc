@@ -143,6 +143,13 @@ Default: unset
 
 IP protocol netdisco-web will listen on. From https://metacpan.org/pod/Net::Server#DEFAULT-ARGUMENTS-FOR-Net::Server[Net::Server]
 
+==== `NETDISCO_WITH_CONFIGURATION`
+
+Provides the capability to easily override any configuration setting
+at runtime. See
+https://github.com/netdisco/netdisco/wiki/Configuration#overriding-configuration[the documentation] for details.
+
+
 '''
 
 === Debug Helpers

@@ -168,6 +168,89 @@ ACL:
 [source,yaml,indent=0]
 devices_no: 'group:router_loopbacks'
 
+=== Overriding Configuration
+
+You can override or add to Netdisco run-time configuration from the command
+line, or in a job specification in a configured schedule or API-submitted job.
+
+This is done with the `NETDISCO_WITH_CONFIGURATION` environment variable,
+or in the `--extra` or `--port` fields provided to `netdisco-do`, scheduled
+job configuration, or API job submission.
+
+There is a way to provide configuration when the `--extra` or `--port` fields
+are also used for job parameters.
+
+Configuration is provided as simple `k1=v1,k2=v2` format, or as JSON.
+
+As a simple example, if you want to increase the job timeout from 10 minutes
+to 20 minutes for an `arpnip`, do the following:
+
+[source,bash,indent=0]
+netdisco-do arpnip --device 192.0.2.1 --extra arpnip_timeout=12000
+
+The same thing can go into the `NETDISCO_WITH_CONFIGURATION` environment
+variable:
+
+[source,bash,indent=0]
+NETDISCO_WITH_CONFIGURATION=arpnip_timeout=12000 netdisco-do arpnip --device 192.0.2.1
+
+Or, if you want to configure a schedule:
+
+[source,yaml,indent=0]
+schedule:
+  long_arpnip:
+    action: arpnip
+    when: '15,45 * * * *'
+    device: '192.0.2.1'
+    extra: 'arpnip_timeout=12000'
+
+Or, if you're submitting a job in the API (`POST http://localhost:5000/api/v1/queue/jobs`):
+
+[source,json,indent=0]
+[
+  {
+    "action": "arpnip",
+    "device": "192.0.2.1",
+    "extra": "arpnip_timeout=12000"
+  }
+]
+
+If you have multiple settings to override, separate them with commas for
+this `k1=v1,k2=v2` format, like "arpnip_timeout=12000,snmptimeout=5000000".
+
+Any of these examples can take JSON instead of `key=value` format, like
+`'{"arpnip_timeout":12000,"snmptimeout":5000000}'`.
+
+If using the `--extra` or `--port` parameters for `netdisco-do` or a job
+specification, and you wish to override configuration, you have two options.
+First, if either setting is not being used by the command, then simply use
+it for the configuration override. Alternatively, use a special JSON
+dictionary with two keys: `value` is the actual parameter the command needs,
+and `with` is the configuration override. For example, these are equivalent:
+
+[source,bash,indent=0]
+netdisco-do arpnip -d 192.0.2.1 -e '[{"ip": "1.2.3.4", "mac": "aa:bb:cc:00:11:22"}]' -p arpnip_timeout=12000
+netdisco-do arpnip -d 192.0.2.1 -e '{"value": [{"ip": "1.2.3.4", "mac": "aa:bb:cc:00:11:22"}], "with": "arpnip_timeout:12000"}'
+
+This feature supports _any_ configuration setting in this document. It
+follows the same configuration merging behaviour as Netdisco uses when
+combining your own `deployment.yml` into the application defaults. In short
+this means that text and list values are completely overwrittem, and dictionary
+(hash) values are merged but only at the first level of dictionary keys.
+
+The `NETDISCO_WITH_CONFIGURATION` environment variable works for
+`netdisco-web` and `netdisco-backend`, as well as `netdisco-do`. If you also
+use `netdisco-do` `--extra` or `--port` then they will take precedence over
+the `NETDISCO_WITH_CONFIGURATION` environment variable.
+
+When configuration override is provided to BOTH the `port` and `extra`
+fields the BEHAVIOUR IS UNDEFINED. Best to avoid doing that.
+
+Note that this implementation precludes providing a dictionary as
+the "extra" configuration to any action (as it will be interpreted and
+consumed as configuration setting overrides). Lists and strings remain
+supported.
+
 == Supported Settings
 
 === Essential Settings

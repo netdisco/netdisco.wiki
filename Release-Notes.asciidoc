@@ -56,6 +56,34 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.104000
+
+This release adds the capability to easily override any configuration setting
+at runtime either from an environment variable, or through `netdisco-do`
+parameters, or schedule settings, or job submission parameters when using the
+API. See
+https://github.com/netdisco/netdisco/wiki/Configuration#overriding-configuration[the documentation] for details.
+
+=== Removed Features
+
+Support for providing a bare `device_auth` tag hint to `netdisco-do`
+`--extra` (-e) parameter has been removed. Instead, do the following:
+
+[source,bash,indent=0]
+----
+netdisco-do <job> ... --extra device_auth_tag_hint=<tagname>
+----
+
+=== Changed Behaviour
+
+When the device auth tag hint is provided, and it matches an entry in
+the list of applicable `device_auth` stanza, it no longer replaces the
+whole configuration for `device_auth` and instead only tries the matching
+stanza first, and then tries others.
+
+Please open a ticket if you want the old behaviour and we can implement
+`device_auth_tag_only`.
+
 == 2.103000
 
 This release brings major updates for all the web frontend libraries used
