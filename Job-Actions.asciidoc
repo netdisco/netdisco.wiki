@@ -1,0 +1,358 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+=== Job Actions Documentation
+
+Here you should find documentation for each action, or job type, available
+in Netdisco.
+
+The examples will use `netdisco-do` at the command-line but you can also
+program them into your `deployment.yml` `schedule`
+(https://github.com/netdisco/netdisco/wiki/Configuration#schedule[docs here])
+or use the
+https://netdisco-demo-jyxhs.ondigitalocean.app/swagger-ui/#/Queue/post_api_v1_queue_jobs[queue Web API]
+to submit jobs.
+
+==== discover
+
+Run a discover on the device (specified with `-d`).
+
+[source,bash,indent=0]
+~/bin/netdisco-do discover -d 192.0.2.1
+
+Run a discover on two different devices (specified with `-d`).
+
+[source,bash,indent=0]
+~/bin/netdisco-do discover -d 192.0.2.1 -d 192.15.2.95
+
+==== discoverall
+
+Queue a discover for all known devices.
+
+==== pingsweep
+
+Scan an IP prefix (subnet) using ping utility (must be installed), any
+host responding has a `discover` job queued. It is recommended to queue
+the `pingsweep` job as well.
+
+[source,bash,indent=0]
+~/bin/netdisco-do pingsweep -d 192.0.2.0/24 --enqueue
+
+The default ping timeout is 0.1 seconds. To change this, pass any number
+to the `-e` parameter.
+
+==== macsuck
+
+Run a macsuck on the device (specified with `-d`).
+
+[source,bash,indent=0]
+~/bin/netdisco-do macsuck -d 192.0.2.1
+
+Submit macsuck data directly to Netdisco in JSON format (see API web
+docs for data format example):
+
+[source,bash,indent=0]
+# pipe to standard input
+~/bin/netdisco-do macsuck -d 192.0.2.1 -e '@-'
+# read from a file
+~/bin/netdisco-do macsuck -d 192.0.2.1 -e '@/tmp/mac-address-table.json'
+# pass directly
+~/bin/netdisco-do macsuck -d 192.0.2.1 -e '[{"mac": "string", "port": "string"}]'
+
+==== macwalk
+
+Queue a macsuck for all known devices.
+
+==== arpnip
+
+Run an arpnip on the device (specified with `-d`).
+
+~/bin/netdisco-do arpnip -d 192.0.2.1
+
+Submit arpnip data directly to Netdisco in JSON format (see API web
+docs for data format example):
+
+[source,bash,indent=0]
+# pipe to standard input
+~/bin/netdisco-do arpnip -d 192.0.2.1 -e '@-'
+# read from a file
+~/bin/netdisco-do arpnip -d 192.0.2.1 -e '@/tmp/mac-address-table.json'
+# pass directly
+~/bin/netdisco-do arpnip -d 192.0.2.1 -e '[{"ip": "string", "mac": "string", "dns": "string"}]'
+
+==== arpwalk
+
+Queue an arpnip for all known devices.
+
+==== delete
+
+Delete a device (specified with `-d`). Pass a log message for the action in
+the `-e` parameter. Optionally request for associated nodes to be archived
+(rather than deleted) by setting the `-p` parameter to "`yes`" (mnemonic:
+B<p>reserve).
+
+[source,bash,indent=0]
+~/bin/netdisco-do delete -d 192.0.2.1
+~/bin/netdisco-do delete -d 192.0.2.1 -e 'older than the sun'
+~/bin/netdisco-do delete -d 192.0.2.1 -e 'older than the sun' -p yes
+
+==== renumber
+
+Change the canonical IP address of a device (specified with `-d`). Pass the
+new IP address in the `-e` parameter. All related records such as topology,
+log and node information will also be updated to refer to the new device.
+
+Note that I<no> check is made as to whether the new IP is reachable for future
+polling.
+
+[source,bash,indent=0]
+~/bin/netdisco-do renumber -d 192.0.2.1 -e 192.0.2.254
+
+==== nbtstat
+
+Run an nbtstat on the node (specified with `-d`).
+
+[source,bash,indent=0]
+~/bin/netdisco-do nbtstat -d 192.0.2.2
+
+==== nbtwalk
+
+Queue an nbtstat for all known nodes.
+
+==== Custom Field update
+
+Update a Device or Device Port custom field using `netdisco-do`. Specify
+the field name as the "action" prefixed with `cf_`. The content can be
+passed in the command, or taken from a file, or from standard input.
+
+[source,bash,indent=0]
+# pass directly
+~/bin/netdisco-do cf_myfield --enqueue -d 192.0.2.1 -e 'field value'
+# pipe from standard input
+~/bin/netdisco-do cf_myfield --enqueue -d 192.0.2.1 -e '@-'
+# read from a file
+~/bin/netdisco-do cf_myfield --enqueue -d 192.0.2.1 -e '@/tmp/myfield'
+
+Note that `--enqueue ` is *required* for the feature to work. The change
+is, however, applied instantly in the database when `netdisco-do` runs.
+
+==== expire
+
+Run Device and Node expiry actions according to configuration.
+
+==== expirenodes
+
+Archive nodes on the specified device. If you want to delete nodes, set the
+`-e` parameter to "`no`" (mnemonic: B<e>xpire). If you want to perform the
+action on a specific port, set the `-p` parameter.
+
+[source,bash,indent=0]
+~/bin/netdisco-do expirenodes -d 192.0.2.1
+~/bin/netdisco-do expirenodes -d 192.0.2.1 -p FastEthernet0/1 -e no
+
+==== graph
+
+Generate GraphViz graphs for the largest cluster of devices.
+
+You'll need to install the Graph::Undirected and GraphViz Perl modules,
+and possibly also the `graphviz` utility for your operating system. Also
+create a directory for the output files.
+
+[source,bash,indent=0]
+mkdir~/graph
+~/bin/localenv cpanm Graph::Undirected
+~/bin/localenv cpanm GraphViz
+
+==== show
+
+Dump the content of an SNMP MIB Object or an SNMP::Info method, useful for
+diagnostics and troubleshooting.
+
+You should provide the "`-e`" option which is the name of the method or
+object, such as `interfaces` or `uptime` or `ifDescr`.
+
+If you wish to specify the SNMP MIB to load and find the Object in, then
+you can qualify the "`-e`" parameter, such as `IF-MIB::ifDescr`.
+
+If you wish to test with a specific SNMP::Info device class other than the
+one discovered, pass this in the "`-p`" parameter, such as `Layer3` or
+`SNMP::Info::Layer3` (the `SNMP::Info` prefix is optional).
+
+All "`-e`" parameters are case sensitive.
+
+[source,bash,indent=0]
+~/bin/netdisco-do show -d 192.0.2.1 -e interfaces
+~/bin/netdisco-do show -d 192.0.2.1 -e IF-MIB::ifDescr
+~/bin/netdisco-do show -d 192.0.2.1 -e interfaces -p SNMP::Info::Layer2::HP
+~/bin/netdisco-do show -d 192.0.2.1 -e ifName -p Layer3::Arista
+
+The "`-e`" parameter `specify` will show the used configuration for the
+specified device.
+
+[source,bash,indent=0]
+~/bin/netdisco-do show -d 192.0.2.1 -e specify
+
+Passing the "` --quiet `" command line flag will cause `show` to return
+data in a compact JSON format (suitable for piping to `jq`, for example).
+
+If the output is very long, you may see a "skipping..." message. Work
+around this by passing "` --quiet `" and then pipe the output to
+"`jq .`".
+
+This command works well with the "`-I`" debug flag on SNMP::Info (or
+"`-II`").
+
+==== psql
+
+Start an interactive terminal with the Netdisco PostgreSQL database. If you
+pass an SQL statement in the `-e` option then it will be executed.
+
+[source,bash,indent=0]
+~/bin/netdisco-do psql
+~/bin/netdisco-do psql -e 'SELECT ip, dns FROM device'
+~/bin/netdisco-do psql -e 'COPY (SELECT ip, dns FROM device) TO STDOUT WITH CSV HEADER'
+
+==== stats
+
+Updates Netdisco's statistics on number of devices, nodes, etc, for today.
+
+==== location
+
+Set the SNMP location field on the device (specified with `-d`). Pass the
+location string in the `-e` extra parameter. Use `--force` to bypass
+user access controls.
+
+[source,bash,indent=0]
+~/bin/netdisco-do location -d 192.0.2.1 -e 'wiring closet'
+
+==== contact
+
+Set the SNMP contact field on the device (specified with `-d`). Pass the
+contact name in the `-e` extra parameter. Use `--force` to bypass
+user access controls.
+
+[source,bash,indent=0]
+~/bin/netdisco-do contact -d 192.0.2.1 -e 'tel: 555-2453'
+
+==== portname
+
+Set the description on a device port. Requires the `-d` parameter (device),
+`-p` parameter (port), and `-e` parameter (description). Use `--force` to
+bypass user access controls.
+
+[source,bash,indent=0]
+~/bin/netdisco-do portname -d 192.0.2.1 -p FastEthernet0/1 -e 'Web Server'
+
+==== portcontrol
+
+Set the up/down status on a device port. Requires the `-d` parameter
+(device), `-p` parameter (port), and `-e` parameter ("up" or "down").
+Use `--force` to bypass user access controls.
+
+[source,bash,indent=0]
+~/bin/netdisco-do portcontrol -d 192.0.2.1 -p FastEthernet0/1 -e up
+~/bin/netdisco-do portcontrol -d 192.0.2.1 -p FastEthernet0/1 -e down
+
+==== vlan
+
+Set the native VLAN on a device port. Requires the `-d` parameter (device),
+`-p` parameter (port), and `-e` parameter (VLAN number). Use `--force` to
+bypass user access controls.
+
+[source,bash,indent=0]
+~/bin/netdisco-do vlan -d 192.0.2.1 -p FastEthernet0/1 -e 102
+
+==== power
+
+Set the PoE on/off status on a device port. Requires the `-d` parameter
+(device), `-p` parameter (port), and `-e` parameter ("on" or "off").
+Use `--force` to bypass user access controls.
+
+[source,bash,indent=0]
+~/bin/netdisco-do power -d 192.0.2.1 -p FastEthernet0/1 -e on
+~/bin/netdisco-do power -d 192.0.2.1 -p FastEthernet0/1 -e off
+
+==== makerancidconf
+
+Generates rancid configuration for known devices. See
+App::Netdisco::Worker::Plugin::MakeRancidConf for configuration needs.
+
+[source,bash,indent=0]
+~/bin/netdisco-do makerancidconf
+
+==== getapikey
+
+Generates an API key for the supplied username. See the
+https://github.com/netdisco/netdisco/wiki/API[API docs] for further
+information.
+
+[source,bash,indent=0]
+~/bin/netdisco-do getapikey -e the_username
+
+To create a permanent token (no expiry) pass `permanent` in the `-p` parameter.
+The token can be used in the `Authorization: Bearer E<lt`tokenE<gt>> HTTP header
+and is accepted by any tool supporting standard Bearer authentication (Grafana, curl, etc.).
+
+[source,bash,indent=0]
+~/bin/netdisco-do getapikey -e the_username -p permanent
+
+To revoke all API tokens for a user:
+
+[source,bash,indent=0]
+~/bin/netdisco-do getapikey -e the_username -p revoke
+
+==== dumpconfig
+
+Will dump the loaded and parsed configuration for the application. Pass a
+specific configuration setting name to the `-e` parameter to dump only that.
+
+Some configuration items like device_auth are evaluated against the ACL first.
+Pass a device in `-d` to display them:
+
+[source,bash,indent=0]
+~/bin/netdisco-do dumpconfig -d 192.0.2.1 -e device_auth
+
+==== loadmibs
+
+A requirement for web browsing of SNMP data (see `snapshot` command), run
+this to load Netdisco MIBs into the database. It only needs to be done once.
+
+If the MIB reports parse to nothing, the job leaves the `snmp_object` table
+unchanged, logs the reason, and exits non-zero.
+
+==== snapshot
+
+Builds and saves a data structure which Netdisco can use to mimic the device
+(if shared) and also browse the SNMP Objects in the web.
+
+By default the command will gather Objects which can be downloaded from the
+web under Device Details tab. This allows another user to mimic your device.
+
+If you previously ran the `loadmibs` action before running this action,
+the Objects also become browsable in the web (under Device SNMP tab).
+
+Normally the SNMP Objects are all gathered from `.1` root but you can use
+`-e` parameter to change this.
+
+==== addpseudodevice
+
+Adds a Pseudo Device which can be used to connect together unconnected parts
+of your network or to gather ARP via CLI/API when SNMP is not available.
+
+Pass the Pseudo Device IP in the `-d` parameter. Pass the Pseudo Device name
+in the `-e` parameter. Pass the number of ports (one or more) in the `-p`
+parameter. All parameters are required. For example:
+
+[source,bash,indent=0]
+~/bin/netdisco-do addpseudodevice -d 192.0.2.1 -e fakerouter -p 10
