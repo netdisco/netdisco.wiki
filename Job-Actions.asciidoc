@@ -47,31 +47,30 @@ open to read hostnames, IPs, or prefixes, one per line.
 The `device` parameter may be passed multiple times. In this case, all
 addresses (after expanding IP Prefixes) will be handled one by one.
 
+You can override any configuration setting at runtime either from an
+environment variable, or through `netdisco-do`
+parameters, or schedule settings, or job submission parameters when using the
+API. See
+https://github.com/netdisco/netdisco/wiki/Configuration#overriding-configuration[the documentation] for details.
+
+
 toc::[]
 
 == discoverall
 
 Queue a discover for all known devices.
 
-'''
-
 == macwalk
 
 Queue a macsuck for all known devices.
-
-'''
 
 == arpwalk
 
 Queue an arpnip for all known devices.
 
-'''
-
 == nbtwalk
 
 Queue an nbtstat for all known nodes.
-
-'''
 
 == discover
 
@@ -85,8 +84,6 @@ Run a discover on two different devices (specified with `-d`).
 [source,bash,indent=0]
 ~/bin/netdisco-do discover -d 192.0.2.1 -d 192.15.2.95
 
-'''
-
 == pingsweep
 
 Scan an IP prefix (subnet) using ping utility (must be installed), any
@@ -98,8 +95,6 @@ the `pingsweep` job as well.
 
 The default ping timeout is 0.1 seconds. To change this, pass any number
 to the `-e` parameter.
-
-'''
 
 == addpseudodevice
 
@@ -113,8 +108,6 @@ parameter. All parameters are required. For example:
 [source,bash,indent=0]
 ~/bin/netdisco-do addpseudodevice -d 192.0.2.1 -e fakerouter -p 10
 
-'''
-
 == delete
 
 Delete a device (specified with `-d`). Pass a log message for the action in
@@ -126,8 +119,6 @@ B<p>reserve).
 ~/bin/netdisco-do delete -d 192.0.2.1
 ~/bin/netdisco-do delete -d 192.0.2.1 -e 'older than the sun'
 ~/bin/netdisco-do delete -d 192.0.2.1 -e 'older than the sun' -p yes
-
-'''
 
 == renumber
 
@@ -141,13 +132,9 @@ polling.
 [source,bash,indent=0]
 ~/bin/netdisco-do renumber -d 192.0.2.1 -e 192.0.2.254
 
-'''
-
 == expire
 
 Run Device and Node expiry actions according to configuration.
-
-'''
 
 == expirenodes
 
@@ -158,8 +145,6 @@ action on a specific port, set the `-p` parameter.
 [source,bash,indent=0]
 ~/bin/netdisco-do expirenodes -d 192.0.2.1
 ~/bin/netdisco-do expirenodes -d 192.0.2.1 -p FastEthernet0/1 -e no
-
-'''
 
 == macsuck
 
@@ -179,8 +164,6 @@ docs for data format example):
 # pass directly
 ~/bin/netdisco-do macsuck -d 192.0.2.1 -e '[{"mac": "string", "port": "string"}]'
 
-'''
-
 == arpnip
 
 Run an arpnip on the device (specified with `-d`).
@@ -198,16 +181,12 @@ docs for data format example):
 # pass directly
 ~/bin/netdisco-do arpnip -d 192.0.2.1 -e '[{"ip": "string", "mac": "string", "dns": "string"}]'
 
-'''
-
 == nbtstat
 
 Run an nbtstat on the node (specified with `-d`).
 
 [source,bash,indent=0]
 ~/bin/netdisco-do nbtstat -d 192.0.2.2
-
-'''
 
 == Custom Field update
 
@@ -226,8 +205,6 @@ passed in the command, or taken from a file, or from standard input.
 Note that `--enqueue ` is *required* for the feature to work. The change
 is, however, applied instantly in the database when `netdisco-do` runs.
 
-'''
-
 == graph
 
 Generate GraphViz graphs for the largest cluster of devices.
@@ -240,8 +217,6 @@ create a directory for the output files.
 mkdir~/graph
 ~/bin/localenv cpanm Graph::Undirected
 ~/bin/localenv cpanm GraphViz
-
-'''
 
 == show
 
@@ -282,8 +257,6 @@ around this by passing "` --quiet `" and then pipe the output to
 This command works well with the "`-I`" debug flag on SNMP::Info (or
 "`-II`").
 
-'''
-
 == psql
 
 Start an interactive terminal with the Netdisco PostgreSQL database. If you
@@ -294,13 +267,9 @@ pass an SQL statement in the `-e` option then it will be executed.
 ~/bin/netdisco-do psql -e 'SELECT ip, dns FROM device'
 ~/bin/netdisco-do psql -e 'COPY (SELECT ip, dns FROM device) TO STDOUT WITH CSV HEADER'
 
-'''
-
 == stats
 
 Updates Netdisco's statistics on number of devices, nodes, etc, for today.
-
-'''
 
 == location
 
@@ -311,8 +280,6 @@ user access controls.
 [source,bash,indent=0]
 ~/bin/netdisco-do location -d 192.0.2.1 -e 'wiring closet'
 
-'''
-
 == contact
 
 Set the SNMP contact field on the device (specified with `-d`). Pass the
@@ -322,8 +289,6 @@ user access controls.
 [source,bash,indent=0]
 ~/bin/netdisco-do contact -d 192.0.2.1 -e 'tel: 555-2453'
 
-'''
-
 == portname
 
 Set the description on a device port. Requires the `-d` parameter (device),
@@ -332,8 +297,6 @@ bypass user access controls.
 
 [source,bash,indent=0]
 ~/bin/netdisco-do portname -d 192.0.2.1 -p FastEthernet0/1 -e 'Web Server'
-
-'''
 
 == portcontrol
 
@@ -345,8 +308,6 @@ Use `--force` to bypass user access controls.
 ~/bin/netdisco-do portcontrol -d 192.0.2.1 -p FastEthernet0/1 -e up
 ~/bin/netdisco-do portcontrol -d 192.0.2.1 -p FastEthernet0/1 -e down
 
-'''
-
 == vlan
 
 Set the native VLAN on a device port. Requires the `-d` parameter (device),
@@ -355,8 +316,6 @@ bypass user access controls.
 
 [source,bash,indent=0]
 ~/bin/netdisco-do vlan -d 192.0.2.1 -p FastEthernet0/1 -e 102
-
-'''
 
 == power
 
@@ -368,8 +327,6 @@ Use `--force` to bypass user access controls.
 ~/bin/netdisco-do power -d 192.0.2.1 -p FastEthernet0/1 -e on
 ~/bin/netdisco-do power -d 192.0.2.1 -p FastEthernet0/1 -e off
 
-'''
-
 == makerancidconf
 
 Generates rancid configuration for known devices. See
@@ -377,8 +334,6 @@ App::Netdisco::Worker::Plugin::MakeRancidConf for configuration needs.
 
 [source,bash,indent=0]
 ~/bin/netdisco-do makerancidconf
-
-'''
 
 == getapikey
 
@@ -401,8 +356,6 @@ To revoke all API tokens for a user:
 [source,bash,indent=0]
 ~/bin/netdisco-do getapikey -e the_username -p revoke
 
-'''
-
 == dumpconfig
 
 Will dump the loaded and parsed configuration for the application. Pass a
@@ -414,8 +367,6 @@ Pass a device in `-d` to display them:
 [source,bash,indent=0]
 ~/bin/netdisco-do dumpconfig -d 192.0.2.1 -e device_auth
 
-'''
-
 == loadmibs
 
 A requirement for web browsing of SNMP data (see `snapshot` command), run
@@ -423,8 +374,6 @@ this to load Netdisco MIBs into the database. It only needs to be done once.
 
 If the MIB reports parse to nothing, the job leaves the `snmp_object` table
 unchanged, logs the reason, and exits non-zero.
-
-'''
 
 == snapshot
 
