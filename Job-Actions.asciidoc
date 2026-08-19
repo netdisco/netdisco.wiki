@@ -41,8 +41,8 @@ pass `action::stage` as the first argument to `netdisco-do`, for example
 Any action taking a `device` parameter can be passed either a hostname or IP
 address of any interface of a known or unknown device, or an IP prefix
 (subnet) which will cause `netdisco-do` to run the action on all addresses in
-that range. The `device` parameter may also be a filename that Netdisco will
-open to read hostnames, IPs, or prefixes, one per line.
+that range. If the `device` parameter begins with `@` it is interpreted as
+a filename to open and read hostnames, IPs, or prefixes, one per line.
 
 The `device` parameter may be passed multiple times. In this case, all
 addresses (after expanding IP Prefixes) will be handled one by one.
