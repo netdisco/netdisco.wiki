@@ -9,7 +9,7 @@ Netdisco
 - [[API]]
 - [[Hooks]]
 - [Custom Reports](https://github.com/netdisco/netdisco/wiki/Custom-Report-Examples)
-- [[Job Action]]
+- [[Job Actions]]
 
 ### Installing
 - [Installation](https://metacpan.org/pod/App::Netdisco) ⇗
