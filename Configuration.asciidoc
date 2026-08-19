@@ -241,7 +241,7 @@ netdisco-do arpnip -d 192.0.2.1 -e '{"value": [{"ip": "1.2.3.4", "mac": "aa:bb:c
 This feature supports _any_ configuration setting in this document. It
 follows the same configuration merging behaviour as Netdisco uses when
 combining your own `deployment.yml` into the application defaults. In short
-this means that text and list values are completely overwrittem, and dictionary
+this means that text and list values are completely overwritten, and dictionary
 (hash) values are merged but only at the first level of dictionary keys.
 
 The `NETDISCO_WITH_CONFIGURATION` environment variable works for
@@ -1972,6 +1972,16 @@ This setting used to be called `snmp_auth`.
 If you are looking for the `sshcollector` configuration, then please read the
 https://github.com/netdisco/netdisco/wiki/sshcollector-Deprecation[deprecation
 notice] to find out how to migrate it to `device_auth`.
+
+'''
+
+==== `device_auth_tag_hint`
+
+Providing this setting at
+https://github.com/netdisco/netdisco/wiki/Configuration#overriding-configuration[runtime]
+will try a `device_auth` stanza with the same tag first when Netdisco
+attempts device authentication. It can be used to override, refresh, or reset
+cached authentication for a device.
 
 '''
 
