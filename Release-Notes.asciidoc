@@ -56,6 +56,26 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.105000
+
+Documentation for Job Actions has been moved from `netdisco-do` to this wiki.
+
+The `field_protection` setting which helps Netdisco avoid polling incorrect
+data when devices fail to report SNMP properly has been updated to support
+Device Ports. The defaults are probably fine for your installation, but see the
+https://github.com/netdisco/netdisco/wiki/Configuration#field_protection[field_protection documentation]
+for more detail.
+
+=== Feature Changes
+
+`netdisco-do` has the feature to accept a filename for the `--device`
+parameter and read IPs, host names, or IP prefixes from there. This now
+requires you to prepend the filename with "@" to explicitly indicate the
+requested behavior. For example:
+
+[source,bash,indent=0]
+netdisco-do discover -d @/path/to/my/device_list.txt
+
 == 2.104000
 
 This release adds the capability to easily override any configuration setting

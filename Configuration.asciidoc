@@ -2198,12 +2198,14 @@ Change this setting to disable/enable the `field_protection` featre.
 
 Value: Dictionary of dictionaries of Network Identifiers or Device Properties.
 
-If a database field is listed here and the discovered device matches the
+If a database field is listed here and the discovered device or ports match the
 corresponding ACL, the protection is activated. This causes Netdisco to abort the
-discover job if the device returns a blank or unwanted value for the field.
+discover job if the device returns a blank or unwanted value for the field,
+or refuse to update fields in device ports if the returned data looks to be incorrect.
 
-The default configuration is to protect the Serial Number from becoming blank
-on rediscovery of existing devices, like so:
+The default configuration is to protect the serial number from becoming blank
+on rediscovery of existing devices, and protect device ports from failing to
+get the list of proper device descriptions and status, like so:
 
 [source,yaml,indent=0]
 field_protection:
@@ -2212,6 +2214,10 @@ field_protection:
   device:
     uptime: ['group:__ANY__']
     serial: ['group:__ANY__']
+  device_port:
+    name: ['group:__ANY__']
+    up_admin: ['group:__ANY__']
+    up: ['group:__ANY__']
 
 This might be an indication of an unreliable network environment.
 
@@ -2219,6 +2225,13 @@ As a special case, adding `snmp_class` will also protect devices from being
 assigned to the `SNMP::Info` generic device class. This might happen with
 unreliable networks where Netdisco fails to retrieve all the details to assign
 the more specific correct device class.
+
+[source,yaml,indent=0]
+field_protection:
+  device:
+    snmp_class: ['group:__ANY__']
+    uptime: ['group:__ANY__']
+    serial: ['group:__ANY__']
 
 To disable this feature use the `enable_field_protection` setting.
 
