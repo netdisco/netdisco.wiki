@@ -153,13 +153,20 @@ New boolean setting `queue_neighbors` (default `true`) which allows neighbor
 relations to be stored for ports but any new neighbors are not queued for
 discovery.
 
-The `discover` job can take a JSON document via `extra/subaction` (`-e`)
++++<del>+++The `discover` job can take a JSON document via `extra/subaction` (`-e`)
 with some configuration overrides and two special settings. Overrides
 supported are snmptimeout, snmpretries, bulkwalk_repeaters. Setting
 `device_auth_tag_hint` allows you to pick a tag from your `device_auth`
 (falling back to regular processing) - a way to force updating cached
 credentials. Setting `skip_neighbor_queue: true` has the same effect as
-`queue_neighbors: false` in the configuration file.
+`queue_neighbors: false` in the configuration file.+++</del>+++
+
+This release adds the capability to override some configuration settings
+at runtime through `netdisco-do` parameters. The feature has since been
+rewritten and improved in version 2.104000. See
+https://github.com/netdisco/netdisco/wiki/Configuration#overriding-configuration[the documentation] for details.
+
+Setting `queue_neighbors: true` has been added.
 
 A new API endpoint GET `/api/v1/queue/status` is implemented to give
 current status of the job queue (to support autoscaling environments).

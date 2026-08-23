@@ -2370,8 +2370,10 @@ discover jobs for a device.
 
 Value: Boolean. Default: `true`.
 
-Netdisco will create `discover` jobs for undiscovered neighbors and store information about
-the neighbor on device ports.
+With the default setting, Netdisco will create `discover` jobs for undiscovered
+neighbors and store information about the neighbor on device ports.
+
+If changed to false, neither of these things will happen. See also `queue_neighbors`.
 
 '''
 
@@ -2379,8 +2381,11 @@ the neighbor on device ports.
 
 Value: Boolean. Default: `true`.
 
-Similar to `discover_neighbors` but allows the neighbor relation to be stored on the device port, and
-only skips the queueing of a discover job for the remote device.
+With the default setting, Netdisco will store information about neighbor
+devices on device ports, and will also queue jobs for discovery of the neighbors.
+
+If changed to false, the queued discovery is skipped (but the neighbor info still
+stored on ports). Useful for undiscoverable devices like wireless APs or Phones.
 
 '''
 
