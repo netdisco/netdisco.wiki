@@ -543,6 +543,33 @@ helper routines:
   register_javascript('mynewfeature');
   register_css('mynewfeature');
 
+=== Escaping values in Javascript
+
+NOTE: This changed in Netdisco 2.105002. If your plugin or site-local template
+calls `he.encode()`, it will now fail with "he is not defined".
+
+Netdisco used to load he.js on every page for HTML escaping. It was removed
+because the DataTables bundle already on every page does the same job.
+
+Replace any call to `he.encode()` with `DataTable.util.escapeHtml()`:
+
+[source,javascript,indent=0]
+  return DataTable.util.escapeHtml(data || '');
+
+Two differences are worth knowing, because they are not quite a drop-in
+replacement.
+
+IMPORTANT: `DataTable.util.escapeHtml` escapes `<`, `>`, `&` and the double
+quote, but *not* the single quote, where `he.encode` did. Never place an
+escaped value inside a single-quoted HTML attribute. Use a double-quoted
+attribute, or HTML text content, both of which are safe.
+
+The two also differ on input they cannot escape. `he.encode` threw a TypeError
+on anything it could not coerce to a string. The DataTables escaper joins an
+array with commas and escapes the result, and passes any other non-string value
+through untouched. So a plugin that relied on the TypeError to catch bad data
+will no longer see it.
+
 == Plugin Configuration
 
 You can support new configuration items which the user should add to their
