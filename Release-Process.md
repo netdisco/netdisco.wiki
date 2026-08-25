@@ -16,12 +16,10 @@ Releasing Netdisco requires adding a tag. Before that, please do the following:
       * some breaking change, or
       * action required by the user
     * otherwise increment the PATCH number
-* Edit `lib/App/Netdisco.pm` and edit the `VERSION` number at the top
 * Edit Build.PL if you added/changed any Perl dependencies
 * Run the following:
 ```
 perl ./Build.PL
-rm MANIFEST && ./Build manifest
 ./Build distmeta
 ./Build distclean
 ```
@@ -33,7 +31,7 @@ git tag -a -m 'version 2.XXXXXX' 2.XXXXXX
 git push
 ```
 
-The build and release will take about 1 hour 30 minutes, and can be monitored here: https://github.com/netdisco/netdisco/actions/workflows/test_and_publish.yml
+The build and release will take about 20 minutes, and can be monitored here: https://github.com/netdisco/netdisco/actions
 
 Note that Netdisco will be released to CPAN even if the container build fails (issue in the workflow ordering), so keep an eye on that.
 
