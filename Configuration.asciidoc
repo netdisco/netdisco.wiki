@@ -915,6 +915,28 @@ As an alternative you can use the `--path` option to `netdisco-web`.
 
 '''
 
+==== `compress_responses`
+
+Value: Boolean. Default: true.
+
+Compress web responses with gzip before sending them, when the browser says it
+can accept that. Images and fonts are skipped because they are already
+compressed.
+
+Set this to false if a reverse proxy in front of Netdisco already compresses,
+so the work is not done twice:
+
+[source,yaml,indent=0]
+----
+compress_responses: false
+----
+
+Compressed responses are sent with chunked transfer encoding. Browsers handle
+this transparently, but a proxy configured to speak HTTP/1.0 to Netdisco
+cannot, and will use a new connection for each request.
+
+'''
+
 ==== `web_home`
 
 Value: String. Default: `'/inventory'`.
