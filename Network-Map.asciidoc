@@ -61,17 +61,18 @@ made fullscreen by clicking the icon in the top right corner.
 
 A few seconds after the map has loaded and settled down, all devices are
 pinned in place. You can click one and drag it around with your mouse. To move
-multiple devices, _hold down the Shift key and click to draw a circle (lasso)
+multiple devices, _hold down the Shift key and drag to draw a rectangle
 around a set of devices_. You can then move the group by clicking one of the
-devices and dragging it. Firefox is a little buggy.
+devices and dragging it.
 
 Buttons in the sidebar allow you to "release" devices (unlock icon), which
 triggers the map to try to redraw and find the best location for nodes and
-links. You can do this for devices selected with a lasso, or for all devices
-at once.
+links. You can do this for devices selected with the rectangle, or for all
+devices at once.
 
 When viewing all devices, or specific groups of devices, you can move nodes
-around and then save positions to Netdisco's database (click "Save").
+around and then save positions to Netdisco's database (click "Save"). With
+"Auto Save" switched off, a short confirmation appears when the save completes.
 The layout will be restored if you revisit the page another time.
 
 == Choosing which Devices to Show
@@ -134,9 +135,8 @@ well).
 
 === Color Groups
 
-Any devices matching selected groups will be assigned colors (from the
-https://github.com/d3/d3-3.x-api-reference/blob/master/Ordinal-Scales.md#categorical-colors[d3
-categorical color sets]).
+Any devices matching selected groups will be assigned colors (from a fixed
+set of ten categorical colors).
 
 By default, Netdisco will try to color devices by their total port throughput.
 If you then select any Locations or Host Groups in the sidebar, you can choose
@@ -170,8 +170,10 @@ works for aggregates as well).
 * The Host Group and Location lists can be used to restrict which devices are
 shown, as well as being used to color devices.
 
-* Layouts are always automatically saved to the database a few seconds after
-the last change is made, to make rendering faster on redraw.
+* With "Auto Save" switched on, the layout is saved to the database once the
+map has settled, and again each time you finish dragging a device. This keeps
+the arrangement you chose; it does not make the map draw any faster, because
+the layout still runs whether or not the positions were restored.
 
 * A small icon in the bottom-right of the network map shows whether Netdisco
 is still calculating the map layout (yellow arc) or has completed (green
