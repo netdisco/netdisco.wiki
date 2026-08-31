@@ -1124,6 +1124,7 @@ the network neighbor map "all" and "cloud" buttons for performance reasons.
 displayed.
 
 `custom_fields` instructs Netdisco to display the specified fields in the map.
+For example:
 
 [source,yaml,indent=0]
 ----

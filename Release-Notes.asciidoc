@@ -60,7 +60,7 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 This release ships a completely rewritten network neighbors map, with much
 better performance and a cleaner look and feel. The notable behavior
-change is that selecting multiple notes is now shift-drag a rectangle.
+change is that selecting multiple nodes is now shift-drag a rectangle.
 
 The configuration settings for the network map are now within one settings
 section. `netmap_performance_limit_max_devices` and `netmap_custom_fields`
@@ -75,7 +75,6 @@ netmap:
   link_label_font_size: 5
   custom_fields:
     device: []
-    device_port: []
 ----
 
 The maximum number of devices displayed is now 2,500 (previously 1,000)
