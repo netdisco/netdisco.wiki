@@ -56,6 +56,35 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.105005
+
+This release ships a completely rewritten network neighbors map, with much
+better performance and a cleaner look and feel. The notable behavior
+change is that selecting multiple notes is now shift-drag a rectangle.
+
+The configuration settings for the network map are now within one settings
+section. `netmap_performance_limit_max_devices` and `netmap_custom_fields`
+are renamed:
+
+[source,yaml,indent=0]
+----
+netmap:
+  max_devices: 2500
+  node_label_zoom_threshold: 0.9
+  node_label_font_size: 8
+  link_label_font_size: 5
+  custom_fields:
+    device: []
+    device_port: []
+----
+
+The maximum number of devices displayed is now 2,500 (previously 1,000)
+reflecting the improved performance of the new map engine.
+
+== 2.105004
+
+This release improves support for Cisco Wireless LAN Controllers (WLC).
+
 == 2.105000
 
 Documentation for Job Actions has been moved from `netdisco-do` to this wiki.

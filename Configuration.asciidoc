@@ -540,22 +540,9 @@ documentation] for an example.
 Custom fields can be matched in Access Control Lists using a
 `cf:fieldname:value` rule.
 
-'''
-
-==== `netmap_custom_fields`
-
-Value: List of custom field names under the `device` key. Default: None.
-
-This setting refers to the `custom_fields` setting entries and instructs
-Netdisco to display the field and its content in the Device Neighbors map.
-
-[source,yaml,indent=0]
-netmap_custom_fields:
-  device:
-    - 'displayname'
-    - 'imei'
-  
-There is currently no support for Device Port Custom Fields.
+Custom fields can be displayed in the network neighbor map; see the
+https://github.com/netdisco/netdisco/wiki/Configuration#netmap[`netmap`]
+configuration setting for details.
 
 '''
 
@@ -1113,12 +1100,41 @@ See also `metrics_path` and `metrics_token`.
 
 ''''
 
-==== `netmap_performance_limit_max_devices`
+==== `netmap`
 
-Value: Integer. Default: 1000.
+Value: Settings tree.
 
-The number of devices in your database, above which, Netdisco will disable
+Controls various aspects of the network neighbors map. The defaults are:
+
+[source,yaml,indent=0]
+----
+netmap:
+  max_devices: 2500
+  node_label_zoom_threshold: 0.9
+  node_label_font_size: 8
+  link_label_font_size: 5
+  custom_fields:
+    device: []
+----
+
+`max_devices` is the number above which Netdisco will disable
 the network neighbor map "all" and "cloud" buttons for performance reasons.
+
+`node_label_zoom_threshold` is the zoom level at which node labels are
+displayed.
+
+`custom_fields` instructs Netdisco to display the specified fields in the map.
+
+[source,yaml,indent=0]
+----
+netmap:
+  custom_fields:
+    device:
+      - 'displayname'
+      - 'imei'
+----
+  
+There is currently no support for Device Port Custom Fields.
 
 '''
 
