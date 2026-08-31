@@ -77,6 +77,9 @@ netmap:
     device: []
 ----
 
+Old configuration will continue to work, but we recommend you now rename these
+keys in your configuration anyway.
+
 The maximum number of devices displayed is now 2,500 (previously 1,000)
 reflecting the improved performance of the new map engine.
 

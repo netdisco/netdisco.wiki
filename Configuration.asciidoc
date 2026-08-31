@@ -1133,6 +1133,10 @@ the network neighbor map "all" and "cloud" buttons for performance reasons.
 `node_label_zoom_threshold` is the zoom level at which node labels are
 displayed.
 
+`node_label_font_size` and `link_label_font_size` are the text sizes of the node
+labels and the link speed labels. Both are drawn into the map, so they scale as
+you zoom.
+
 `custom_fields` instructs Netdisco to display the specified fields in the map.
 For example:
 
@@ -1146,6 +1150,9 @@ netmap:
 ----
   
 There is currently no support for Device Port Custom Fields.
+
+These settings used to be called `netmap_performance_limit_max_devices` and
+`netmap_custom_fields`.
 
 '''
 
