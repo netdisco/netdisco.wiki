@@ -1,0 +1,127 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+
+== Introduction
+
+Netdisco lets you override any shipped template by putting a file with the same
+relative path in `nd-site-local/share/views`, or in a directory named by
+`template_paths`. Your copy wins.
+
+That is what makes site-local customization work, and it is also what makes it
+fragile. Your copy keeps calling whatever the shipped template called on the day
+you copied it. When a release removes a JavaScript library, your file keeps
+calling it, and Netdisco has no way to know.
+
+IMPORTANT: Two of the three removals below fail silently in the browser. Nothing
+is logged, no error appears, and the page looks like it loaded. Only the data is
+wrong.
+
+'''
+
+== Running the Check
+
+[source,bash,indent=0]
+----
+netdisco-do checksitelocal
+----
+
+It reads the same directories the web application reads, reports what it finds,
+and writes nothing. Run it after every upgrade.
+
+Output is one block per finding:
+
+[source,indent=0]
+----
+/home/netdisco/nd-site-local/share/views/ajax/report/custom.tt line 29
+  return '<a href="...">' + he.encode(data || '') + '</a>';
+  removed in 2.105002: he.js was removed. Use DataTable.util.escapeHtml(), which is loaded on every page already.
+----
+
+Nothing to report means nothing to do:
+
+[source,indent=0]
+----
+Checked 2 paths, nothing to report.
+----
+
+If it says no site-local template paths are configured, then `site_local_files`
+is off and `template_paths` is empty, so you have no site-local templates for it
+to check.
+
+'''
+
+== What It Currently Checks
+
+`he.js`, removed in 2.105002::
+Your file throws `ReferenceError: he is not defined`. A DataTables table using
+it does not draw at all.
+
+`history.js`, removed in 2.105004::
+*Silent.* `window.History` still exists, as the browser's own interface
+constructor, so a `window.History && ...` guard simply stops running its branch.
+Nothing throws.
+
+`natural.js`, removed in 2.105004::
+*Silent.* A column asking for the `natural` sort type gets no such type, falls
+back to string sorting, and the rows are quietly in the wrong order.
+
+'''
+
+== How to Fix Each One
+
+=== `he.encode(...)` and `he.decode(...)`
+
+Replace with `DataTable.util.escapeHtml(...)`. It ships with DataTables, which
+is already on every page, so there is nothing to add.
+
+[source,javascript,indent=0]
+----
+// before
+return he.encode(data || '');
+// after
+return DataTable.util.escapeHtml(data || '');
+----
+
+=== `History.pushState`, `History.getState`, `History.Adapter.bind`
+
+Replace with the browser's own history object, which is lowercase. Where
+history.js fired a `statechange` event on its own writes, the native API fires
+nothing, so a listener that relied on that must be called directly. The native
+`pushState` also ignores its title argument, so set `document.title` yourself if
+you were relying on the tab being retitled.
+
+[source,javascript,indent=0]
+----
+// before
+History.pushState({tab: t}, 'My Title', url);
+// after
+document.title = 'My Title';
+history.pushState({tab: t}, '', url);
+----
+
+=== A column asking for the `natural` sort type
+
+Use a built-in DataTables type, or one of the sort plug-ins Netdisco still
+ships: `portsort` for interface names and `versionsort` for version strings.
+
+'''
+
+== What It Does Not Check
+
+Site-local Perl under `nd-site-local/lib`. The plugin API has not moved, and
+third-party `App::NetdiscoX::` plugins are outside the compatibility promise.
+
+It also does not fix anything. It tells you the file, the line and the
+replacement, and leaves the edit to you. Rewriting Template Toolkit files
+automatically is not something Netdisco will do to your customizations.

@@ -33,6 +33,7 @@ Netdisco
 - [[Troubleshooting]]
 - [[Vendor Tips]]
 - [[Database Tips]]
+- [[Checking Site-Local Templates]]
 - [IP Gathering without a Router](https://github.com/netdisco/netdisco/wiki/Indirect-IP-Gathering)
 - [[Commercial Support]]
 

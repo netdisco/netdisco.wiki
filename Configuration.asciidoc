@@ -364,6 +364,11 @@ If you want to copy and override a built in web template, then create the
 directories necessary (such as "ajax" or "sidebar") in this path.  Note that
 templates may need to have a further "```views```" subdirectory created.
 
+After an upgrade, run `netdisco-do checksitelocal` to find overrides which
+call frontend APIs that recent releases removed. See
+https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking
+Site-Local Templates].
+
 '''
 
 ==== `site_local_files`
@@ -374,6 +379,11 @@ A shortcut for using `include_paths` and `template_paths`. Setting this to
 true will push `$ENV{NETDISCO_HOME}/nd-site-local/{lib,share/views}` into those
 settings, respectively. You can then put Perl code in `/lib` and templates in
 `/share/views` within the `nd-site-local` directory.
+
+After an upgrade, run `netdisco-do checksitelocal` to find overrides which
+call frontend APIs that recent releases removed. See
+https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking
+Site-Local Templates].
 
 '''
 
