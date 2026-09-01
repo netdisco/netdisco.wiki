@@ -87,6 +87,27 @@ reflecting the improved performance of the new map engine.
 
 This release improves support for Cisco Wireless LAN Controllers (WLC).
 
+=== Removed Features
+
+The history.js and natural.js libraries have been removed. A site-local
+template which still calls either one fails silently. See
+https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking
+Site-Local Templates] for an action which reports every affected file.
+
+== 2.105002
+
+Netdisco now compresses web responses. Set `compress_responses: false` if a
+reverse proxy in front of Netdisco already compresses. See the
+https://github.com/netdisco/netdisco/wiki/Configuration#compress_responses[compress_responses
+documentation] for details.
+
+=== Removed Features
+
+The he.js library has been removed. A site-local template which calls
+`he.encode()` now fails with "he is not defined". See
+https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking
+Site-Local Templates] for an action which reports every affected file.
+
 == 2.105000
 
 Documentation for Job Actions has been moved from `netdisco-do` to this wiki.

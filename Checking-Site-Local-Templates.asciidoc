@@ -93,6 +93,12 @@ return he.encode(data || '');
 return DataTable.util.escapeHtml(data || '');
 ----
 
+IMPORTANT: These are not quite drop-in replacements. `DataTable.util.escapeHtml`
+does not escape the single quote, where `he.encode` did, so never place an
+escaped value inside a single-quoted HTML attribute. See
+https://github.com/netdisco/netdisco/wiki/Web-Plugins#escaping-values-in-javascript[the
+plugin documentation] for this and one other difference.
+
 === `History.pushState`, `History.getState`, `History.Adapter.bind`
 
 Replace with the browser's own history object, which is lowercase. Where
