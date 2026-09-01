@@ -388,3 +388,13 @@ the Objects also become browsable in the web (under Device SNMP tab).
 
 Normally the SNMP Objects are all gathered from `.1` root but you can use
 `-e` parameter to change this.
+
+== checksitelocal
+
+Reports site-local templates which call frontend JavaScript APIs that have been
+removed. It reads the same directories the web application reads, writes
+nothing, and is worth running after every upgrade.
+
+See
+https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking
+Site-Local Templates] for what it currently checks and how to fix each finding.
