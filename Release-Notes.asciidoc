@@ -56,6 +56,27 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.106000
+
+A new Hook event called `updated_device` has been added which is fired
+after `discover` jobs when notable device or port properties change. See the
+https://github.com/netdisco/netdisco/wiki/Hooks[Hooks documentation] for
+details and also the new `updated_device_hook_ignored_fields` setting.
+
+Also from this release, when a device is renumbered, any managed Access
+Control Lists (the ones edited in the web interface) featuring the old
+device IP will be updated to include the new device IP instead.
+
+Finally, a `CLAUDE.md` file has been added to the repository to help
+developer contributors.
+
+== 2.105006
+
+[WARNING]
+From this release, the `do_search()` web frontend function is deprecated.
+Web plugins using this will continue to work, but should be rewritten to
+use HTMX hooks instead. Documentation will be added shortly.
+
 == 2.105005
 
 This release ships a completely rewritten network neighbors map, with much
