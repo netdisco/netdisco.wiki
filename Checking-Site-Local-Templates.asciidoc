@@ -23,7 +23,7 @@ fragile. Your copy keeps calling whatever the shipped template called on the day
 you copied it. When a release removes a JavaScript library, your file keeps
 calling it, and Netdisco has no way to know.
 
-IMPORTANT: Two of the three removals below fail silently in the browser. Nothing
+IMPORTANT: Two of the four checks below fail silently in the browser. Nothing
 is logged, no error appears, and the page looks like it loaded. Only the data is
 wrong.
 
@@ -45,7 +45,7 @@ Output is one block per finding:
 ----
 /home/netdisco/nd-site-local/share/views/ajax/report/custom.tt line 29
   return '<a href="...">' + he.encode(data || '') + '</a>';
-  removed in 2.105002: he.js was removed. Use DataTable.util.escapeHtml(), which is loaded on every page already.
+  since 2.105002: he.js was removed. Use DataTable.util.escapeHtml(), which is loaded on every page already.
 ----
 
 Nothing to report means nothing to do:
@@ -75,6 +75,11 @@ Nothing throws.
 `natural.js`, removed in 2.105004::
 *Silent.* A column asking for the `natural` sort type gets no such type, falls
 back to string sorting, and the rows are quietly in the wrong order.
+
+`do_search()`, deprecated in 2.105006::
+*Still works, for now.* The shipped function forwards to htmx and writes a
+notice to the browser console. Your tab loads and nothing looks wrong, which is
+why this one is easy to leave until the removal breaks it.
 
 '''
 
@@ -120,6 +125,53 @@ history.pushState({tab: t}, '', url);
 
 Use a built-in DataTables type, or one of the sort plug-ins Netdisco still
 ships: `portsort` for interface names and `versionsort` for version strings.
+
+=== `do_search(event, tab)` in a submit handler
+
+2.105006 moved the device, search and report panes onto htmx. The form itself
+now carries the attributes that fetch the pane, so the submit handler no longer
+performs the search. What it still does is the bookkeeping around it: the page
+title, the browser history entry, the CSV download link and the sidebar state.
+
+There are two cases, and which one you are in depends on how much you copied.
+
+*You copied only `share/views/js/common.js`.* The shipped form already has the
+htmx attributes, so `do_search` detects that and returns without doing a second
+fetch. Replace the call with `nd_apply_sidebar`, and drop the `event` argument
+along with any `preventDefault`, because htmx needs the submit event to run:
+
+[source,javascript,indent=0]
+----
+// before
+$('#ports_form').submit(function (event) {
+  do_search(event, 'ports');
+});
+// after
+$('#ports_form').submit(function () {
+  nd_apply_sidebar('ports');
+});
+----
+
+*You also copied `device.tt`, `search.tt` or `report.tt`.* Then your form has no
+htmx attributes and nothing fetches the pane, so give it the four that
+`share/views/device.tt` uses:
+
+[source,html,indent=0]
+----
+<form id="[% tab.tag | html_entity %]_form" class="nd_sidebar-form form-stacked"
+    method="get" action="[% uri_for('/device') | none %]"
+    hx-get="[% uri_for('/ajax/content/device/' _ tab.tag) | none %]"
+    hx-target="#[% tab.tag | html_entity %]_pane"
+    hx-headers='{"X-Requested-With": "XMLHttpRequest"}'
+    hx-indicator="#[% tab.tag | html_entity %]_indicator">
+----
+
+`share/views/search.tt` and `share/views/report.tt` use the same shape with
+their own paths. Copy from the shipped file rather than from here, so you pick
+up whatever else has changed since your copy was made.
+
+NOTE: `hx-headers` is not optional. The content routes answer only requests
+carrying `X-Requested-With`, so a form without it does not load its pane.
 
 '''
 

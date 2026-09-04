@@ -80,10 +80,20 @@ developer contributors.
 
 == 2.105006
 
+The device, search and report panes now load their content with htmx. The
+shipped sidebar forms carry the attributes that fetch the pane, so the submit
+handler no longer performs the search itself.
+
 [WARNING]
-From this release, the `do_search()` web frontend function is deprecated.
-Web plugins using this will continue to work, but should be rewritten to
-use HTMX hooks instead. Documentation will be added shortly.
+From this release, the `do_search()` web frontend function is deprecated. Web
+plugins and site-local templates using it continue to work and will keep
+working until a future release removes it, but should be rewritten now. A
+site-local copy of `device.tt`, `search.tt` or `report.tt` needs the htmx
+attributes adding to its form, because your copy does not inherit them.
+
+Run `netdisco-do checksitelocal` to list every affected file. See
+https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking
+Site-Local Templates] for that action and for the replacement in each case.
 
 == 2.105005
 
