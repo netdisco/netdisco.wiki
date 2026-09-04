@@ -56,6 +56,14 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.107000
+
+The IP access list option for restricting user API token clients has been
+moved to the "managed access control list" feature (instead of being a
+plain text list in the user record). Existing access lists will be migrated
+to managed access lists in the `netdisco-deploy` step. You'll see the
+change reflected in the "User Management" admin panel.
+
 == 2.106000
 
 A new Hook event called `updated_device` has been added which is fired
