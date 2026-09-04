@@ -23,9 +23,9 @@ fragile. Your copy keeps calling whatever the shipped template called on the day
 you copied it. When a release removes a JavaScript library, your file keeps
 calling it, and Netdisco has no way to know.
 
-IMPORTANT: Two of the four checks below fail silently in the browser. Nothing
+IMPORTANT: Three of the five checks below fail silently in the browser. Nothing
 is logged, no error appears, and the page looks like it loaded. Only the data is
-wrong.
+wrong, or in one case missing entirely.
 
 '''
 
@@ -39,13 +39,22 @@ netdisco-do checksitelocal
 It reads the same directories the web application reads, reports what it finds,
 and writes nothing. Run it after every upgrade.
 
-Output is one block per finding:
+Output is one block per finding. Most findings cite a line:
 
 [source,indent=0]
 ----
 /home/netdisco/nd-site-local/share/views/ajax/report/custom.tt line 29
   return '<a href="...">' + he.encode(data || '') + '</a>';
   since 2.105002: he.js was removed. Use DataTable.util.escapeHtml(), which is loaded on every page already.
+----
+
+A shadowed tab page has no line to cite, because the fault is something the
+file does not contain:
+
+[source,indent=0]
+----
+/home/netdisco/nd-site-local/share/views/device.tt
+  since 2.105006: this copy predates the htmx tab transport, so its sidebar form never fetches the pane and the tab renders empty. Copy the hx-get, hx-target, hx-headers and hx-indicator attributes from the shipped template of the same name.
 ----
 
 Nothing to report means nothing to do:
@@ -80,6 +89,30 @@ back to string sorting, and the rows are quietly in the wrong order.
 *Still works, for now.* The shipped function forwards to htmx and writes a
 notice to the browser console. Your tab loads and nothing looks wrong, which is
 why this one is easy to leave until the removal breaks it.
+
+A shadowed `device.tt`, `search.tt` or `report.tt`, changed in 2.105006::
+*Silent, and the worst of the five.* A copy made before the htmx tab transport
+has no `hx-get` on its sidebar form, so nothing fetches the pane. The page draws
+its tabs and sidebar, and the content area below stays empty. Nothing appears in
+the browser console and nothing appears in the log.
+
+'''
+
+== The Startup Warning
+
+That last one is the only check the web application makes on its own. Because
+the page gives no clue at all, Netdisco warns once per worker at startup:
+
+[source,indent=0]
+----
+warn /home/netdisco/nd-site-local/share/views/device.tt predates 2.105006 and
+  its tab will render empty. Run "netdisco-do checksitelocal".
+----
+
+The other four are not warned about at startup. They leave the application
+serving pages, and `do_search()` already writes its own notice to the browser
+console. A site with nothing to report sees nothing, which is the point: a
+warning that appears on every boot everywhere is one nobody reads.
 
 '''
 
@@ -152,8 +185,9 @@ $('#ports_form').submit(function () {
 });
 ----
 
-*You also copied `device.tt`, `search.tt` or `report.tt`.* Then your form has no
-htmx attributes and nothing fetches the pane, so give it the four that
+*You also copied `device.tt`, `search.tt` or `report.tt`.* This is the
+`tab-page-shadow` finding, and the one Netdisco warns about at startup. Your form
+has no htmx attributes and nothing fetches the pane, so give it the four that
 `share/views/device.tt` uses:
 
 [source,html,indent=0]
