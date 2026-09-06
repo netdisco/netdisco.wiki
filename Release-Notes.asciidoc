@@ -56,6 +56,33 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.108000
+
+The device Ports tab is several times faster to load when Connected Nodes are
+shown on a device with many nodes. A node list longer than the collapse
+threshold is now fetched when you open it rather than with the rest of the
+page. The Ports filter still searches every node on every port, fetched or
+not, because each row carries its nodes' MAC, IP, DNS name and VLAN for the
+filter to match; it also matches a node's MAC in both the displayed form and
+the plain colon-separated form. Only your browser's own find-in-page and copy
+are limited to the lists you have opened, since the others are not yet in the
+page.
+
+The API method `GET /api/v1/object/device/{ip}/port/{port}/ssid` now answers
+with a list, since a port can carry several SSIDs; it previously returned only
+one. Clients reading that method need to expect an array.
+
+`netdisco-do checksitelocal` now also reports a site-local copy of
+`device.tt`, `search.tt` or `report.tt` made before the tabs moved onto htmx,
+and the web app warns about one at startup, because such a copy renders an
+empty tab and says nothing. See
+https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking Site-Local Templates].
+
+The `behind_proxy` setting is not needed by any deployment and is now harmless
+where it was set: with more than one proxy in front of the web server it made
+the client address read as the whole X-Forwarded-For chain, which refused API
+tokens restricted by an ACL and stopped logins from being logged.
+
 == 2.107000
 
 The IP access list option for restricting user API token clients has been
