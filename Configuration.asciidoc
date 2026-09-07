@@ -249,6 +249,11 @@ The `NETDISCO_WITH_CONFIGURATION` environment variable works for
 use `netdisco-do` `--extra` or `--port` then they will take precedence over
 the `NETDISCO_WITH_CONFIGURATION` environment variable.
 
+Where a JSON string is provided like in the examples above, Netdisco will
+also accept the string base64 encoded, for example as the content of the
+`NETDISCO_WITH_CONFIGURATION` environment variable or a `netdisco-do`
+parameter.
+
 When configuration override is provided to BOTH the `port` and `extra`
 fields the BEHAVIOUR IS UNDEFINED. Best to avoid doing that.
 
