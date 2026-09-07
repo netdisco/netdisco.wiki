@@ -56,6 +56,12 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.108002
+
+This release adds support for providing the content of the
+`NETDISCO_WITH_CONFIGURATION` environment variable as base64 encoded JSON,
+as well as a JSON string.
+
 == 2.108000
 
 The device Ports tab is several times faster to load when Connected Nodes are
