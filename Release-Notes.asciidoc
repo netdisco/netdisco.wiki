@@ -33,6 +33,16 @@ In general, we always recommend that all users run the latest available minor
 release for whatever major version is in use. It will be faster and more
 reliable.
 
+== Minimum browser version
+
+Netdisco 2.109000 is the first release that will not work on an older browser.
+It needs Safari 16.4, Firefox 101, Chrome 74 or Edge 79, or newer.
+
+Earlier releases carried their own copies of the libraries that smoothed over
+differences between browsers. Those are gone, and the interface now uses what
+the browser itself provides, so a browser older than the versions above will
+not draw the pages correctly.
+
 == Migrating from Netdisco 1.x
 
 This distribution (App::Netdisco) is a complete rewrite of the Netdisco
@@ -55,6 +65,74 @@ continue to use the cron jobs (poller) from Netdisco 1.
 daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
+
+== 2.109000
+
+This release rebuilds the web interface on the browser's own facilities and
+removes the JavaScript libraries that stood in for them. It is the first
+release that will not work on an older browser: it needs Safari 16.4, Firefox
+101, Chrome 74 or Edge 79, or newer.
+
+=== Removed Features
+
+The JavaScript libraries the interface used to carry are gone: jQuery and
+jQuery UI, jsTree, floatThead, toastr, moment.js and daterangepicker among
+them. The SNMP browser tree and the suggestion lists under the search boxes are
+drawn by Netdisco itself now. They work as they did, and both look a little
+different.
+
+The `share/views/js` directory has been removed and a template no longer
+includes a script. The page scripts live in `share/public/javascripts`.
+
+IMPORTANT: If you keep site-local templates or JavaScript, run `netdisco-do
+checksitelocal` after upgrading. This release removes a great deal that a copy
+may still call, including script files and a stylesheet a copy of the layout
+may still name, and the report names every file and what to change. A shadowed
+layout is also reported when the web application starts, because it otherwise
+leaves every page dead and says nothing. See
+https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking Site-Local Templates].
+
+=== Changed Behaviour
+
+Pages are now drawn in the display mode the current framework is written for,
+so rows in a table stand a little taller. The arrow marking a sorted column is
+drawn differently and takes less room, so tables are a little narrower. The
+sidebar opens and closes at once instead of sliding.
+
+Back and Forward now fetch the page again for the tab and options in the
+address bar, so what you return to is current rather than the results as they
+were when you left them. Changing your search or your columns while results are
+still loading abandons the request already in flight, so what you asked for
+last arrives sooner and the results you replaced never flash up on the way. A
+request whose answer never arrives gives up after five minutes and says so
+where the results would be, instead of leaving the spinner turning.
+
+Searching the SNMP browser goes straight to the object, where it used to open
+the tree a level at a time. The date range boxes on Node Search, IP Inventory
+and Subnet Utilization are now a list of the usual ranges above two ordinary
+date fields, and send what they always did.
+
+The `loadmibs` action now loads the SQL bundled with netdisco-mibs, which is
+faster and needs no parsing. The previous behaviour, building the table from
+the OID reports, is now the `loadmibsfromoids` action. See
+https://github.com/netdisco/netdisco/wiki/Job-Actions[Job Actions].
+
+== 2.108004
+
+The change in 2.108002 that allowed `NETDISCO_WITH_CONFIGURATION` to carry
+base64 encoded JSON stopped hook workers from receiving any configuration,
+which failed with a JSON decode error. If you adopted that setting on 2.108002
+or 2.108003 and use hooks, upgrade past this release.
+
+A device whose ports had not changed no longer raises a changed device event on
+every discover, and custom fields on devices and device ports no longer count
+as a change.
+
+== 2.108003
+
+`NETDISCO_WITH_CONFIGURATION` is now applied before database connections are
+made, so it can override the database schema and tenant configuration as well.
+On 2.108002 it was read too late to affect either.
 
 == 2.108002
 
