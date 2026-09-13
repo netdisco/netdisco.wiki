@@ -814,7 +814,7 @@ There is ssh-collector (ARP table) support for Aruba Controllers.
 
 == 2.079001
 
-=== security
+=== Security
 
 > [CAUTION] 
 > A security issue in one of Netdisco's Python dependencies makes this a recommended
