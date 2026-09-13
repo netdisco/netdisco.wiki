@@ -73,6 +73,24 @@ removes the JavaScript libraries that stood in for them. It is the first
 release that will not work on an older browser: it needs Safari 16.4, Firefox
 101, Chrome 74 or Edge 79, or newer.
 
+=== Security
+
+> [CAUTION]
+> This release fixes six security issues in the web frontend and the API, and
+upgrade is recommended.
+
+Two were SQL injection, in report sorting and searching and in the device
+search `fields` parameter. One returned the stored SNMP community in the device
+API object and in Device Search. One was reflected cross-site scripting in the
+`/t/<tenant>` URL segment. One let a user holding only the `port_control` role
+queue any backend job action. The last had the backend poll an address of the
+caller's choosing.
+
+All of them need a login on a default install, so an anonymous visitor cannot
+reach them. If you run with `no_auth` set, or otherwise allow unauthenticated
+access, they are reachable by anyone who can open the site and you should
+upgrade promptly.
+
 === Removed Features
 
 The JavaScript libraries the interface used to carry are gone: jQuery and
