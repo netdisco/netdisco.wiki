@@ -505,7 +505,7 @@ together with the correct default column view options set.
 Used for linking to static content within App::Netdisco safely if the base of
 the app is relocated, for example:
 
- <link rel="stylesheet" href="[% uri_base %]/css/toastr.css"/>
+ <link rel="stylesheet" href="[% uri_base %]/css/netdisco.css"/>
 
 `uri_for`::
 Simply the Dancer `uri_for` method. Allows you to do things like this in the
