@@ -372,6 +372,29 @@ Pass a device in `-d` to display them:
 A requirement for web browsing of SNMP data (see `snapshot` command), run
 this to load Netdisco MIBs into the database. It only needs to be done once.
 
+Since 2.109000 this loads the SQL bundled with netdisco-mibs, at
+`EXTRAS/sql/netdisco-mibs-snmp-object.sql.gz` under your `mibhome`. It is
+faster than parsing the OID reports and needs no MIB tooling. If that file is
+missing, or is not a gzip file, the job logs the path and exits non-zero.
+
+Before 2.109000 this action built the table from the OID reports instead. That
+behaviour is still available, as `loadmibsfromoids` below, and you do not need
+it unless you are loading MIBs that the bundled SQL does not carry.
+
+== loadmibsfromoids
+
+Builds the `snmp_object` table from the OID reports under `EXTRAS/reports` in
+your `mibhome`, which is what `loadmibs` did before 2.109000. Use it when you
+have added or updated MIBs locally and want the browser to show them without
+waiting for a netdisco-mibs release.
+
+[source,bash,indent=0]
+~/bin/netdisco-do loadmibsfromoids
+
+Pass `-e <vendor>` to load a single vendor's reports. The RFC, Net-SNMP and
+Cisco reports are always loaded alongside the vendor you name, because the
+vendor MIBs refer to them.
+
 If the MIB reports parse to nothing, the job leaves the `snmp_object` table
 unchanged, logs the reason, and exits non-zero.
 
