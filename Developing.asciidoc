@@ -400,21 +400,26 @@ provides a wider range of scaleable vectored icons which are easy to use.
 === Javascript
 
 Of course many parts of the Netdisco site use Javascript, beginning with
-retrieving the page tab content itself. The standard library in use is jQuery,
-and the latest version is shipped with this distribution.
+retrieving the page tab content itself. Since 2.109000 that is htmx, and the
+rest is written against the browser's own facilities. jQuery was removed in
+that release and must not be reintroduced.
 
-Many parts of the Netdisco site have small Javscript routines. The code for
-these, using jQuery as mentioned, lives in two places. The main `netdisco.js`
-file is loaded once in the page HTML header, and lives in
-`share/public/javascripts/netdisco.js`. There's also a
-`netdisco_portcontrol.js` which is included only if the current user has Port
-Control rights.
+The code lives in `share/public/javascripts/`, as `netdisco.js` and a set of
+files beside it named for what they do: `netdisco-request.js` carries the
+request and form helpers, with `netdisco-tables.js`, `netdisco-typeahead.js`,
+`netdisco-daterange.js`, `netdisco-toast.js`, `netdisco-netmap.js`,
+`netdisco-admin.js` and `netdisco-deferred-nodes.js` alongside it. There is
+also a `netdisco-portcontrol.js`, included only if the current user has Port
+Control rights, which was named `netdisco_portcontrol.js` before 2.109000.
 
-Netdisco also has Javascript routines specific to the device search or device
-details pages, and these files are located in `share/views/js/*` because
-they're loaded within the page body by the templates. These files contain a
-function `inner_view_processing` which is called each time AJAX delivers new
-content into a tab in the page (think of it like a callback, perhaps).
+Routines specific to the device search or device details pages used to live in
+`share/views/js/*`, loaded within the page body by the templates. That
+directory was removed in 2.109000 and a template must no longer include a
+script: those routines moved into the files above.
+
+The `inner_view_processing` function survived the move and is now in
+`netdisco.js`. It is called each time new content is delivered into a tab in
+the page (think of it like a callback, perhaps).
 
 == Job Daemon
 
