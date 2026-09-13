@@ -222,18 +222,22 @@ allow_permanent_tokens: true
 curl -X POST /login -u user:pass \
   -H 'Accept: application/json' \
   -H 'Content-Type: application/json' \
-  -d '{"permanent": true, "allowed_ips": ["192.168.1.0/24"]}'
+  -d '{"permanent": true, "token_acl": "api_office_only"}'
 
 # Via REST API (service account provisioning)
 curl -X POST /api/v1/user \
   -H 'Authorization: Bearer <admin-token>' \
   -H 'Content-Type: application/json' \
-  -d '{"username": "grafana-svc", "permanent": true, "allowed_ips": ["10.0.0.0/8"]}'
+  -d '{"username": "grafana-svc", "permanent": true, "token_acl": "api_datacenter"}'
 
 # Use the token — both formats accepted
 curl /api/v1/... -H 'Authorization: Bearer <token>'
 curl /api/v1/... -H 'Authorization: <token>'
 ----
+
+The value of `token_acl` is the name of a managed Access Control List of type
+"Host Group", created in the "Access Control Lists" admin panel. A token with
+no `token_acl` may be used from anywhere.
 
 === User Management
 
@@ -241,21 +245,21 @@ curl /api/v1/... -H 'Authorization: <token>'
 
 `GET http://localhost:5000/api/v1/users`
 
-List all users with roles and token status (hint, permanent flag, allowed IPs).
+List all users with roles and token status (hint, permanent flag, token ACL).
 
 ==== Add a service account
 
 `POST http://localhost:5000/api/v1/user`
 
 Idempotent service account provisioning.
-Creates the user if absent (null password, token-auth only), issues or rotates a token, sets permanent token flag, and optionally the IP allowlist.
+Creates the user if absent (null password, token-auth only), issues or rotates a token, sets permanent token flag, and optionally the Host Group ACL restricting where the token may be used.
 
 [source,bash,indent=0]
 ----
 curl -X POST /api/v1/user \
   -H 'Authorization: Bearer <admin-token>' \
   -H 'Content-Type: application/json' \
-  -d '{"username": "grafana-svc", "permanent": true, "allowed_ips": ["10.0.0.0/8"]}'
+  -d '{"username": "grafana-svc", "permanent": true, "token_acl": "api_datacenter"}'
 ----
 
 === Find a Node on a Device Port
