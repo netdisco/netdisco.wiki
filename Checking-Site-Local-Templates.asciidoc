@@ -23,9 +23,15 @@ fragile. Your copy keeps calling whatever the shipped template called on the day
 you copied it. When a release removes a JavaScript library, your file keeps
 calling it, and Netdisco has no way to know.
 
-IMPORTANT: Three of the five checks below fail silently in the browser. Nothing
-is logged, no error appears, and the page looks like it loaded. Only the data is
-wrong, or in one case missing entirely.
+IMPORTANT: Most of these checks are for things that fail silently in the
+browser. Nothing is logged, no error appears, and the page looks like it
+loaded. Only the data is wrong, or missing entirely. That is why the check
+exists: nothing else reports them.
+
+NOTE: 2.109000 rebuilt the interface on the browser's own facilities and
+removed the JavaScript libraries that stood in for them. The check grew from 5
+rules to 29 in that release, and 24 of them are new. If you are upgrading to
+2.109000 from anything earlier, expect this report to be long.
 
 '''
 
@@ -91,28 +97,68 @@ notice to the browser console. Your tab loads and nothing looks wrong, which is
 why this one is easy to leave until the removal breaks it.
 
 A shadowed `device.tt`, `search.tt` or `report.tt`, changed in 2.105006::
-*Silent, and the worst of the five.* A copy made before the htmx tab transport
+*Silent, and the worst of these.* A copy made before the htmx tab transport
 has no `hx-get` on its sidebar form, so nothing fetches the pane. The page draws
 its tabs and sidebar, and the content area below stays empty. Nothing appears in
 the browser console and nothing appears in the log.
+
+=== Added in 2.109000
+
+Twenty-four more rules arrived with the interface rebuild. They fall into four
+groups. The report names the file, the line and the replacement for each one,
+so what follows is what to expect rather than a list to work from.
+
+Libraries that were removed::
+jQuery itself, jQuery UI and its autocomplete, jsTree, floatThead,
+jquery-deserialize, toastr, moment.js and daterangepicker. A copy of the layout
+that still names one of these loads a file that is no longer there. The script
+tag 404s, and whatever the page expected that library to do does not happen.
+
+Files that were renamed::
+`jquery.dataTables.min.js` became `dataTables.min.js`, the library no longer
+needing jQuery, and `netdisco_portcontrol.js` became `netdisco-portcontrol.js`.
+A copy naming the old file 404s. The DataTables rename is the more serious of
+the two: nothing else loads the library, so until it is fixed no table on any
+page builds.
+
+Helpers a template used to call::
+`nd_submit()`, `do_search()`, `update_page_title()`, `update_browser_history()`,
+`update_csv_download_link()`, the `has_sidebar` global, an `INCLUDE` of
+`ajax/datatabledefaults.tt` or of anything under `share/views/js/`, and an
+`htmx:abort` trigger. These have been replaced by markup the server sends, so
+the fix is usually to delete the call and add an attribute.
+
+Markup a copied page no longer carries::
+A layout copy predating `data-nd-uri-base` and the other body attributes, a
+page with no `nd_csv-download` or `nd_sidebar-reset-link` anchor for the pane
+response to swap into, and a sidebar form with no `hx-sync`. These are absences
+rather than lines, so the report cites the file alone.
+
+The layout copy is the one to fix first. `netdisco.js` throws when it reads
+those body attributes and finds nothing, and every page is then dead.
 
 '''
 
 == The Startup Warning
 
-That last one is the only check the web application makes on its own. Because
-the page gives no clue at all, Netdisco warns once per worker at startup:
+Two of these checks are made by the web application itself, because each leaves
+a page that gives no clue at all: a shadowed tab page, and since 2.109000 a
+shadowed layout. Netdisco warns once per worker at startup:
 
 [source,indent=0]
 ----
-warn /home/netdisco/nd-site-local/share/views/device.tt predates 2.105006 and
-  its tab will render empty. Run "netdisco-do checksitelocal".
+warn /home/netdisco/nd-site-local/share/views/device.tt predates 2.105006. Run "netdisco-do checksitelocal" for details.
+warn /home/netdisco/nd-site-local/share/views/layouts/main.tt predates 2.109000. Run "netdisco-do checksitelocal" for details.
 ----
 
-The other four are not warned about at startup. They leave the application
-serving pages, and `do_search()` already writes its own notice to the browser
-console. A site with nothing to report sees nothing, which is the point: a
-warning that appears on every boot everywhere is one nobody reads.
+The rest are not warned about at startup. They leave the application serving
+pages, and `do_search()` already writes its own notice to the browser console.
+A site with nothing to report sees nothing, which is the point: a warning that
+appears on every boot everywhere is one nobody reads.
+
+The startup check opens at most one file per shipped tab page per configured
+path, so it costs little at every worker boot. The full scan that
+`checksitelocal` runs walks the whole tree and is not done at startup.
 
 '''
 
