@@ -1342,6 +1342,38 @@ Set to "```false```" if you MUST maintain backwards compatibility with the Netdi
 
 '''
 
+==== `Passphrase`
+
+Value: Settings Tree. Default: bcrypt with a work factor of 12.
+
+Controls how locally stored passwords are hashed. It is a Dancer plugin
+setting, so it sits under `plugins` rather than at the top level:
+
+[source,yaml,indent=0]
+----
+plugins:
+  Passphrase:
+    Bcrypt:
+      cost: 12
+----
+
+A bcrypt hash carries the work factor it was made with, so raising this does
+not invalidate any existing password. Each one is rewritten at the new factor
+the next time its owner logs in successfully, which `safe_password_store`
+governs in the same way it governs the upgrade of a Netdisco 1.x password.
+
+Raising the factor by one doubles the work a login costs, for you and for
+anyone attacking a stolen copy of the `users` table. The default takes roughly
+a fifth of a second per login on current hardware. Lower it only if that is too
+slow for you, and prefer raising it as hardware improves.
+
+Sites authenticating against LDAP, RADIUS or a remote user header store no
+local password and are unaffected.
+
+See also `safe_password_store`.
+
+'''
+
 ==== `table_pagesize`
 
 Value: Number. Default: 10.

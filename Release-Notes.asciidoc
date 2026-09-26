@@ -72,6 +72,31 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.109001
+
+=== Security
+
+> [CAUTION]
+> This release fixes seven low severity security issues, and upgrade is
+recommended.
+
+Four are reached only through data Netdisco collects from the network: stored
+cross-site scripting in two groups of tables, formula injection in CSV
+downloads, and a device's DNS name reaching the external credentials command
+unchecked where `get_credentials` is configured.
+
+Of the other three, the SNMP browser's `munge` parameter let any logged-in user
+load a module and call a subroutine in it, an administrator could queue a job
+action that runs a command on the backend host, and the login form's
+`return_url` was an open redirect.
+
+=== Changed Behaviour
+
+Local passwords are now stored with a bcrypt work factor of 12, up from 4, so a
+login takes about a fifth of a second. Each existing password is rewritten at
+the new factor on its owner's next login. See
+https://github.com/netdisco/netdisco/wiki/Configuration#passphrase[Passphrase].
+
 == 2.109000
 
 This release rebuilds the web interface on the browser's own facilities and
