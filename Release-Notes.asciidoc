@@ -72,6 +72,21 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.109002
+
+=== Changed Behaviors
+
+An API request with no credentials is now refused with a 401 and a JSON error.
+A client that sent no `Accept` header used to get the login page instead, with
+a 200, and could take that for success. A valid API token whose user lacks the
+role a method needs now gets a 403, where it used to be redirected.
+
+The API methods `GET /api/v1/object/device/{ip}/nodes` and
+`GET /api/v1/object/vlan/{vlan}/nodes` now return only active nodes unless
+`active_only=false` is given, as their documentation always said. They
+previously returned archived nodes as well unless `active_only=true` was given.
+Clients that relied on getting archived nodes need to add `active_only=false`.
+
 == 2.109001
 
 === Security
