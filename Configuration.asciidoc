@@ -2887,6 +2887,16 @@ setting to zero can massively inflate your Netdisco database.
 
 '''
 
+==== `expire_node_wireless`
+
+Value: Number of Days. Default: same as `expire_nodes`, or `expire_nodes_archive` where `expire_nodes` is off.
+
+Wireless client records (a client's SSID, signal and rate) that have not been
+refreshed in this number of days are removed, as are records with no refresh
+time at all. Set to `0` to keep them.
+
+'''
+
 ==== `expire_jobs`
 
 Value: Number of Days. Default: 14

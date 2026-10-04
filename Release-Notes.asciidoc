@@ -72,6 +72,22 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.109003
+
+=== Security
+
+> [CAUTION]
+> This release fixes a security issue, and upgrade is recommended.
+
+A `port_control` user whose role limits them to some devices can now edit a
+device's location, contact and custom fields, and the manual topology, only on
+devices within that limit. Administrators are unaffected.
+
+=== Changed Behaviors
+
+Wireless client records are now expired on their own age, set by the new
+`expire_node_wireless` setting, rather than only when their node is removed.
+
 == 2.109002
 
 === Changed Behaviors
