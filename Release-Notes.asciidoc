@@ -72,6 +72,25 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.109004
+
+=== Security
+
+> [CAUTION]
+> This release fixes a security issue, and upgrade is recommended.
+
+A user holding only the `port_control` role could set configuration for the
+jobs they queued, which let them change ports outside the limits an
+administrator had set for them. Setting configuration now needs the admin
+role.
+
+=== Changed Behaviors
+
+A `port_control` user who sets a port name, or a device's location or contact,
+containing an `=`, such as `speed=1G`, now gets an error. Netdisco read that
+form as a configuration setting, so the value was lost and the setting changed
+instead. Use a colon, as in `speed: 1G`. Administrators are unaffected.
+
 == 2.109003
 
 === Security
