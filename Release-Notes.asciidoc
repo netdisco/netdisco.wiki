@@ -72,6 +72,46 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.110000
+
+=== Security
+
+> [CAUTION]
+> This release fixes security issues, and upgrade is recommended.
+
+=== Incompatible Changes
+
+If a reverse proxy on another host or in a container fronts Netdisco and you
+use `token_acl` or `metrics_allow`, list the proxy in
+https://github.com/netdisco/netdisco/wiki/Configuration#trusted_proxies[`trusted_proxies`],
+or those checks refuse clients and log a warning. A proxy on the same host
+needs nothing.
+
+If you added an address in `::ffff:` form to `token_acl` or `metrics_allow` to
+admit IPv4 clients of a web server listening on both IPv4 and IPv6, replace it
+with the plain IPv4 address, which now matches.
+
+If you set `use_legacy_sshcollector: true` or enabled Python CLI worklets, SSH
+host keys are now checked against the netdisco user's `known_hosts`, as the
+`cli` driver always did; see
+https://github.com/netdisco/netdisco/wiki/Configuration#device_auth[`device_auth`].
+
+If your HTTP::Tiny is older than 0.083, such as Perl 5.36's, HTTP hooks and
+`netdisco-deploy` now verify TLS certificates; set `SSL_CERT_FILE` to a CA
+bundle for a private certificate or a TLS-intercepting proxy, or
+`PERL_HTTP_TINY_SSL_INSECURE_BY_DEFAULT=1` to turn verification off.
+
+If an exec hook's `cmd` is a string using a field other than `ip` or `ndo`,
+write it as a list; see
+https://github.com/netdisco/netdisco/wiki/Hooks#hook-type-exec[exec hooks].
+
+=== General Notices
+
+The new
+https://github.com/netdisco/netdisco/wiki/Configuration#web_theme[`web_theme`]
+setting selects a color theme for the web interface. Without it nothing
+changes.
+
 == 2.109004
 
 === Security

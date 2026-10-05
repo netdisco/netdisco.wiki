@@ -948,6 +948,48 @@ After login, the page to which users will be sent. You could change this to be
 
 '''
 
+==== `web_theme`
+
+Value: String. Default: `''`.
+
+The name of a color theme for the web interface. Leave it empty to use the
+standard colors.
+
+A theme is one stylesheet file, `<name>.css`, where `<name>` is this setting's
+value. It is written as a Bootstrap
+https://getbootstrap.com/docs/5.3/customize/color-modes/#custom-color-modes[custom color mode]:
+every rule is scoped to `[data-bs-theme="<name>"]`, the same name again.
+The value may contain only letters, digits, `-` and `_`, because it becomes a
+file name.
+
+Netdisco looks for the file in this order, and uses the first it finds:
+
+. the themes shipped with Netdisco;
+. a `themes` directory in each <<template_paths>> entry;
+. with <<site_local_files>> set, `$NETDISCO_HOME/nd-site-local/share/themes/`.
+
+So a site's own theme usually goes in
+`$NETDISCO_HOME/nd-site-local/share/themes/<name>.css`. A site theme cannot
+replace a shipped theme of the same name.
+
+If no file is found, or the value has other characters, Netdisco logs a
+warning at startup and uses the standard colors. If the file is found but none
+of its rules use `[data-bs-theme="<name>"]`, Netdisco loads it and logs a
+warning, because Bootstrap will not apply those rules.
+
+Restart the web service after changing this setting, or after adding or
+editing a theme file, then reload open pages. When several web hosts serve
+Netdisco, give each the same setting and theme files.
+
+A theme recolors Netdisco's own pages. Native browser controls, third-party
+tools and the network map's canvas drawing keep their own colors.
+
+----
+web_theme: 'mytheme'
+----
+
+'''
+
 ==== `web_plugins`
 
 Value: List of Modules. Default: List of bundled plugin names.
@@ -2045,11 +2087,32 @@ https://github.com/netdisco/netdisco/wiki/SSH-Platforms[SSH Platform]
 to use. Each platform might add additional configuration keys (for example the
 Linux platform allows specification of the location of the arp utility in
 `arp_command`). 
- * `user` and `password` for password authentication
- * `user`, `key_path` (to the private key) and `passphrase` for public key authentication
+ * `username` and `password` for password authentication
+ * `username`, `key_path` (to the private key) and `passphrase` for public key authentication
  * `port`, `batch_mode`, `timeout` for the ssh options of the same name
  * other options can be passed with the `-o Option=value` syntax through `ssh_master_opts`
  * https://metacpan.org/pod/Net::OpenSSH[Net::OpenSSH] uses the `ssh` binary on the system so various other things like setting options in `.ssh/config`, using `ssh-agent` etc. will work as well   
+ * for Python CLI worklets, three settings control host key checking:
+ ** `ssh_strict` is `true` by default, which refuses a device whose host key is
+not known. Set it to `false` to accept an unknown key.
+ ** `system_host_keys` is `true` by default, which reads the netdisco user's
+`~/.ssh/known_hosts`.
+ ** `alt_key_file` names another `known_hosts` file to read as well.
+
+SSH connections check the device's host key against the netdisco user's
+`~/.ssh/known_hosts`, and refuse a device whose key is not there, because
+Netdisco has no terminal to ask. Add keys by running `ssh-keyscan` as the
+netdisco user, for example `ssh-keyscan -f devices.txt >> ~/.ssh/known_hosts`
+with one address per line, and compare the fingerprints with the devices where
+you can. For the `cli` driver, `StrictHostKeyChecking accept-new` in the
+netdisco user's `~/.ssh/config` records a new device's key on first contact
+and still refuses a key that changes.
+
+If a Python CLI worklet is refused because of a host key, add the device's key
+as above, or set `alt_key_file` to a file that has it, or set
+`ssh_strict: false` in that `device_auth` entry. Do not set
+`system_host_keys: false` without `alt_key_file`, or every device is refused.
+
 
 
 For drivers other than SNMP, only one stanza will be tried, and it is a fatal
@@ -3642,6 +3705,34 @@ Don't touch this.
 Value: Boolean. Default: `false`.
 
 There's no need to touch this. See deployment documentation for how to proxy.
+It does not affect `token_acl` or `metrics_allow`, which use `trusted_proxies`.
+
+'''
+
+==== `trusted_proxies`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: `127.0.0.1` and `::1`.
+
+The `token_acl` and `metrics_allow` allow lists decide on the address the
+connection came from. A forwarded address (`X-Forwarded-For`) is used only when
+the connection came from a proxy matching this list. It takes the usual ACL
+forms, so a Host Group name works. A client on a UNIX socket counts as
+`127.0.0.1`.
+
+A reverse proxy on the same host needs nothing. A proxy that connects from
+another address, such as another host or a container, must be listed here;
+otherwise those checks see the proxy's address and refuse clients, with a
+warning in the log naming this setting.
+
+A trusted proxy must append to `X-Forwarded-For` rather than pass a client's
+header through. See
+https://github.com/netdisco/netdisco/wiki/Install-Tips#behind-a-proxy[Behind a
+Proxy] for Apache and nginx examples. The value `group:__ANY__` believes a
+forwarded header from any peer, and is a deliberate choice for a platform with
+no stable proxy address.
+
+'''
 
 == Unsupported
 

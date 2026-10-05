@@ -87,6 +87,11 @@ key is requried and all others are optional.
 * `body_is_template` - pass `body` content through Template::Toolkit (default true)
 * `ignore_failure` - treat non-2xx responses or timeout as OK (default false)
 
+The request verifies the server's TLS certificate. For an endpoint with a
+private certificate, set `SSL_CERT_FILE` in the backend's environment to a CA
+bundle that includes its CA, or set `PERL_HTTP_TINY_SSL_INSECURE_BY_DEFAULT=1`
+to turn verification off.
+
 //The `url`, `body`, and `api` keys are templates that allow inserting data
 The `url` and `body` keys are templates that allow inserting data
 provided by the Event within matching `[% ... %]`, as in the examples given.
@@ -161,9 +166,11 @@ The `cmd` key is required, and others are optional:
 * `timeout` - timeout, in seconds, for the command execution (default `60`)
 * `ignore_failure` - treat non-zero responses as OK (default false)
 
-For various reasons (described in the perlfunc `exec` man page) it's safer
-to pass a list to `cmd` with the program and each of its arguments. This is
-not required, though, and a single string also works (see examples below).
+A list `cmd` runs the program directly, with the program and each of its
+arguments as separate items, and may use any event field in its templates. A
+single string runs through the shell, so its template may use only `[% ip %]`
+and `[% ndo %]`; write `cmd` as a list to pass other fields. See the examples
+below.
 
 The shell command is executed with the following additional environment:
 

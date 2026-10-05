@@ -66,7 +66,12 @@ block should instead be:
 
 The `use_legacy_sshcollector` setting in `deployment.yml` will (if set to
 `true`) allow the `netdisco-sshcollector` script to continue to run, instead
-of silenty exiting. This is not recommended.
+of silently exiting. This is not recommended.
+
+From release 2.110000 the legacy script checks SSH host keys, which affects
+only sites with `use_legacy_sshcollector: true`. Add each device's key as the
+[device_auth configuration](https://github.com/netdisco/netdisco/wiki/Configuration#device_auth)
+describes, or relax the check per host in the netdisco user's `~/.ssh/config`.
 
 # Further Reading 
 
