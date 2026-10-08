@@ -168,6 +168,7 @@ docs for data format example):
 
 Run an arpnip on the device (specified with `-d`).
 
+[source,bash,indent=0]
 ~/bin/netdisco-do arpnip -d 192.0.2.1
 
 Submit arpnip data directly to Netdisco in JSON format (see API web
@@ -202,7 +203,7 @@ passed in the command, or taken from a file, or from standard input.
 # read from a file
 ~/bin/netdisco-do cf_myfield --enqueue -d 192.0.2.1 -e '@/tmp/myfield'
 
-Note that `--enqueue ` is *required* for the feature to work. The change
+Note that `--enqueue` is *required* for the feature to work. The change
 is, however, applied instantly in the database when `netdisco-do` runs.
 
 == graph
@@ -214,7 +215,7 @@ and possibly also the `graphviz` utility for your operating system. Also
 create a directory for the output files.
 
 [source,bash,indent=0]
-mkdir~/graph
+mkdir ~/graph
 ~/bin/localenv cpanm Graph::Undirected
 ~/bin/localenv cpanm GraphViz
 
@@ -223,17 +224,17 @@ mkdir~/graph
 Dump the content of an SNMP MIB Object or an SNMP::Info method, useful for
 diagnostics and troubleshooting.
 
-You should provide the "`-e`" option which is the name of the method or
+You should provide the `-e` option which is the name of the method or
 object, such as `interfaces` or `uptime` or `ifDescr`.
 
 If you wish to specify the SNMP MIB to load and find the Object in, then
-you can qualify the "`-e`" parameter, such as `IF-MIB::ifDescr`.
+you can qualify the `-e` parameter, such as `IF-MIB::ifDescr`.
 
 If you wish to test with a specific SNMP::Info device class other than the
-one discovered, pass this in the "`-p`" parameter, such as `Layer3` or
+one discovered, pass this in the `-p` parameter, such as `Layer3` or
 `SNMP::Info::Layer3` (the `SNMP::Info` prefix is optional).
 
-All "`-e`" parameters are case sensitive.
+All `-e` parameters are case sensitive.
 
 [source,bash,indent=0]
 ~/bin/netdisco-do show -d 192.0.2.1 -e interfaces
@@ -241,21 +242,21 @@ All "`-e`" parameters are case sensitive.
 ~/bin/netdisco-do show -d 192.0.2.1 -e interfaces -p SNMP::Info::Layer2::HP
 ~/bin/netdisco-do show -d 192.0.2.1 -e ifName -p Layer3::Arista
 
-The "`-e`" parameter `specify` will show the used configuration for the
+The `-e` parameter `specify` will show the used configuration for the
 specified device.
 
 [source,bash,indent=0]
 ~/bin/netdisco-do show -d 192.0.2.1 -e specify
 
-Passing the "` --quiet `" command line flag will cause `show` to return
+Passing the `--quiet` command line flag will cause `show` to return
 data in a compact JSON format (suitable for piping to `jq`, for example).
 
 If the output is very long, you may see a "skipping..." message. Work
-around this by passing "` --quiet `" and then pipe the output to
-"`jq .`".
+around this by passing `--quiet` and then pipe the output to
+`jq .` (trailing dot is required).
 
-This command works well with the "`-I`" debug flag on SNMP::Info (or
-"`-II`").
+This command works well with the `-I` debug flag on SNMP::Info (or
+`-II`).
 
 == psql
 
