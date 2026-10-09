@@ -35,14 +35,12 @@ reliable.
 
 == Minimum browser version
 
-Netdisco 2.109000 is the first release that will not work on an older browser.
-It needs Safari 16.4, Firefox 101, Chrome 74 or Edge 79, or newer.
+Netdisco 2.111000 needs Safari 16.4, Firefox 113, Chrome 111 or Edge 111, or
+newer; all were released in 2023.
 
-None of those is a recent version. Chrome 74 was released in April 2019, Edge
-79 in January 2020, Firefox 101 in May 2022, and Safari 16.4, the newest of the
-four, in March 2023. All four browsers update themselves by default, so unless
-updates have been held back deliberately you are already well past this floor
-and need do nothing.
+None of those is a recent version. All four browsers update themselves by
+default, so unless updates have been held back deliberately you are already
+well past this floor and need do nothing.
 
 Earlier releases carried their own copies of the libraries that smoothed over
 differences between browsers. Those are gone, and the interface now uses what
@@ -71,6 +69,25 @@ continue to use the cron jobs (poller) from Netdisco 1.
 daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
+
+== 2.111000
+
+=== Incompatible Changes
+
+Netdisco's colors now follow Bootstrap's palette, for its components and for
+Netdisco's own elements, and with no `web_theme` set the interface follows the
+browser's light or dark preference (`web_theme: auto`). Set `web_theme: light`
+to keep it light, or
+https://github.com/netdisco/netdisco/wiki/Configuration#web_theme[`web_theme: classic`]
+to keep the colors Netdisco used before the Bootstrap 5 upgrade. A site theme
+also starts from Bootstrap's colors.
+
+This release needs Safari 16.4, Firefox 113, Chrome 111 or Edge 111, or newer.
+See "Minimum browser version" at the top of this page.
+
+`light` and `auto` are now reserved `web_theme` values. A site theme named
+`light` or `auto` is no longer used; rename it and set `web_theme` to the new
+name.
 
 == 2.110000
 

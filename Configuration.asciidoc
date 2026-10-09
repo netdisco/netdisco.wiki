@@ -950,10 +950,20 @@ After login, the page to which users will be sent. You could change this to be
 
 ==== `web_theme`
 
-Value: String. Default: `''`.
+Value: String. Default: `auto`.
 
-The name of a color theme for the web interface. Leave it empty to use the
-standard colors.
+The name of a color theme for the web interface. The default, `auto`, follows
+the browser's light or dark preference. Set `light` to always use Bootstrap's
+own colors.
+
+Netdisco ships these themes:
+
+* `classic`, the colors Netdisco used before the Bootstrap 5 upgrade.
+* `dark`, Bootstrap's built-in
+https://getbootstrap.com/docs/5.3/customize/color-modes/#dark-mode[dark color mode],
+with Netdisco's own colors following it.
+* `auto`, which uses `dark` when the browser prefers a dark color scheme and
+Bootstrap's own colors otherwise, switching without a reload.
 
 A theme is one stylesheet file, `<name>.css`, where `<name>` is this setting's
 value. It is written as a Bootstrap
@@ -973,16 +983,30 @@ So a site's own theme usually goes in
 replace a shipped theme of the same name.
 
 If no file is found, or the value has other characters, Netdisco logs a
-warning at startup and uses the standard colors. If the file is found but none
-of its rules use `[data-bs-theme="<name>"]`, Netdisco loads it and logs a
+warning at startup and uses Bootstrap's own colors. If the file is found but
+none of its rules use `[data-bs-theme="<name>"]`, Netdisco loads it and logs a
 warning, because Bootstrap will not apply those rules.
 
 Restart the web service after changing this setting, or after adding or
 editing a theme file, then reload open pages. When several web hosts serve
 Netdisco, give each the same setting and theme files.
 
-A theme recolors Netdisco's own pages. Native browser controls, third-party
-tools and the network map's canvas drawing keep their own colors.
+`light` and `auto` are reserved: `light` means Bootstrap's own colors, and a site
+theme cannot use either name.
+
+A theme recolors Netdisco's own pages, including the network map's labels,
+links and selection. Native browser controls and third-party tools keep their
+own colors.
+
+Writing a theme:
+
+* A theme starts from Bootstrap's own colors, for Bootstrap's components and for
+Netdisco's own elements. The shipped `share/public/css/themes/classic.css` is
+written to be copied: its header says how, and each section says what it reaches,
+so a theme keeps only the sections it needs.
+* Netdisco's own elements read `--nd-*` custom properties, defined at the top of
+`share/public/css/netdisco.css`. Set them under the theme's
+`[data-bs-theme="<name>"]` selector; `themes/classic.css` sets all of them.
 
 ----
 web_theme: 'mytheme'
