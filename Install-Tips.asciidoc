@@ -196,6 +196,13 @@ To delegate user authentication to Apache, use the `trust_remote_user` or
 https://github.com/netdisco/netdisco/wiki/Configuration[the configuration
 documentation] for more details.
 
+If you use `token_acl` or `metrics_allow` and the proxy runs on another host or
+in a container, list it in
+https://github.com/netdisco/netdisco/wiki/Configuration#trusted_proxies[`trusted_proxies`]
+in your `deployment.yml`. Those checks believe `X-Forwarded-For` only from a
+listed proxy; otherwise they see the proxy's address, refuse the client, and
+log a warning. A proxy on the same host needs nothing.
+
 Netdisco compresses its own responses by default. If your proxy is already
 configured to compress, set `compress_responses: false` in your
 `deployment.yml` so the work is not done twice. Neither will compress a
