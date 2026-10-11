@@ -24,13 +24,27 @@ more information.
 
 == Minimum PostgreSQL version
 
-The current minimum version working with Netdisco is 9.6. We note also that
-version 13 is the
-https://www.postgresql.org/support/versioning/[current oldest release
-maintained] by the PostgreSQL project.
+Netdisco works with PostgreSQL 9.6 or newer.
 
-In general, we always recommend that all users run the latest available minor
-release for whatever major version is in use. It will be faster and more
+[WARNING]
+A future release will need PostgreSQL 14 or newer, so plan your upgrade now.
+The reasons and the planned changes are in
+https://github.com/netdisco/netdisco/issues/1728[issue 1728].
+
+* Docker: Netdisco's images ship PostgreSQL 18. Nothing to do unless you use an
+external database.
+* Debian 12 and 13, Ubuntu 22.04 and newer: the vendor's packages are new
+enough.
+* RHEL 10: the default PostgreSQL is new enough.
+* RHEL 8 and 9: the default PostgreSQL is older than 14. Switch to the
+PostgreSQL 15 or 16 application stream, or 18 on RHEL 9.
+
+If you run your own PostgreSQL, take a
+https://github.com/netdisco/netdisco/wiki/Database-Tips#database-backups[backup]
+before you upgrade it.
+
+We recommend running the latest stable release of PostgreSQL, or at least the
+latest minor release of the version you have. It will be faster and more
 reliable.
 
 == Minimum browser version
