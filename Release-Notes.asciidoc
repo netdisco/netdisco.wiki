@@ -84,6 +84,12 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.112000
+
+This release changes the database schema (version 101), so run
+`netdisco-deploy` as usual. It drops ten indexes that duplicated others and
+adds four that existing queries were missing.
+
 == 2.111000
 
 === Incompatible Changes
