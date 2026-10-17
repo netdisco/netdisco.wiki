@@ -3296,6 +3296,7 @@ Value: Settings Tree. Default:
    min_runtime: 0
    max_deferrals: 10
    retry_after: '7 days'
+   queues: {}
 
 Control the activity of the backend daemon with this configuration setting.
 
@@ -3328,6 +3329,26 @@ web or CLI will cause any job to be tried once again.
 deferred. The default is each job retried once per week. To disable this
 feature (that is, never periodically retry) configure the setting with a value
 of zero.
+
+`queues` reserves workers for particular actions on this backend, so that a
+backlog of slow jobs (such as `discover`) cannot keep a short one (such as
+`portcontrol`) waiting for a free worker. Each queue has a number of workers
+(`tasks`, same values as `workers.tasks`) and a list of `actions`:
+
+```yml
+workers:
+  queues:
+    portcontrol:
+      tasks: 2
+      actions: [portcontrol, portname, power, vlan]
+```
+Reserved workers are extra processes and sit idle when their actions are not queued
+An action in a queue is run only by that queue's workers, and never by the
+general pool (`workers.tasks`). 
+An action can be in only one queue. A queue with no workers or no actions is ignored, and its actions stay with the general pool.
+With `tasks: 0` and one or more queues, the backend
+runs only the reserved actions, which suits a node dedicated to them. 
+There are no reserved queues by default.
 
 '''
 
