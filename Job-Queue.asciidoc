@@ -35,6 +35,8 @@ The job queue has the notion of priority jobs, which are those:
 
 Such jobs are always picked next and will be allocated to the next free
 worker. The set of commands deemed high priority is, of course, configurable.
+A priority job still cannot interrupt a job that is running, so if every worker is busy it waits for one to finish. 
+To keep workers free for particular actions, reserve them with `workers.queues`.
 
 Keen-witted readers will note that this implies _jobs triggered by the
 web interface are not run by the web interface_ (they are queued and run by a
@@ -59,6 +61,10 @@ The MCE feeder queue is the same size as the total number of workers, so
 ensures that workers always have jobs to do without needing to go back to the
 database.
 
+If `workers.queues` is configured, there is one feeder queue for each pool of
+workers (the general pool and each reserved queue), and each is sized to the
+number of workers in its own pool.
+
 == Selecting from the Database
 
 The SQL to select from the database implements prioritisation as best we can,
@@ -78,6 +84,12 @@ then re-sorted by apparent priority (see above), number
 of failures to connect (to prefer well-behaved devices), and devices
 advertising LLDP identifiers (to help deduplication of jobs), before being
 randomised and picked.
+
+The query is made once for each pool that has a free worker, and it is
+restricted to the actions of that pool : a reserved queue asks only for its own
+actions, and the general pool asks for everything else. 
+A pool with no free worker does not query the database. So with a reserved queue, an idle backend
+makes one extra (cheap) query per `sleep_time`.
 
 == Skip Hints
 
@@ -164,3 +176,4 @@ a https://github.com/netdisco/netdisco/wiki/Configuration#code-workers-code[sett
 * time after which a job is aborted (global default or per job type)
 * time after which entries in the database queue are purged
 * time after which jobs in the queue are assumed stale and can be duplicated
+* reserved worker queues for particular actions (`workers.queues`)
