@@ -2260,11 +2260,12 @@ operations. See https://metacpan.org/pod/SNMP[SNMP] for more info.
 
 Value: Boolean. Default: `false`.
 
-Setting this to `true` prevents bulkwalk of device tables with
-non-increasing OIDs throwing an error `OID not increasing` when encountered.
-The default is to allow non-increasing OIDs during bulkwalk (which may, in
-very badly performing SNMP agents, result in a never-ending loop).  Requires
-Net-SNMP 5.3 or higher.
+Setting this to `true` makes a bulkwalk stop with the error
+`OID not increasing` when a device returns a table out of order, so that table
+is not collected. The default, `false`, does not check the order, which on badly
+behaving SNMP agents can silently drop rows or walk forever. For devices that
+return tables out of order, use `bulkwalk_no` instead. Requires Net-SNMP 5.3
+or higher.
 
 '''
 
