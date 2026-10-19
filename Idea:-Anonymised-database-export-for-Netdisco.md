@@ -36,39 +36,22 @@ It is a one-off export on the user's server, not a store-phase worker hook.
 
 The same key gives the same output on every run, so a user can send a fresh dump later and it lines up with the last one. Another installation, with its own key, produces completely different values.
 
-## Phase 1: IP, MAC and serial
+## What gets changed
 
-Each mapping is a keyed one-to-one permutation, not a hash. Two different inputs can never produce the same output, so collisions can't happen, and the output still looks like real data.
+Every column in the catalogue gets one fixed treatment. A column or table that nobody has classified is scrubbed or dropped by default, so site-local tables, `custom_fields` and future schema changes are covered.
 
-A truncated hash would not work. The `inet` type forces IPv4 output down to 32 bits, where there is a 50% chance of a collision by about 77,000 distinct addresses, and each collision silently merges two hosts.
+Identifiers use keyed one-to-one mappings, not hashes, so two different values can never collide and the output still looks like real data. Each value maps the same way wherever it appears, so `device.ip`, `device_ip.alias`, `node.switch` and `topology` still join.
 
-| Value | Mapping | Keeps |
-| --- | --- | --- |
-| IPv4 / IPv6 | Crypto-PAn (Xu, Fan, Ammar, Moon, 2002), the standard keyed scrambler for anonymising network traces | Prefix relationships: two addresses sharing their first *k* bits still share exactly *k* bits, so subnets, device aliases and the nodes behind each router still line up. For `cidr` values, map the network address and zero the host bits. |
-| MAC | 48-bit keyed permutation (an HMAC-SHA256 Feistel network, or NIST FF1) | A valid MAC. Optionally the vendor prefix (OUI) and the multicast and locally-administered bits. Special values pass through: all zeros, broadcast, VRRP and HSRP. |
-| Serial number | Keyed permutation per character class | Length and shape: digits stay digits, letters stay letters, punctuation stays put. For example, `FOC1234X5YZ` could become `KTR8071B2QM`. |
-
-The phase 1 mappings are applied to every `inet`, `cidr` and `macaddr` column found in the catalogue (about 27 tables today), plus `device.serial` and `device_module.serial`. A value maps the same way wherever it appears, so `device.ip`, `device_ip.alias`, `node.switch`, `topology` and `admin.device` all still join.
-
-## Phase 2: every other column
-
-Phase 2 doesn't try to recognise names inside text. Every text column, about 150 today, gets a fixed treatment, and any column or table nobody has classified is scrubbed or dropped by default.
-
-Because the classification is read from the live catalogue, site-local tables, `custom_fields` and future schema changes are covered automatically. An `xt/` test fails when a migration adds a column without classifying it.
-
-| Treatment | Columns (examples) |
+| Treatment | Applies to |
 | --- | --- |
-| Drop the table | `device_browser` (raw SNMP walks, where IPs and MACs can be stored as hex or raw bytes), `snmp_object` (very large, and can be rebuilt locally), `sessions` |
-| Blank: secrets | `community.*`, `device.snmp_comm`, `users.password`, `users.token` |
-| Phase 1 mapping, stored as text | `device.chassis_id`, `device_port.remote_id`, `device_port_properties.remote_serial`, `device.snmp_engineid`, `admin.device_key`, IP keys in `node_ip.seen_on_router_*` |
-| Map each part of a DNS name | All `dns` columns and `remote_dns`. Each part between the dots maps the same way everywhere, so `bobs-laptop.hr.example.ac.uk` keeps its structure and hosts in one domain still share a suffix. |
-| Scrub free text, keeping its shape | `device.name`, `location`, `contact`, `description`; `device_port.name`; `device_vlan.description`; all `ssid` columns; `vtp_domain`; `node_nbt.*`; `pae_authsess_user`; `users.fullname`, `note`; `node_monitor.why`, `cc`; `log`, `details`, `subaction` |
-| Keep: technical values | `port`, `type`, `duplex`, `speed`, `model`, `vendor`, `os`, `os_ver`, power and PoE status; lookup tables `oui`, `manufacturer`, `product`, `statistics` |
-
-Scrubbing works in two passes:
-
-1. IPs, MACs and serials found inside the text get the same phase 1 mapping, so `uplink to 10.1.1.1` still points at the right device.
-2. Every remaining word becomes a keyed substitute of the same length and character types, keeping the punctuation. The same word always maps to the same substitute, so a VLAN name repeated across 200 switches still matches.
+| IP addresses: Crypto-PAn, which keeps subnet relationships | Every `inet` and `cidr` column |
+| MAC addresses: a keyed 48-bit permutation that outputs valid MACs | Every `macaddr` column |
+| Identifiers stored as text: a keyed permutation keeping length and shape | `device.serial`, `device_module.serial`, `chassis_id`, `remote_id`, `remote_serial`, `snmp_engineid`, `admin.device_key` |
+| DNS names: each part between the dots mapped the same way everywhere | All `dns` columns and `remote_dns` |
+| Free text: embedded IPs and MACs mapped as above, every other word replaced the same way everywhere, keeping its shape | Device names, locations, contacts and descriptions; port and VLAN names; SSIDs; NetBIOS names and 802.1X usernames; logs |
+| Blanked: secrets | SNMP communities, password hashes, API tokens |
+| Dropped tables | `device_browser`, `snmp_object`, `sessions` |
+| Kept as is | Interface names, port types and speeds, models, vendors, OS versions, lookup tables |
 
 ## Implementation notes
 
@@ -99,7 +82,7 @@ Please answer in comments on this doc.
 3. **Should the MAC vendor prefix stay readable?** It helps with vendor-specific bugs but reveals what hardware the user runs.
 4. **What happens to the `users` table?** One option is to drop every row and add one known dummy admin, so the developer can log in to the web UI.
 5. **Where should the command live?** As a `netdisco-do` action, or as its own script in `bin/`?
-6. **Is an `xt/` test acceptable** that fails whenever a schema migration adds a column without classifying it? It's the main thing keeping phase 2 safe over time.
+6. **Is an `xt/` test acceptable** that fails whenever a schema migration adds a column without classifying it? It's the main thing keeping the export safe over time.
 
 ## Sources
 
