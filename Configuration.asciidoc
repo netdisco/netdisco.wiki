@@ -2260,12 +2260,13 @@ operations. See https://metacpan.org/pod/SNMP[SNMP] for more info.
 
 Value: Boolean. Default: `false`.
 
-Setting this to `true` makes a bulkwalk stop with the error
-`OID not increasing` when a device returns a table out of order, so that table
-is not collected. The default, `false`, does not check the order, which on badly
-behaving SNMP agents can silently drop rows or walk forever. For devices that
-return tables out of order, use `bulkwalk_no` instead. Requires Net-SNMP 5.3
-or higher.
+Has no effect with SNMP::Info 3.981000 and newer, which checks the order of
+every bulkwalk itself and walks a table again by GETNEXT when its rows come
+back out of order. It applies again only when that check is turned off with
+`BulkOrderCheck: 0` in `net_snmp_options`. Then `true` makes a bulkwalk stop
+with the error `OID not increasing` when a device returns a table out of
+order, and `false` does not check the order, which on badly behaving SNMP
+agents can silently drop rows or walk forever.
 
 '''
 
@@ -2434,6 +2435,64 @@ see the options provided to SNMP::Session.
 
 Unfortunately the most useful option, `clientAddr`, is only available at
 the net-snmp command line 😞.
+
+SNMP::Info 3.981000 and newer also read two options from this setting.
+`BulkOrderCheck` walks a table again by GETNEXT when a bulkwalk returns rows
+out of order, and `BulkBackoff` retries a bulkwalk that times out or fails
+with tooBig at fewer repeaters, then by GETNEXT. Both are on by default. To
+get bulkwalk as it was before SNMP::Info 3.981000, set both to 0:
+
+----
+net_snmp_options:
+  BulkOrderCheck: 0
+  BulkBackoff: 0
+----
+
+This applies to every device. To stop bulkwalk on some devices only, use
+`bulkwalk_no`.
+
+'''
+
+==== `snmp_charset`
+
+Value: Dictionary of Network Identifiers or Device Properties to lists of
+charsets, or a list of such dictionaries. Default: None.
+
+Character sets to try when SNMP text from a device is not valid UTF-8. Text is
+decoded in this order: plain ASCII, UTF-8, each charset that applies to the
+device in turn, then Latin-1 as the last resort.
+
+----
+snmp_charset:
+  'vendor:huawei': ['gbk']
+  '10.20.0.0/16': ['gbk']
+----
+
+Keys are ACLs matched against the device; see <<access-control-lists>>. A
+value is a list of charsets, and a single name is read as a list of one. When
+several keys match, maps are taken in list order, and within a map keys are
+taken in alphabetical order with `group:__ANY__` last. Duplicate charsets are
+dropped.
+
+A `vendor:` key is a whole, case-sensitive regex match against the vendor
+Netdisco shows for the device, so copy it from the device's Details page.
+
+On a device's first discover, keys on an IP or CIDR, `group:`, `vendor:`,
+`os:`, `name:` and `description:` already apply, and `tag:` and `cf:` see only
+what the device already holds. Keys on `os_ver`, `contact`, `location` or
+`serial` see the new value only from the next discover.
+
+Use `gbk`, which is in core Perl. `gb18030` needs the CPAN module
+Encode::HanExtra, which the Docker images do not include. A charset name Perl
+does not know logs one warning and is skipped.
+
+Do not put a charset on `group:__ANY__` in a network that also has Latin-1
+devices: Latin-1 `Müller` is also valid GBK and would be stored as `M黮ler`.
+
+`netdisco-do show --quiet`, and the `snmp_object` custom fields filled through
+it, use this setting too. To see how a device's text was decoded, run
+`netdisco-do discover -d <device> -D` and look for lines saying bytes were
+stored as Latin-1.
 
 '''
 

@@ -84,6 +84,55 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.115000
+
+Text with non-ASCII characters (device names and descriptions, port
+descriptions, VLAN names, SSIDs, module text, and custom fields set through
+`netdisco-do`) could be stored garbled. For example, `Zürich-core1` was shown
+as `ZÃ¼rich-core1`. It is now stored correctly from each device's next
+discover; `netdisco-do discoverall` corrects everything at once. ASCII-only
+values are unchanged.
+
+Devices that send another charset, such as GBK, can be handled with the new
+https://github.com/netdisco/netdisco/wiki/Configuration#snmp_charset[`snmp_charset`]
+setting.
+
+ACLs, hook filters, netmap filters and external systems that matched the
+garbled form must be rewritten in correct text. Rules written in correct text
+start matching.
+
+After upgrading, run `netdisco-do checkencoding` (in Docker,
+`docker compose exec netdisco-backend netdisco-do checkencoding`). It lists
+configuration that needs rewriting, and stored names that will change at their
+next discover. The backend and web logs also warn at startup when the
+configuration holds text that looks garbled:
+
+----
+Your configuration contains text that looks garbled. Run "netdisco-do checkencoding" for details.
+----
+
+Old `node_wireless` rows with a garbled SSID are removed by the usual
+https://github.com/netdisco/netdisco/wiki/Configuration#expire_node_wireless[`expire_node_wireless`]
+expiry.
+
+== 2.114000
+
+This release needs SNMP::Info 3.981000 or newer.
+
+SNMP::Info now retries a table walk that fails or returns rows out of order,
+instead of storing an empty or incomplete table. On devices that struggle,
+jobs collect more data but can take longer. If such jobs hit the time limit,
+raise `timeout` under `workers` (default 600 seconds). To turn the retries
+off, see
+https://github.com/netdisco/netdisco/wiki/Configuration#net_snmp_options[`net_snmp_options`];
+for a single device,
+https://github.com/netdisco/netdisco/wiki/Configuration#bulkwalk_no[`bulkwalk_no`]
+stops bulkwalk altogether.
+
+The `nonincreasing` setting no longer has any effect, because SNMP::Info now
+handles out-of-order tables itself, unless that is turned off with
+`net_snmp_options`.
+
 == 2.112000
 
 This release changes the database schema (version 101), so run

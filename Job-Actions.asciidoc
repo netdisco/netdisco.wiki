@@ -422,3 +422,28 @@ nothing, and is worth running after every upgrade.
 See
 https://github.com/netdisco/netdisco/wiki/Checking-Site-Local-Templates[Checking
 Site-Local Templates] for what it currently checks and how to fix each finding.
+
+== checkencoding
+
+Reports configuration text and stored device text that looks garbled, such as
+`ZÃ¼rich-core1` where `Zürich-core1` was meant, and stored text holding U+FFFD.
+It reads the configuration and the database, writes nothing, and is worth
+running after an upgrade.
+
+[source,bash,indent=0]
+~/bin/netdisco-do checkencoding
+
+Each finding shows the configuration path, or the device IP and column, with
+the text as it is now and how it looks once decoded. Values under
+`device_auth` and the community settings are shown as `(hidden)`. Fix
+configuration findings by rewriting them in correct text. Stored findings are
+corrected by the next discover, using the device's `snmp_charset`. Text
+holding U+FFFD cannot be recovered and is read again from the device on its
+next discover. At most 50 findings are listed per column.
+
+It does not find GBK or other non-UTF-8 text that was stored as Latin-1,
+because that looks like ordinary accented text.
+
+See
+https://github.com/netdisco/netdisco/wiki/Configuration#snmp_charset[snmp_charset]
+for devices that send another character set such as GBK.
