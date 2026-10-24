@@ -224,27 +224,83 @@ namespace, and so you access them like so (for the `ActiveNode` example):
 
 === Versioning and Deployment
 
-To manage the Netdisco schema in PostgreSQL we use DBIx::Class's deployment
-feature. This attaches a version to the schema and provides all the code to
-check the current version and do whatever is necessary to upgrade.
-The schema version is stored in a new table called
-`dbix_class_schema_versions`, although you should never touch it.
-
-The `netdisco-db-deploy` script included in the distribution performs the
-following services:
-
- * Installs the dbix_class_schema_versions table
- * Upgrades the schema to the current distribution's version
-
-This works both on an empty, new database, and a legacy database from the
-existing Netdisco release, in a non-destructive way. For further information
-see
+The schema version is the `$VERSION` number in `lib/App/Netdisco/DB.pm`. Each
+step from one version to the next is a SQL file in
+`share/schema_versions/`, named `App-Netdisco-DB-<from>-<to>-PostgreSQL.sql`.
+Netdisco uses
 https://metacpan.org/pod/DBIx::Class::Schema::Versioned[DBIx::Class::Schema::Versioned]
-and the `netdisco-db-deploy` script.
+to record the version in a table called `dbix_class_schema_versions`, which
+you should never touch.
 
-The files used for the upgrades are shipped with this distribution and stored
-in the `App/Netdisco/DB/schema_versions` directory. They are generated
-using the `nd-dbic-versions` script which also ships with the distribution.
+The `netdisco-db-deploy` script installs that table on a new database and then
+runs every pending step file in order. A new database starts from the first
+step, so every step runs on fresh installs as well as on upgrades.
+
+==== Adding a schema change
+
+. Write the next step file, `App-Netdisco-DB-N-M-PostgreSQL.sql`, where N is
+  the current `$VERSION` and M is N plus one.
+. Increment `$VERSION` in `lib/App/Netdisco/DB.pm`.
+. Update the matching `Result` class.
+. Add a `Changes` entry in the same commit.
+
+==== How a step runs
+
+From version 38 (2.023000) onwards, a step applies completely or not at all.
+Its statements and the new version number are written in one transaction, and
+any error stops the upgrade with a message telling the user what to do next.
+Steps below 38 tolerate errors as they always have, because databases of that
+age reached the same schema by different routes.
+
+Three options let users recover or inspect:
+
+ * `netdisco-db-deploy --force-step N` pushes one failed step through. The
+   failing statements are skipped and recorded in the `schema_step_forced`
+   table.
+ * `netdisco-db-deploy --check` compares the database with a fresh install
+   built in a temporary schema, and lists the differences.
+ * `netdisco-db-deploy --redeploy-all` replays every step.
+
+In a container, the same options go in the `NETDISCO_DB_DEPLOY_ARGS` setting.
+
+==== Writing a safe step
+
+Every step must:
+
+ * succeed on a fresh install as well as on an upgrade
+ * be harmless when replayed by `--redeploy-all` or `--force-step`: use the
+   `IF NOT EXISTS` and `IF EXISTS` forms, a `DO` block where no such form
+   exists, and never an `UPDATE` that overwrites data an admin or discovery
+   maintains
+ * work on every PostgreSQL version Netdisco supports
+
+The text of the file has a few rules of its own:
+
+ * Never put a `--` comment after code on the same line. When a step is
+   replayed through the old line-joining fallback, such a comment hides the
+   next statement. `xt/150-schema-step-file.t` fails on one in any step from
+   101 onwards. A comment on a line of its own is fine.
+ * `$$` function bodies and `DO` blocks are fine.
+ * `BEGIN;` and `COMMIT;` lines are optional, because the runner supplies the
+   transaction.
+ * A step that cannot run in a transaction, such as one using
+   `CREATE INDEX CONCURRENTLY`, starts with the line
+   `-- netdisco: no-transaction`. It must hold no function bodies and be safe
+   to rerun.
+ * `IF NOT EXISTS` makes PostgreSQL print a NOTICE when the object is already
+   there. To keep upgrade output quiet, start the step with
+   `SET LOCAL client_min_messages = warning;`.
+
+`App-Netdisco-DB-101-102-PostgreSQL.sql` is a worked example of all of these.
+
+==== Testing a step
+
+ * `prove -Ilib xt/150-schema-step-file.t` checks the file text.
+ * Deploy a scratch database from empty, then run
+   `netdisco-db-deploy --check`. It should report no differences.
+ * Run `netdisco-db-deploy` a second time. It should have nothing to do.
+ * Upgrade a copy of a database from the previous release, and run `--check`
+   on that too.
 
 === Foreign Key Constraints
 

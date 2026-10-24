@@ -84,6 +84,20 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.116000
+
+This release changes the database schema (version 103), so run
+`netdisco-db-deploy` as usual. A step that fails now stops the upgrade with a
+message saying what to do, instead of leaving the database silently
+incomplete. See
+https://github.com/netdisco/netdisco/wiki/Database-Tips#schema-upgrades[Database Tips]
+for `--force-step`, `--check` and Docker. Databases first created before
+2.023000 also get their missing indexes and keys, so their first upgrade takes
+longer.
+
+Netdisco now warns at startup when PostgreSQL is older than 14; see
+https://github.com/netdisco/netdisco/wiki/Release-Notes#minimum-postgresql-version[Minimum PostgreSQL version].
+
 == 2.115000
 
 Text with non-ASCII characters (device names and descriptions, port
@@ -2240,8 +2254,10 @@ upgrade:
 
 === General Notices
 
-The database schema can be fully redeployed (even over an existing
-installation, in a safe way) using the following command:
+Every schema step can be replayed over an existing installation using the
+following command (see
+https://github.com/netdisco/netdisco/wiki/Troubleshooting#database-schema-redeployment[Troubleshooting]
+for what it changes):
 
  ~/bin/netdisco-db-deploy --redeploy-all
 

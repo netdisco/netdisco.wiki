@@ -193,6 +193,50 @@ following commands into a shell script and call it nightly from `cron`:
 This will keep 30 days of backups. You don't need to stop Netdisco during the
 backup.
 
+= Schema upgrades
+
+`netdisco-db-deploy` (run by `netdisco-deploy` and by the Docker images)
+applies each pending schema step. Since 2.116000 a failed step stops the
+upgrade, and nothing from that step is applied.
+
+== A step fails
+
+The message names the step file, the failing statement and the PostgreSQL
+error. Fix the cause, such as a missing privilege or a full disk, and run
+`netdisco-db-deploy` again.
+
+If the cause cannot be fixed, force that one step, where N is the step's
+starting version from the message:
+
+----
+~/bin/netdisco-db-deploy --force-step N
+----
+
+Its failing statements are skipped, the skip is recorded in the
+`schema_step_forced` table, and the upgrade carries on with the next steps.
+Then check what is missing, as below.
+
+== Checking the schema
+
+----
+~/bin/netdisco-db-deploy --check
+----
+
+This compares the database with a fresh install of the same version and lists
+the differences, changing nothing. It exits 0 when they match and 1 when they
+differ. It needs the CREATE privilege on the database, which the owner has;
+the database must already be at the current version.
+
+== In Docker
+
+Set the option in `NETDISCO_DB_DEPLOY_ARGS` in your `.env` file, run your
+`docker compose up` command again, and remove the setting once the upgrade
+has finished. For example:
+
+----
+NETDISCO_DB_DEPLOY_ARGS=--check
+----
+
 = Reinitialize database
 
 == Deleting all tables and indexes
