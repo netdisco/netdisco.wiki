@@ -313,7 +313,7 @@ TIP: if you wish to use different usernames for running netdisco & connecting to
 best to set `host` to a hostname or ip address. see https://metacpan.org/pod/DBD::Pg#connect[DBD::Pg]
 for details.
 
-TIP: the host field can also contain other attributes that can go into a Postgres connection string, e.g. to connect on a custom port to the first writeable replica in a cluster: `host: 'pg1.example.org,pg2.example.org;port=5433;target_session_attrs=read-write'`
+TIP: the host field can also contain other attributes that can go into a Postgres connection string, e.g. to connect on a custom port to the first writable replica in a cluster: `host: 'pg1.example.org,pg2.example.org;port=5433;target_session_attrs=read-write'`
 
 ==== `displayname`
 
@@ -1349,7 +1349,7 @@ See the `show_sidebar` option below for additional bind parameter features.
 ===== `show_sidebar` (optional)
 
 Set to true, and when `bind_params` is in use, a sidebar will be shown in the
-web interface where users can submit values for the paramers. The fields do
+web interface where users can submit values for the parameters. The fields do
 not validate data, so might result in a (safe) SQL failure.
 
 Default values for parameters can't be extracted from the SQL but can be given
@@ -1607,7 +1607,7 @@ This setting was formerly named `vlanctl`.
 
 Value: Boolean. Default: `false`.
 
-Set to true to make sure a wirelss AP port never can be turned off/on or its
+Set to true to make sure a wireless AP port never can be turned off/on or its
 PoE status changed.
 
 '''
@@ -3537,7 +3537,7 @@ A couple of caveats with use of ACLs: First, it's usually  best to use the
 global "no" and "only" settings like `discover_no` (etc), and leave the
 default schedule alone. Second, if you run multiple backend poller servers
 which can access the same devices, you must keep any `schedule` config using
-ACLs synchronisd (i.e., the same) on these backends including any action alias
+ACLs synchronized (i.e., the same) on these backends including any action alias
 names (otherwise the job runs for all devices and ignores the ACL).
 
 This setting used to be called `housekeeping`. The `expire` action used to be
