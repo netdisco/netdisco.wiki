@@ -84,6 +84,18 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.117000
+
+This release changes the database schema (version 104), so run
+`netdisco-deploy` as usual. Discover now updates device addresses, modules,
+VLANs, power and ports in place instead of deleting and re-inserting them each
+time, so the database grows less between polls and needs less maintenance.
+
+This release needs SNMP::Info 3.984000. With it, Netdisco records the members
+of link aggregates on Extreme EXOS and Juniper devices, so on those platforms
+member ports now show their aggregate and nodes are recorded against the
+aggregate, as they already are on Cisco.
+
 == 2.116000
 
 This release changes the database schema (version 103), so run
