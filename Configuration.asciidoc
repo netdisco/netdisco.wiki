@@ -2423,6 +2423,26 @@ negate the ACL, like this: `['!group:__ANY__']`.
 
 '''
 
+==== `enable_incomplete_walk_protection`
+
+Value: Boolean. Default: true.
+
+Discover reads each table from a device with an SNMP walk, and a walk can be
+cut short, for example when the device stops answering partway through. With
+this setting on, discover keeps what it already has for the tables that walk
+feeds, instead of replacing them with a partial list, and updates them at the
+next discover that reads the device in full. Before 2.117000, a cut-short walk
+could drop rows until then.
+
+Each kept table is logged as a warning in the backend log, naming the walk that
+failed. A walk Netdisco cannot translate, such as with a broken netdisco-mibs
+install, also fails the discover job.
+
+Requires SNMP::Info 3.984000 or newer. Set this to false to store whatever the
+walks return.
+
+'''
+
 ==== `net_snmp_options`
 
 Value: Dictionary of configuration options to net-snmp's SNMP::Session.
