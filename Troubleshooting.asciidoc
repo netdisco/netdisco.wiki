@@ -94,6 +94,25 @@ daemons then delete the `~/perl5` directory and reinstall from
 scratch. The configuration file, database, and MIBs can all be reused
 in-place.
 
+== Authen::TacacsPlus fails to build with GCC 15
+
+GCC 15 and later (for example on Fedora 42 and later, Ubuntu 25.10 and
+later, and openSUSE Tumbleweed) reject the old-style C in
+Authen::TacacsPlus 0.28, so installing or upgrading Netdisco stops with a
+build error in that module.
+
+Build that one module in C17 mode, then run the install or upgrade again:
+
+ CFLAGS="-std=gnu17" ~/bin/localenv cpanm --notest Authen::TacacsPlus
+ ~/bin/localenv cpanm --notest App::Netdisco
+
+On a first install, before `~/bin/localenv` exists, build it the same way
+as the installation instructions fetch cpanm, then install Netdisco as usual:
+
+ curl -L https://cpanmin.us/ | CFLAGS="-std=gnu17" perl - --notest --local-lib ~/perl5 Authen::TacacsPlus
+
+The Docker images already build it this way.
+
 == Run a `netdisco-do` Task with Debugging
 
 The `netdisco-do` command has several debug flags which will show what's
