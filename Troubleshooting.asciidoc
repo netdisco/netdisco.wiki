@@ -98,18 +98,21 @@ in-place.
 
 GCC 15 and later (for example on Fedora 42 and later, Ubuntu 25.10 and
 later, and openSUSE Tumbleweed) reject the old-style C in
-Authen::TacacsPlus 0.28, so installing or upgrading Netdisco stops with a
-build error in that module.
+Authen::TacacsPlus 0.28.
 
-Build that one module in C17 mode, then run the install or upgrade again:
+Since 2.117003 Netdisco does not install Authen::TacacsPlus, so installing
+or upgrading no longer stops with a build error in that module.
+
+Only sites that log in with TACACS+ (the `tacacs` setting) need it. When it
+is missing, the web frontend logs a warning at startup and refuses TACACS+
+logins, naming the command to run. Build it in C17 mode:
 
  CFLAGS="-std=gnu17" ~/bin/localenv cpanm --notest Authen::TacacsPlus
- ~/bin/localenv cpanm --notest App::Netdisco
 
-On a first install, before `~/bin/localenv` exists, build it the same way
-as the installation instructions fetch cpanm, then install Netdisco as usual:
+After an operating system upgrade, a copy built for the old system can be
+installed but fail to load. The warning says so; rebuild it with:
 
- curl -L https://cpanmin.us/ | CFLAGS="-std=gnu17" perl - --notest --local-lib ~/perl5 Authen::TacacsPlus
+ CFLAGS="-std=gnu17" ~/bin/localenv cpanm --notest --reinstall Authen::TacacsPlus
 
 The Docker images already build it this way.
 
