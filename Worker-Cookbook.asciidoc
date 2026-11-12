@@ -62,60 +62,30 @@ I am a worker.
 
 == A More Realistic Plugin Example
 
-[source,perl,indent=0]
-----
-package App::NetdiscoX::Worker::Plugin::Discover::Neighbors::Routed;
-use Dancer ':syntax';
+Netdisco ships this kind of worker itself, as
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Worker/Plugin/Discover/NextHopNeighbors.pm[Discover::NextHopNeighbors].
+Read it as the model for a site plugin:
 
-use App::Netdisco::Worker::Plugin;
-use App::Netdisco::Transport::SNMP;
-use aliased 'App::Netdisco::Worker::Status';
+* a `main` phase worker with `driver => 'snmp'` gets the device's SNMP
+  session from `App::Netdisco::Transport::SNMP->reader_for($device)`,
+  returns `Status->defer` when it cannot connect, and keeps the OSPF, BGP,
+  IS-IS, and EIGRP peers it reads in `vars`;
+* a `store` phase worker queues a `discover` job with `jq_insert` for each
+  peer not yet known, skipping peers another stage already queued.
 
-use App::Netdisco::Util::Device qw/get_device is_discoverable/;
-use App::Netdisco::JobQueue 'jq_insert';
-
-register_worker({ phase => 'main', driver => 'snmp' }, sub {
-  my ($job, $workerconf) = @_;
-
-  my $device = $job->device;
-  return unless $device->in_storage and $device->has_layer(3);
-  my $snmp = App::Netdisco::Transport::SNMP->reader_for($device)
-    or return Status->defer("discover failed: could not SNMP connect to $device");
-
-  my $ospf_peers = $snmp->ospf_peers || {};
-
-  return Status->info(" [$device] neigh - no OSPF peers")
-    unless (scalar values %$ospf_peers);
-
-  my $count = 0;
-  foreach my $ip (values %$ospf_peers) {
-    my $peer = get_device($ip);
-    next if $peer->in_storage or not is_discoverable($peer);
-    next if vars->{'queued'}->{$ip};
-
-    jq_insert({
-      device => $ip,
-      action => 'discover',
-      subaction => 'with-nodes',
-    });
-
-    $count++;
-    vars->{'queued'}->{$ip} += 1;
-    debug sprintf ' [%s] queue - queued %s for discovery (peer)', $device, $ip;
-  }
-
-  return Status->info(" [$device] neigh - $count peers added to queue.");
-});
-
-true;
-----
+Older versions of this page queued jobs with `subaction => 'with-nodes'`.
+That subaction no longer exists. Netdisco now queues a macsuck and an arpnip
+for a newly discovered device through `hooks`.
 
 == Share Data between Stages
 
 Use the `vars` stash variable that
 https://metacpan.org/pod/Dancer#vars[Dancer provides]. This is a HashRef which
-can store any data you like for the lifetime of the complete action. It becomes
-available when you `use Dancer ':syntax'`, and will not persist between actions.
+can store any data you like while a job runs. It becomes available when you
+`use Dancer ':syntax'`. The backend daemon runs each job in a fresh worker
+process, but `netdisco-do` runs all its jobs in one process (for example with
+several `-d` options), so `vars` is not cleared between them. Reset your keys
+in an `early` phase worker, as `Arpnip::Nodes` does.
 For example:
 
 [source,perl,indent=0]
@@ -124,7 +94,7 @@ package App::Netdisco::Worker::Plugin::Vlan;
 vars->{'port'} = get_port($job->device, $job->port)
 ----
 
-or, as in the plugin example above:
+or, as two core stages of `discover` do:
 
 [source,perl,indent=0]
 ----
@@ -133,8 +103,8 @@ vars->{'queued'}->{$ip} = true;
 
 # and then
 
-package App::Netdisco::Worker::Plugin::Discover::Neighbors::Routed;
-next if vars->{'queued'}->{$ip};
+package App::Netdisco::Worker::Plugin::Discover::NextHopNeighbors;
+next if vars->{'queued'}->{$peer->ip};
 ----
 
 == Add to one Stage of an Action
@@ -196,7 +166,7 @@ You need to:
 
 [source,perl,indent=0]
 ----
-package App::NetdiscoX::Worker::Plugin::Arpnip:MyAddon;
+package App::NetdiscoX::Worker::Plugin::Arpnip::MyAddon;
  
 use Dancer ':syntax';
 use App::Netdisco::Worker::Plugin;
@@ -218,26 +188,33 @@ This allows you to intercept the data during the `user` phase, which
 occurs between the `main` and `store` phases.
 
 You can simply read the cache, or even edit it, so long as you maintain the
-same data structure. See the https://github.com/netdisco/netdisco/wiki/Internal-ABI doc for details.
+same data structure. See the
+https://github.com/netdisco/netdisco/wiki/Data-Model[Data Model] page for
+details.
 
 == How does Worker Priority work?
 
 As you can see in the examples in this document, priority may be set
 explicitly using the `priority` key or implicitly using the `driver` key, or
-not at all (which is actually zero). Workers are run in order from highest to
-lowest priority. All workers will be run.
+not at all (which is actually zero). Workers are run in order from lowest to
+highest priority, so the highest priority runs last. All workers will be run.
 
-The mapping of `driver` to priority level is:
+The default mapping of `driver` to priority level, from the `driver_priority`
+setting, is:
 
-[source,yaml,indent=0]
-restconf: 500
-netconf:  400
-eapi:     300
-cli:      200
-snmp:     100
+direct:: 1000000
+restconf:: 600
+netconf:: 500
+eapi:: 400
+api:: 300
+cli:: 200
+snmp:: 100
 
-Therefore setting a priority such as 1000 would cause a worker to override any
-built-in driver.
+A worker with a priority above zero and below `direct` is a networked worker.
+In the `main` phase it is skipped when the job runs offline, and it is
+skipped when no `device_auth` stanza is left for its driver. So a priority such as 1000 runs after the built-in
+drivers in the same stage and phase, except `direct`, and is skipped in the
+same cases.
 
 == The Execution Order of Plugin Workers
 
@@ -255,22 +232,22 @@ namespace get folded up into the same stage (there are no sub-stages).
 Phase is one of `check`, `early`, `main`, `user`, `store`, or `late` (in that
 order). Not all phases are used in all workers.
 
-Driver and Priority are effectively the same - the driver being a shorthand
-for a given priority number (as documented above).  Workers are run in
-descending order of priority from highest to lowest.
+Driver and Priority are effectively the same: the driver is a shorthand
+for a given priority number (as documented above). Workers are run in
+ascending order of priority, from lowest to highest.
 
 Here is the pseudocode runtime order:
 
 * For each Phase in order: `check`, `early`, `main`, `user`, `store`, and `late`
 ** Run each Stage (in asciibetical order), starting with the "root" action namespace
-*** Run workers from highest priority to lowest
+*** Run workers from lowest priority to highest
 **** Abort if there are `check` workers but none has returned Status `done()`
 
-Let's say there are
-workers available for each of the netconf, cli, and snmp drivers; that would
-be priorities 400, 200, and 100 in practice. If the user has configured
-`device_auth` settings for all drivers then Netdisco runs the priority 400
-workers (netconf) first, then the priority
-200 workers (cli) next, then the priority
-100 workers (snmp). The result of the job overall is the best status across
-all workers, which may be `error` > `done` > `defer` > `info`.
+Let's say there are workers available for each of the netconf, cli, and snmp
+drivers; that would be priorities 500, 200, and 100 in practice. If the user
+has configured `device_auth` settings for all drivers then Netdisco runs the
+priority 100 workers (snmp) first, then the priority 200 workers (cli), then
+the priority 500 workers (netconf). The netconf workers therefore see, and can
+override, what the snmp and cli workers left in `vars`. The result of the job
+overall is the best status across all workers, which may be
+`error` > `done` > `defer` > `info`.
