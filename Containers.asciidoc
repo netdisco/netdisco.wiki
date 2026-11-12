@@ -14,27 +14,28 @@ toc::[]
 
 Container images of Netdisco are automatically built and uploaded to the
 Docker Hub Registry and Github Registry when we tag a release on the main
-`netdisco` repository on github.
+`netdisco` repository on github. The "Build and Publish Netdisco" workflow
+(`.github/workflows/build-and-publish.yml`) does this after the tests pass.
 
-== Container Image Descriptions
+The Dockerfiles live in the
+https://github.com/netdisco/netdisco-docker[netdisco-docker] repository. The
+workflow builds its `docker-bake.hcl` targets, from that repository's
+`master` unless a run is started by hand with another ref, for `amd64` and
+`arm64`, and passes the release tag as the `COMMITTISH` build argument.
 
-=== Netdisco Base
+== Published Images
 
-A base image for Netdisco is built, which includes the main App::Netdisco code
-from CPAN and all dependencies. This is used by the other images ("backend",
-"web", and "do"). The image is saved to a workspace so that it can be
-retrieved by later workflow stages.
+Each image is pushed as `netdisco/netdisco:<version>-<image>` and
+`netdisco/netdisco:latest-<image>` to Docker Hub, and under the same names
+to `ghcr.io/netdisco/netdisco`.
 
-=== Netdisco Web
-
-This is essentially the same as the Base image but with a custom entrypoint.
-
-=== Netdisco Backend
-
-This Dockerfile adds Netdisco MIBs to the Base image.
-
-=== Netdisco Do
-
-This is essentially the same as the Backend image but with a custom
-entrypoint.
+web::
+  The web frontend.
+backend::
+  The backend daemon. The CI test job also runs inside
+  `netdisco/netdisco:latest-backend`.
+postgresql::
+  A PostgreSQL server for Netdisco.
+postgresql-13::
+  A PostgreSQL 13 server for Netdisco.
 
