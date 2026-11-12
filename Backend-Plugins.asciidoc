@@ -119,11 +119,13 @@ example) is one _stage_ of the action. The worker's code is registered within
 this stage, and you can override, or add to, any of the core stages in
 Netdisco.
 
-Looking at the core `arpnip` action, we have two stages: `nodes` for gathering
-ARP tables and `subnets` to gather directly connected prefixes on the router:
+Looking at the core `arpnip` action, we have three stages: `nodes` for
+gathering ARP tables, `subnets` to gather directly connected prefixes on the
+router, and `hooks` to queue configured hooks:
 
 [source,perl,indent=0]
  App::Netdisco::Worker::Plugin::Arpnip;
+ App::Netdisco::Worker::Plugin::Arpnip::Hooks;
  App::Netdisco::Worker::Plugin::Arpnip::Nodes;
  App::Netdisco::Worker::Plugin::Arpnip::Subnets;
 
@@ -205,16 +207,19 @@ run for every device (such as during Expire jobs).
 
 Workers get assigned a priority value so that worker code with the same
 action, stage (package name), driver, and phase, can be overridden or added
-to. The priority is also used to pick the best driver if more than one is
-available.
+to. Every worker runs. The priority sets the order, lowest first, so a higher
+priority worker runs later and can override data left by a lower one.
 
 [source,perl,indent=0]
  register_worker({
    priority => 120,
  }, sub { "worker code here" });
 
-The priority is set from the driver (Netdisco knows what the best drivers
-are), or else defaults to zero. The
+The priority is set from the driver, using the `driver_priority` setting, or
+else defaults to zero. A priority above zero and below that of the `direct`
+driver marks a networked worker. In the `main` phase it is skipped when the
+job runs offline, and it is skipped when no `device_auth` stanza is left for
+the device and its driver. The
 https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker Cookbook]
 gives examples of how to use the priority to add, chain, or override Netdisco
 actions.
@@ -264,7 +269,7 @@ connections to other databases.
 [source,perl,indent=0]
  # plugin package
  use Dancer::Plugin::DBIC;
- my $set = schema('netdisco')->resultset('Devices')
+ my $set = schema('netdisco')->resultset('Device')
                              ->search({vendor => 'cisco'});
 
 == Worker Execution Order
@@ -280,13 +285,20 @@ the https://github.com/netdisco/netdisco/wiki/Worker-Cookbook[Worker
 Cookbook].
 
 The six phases (`check`, `early`, `main`, `user`, `store`, and `late`) are run
-in turn, with workers from each stage and in descending order of priority. The
-priority is either given in the worker's configuration or determined from the
-driver (each driver maps to a priority value), or is zero.
+in turn. Within a phase, stages run in alphabetical order, starting with the
+action's own namespace. Within a stage, workers run in ascending order of
+priority, so the highest priority worker runs last and can override data left
+by the workers before it. The priority is either given in the worker's
+configuration or determined from the driver (each driver maps to a priority
+value), or is zero.
 
-If there are `check` phase workers but none of them returns a `done()` status,
-then the whole action is aborted. The outcome of
-the action overall is the best return value
+If `check` phase workers record a status but none of them is `done()`, then
+the whole action is aborted. The outcome of the action overall is the best
+return value
 (https://metacpan.org/pod/App::Netdisco::Worker::Status[Status] instance) from
-all the workers that have run after the `check`` phase. All worklets are run;
-if any `error` then that is returned, otherwise `done` > `defer` > `info`.
+all the workers that have run, except that a `done()` from the `check` phase
+never counts. All workers are run; if any `error` then that is returned,
+otherwise `done` > `defer` > `info`.
+
+Store workers and Hooks look only at the `early`, `main`, `store`, and `late`
+phases, so a `done()` from the `user` phase does not let them run.
