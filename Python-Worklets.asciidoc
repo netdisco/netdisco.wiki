@@ -14,7 +14,7 @@ toc::[]
 
 == Introduction
 
-Since version 2.077009 Netdisco has support for backend worker components
+Since version 2.077000 Netdisco has support for backend worker components
 written in Python. This document is a guide to implementing such components.
 
 A "worklet" is plug-in code that does some functionality inside a backend
@@ -87,9 +87,11 @@ extra_python_worker_plugins:
       only: ['vendor:cisco', 'os:ios-xr']
 ----
 
-Any settings provided this way will override what's in the module name. Only
-the job and phase are required in the module name, and it must of course be
-unique (you can add some namespace components at the end to achieve this).
+Any settings provided this way will override what's in the module name. A
+`driver` or `phase` given here also changes which module Netdisco loads,
+because the module path is built after the settings are merged. Only the job
+and phase are required in the module name, and it must of course be unique
+(you can add some namespace components at the end to achieve this).
 
 If you add entries with local worklets to `extra_python_worker_plugins` they're
 merged with the built-in ones from `python_worker_plugins`.
@@ -100,9 +102,11 @@ Use the https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH[`PYTHONPA
 to let Netdisco load your Python files. However, they are not automatically
 discovered - see above for the `extra_python_worker_plugins` setting.
 
-Netdisco will load worklets from a https://peps.python.org/pep-0420/[namespace package]
-called `netdiscox` or whatever you set `extra_python_worker_package_namespace`
-to, followed by the directory `worklet`.
+Worklets listed in `python_worker_plugins` ship with Netdisco, in the
+`netdisco` package. Worklets listed in `extra_python_worker_plugins` load from
+a https://peps.python.org/pep-0420/[namespace package] called `netdiscox`, or
+whatever you set `extra_python_worker_package_namespace` to, followed by the
+directory `worklet`.
 
 Metadata, including the job, phase, and driver of the worklet are encoded in
 the worklet file name.
@@ -126,18 +130,19 @@ netdisco/worklet/<job name> (required)
                 .py         (required)
 ----
 
-Another example, this time all the worklets for the `arpnip` job:
+Another example, this time all the worklets for the `arpnip` job configured
+above:
 
 [source,bash,indent=2]
 ----
-netdisco/worklet/arpnip/check.py
-netdisco/worklet/arpnip/nodes/early.py
-netdisco/worklet/arpnip/nodes/main/direct.py
-netdisco/worklet/arpnip/nodes/main/cli.py
-netdisco/worklet/arpnip/nodes/main/snmp.py
-netdisco/worklet/arpnip/subnets/main/snmp.py
-netdisco/worklet/arpnip/store.py
-netdisco/worklet/arpnip/hooks/late.py
+netdiscox/worklet/arpnip/check.py
+netdiscox/worklet/arpnip/nodes/early.py
+netdiscox/worklet/arpnip/nodes/main/direct.py
+netdiscox/worklet/arpnip/nodes/main/cli.py
+netdiscox/worklet/arpnip/nodes/main/snmp.py
+netdiscox/worklet/arpnip/subnets/main/snmp.py
+netdiscox/worklet/arpnip/nodes/store.py
+netdiscox/worklet/arpnip/hooks/late.py
 ----
 
 Note that in Perl, several worklets can be bundled into the same Package file.
@@ -155,7 +160,7 @@ extra_python_worker_plugins:
 
 [source,bash,indent=2]
 ----
-.../PYTHONPATH/netdisco/worklet/discover/nexthopneighbors/main/cli/juniper_junos.py
+.../PYTHONPATH/netdiscox/worklet/discover/nexthopneighbors/main/cli/juniper_junos.py
 ----
 
 == Worklet Entrypoint
@@ -173,12 +178,15 @@ with several convenience functions:
 from netdisco.util.worklet import debug, context as c
 ----
 
-You can import the Context as `context` or `c` - either will work. Context provides:
+Import the Context at module level as `context` or `c`. Netdisco reads the
+status and stash from whichever of those names the worklet defines, so under
+any other name they are lost. Context provides:
 
 === Job Metadata
 
-Read-only access to Job parameters, such as action, device, subaction (or the
-"extra" alias of subaction), and port.
+Read-only access to Job parameters, such as action, device, subaction, and
+port. `c.job.extra()` is a method returning the subaction, and `c.job.id()`
+returns the job ID.
 
 [source,python,indent=2]
 ----
@@ -202,15 +210,17 @@ c.stash.set('new_filename', '/path/to/config.yaml')
 ----
 
 If you're also writing Perl worklets, this is analogous to the `vars` cache,
-and the two are synchronised. That is, entries in `vars` will appear in the
-Stash in Python, and keys updated by Python workers will appear back in `vars`
-afterwards.
+and the two are synchronized. That is, entries in `vars` will appear in the
+Stash in Python, and keys set by Python workers will appear back in `vars`
+afterwards. A key set from Python replaces the whole entry in `vars`. To add
+to a list or hash that Perl workers fill, `get` it, change it, and `set` it
+back.
 
 === Configuration Settings
 
-Read-only access to Netdisco configuration settings at the time the worklet
-is executed. It is a dictionary, and will throw KeyError if an entry isn't
-found. You cannot modify the runtime configuration.
+Read-only access to Netdisco configuration settings. `c.setting()` returns
+`None` for a setting that does not exist. You cannot modify the runtime
+configuration.
 
 [source,python,indent=2]
 ----
@@ -218,8 +228,15 @@ from netdisco.util.worklet import context as c
 log_level = c.setting('log')
 ----
 
-The `device_auth` setting is always limited before executing a worklet to
-only the entries that match the worklet's device/platform/driver.
+Netdisco runs all the Python worklets of a job in one Python process, and
+passes the configuration and job metadata only when that process starts. So
+settings are as they were when the job's first Python worklet ran.
+
+The `device_auth` setting is limited to the entries that match the device,
+and the first Python worklet's driver and action. Later worklets in the same
+job see that same list. The `netdisco.util.ssh` helper connects when it is
+first imported, using that list, which must then hold exactly one entry with
+a netmiko `device_type`.
 
 === Worklet Status
 
@@ -286,7 +303,8 @@ process.
 Netdisco orders the worklets as it ever did - the Python ones are no different
 to Perl. Netdisco merges all worklets it finds according to their config.
 
-If you use a `driver` name they're prioritised (direct, cli, snmp).
+If you use a `driver` name they run in ascending `driver_priority` order, so
+snmp runs before cli, and cli before direct.
 It's OK not to specify a `driver`, of course.
 
 === Perl code before Python code
