@@ -14,8 +14,9 @@ toc::[]
 
 The Netdisco job queue is implemented using Perl's
 https://metacpan.org/pod/MCE[MCE] distribution and a table in the PostgreSQL
-database. It has been written to run on old PostgreSQL (8.4+) so does not use
-modern features such as publish/subscribe or JSON.
+database. The queue uses plain tables and SQL, with no publish/subscribe or
+JSON. Other parts of the schema use `jsonb`, so Netdisco itself needs a newer
+PostgreSQL than 8.4.
 
 Nevertheless, it works well. For example we can fully discover, macsuck, and
 arpnip a network of about [.underline]#300 devices# (four core routers and the
@@ -123,9 +124,10 @@ https://github.com/netdisco/netdisco/wiki/Backend-Plugins[The API] is wide
 open and allows development of backend workers to do _anything_, and for them
 to be set up with a job schedule just like discover, etc.
 
-Most jobs executed at the CLI using `netdisco-do` are run immediately, so make
-no use of the job queue or backend daemon. The exception is `*walk` jobs,
-which are queued, or if the user specifies the `--enqueue` option.
+Jobs executed at the CLI using `netdisco-do` are run immediately, so make no
+use of the backend daemon. The `*walk` jobs also run immediately, but their
+work is to queue a job for each device. The `--enqueue` option queues any job
+instead of running it.
 
 == Implementation
 
@@ -146,9 +148,10 @@ worker process IDs changing for each job.
 
 It is also worth noting that the same database table (`admin`) is used for
 jobs through their whole lifetime: queued, picked by a backend, running, and
-completed (whether successfully or not). We use a hint in the `status` field
-to show that a job is picked, by postfixing the status with the backend
-hostname. We fill the `started` field once the job is actually running.
+completed (whether successfully or not). When a backend picks a job, `status`
+stays `queued`, the `backend` column is set to that backend's name, and
+`started` is set to the time of booking. When the job completes, `started` is
+replaced with the time the worker began it.
 
 == Testing and Developing
 
