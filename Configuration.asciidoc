@@ -1280,6 +1280,10 @@ table heading. Optionally add a "```_searchable```" key with true value to the
 dictionary (as in the example above) to request a hyperlink to Netdisco's global
 search on any IPv4, IPv6, or MAC address in the table cell.
 
+A column's dictionary can also carry `_omit_if_empty: true`, to leave the
+column out when no row has a value for it, and `_empty_as`, the text to show in
+a cell that has no value.
+
 ===== `query`
 
 SQL which returns the data. Make sure that the columns are named the same as
@@ -3141,6 +3145,209 @@ Set to false to skip the module inventory on device discovery. On some
 platforms this can double the discovery time.
 
 See also the `skip_modules` ACL for per-device control.
+
+'''
+
+==== `store_vrfs`
+
+Value: Boolean. Default: `false`.
+
+Set to true to record the VRF (Virtual Routing and Forwarding instance) of
+device addresses, subnets and ARP entries, so that the same address can be
+stored once in each VRF, and to record each device's VRF instances. VRFs on
+different routers are grouped into L3 domains (see `vrf_domains`), and the
+Subnet Utilization, IP Inventory, IPs on Multiple Devices and Duplicate Private
+Networks reports count each L3 domain separately.
+
+`discover` and `arpnip` read each VRF over SNMP on the devices SNMP::Info
+supports for VRFs, through the VRF's own SNMP context where the device serves
+one, in the form SNMP::Info gives for that platform (a community form over
+SNMPv2c, or an SNMPv3 context name). A VRF is skipped when it has no context
+the credentials in use can reach, or when its context does not answer; this is
+logged at debug level only. On NX-OS, VRFs are read only over SNMPv3; over
+SNMPv2c they are skipped.
+
+SSH collectors that support VRFs store ARP entries under their VRF, and some
+also store connected subnets under their VRF; the
+https://github.com/netdisco/netdisco/wiki/SSH-Platforms[SSH Platforms] page
+says which. Other SSH collectors store everything in the default table, as
+before.
+
+Netdisco archives a router's ARP entry only when it is sure the entry is gone.
+After an `arpnip`, an entry the router no longer reports is archived when:
+
+* its VRF was read completely, meaning both its IPv4 and IPv6 entries;
+* its VRF is skipped by `vrf_no_devicevrfs`; or
+* its VRF no longer exists on the router (only when the router listed all its
+  VRFs).
+
+Otherwise the entry is kept. If a router's SSH collector cannot read IPv6 at
+all, for example because the router refuses its IPv6 command, none of its VRFs
+counts as read completely, and its ARP entries are kept. A VRF without IPv6
+configured is not affected.
+
+Entries stored before upgrading to 2.118000 are archived only once a router has
+reported them again. A host that was stored in the default table and is now
+reported in a named VRF keeps its old default-table entry, which `arpnip` does
+not archive. Node expiry deletes it once it has not been seen for
+`expire_nodes_archive` days (60 by default, or `expire_nodeip_freshness` when
+set).
+
+With this setting off, everything is stored in the default table as before.
+Turning it off after it was on removes each device's named-VRF addresses and
+VRF instances at its next discover, and archives its named-VRF ARP entries at
+its next `arpnip`. Named-VRF subnets are kept. The same happens to a device
+added to `skip_vrf_devices`. Pseudo devices are always stored as with this
+setting off.
+
+See also the `skip_vrf_devices` and `vrf_no_devicevrfs` settings for leaving
+devices or VRFs out.
+
+'''
+
+==== `skip_vrf_devices`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: Empty List.
+
+Devices in the list will not have their VRFs collected, even when `store_vrfs`
+is true, and VRF data already stored for them is removed as described under
+`store_vrfs`. See <<access-control-lists>> for what you can use here.
+
+See also the `store_vrfs` global setting, and the `vrf_no_devicevrfs` setting
+for skipping particular VRFs.
+
+'''
+
+==== `vrf_no_devicevrfs`
+
+Value: Dictionary, or list of dictionaries, of Network Identifiers or Device
+Properties to VRF matches. Default: Empty List.
+
+Skips VRFs on the devices that match, in the same form as
+`macsuck_no_deviceports`: each key matches devices, and its value matches the
+VRFs to skip on them. A VRF is matched as `vrf:<regex>`, anchored at both ends,
+so `.` and `+` are regular expression characters; `(?i)` ignores case. The
+default routing table is never skipped.
+
+[source,yaml,indent=0]
+----
+ vrf_no_devicevrfs:
+   'group:__ANY__': ['vrf:(?i)mgmt', 'vrf:lab-.*']
+   '192.0.2.1': 'vrf:cust:a'
+----
+
+Skipping a VRF removes the addresses already stored for it at the device's
+next discover, and archives its ARP entries at the next `arpnip`. On Juniper,
+skipping a virtual router whose routes also appear in the default instance
+leaves the default table's read incomplete, so that router's default-table ARP
+entries are no longer archived.
+
+See also the `store_vrfs` global setting and the `skip_vrf_devices` ACL.
+
+'''
+
+==== `vrf_domains`
+
+Value: List of entries, each with `domain`, `device`, `vrf` and optionally
+`join`. Default: Empty List.
+
+Netdisco groups the VRFs it finds on different routers into L3 domains, using
+the first evidence each VRF has: an L3 I-SID, then identical import and export
+route targets, then the same VRF name. This setting corrects that grouping by
+hand when the evidence is missing or misleading. Domains are only recorded when
+`store_vrfs` is enabled.
+
+Each entry puts one VRF on one device (or on each device in a group) into the
+domain you name:
+
+`domain`:: the domain name to show. Not empty, and not `default` in any case.
+`device`:: an IP address of a discovered device, or exactly one `group:<name>`
+from `host_groups`. Use an address only that device holds: a shared address,
+such as a VRRP address, may resolve to another device, or to none.
+`vrf`:: the VRF name on that device. Not empty, and not `default` in any case.
+`join`:: optional, `false` by default. When `true`, every VRF that Netdisco
+groups with this one automatically (the same I-SID, route targets or name)
+moves into the domain with it.
+
+Entries naming the same domain build it up together. The examples below show
+the three common corrections.
+
+.Merge: one customer's VRFs are named differently on different routers
+Netdisco groups `CUST-A` on some routers and `custa` on others into two
+domains. Put one VRF of each group into the same domain with `join: true`,
+which brings each group's other VRFs with it:
+
+[source,yaml,indent=0]
+----
+ vrf_domains:
+   - domain: CUSTOMER-A
+     device: 192.0.2.1
+     vrf: CUST-A
+     join: true
+   - domain: CUSTOMER-A
+     device: 192.0.2.2
+     vrf: custa
+     join: true
+----
+
+.Split: one VRF name is reused for unrelated networks
+Each site has its own `mgmt` VRF, and Netdisco groups them all into one domain
+by name. Give each site's routers their own domain, with a `group:` from
+`host_groups` for each site:
+
+[source,yaml,indent=0]
+----
+ vrf_domains:
+   - domain: MGMT-LONDON
+     device: group:london-routers
+     vrf: mgmt
+   - domain: MGMT-PARIS
+     device: group:paris-routers
+     vrf: mgmt
+----
+
+.Join: VRF-lite routers attached to an L3VPN
+A VRF-lite router shares no route targets or I-SID with the L3VPN, and its VRF
+name may differ. Put the L3VPN's VRF on one PE into the domain with
+`join: true`, which brings the other PEs with it, and give the VRF-lite
+routers' VRF its own entry:
+
+[source,yaml,indent=0]
+----
+ vrf_domains:
+   - domain: CUSTOMER-B
+     device: 192.0.2.3
+     vrf: blue
+     join: true
+   - domain: CUSTOMER-B
+     device: group:branch-ces
+     vrf: BLUE-LITE
+----
+
+When entries place the same VRF more than once, an IP entry wins over a
+`group:` entry, and a `group:` entry over a VRF brought in by another entry's
+`join`. Between entries of the same kind, the alphabetically first domain name
+wins, and a warning is logged.
+
+The grouping is checked on every discover of a device with VRFs, so a
+`group:` used here, and every group it refers to, may hold only rules that
+need no DNS lookup and do not depend on the time: addresses, prefixes, ranges,
+`prop:`, `tag:`, `cf:`, `group:` and `op:and`. A group holding anything else,
+or whose `group:` references form a cycle, is refused with a warning naming the
+group.
+
+An invalid entry, or one naming a device or group Netdisco does not know, is
+skipped with a warning in the log. An entry whose device does not have the
+named VRF does nothing and logs nothing, so check the spelling of VRF names;
+it takes effect once the device reports that VRF. Removing an entry returns
+its VRFs to the automatic grouping at the next discover.
+
+The L3 Domains report shows each VRF's domain and why it is there. The VRF
+Naming Inconsistencies report lists VRFs worth a look: differently named VRFs
+in one domain, similar names in different domains, shared route
+distinguishers, and directly linked routers whose VRFs are in different
+domains.
 
 '''
 
