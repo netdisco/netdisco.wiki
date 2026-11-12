@@ -40,6 +40,7 @@ components. Here's the boilerplate code for our example plugin module:
  package App::Netdisco::Web::Plugin::MyNewFeature;
  
  use Dancer ':syntax';
+ use Dancer::Plugin::Ajax;
  use Dancer::Plugin::DBIC;
  use Dancer::Plugin::Auth::Extensible;
  
@@ -72,11 +73,17 @@ namespace (note the "X"). Users can load such modules by using the
 abbreviated form "`````X::MyPluginName`````" which is then expanded to the full
 package.
 
+A name starting with "```+```", such as "```+My::Company::Plugin```", is
+loaded as a full package name in any namespace.
+
+Plugins load in the order they are listed, and that order is the order of
+their tabs.
+
 === File Location
 
 If writing your own plugins that are not for redistribution or packaging on
-CPAN, Netdisco can enable local include paths for Perl, templates, and static
-content such as javascript and images.
+CPAN, Netdisco can enable local include paths for Perl and templates, including
+a plugin's javascript and stylesheets.
 
 Configuring the "```site_local_files```" setting to be "true" enables:
 
@@ -85,12 +92,13 @@ Configuring the "```site_local_files```" setting to be "true" enables:
  # perl code
  $ENV{NETDISCO_HOME}/nd-site-local/lib
  
- # static content
+ # templates, and plugin javascript and stylesheets
  $ENV{NETDISCO_HOME}/nd-site-local/share
- 
- # templates
  $ENV{NETDISCO_HOME}/nd-site-local/share/views
 ----
+
+Setting `extra_web_plugins` also adds `$ENV{NETDISCO_HOME}/site_plugins` to
+the Perl include path.
 
 As an example, if your plugin is called
 `App::NetdiscoX::Web::Plugin::MyPluginName` then it could live at:
@@ -113,7 +121,7 @@ https://github.com/netdisco/netdisco/wiki/Configuration#code-reports-code[report
 configuration setting] for details.
 
 Otherwise, the typical implementation is very similar to one of the Search
-and Device page Tabs, so please read that documentation above, first.
+and Device page Tabs, so please read that documentation below, first.
 
 Report plugins usually live in the `App::Netdisco::Web::Plugin::Report`
 namespace. To register a handler for display as a Report, you need to pick the
@@ -132,6 +140,8 @@ _category_ of the report. Here are the pre-defined categories:
 * Network
 
 * Wireless
+
+* My Reports
 
 Once your category is selected, use the following registration code:
 
@@ -157,25 +167,34 @@ module for a simple example of how to implement the handler.
 
 An additional feature allows you to create Reports which do not appear in the
 Navbar menu. This is useful if the page is only linked directly from another
-(for example Port Log). To enable this feature add the `hidden` key:
+(for example Port Log). To enable this feature add the `hidden` key. A hidden
+report still needs a `category`, or it is not registered:
 
 [source,perl,indent=0]
  register_report({
-   tag   => 'newfeature',
-   label => 'My New Feature',
-   hidden => true,
+   category => 'Port',
+   tag      => 'newfeature',
+   label    => 'My New Feature',
+   hidden   => true,
  });
 
 If you wish to use query string parameters from the URL then a second template
-for a dummy sidebar needs to be included, so that Netdisco can trigger the
-form submission for you. This is a simple file contained in
+for a dummy sidebar needs to be included. The report page loads its content by
+submitting the sidebar form, so a parameter reaches your route only if the
+sidebar has a field of that name. This is a simple file contained in
 "```.../share/views/sidebar/report/mynewfeature.tt```" with the following
 content (assuming "q" and "f" params):
 
 [source,html,indent=0]
+----
 <input name="q" value="[% params.q | html_entity %]" type="hidden"/>
 <input name="f" value="[% params.f | html_entity %]" type="hidden"/>
-<script type="text/javascript">has_sidebar["mynewfeature"] = 0;</script>
+<input type="hidden" data-nd-has-sidebar="mynewfeature" value="0">
+----
+
+The last line hides the empty sidebar. Before Netdisco 2.109000 this was a
+`has_sidebar` script, which no longer works. Run `netdisco-do checksitelocal`
+to find old copies.
 
 == Navigation Bar items
 
@@ -213,7 +232,8 @@ code:
 
 This causes a tab to appear with the label "My New Feature". So how does
 App::Netdisco know what the link should be? Well, tab content is retrieved by
-an AJAX call back to the web server. This uses a predictable URL path format:
+an AJAX call back to the web server. This uses a predictable URL path format.
+Use only letters, digits and underscores in the tag:
 
  /ajax/content/<search or device>/<feature tag>
 
@@ -225,7 +245,7 @@ Therefore your plugin module should look like the following:
 
 [source,perl,indent=0]
 ----
- package App::Netdisco::Web::Plugin::Search::MyNewFeature
+ package App::Netdisco::Web::Plugin::Search::MyNewFeature;
  
  use Dancer ':syntax';
  use Dancer::Plugin::DBIC;
@@ -254,12 +274,14 @@ the name of the registration helper sub:
 [source,perl,indent=0]
  register_device_tab({tag => 'newfeature', label => 'My New Feature'});
 
-To make displaying the tab conditional on something specific to the device, add
-the `render_if` option, for example:
+To make displaying the tab conditional, add the `render_if` option. It is a
+code reference, and the tab is shown when it returns true. For example:
 
 [source,perl,indent=0]
-register_device_tab({ tag => 'snmp', label => 'SNMP',
-  render_if => sub { schema(vars->{'tenant'})->resultset('DeviceBrowser')->count() } });
+----
+ register_device_tab({ tag => 'newfeature', label => 'My New Feature',
+   render_if => sub { schema(vars->{'tenant'})->resultset('DeviceBrowser')->count() } });
+----
 
 == CSV Response
 
@@ -280,16 +302,53 @@ either HTML or CSV data. Here's the typical way to do it:
    # build some kind of dataset here (e.g. a DBIx::Class query)
 
    if (request->is_ajax) {
-     template 'mytemplate', { data => $mydataset }, { layout => undef };
+     template 'mytemplate', { data => $mydataset }, { layout => 'noop' };
    }
    else {
      header( 'Content-Type' => 'text/comma-separated-values' );
-     template 'mytemplate_csv', { data => $mydataset }, { layout => undef };
+     template 'mytemplate_csv', { data => $mydataset }, { layout => 'noop' };
    }
  };
 ----
 
-Note that the `is_ajax` call is part of the standard Dancer featureset.
+Note that the `is_ajax` call is part of the standard Dancer featureset. The
+CSV download is a plain request to the same path, so declare the route with
+`get`, not `ajax`.
+
+Use the `noop` layout rather than `undef`. Without a layout, the API endpoint
+described below returns nothing.
+
+Start the CSV template with `[% USE CSV %]` and write each row with
+`CSV.dump`. This protects spreadsheet users from cells that start with a
+formula. For example:
+
+[source,html,indent=0]
+----
+[% USE CSV -%]
+[% CSV.dump([ 'Device' 'Port' ]) %]
+
+[% FOREACH row IN data %]
+  [% CSV.dump([ row.ip row.port ]) %]
+
+[% END %]
+----
+
+=== API Endpoints
+
+Add `api_endpoint => 1` to `register_search_tab` or `register_report` to
+publish the same route in the API. Netdisco adds
+`/api/v1/search/<tag>` or `/api/v1/report/<category>/<tag>`, which requires
+the `api` role and forwards to your `/ajax/content/...` route.
+
+`api_parameters`::
+The query parameters, as a list of name and Swagger description pairs.
+
+`api_responses`::
+The Swagger response description.
+
+The API returns the `results` template variable as JSON. See the
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Web/Plugin/Search/Port.pm[Search::Port]
+plugin for a working example.
 
 == Admin Tasks
 
@@ -306,9 +365,21 @@ To register an item for display in the Admin menu, use the following code:
 
 This causes an item to appear in the Admin menu with a visible text of "My New
 Feature" which when clicked sends the user to the `/admin/mynewfeature` page.
-Note that this won't work for any target link - the path must be an
-App::Netdisco Dancer route handler. Please bug the App::Netdisco devs if you
-want arbitrary links supported.
+Netdisco creates that page. Your plugin implements its content at
+`/ajax/content/admin/mynewfeature`.
+
+The page requires the `admin` role. To admit other roles, add a `roles` list:
+
+[source,perl,indent=0]
+----
+ register_admin_task({
+   tag   => 'newfeature',
+   label => 'My New Feature',
+   roles => [ 'admin', 'port_control' ],
+ });
+----
+
+Your content route must check the same roles, with `require_any_role`.
 
 An additional feature allows you to create Admin Tasks which do not appear in
 the Navbar menu. This is useful if the page is only linked directly from
@@ -336,12 +407,14 @@ is displayed by default.
 To register the column call the following helper routine:
 
 [source,perl,indent=0]
+----
  register_device_port_column({
    name  => 'myportcolumnplugin',
    label => 'My Port Column Heading',
-   position => 'left', # or "mid" or "right"
+   position => 'left', # or "mid" or "right" (the default)
    default  => 'on',   # or undef
  });
+----
 
 App::Netdisco searches for Template::Toolkit files in the regular template
 include paths: either its internal locations, or those configured with the
@@ -350,6 +423,13 @@ below). The template must be called "```device_port_column.tt```" on disk and
 live in the directory:
 
  plugin/myportcolumnplugin/device_port_column.tt
+
+The template is rendered once per port, with the port in `row` and the device
+in `device`.
+
+For the CSV download, add a second template that prints the plain value:
+
+ plugin/myportcolumnplugin/device_port_column_csv.tt
 
 For a good example of this, see the
 https://metacpan.org/pod/App::NetdiscoX::Web::Plugin::Observium[Observium]
@@ -376,7 +456,7 @@ To register the column call the following helper routine:
 App::Netdisco searches for Template::Toolkit files in the regular template
 include paths: either its internal locations, or those configured with the
 `site_local_files` setting or the `register_template_path` helper (see
-below). The template must be called "```device_port_column.tt```" on disk and
+below). The template must be called "```device_details.tt```" on disk and
 live in the directory:
 
  plugin/mydevicedetailsplugin/device_details.tt
@@ -404,22 +484,32 @@ To require a logged in user, include the `require_login` wrapper:
 To require an administrator, specify their role:
 
 [source,perl,indent=0]
+----
  get '/ajax/control/admin/newfeature' => require_role admin => sub {
     # etc .....
+----
 
-Finally in case you need it, the other role a user can have is
-`port_control`:
+To admit any of several roles, use `require_any_role` with a list. The
+`admin` role does not include `port_control`, so a port control route
+admits both:
 
 [source,perl,indent=0]
- ajax '/ajax/portcontrol' => require_role port_control => sub {
+----
+ ajax '/ajax/portcontrol' => require_any_role [qw(admin port_control)] => sub {
     # etc .....
+----
+
+The roles are `admin`, `port_control`, `api`, `api_admin`, `ldap`, `radius`
+and `tacacs`.
 
 Take care over the subtle differences in syntax, especially the placement of
 the fat comma ("```\=>```").
 
 == Database Connections
 
-The Netdisco database is available via the `netdisco` schema key, as below.
+The Netdisco database is available via `schema(vars->{'tenant'})`, as below.
+This follows the tenant in the URL when `tenant_databases` is configured.
+Use `schema('netdisco')` only for data all tenants share, such as users.
 You can also use the `external_databases` configuration item to set up
 connections to other databases.
 
@@ -440,13 +530,14 @@ connections to other databases.
  # plugin code
  use Dancer::Plugin::DBIC;
  
- schema('netdisco')->resultset('Devices')->search({vendor => 'cisco'});
+ schema(vars->{'tenant'})->resultset('Device')->search({vendor => 'cisco'});
  schema('externaldb')->resultset('MyTable')->search({field => 'foobar'});
 ----
 
-You'll need to install a https://metacpan.org/pod/DBIx::Class[DBIx::Class]
-Schema and also set `schema_class` to its name within the `external_databases`
-setting, for the second example above.
+For the second example you'll need to install a
+https://metacpan.org/pod/DBIx::Class[DBIx::Class] Schema and set
+`schema_class` to its name within the `external_databases` setting. Without
+it, the connection uses a generic schema with no result classes.
 
 == Templates
 
@@ -468,7 +559,7 @@ code would be appropriate:
 
 [source,perl,indent=0]
 ----
- package App::Netdisco::Web::Plugin::Search::MyNewFeature
+ package App::Netdisco::Web::Plugin::Search::MyNewFeature;
   
  use File::ShareDir 'dist_dir';
  register_template_path(
@@ -513,16 +604,18 @@ template safely if the base of the app is relocated:
 
  <a href="[% uri_for('/search') %]" ...>
 
-`self_options`::
-Available in the Device tabs, use this if you need to refer back to the
-current page with some additional parameters, for example:
+`my_query`::
+The query string of the current request, for linking back to the current
+page with some additional parameters, for example:
 
- <a href="[% uri_for('/device', self_options) %]&foo=bar" ...>
+ <a href="[% uri_for('/device') %]?[% my_query %]&foo=bar" ...>
 
 == Javascript and Stylesheets
 
 A simple mechanism exists for loading additional Javascript and CSS documents.
-This is done in the `<head>` section of the web page.
+Stylesheets load in the `<head>` section of the web page. Scripts load at the
+end of the page, after Netdisco's own scripts, so they can use htmx and
+DataTables.
 
 Netdisco searches all template include paths, both those built into the
 application and those configured in your plugin(s) with "```site_local_files```"
@@ -590,5 +683,5 @@ You can then refer to this configuration in your plugin module:
 Or in templates via Dancer's `settings` key:
 
 [source,html,indent=0]
- <a href="http://[% settings.plugin_observium.webhost | uri %]/>Observium</a>
+ <a href="http://[% settings.plugin_observium.webhost | uri %]/">Observium</a>
 
