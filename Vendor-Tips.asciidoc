@@ -56,24 +56,28 @@ for mitigation options.
 
 == VRFs and Cisco with SNMP
 
-When you want to perform an `arpnip` with multiple VRFs on a Cisco device, you
-need to create an SNMP context for each VRF with the same name as the VRF:
+With the `store_vrfs` setting on, Netdisco records the VRF of each address,
+subnet and ARP entry. IOS-XE and IOS XR serve every VRF in the default SNMP
+context, so they need no per-VRF context. NX-OS serves each VRF in its own
+context; see below.
+
+On classic Cisco IOS, to `arpnip` multiple VRFs, create an SNMP context for each
+VRF with the same name as the VRF:
 
  snmp-server context vpc-keepalive vrf vpc-keepalive
 
 After that, the IP addresses and ARP entries for VLANs inside this VRF will be
 discovered automatically.
 
-Note that Netdisco at this time does not support VRFs. In particular,
-overlapping IP address spaces will not be shown in the interface.
-
 == VRFs and NXOS
 
-If you're running Cisco NXOS and do not have overlapping IP address space,
-then you can use the NXOS SSHCollector profile for that platform.
+With `store_vrfs` on, NX-OS VRFs are read only over SNMPv3; over SNMPv2c they
+are skipped. Netdisco reads each VRF in the context mapped to it
+(`snmp-server context NAME vrf VRF`), or, with none mapped, in the context
+named like the VRF.
 
-Note that Netdisco at this time does not support VRFs. In particular,
-overlapping IP address spaces will not be shown in the interface.
+The NXOS SSH collector also stores ARP entries and connected subnets under
+their VRF, so it is an alternative where SNMPv3 is not available.
 
 == stackable cisco switches (2960/3750/9300/9400) series giving incomplete results
 
