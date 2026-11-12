@@ -169,9 +169,8 @@ Alternatively you can
 https://github.com/netdisco/netdisco/wiki/Indirect-IP-Gathering[set up a Linux server]
 to "snoop" for IPs using `nmap`.
 
-VRF handling is still going to be difficult with SNMP, so the best remaining option might
-be to
-https://github.com/netdisco/netdisco/wiki/Python-Worklets[implement a Python worker]
-to gather via SSH (CLI). https://github.com/netdisco/netdisco/issues/new[Open a ticket],
+Netdisco reads VRFs over SNMP on the devices listed under the `store_vrfs`
+setting. For other devices, the best remaining option might be an SSH collector
+that supports VRFs. https://github.com/netdisco/netdisco/issues/new[Open a ticket],
 but be prepared to put some effort in to help.
 
