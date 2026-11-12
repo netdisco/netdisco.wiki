@@ -83,8 +83,10 @@ account, apart from the PostgreSQL database setup.
 
 Finally the other core component of Netdisco is now a
 https://metacpan.org/pod/DBIx::Class[DBIx::Class] layer for database access.
-This means there is no SQL anywhere in the code, but more important, we can
-re-use the same complex queries in different parts of Netdisco.
+This means most queries are written in Perl rather than SQL, and, more
+important, we can re-use the same complex queries in different parts of
+Netdisco. Raw SQL remains where DBIx::Class cannot express a query, such as
+the virtual views and the schema step files.
 
 The rest of this document discusses each "interesting" area of the Netdisco
 codebase, hopefully in enough detail that you can get hacking yourself :-)
@@ -94,10 +96,10 @@ codebase, hopefully in enough detail that you can get hacking yourself :-)
 We aim for the following standards/versions:
 
 === backend
-* perl 5.10 -> 5.latest
+* perl: code in `lib/` uses the `s///r` modifier, which needs perl 5.14 or later
 
 === frontend
-* html: xhtml1 transitional (migration to html5 planned)
+* html: html5 (`<!DOCTYPE html>`, checked by `xt/72-standards-mode.t`)
 * javascript: ecmascript 6
 * css: 2.0
 
@@ -167,6 +169,11 @@ need to do to access the Netdisco database, with no additional setup, is:
 
  schema('netdisco')->resultset(...)->search({...});
 
+In the web application, read device data through
+`schema(vars->{'tenant'})`, which follows the `/t/<tenant>` URL when
+`tenant_databases` is configured. `schema('netdisco')` is for data that all
+tenants share, such as users.
+
 == DBIx::Class Layer
 
 DBIx::Class, or DBIC for short, is an Object-Relational Mapper. This means it
@@ -203,7 +210,7 @@ class and also an
 https://metacpan.org/pod/App::Netdisco::DB::ResultSet::Device[App::Netdisco::DB::ResultSet::Device]
 class. DBIC merges the two:
 
- schema('netdisco')->resultset('Device')->get_models;
+ schema('netdisco')->resultset('Device')->get_platforms;
 
 === Virtual Tables (VIEWs)
 
@@ -214,7 +221,7 @@ query, yet in the application we treat it as a real table like any other.
 
 Some good examples are a fake table of only the active Nodes (as opposed to
 all nodes), or the more complex list of all ports which are connected together
-(`DeviceLink`).
+(`DeviceLinks`).
 
 All these tables live under the
 https://metacpan.org/pod/App::Netdisco::DB::Result::Virtual[App::Netdisco::DB::Result::Virtual]
@@ -288,10 +295,14 @@ The text of the file has a few rules of its own:
    `-- netdisco: no-transaction`. It must hold no function bodies and be safe
    to rerun.
  * `IF NOT EXISTS` makes PostgreSQL print a NOTICE when the object is already
-   there. To keep upgrade output quiet, start the step with
-   `SET LOCAL client_min_messages = warning;`.
+   there. The runner already sets `client_min_messages = warning` for every
+   step, so the NOTICE stays hidden. Steps still begin with
+   `SET LOCAL client_min_messages = warning;` by convention. To show a NOTICE
+   on purpose, set it back to `notice` around that statement, as
+   `App-Netdisco-DB-101-102-PostgreSQL.sql` does.
 
-`App-Netdisco-DB-101-102-PostgreSQL.sql` is a worked example of all of these.
+`App-Netdisco-DB-101-102-PostgreSQL.sql` is a worked example of all of these
+except `-- netdisco: no-transaction`, which no shipped step uses yet.
 
 ==== Testing a step
 
@@ -343,8 +354,8 @@ authentication.
 Dancer also supports AJAX very well, and it is used to retrieve most of the
 data in the Netdisco web application in a dynamic way, to respond to search
 queries and avoid lengthy page reloads. You will see the handlers for AJAX
-look similar to those for GET requests but do not use Template::Toolkit
-templates.
+look similar to those for GET requests. They render an HTML fragment from a
+template under `share/views/ajax/` rather than a whole page.
 
 Compared to the current Netdisco, the handler routines are very small. This is
 because (a) they don't include any HTML - this is delegated to a template, and
@@ -378,8 +389,9 @@ Dancer application, that runs in the foreground if called on its own.
 
 Session and authentication code lives in
 https://metacpan.org/pod/App::Netdisco::Web::AuthN[App::Netdisco::Web::AuthN].
-It is fully backwards compatible with the existing Netdisco user management,
-making use of the database users and their MD5 passwords.
+It uses the database users. Passwords are stored as bcrypt hashes. An older
+MD5 hash still logs in, and with `safe_password_store` on (the default) it is
+rewritten as bcrypt at that login.
 
 There is also support for unauthenticated access to the web app (for instance
 if you have some kind of external authentication, or simply trust everyone).
@@ -464,14 +476,18 @@ The code lives in `share/public/javascripts/`, as `netdisco.js` and a set of
 files beside it named for what they do: `netdisco-request.js` carries the
 request and form helpers, with `netdisco-tables.js`, `netdisco-typeahead.js`,
 `netdisco-daterange.js`, `netdisco-toast.js`, `netdisco-netmap.js`,
-`netdisco-admin.js` and `netdisco-deferred-nodes.js` alongside it. There is
-also a `netdisco-portcontrol.js`, included only if the current user has Port
-Control rights, which was named `netdisco_portcontrol.js` before 2.109000.
+`netdisco-deferred-nodes.js` and `netdisco-portcontrol.js` alongside it.
+`netdisco-portcontrol.js` was named `netdisco_portcontrol.js` before
+2.109000. `netdisco-admin.js` loads only on admin task pages,
+`netdisco-theme.js` loads first in the page head to apply the color theme,
+and `netdisco-swagger.js` belongs to the API documentation page.
 
 Routines specific to the device search or device details pages used to live in
 `share/views/js/*`, loaded within the page body by the templates. That
-directory was removed in 2.109000 and a template must no longer include a
-script: those routines moved into the files above.
+directory was removed in 2.109000 and those routines moved into the files
+above. A template must no longer include a script with code. The one
+exception is a JSON data block, `<script type="application/json" id="...">`,
+which a page's script reads.
 
 The `inner_view_processing` function survived the move and is now in
 `netdisco.js`. It is called each time new content is delivered into a tab in
@@ -507,8 +523,8 @@ runs in the foreground if called on its own.
 The job daemon is based on the https://metacpan.org/pod/MCE[MCE] library,
 which handles the forking and management of child processes doing the actual
 work. This actually runs in the foreground unless wrapped with
-Daemon::Control, as mentioned above. MCE handles four flavours of "worker" for
-different tasks.
+Daemon::Control, as mentioned above. MCE runs three kinds of "worker":
+Manager, Poller and Scheduler, each a role under `App::Netdisco::Backend::Role`.
 
 One goal that we had designing the daemon was that sites should be able to run
 many instances on different servers, with different processing capacities.
@@ -526,10 +542,12 @@ There is support in the daemon for the workers to pick more than one job at a
 time from the local queue, in case we decide this is worth doing. However the
 Manager won't ever book out more jobs from the central Netdisco job queue than
 it has workers available (so as not to hog jobs for itself against other
-daemons on other servers). The user is free to configure the number of
-workers in their `config.yml` file (zero or more).
+daemons on other servers). The Poller workers run the jobs. `workers.tasks`
+in `deployment.yml` sets how many there are (zero or more), and
+`workers.queues` can reserve some of them for particular actions, each
+reserved queue with its own local queue and Pollers.
 
-The fourth kind of worker is called the Scheduler and takes care of adding
+The third kind of worker is called the Scheduler and takes care of adding
 discover, macsuck, arpnip, and nbtstat jobs to the queue (which are in turn
 handled by the Poller worker). This worker is automatically started only if
 the user has enabled the "```schedule```" section of their
@@ -538,16 +556,16 @@ the user has enabled the "```schedule```" section of their
 === SNMP::Info
 
 The daemon obviously needs to use
-https://metacpan.org/pod/SNMP::Info[SNMP::Info] for device control. All the
-code for this has been factored out into the
-https://metacpan.org/pod/App::Netdisco::Util[App::Netdisco::Util] namespace.
+https://metacpan.org/pod/SNMP::Info[SNMP::Info] for device control.
 
 The
+https://metacpan.org/pod/App::Netdisco::Transport::SNMP[App::Netdisco::Transport::SNMP]
+package creates the SNMP::Info objects: `reader_for` and `writer_for` return
+a connected object for a device, and `test_connection` tries to connect. To
+enable trace logging of the SNMP::Info object simply set the `INFO_TRACE`
+environment variable to a true value.
 https://metacpan.org/pod/App::Netdisco::Util::SNMP[App::Netdisco::Util::SNMP]
-package provides for the creation of SNMP::Info objects along with connection
-tests. To enable trace logging of the SNMP::Info object simply set the
-`INFO_TRACE` environment variable to a true value. The Connect library also
-provides routines to map interface and PoE IDs.
+holds helpers for community and VRF context indexes and the MIB directories.
 
 Configuration for SNMP::Info comes from the YAML files, of course. This means
 that our `mibhome` and `mibdirs` settings are now in YAML format. In
@@ -573,6 +591,9 @@ It's advisable to profile only specific sections of the code. This can be achiev
 +  warning "=========== NYTProf data written, save to kill process now ===========";
 ```
 and then running `PERL5OPT=-d:NYTProf NYTPROF=addpid=1:start=no netdisco-backend-fg`.
+The diff above is against 2.042008; the loop it wraps, and
+`_get_denied_actions`, are no longer in `jq_warm_thrusters`. Wrap whichever
+section you want to measure in the same way.
 
 Once finished, the profile can be converted to html using e.g. `nytprofhtml -f nytprof_warm_thrusters.4016 -o nytprof_warm_thrusters.4016.html`. https://www.networkz.ch/nytprof_warm_thrusters.4016.html/index.html[Externally hosted example] of the above section in 2.042008.
 
@@ -621,8 +642,9 @@ configuration.
 === Preparation
 
  * decide on a version, e.g. `X.XXXXXX = 2.088004`
- * make sure Changes is up to date
- * update `our $VERSION = 'X.XXXXXX';` in `lib/App/Netdisco.pm`
+ * make sure Changes is up to date, with that version heading the top block:
+   `./Build distmeta` reads the version from there and sets `$VERSION` in
+   `lib/App/Netdisco.pm`, so do not edit it by hand
  * if necessary, update `SNMP::Info` version or other dependencies in `Build.PL` `requires`
 
 === Commit to start workflows
