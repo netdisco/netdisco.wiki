@@ -13,7 +13,9 @@ endif::[]
 toc::[]
 
 These data structures are accepted by Netdisco as output from platform specific
-modules or when data is passed by the user via API or `netdisco-do`.
+modules. The ARP and MAC address tables can also be passed by the user via
+API or `netdisco-do`, as the job's `extra` (`-e`, or `-e @file`); subnets
+cannot.
 
 Structures are given here in YAML format for human readability. Typically they are
 passed in/out of Netdisco in JSON and handled internally in Perl or Python native
@@ -28,51 +30,50 @@ lives internally to Netdisco so that different drivers/modules can access it.
 
 https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Worker/Plugin/Arpnip/Nodes.pm
 
-VARS Names: `v4arps` for IPv4 ARP entries, `v6arps` for IPv6 Neighbors.
+VARS Name: `arps`, for IPv4 ARP entries and IPv6 neighbors together.
 
-The data structure is a list of dictionaries - one per ARP entry. The list
-of entries is not associated with any specific device. The MAC address must
-be in IEEE format.
+The data structure is a list of dictionaries - one per ARP entry. Each entry
+is stored against the device the job names, which is recorded as the router
+that last reported it. The MAC address must be in IEEE format.
 
 Netdisco will deduplicate on the unique (required) fields and also skip
 entries with invalid data (MAC or IP address format/type).
 
 [source,yaml,indent=0]
 ----
-v4arps:
-  - node: 'aa:bb:cc:00:11:11'      # required
+arps:
+  - mac:  'aa:bb:cc:00:11:11'      # required
     ip:   '192.0.2.1'              # required
     dns:  'hostname1.example.com'  # optional
-    vrf:  'name'                   # optional
-  - node: 'aa:bb:cc:00:11:22'
-    ip:   '192.0.2.2'
+    vrf:  'name'                   # optional
+  - mac:  'aa:bb:cc:00:11:22'
+    ip:   '2001:db8:85a3::8a2e:370:7334'
     dns:  'hostname2.example.com'
-    vrf:  'name'
-
-v6arps:
-  - node: 'aa:bb:cc:00:11:11'
-    ip:   '2001:0db8:85a3:0000:0000:8a2e:0370:7334'
-    dns:  'hostname1.example.com'
-    vrf:  'name'
-  - node: 'aa:bb:cc:00:11:22'
-    ip:   '2001:0db8:85a3:0000:0000:8a2e:0370:9966'
-    dns:  'hostname2.example.com'
-    vrf:  'name'
 ----
+
+`vrf` names the VRF the entry belongs to; leave it out for the default table.
+The entry is stored under that VRF whether or not `store_vrfs` is on. With
+`store_vrfs` off, a submission archives the router's earlier named-VRF entries
+that it does not include; with it on, a submission archives nothing.
 
 === Subnets
 
-https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Worker/Plugin/Arpnip/Nodes.pm
+https://github.com/netdisco/netdisco/blob/master/lib/App/Netdisco/Worker/Plugin/Arpnip/Subnets.pm
 
 VARS Name: `subnets`.
 
-The data structure is a dictionary - each key is a subnet.
+The data structure is a dictionary keyed by VRF name, with `''` for the
+default table. Each VRF holds a dictionary keyed by subnet. Subnets come only
+from SNMP or an SSH collector; they cannot be passed by the user.
 
 [source,yaml,indent=0]
 ----
 subnets:
-  '192.0.2.0/24':           1 # can be any positive integer value
-  '2001:0db8:85a3:0000/64': 1
+  '':
+    '192.0.2.0/24':        1 # can be any positive integer value
+    '2001:db8:85a3::/64':  1
+  'customer-a':
+    '198.51.100.0/24':     1
 ----
 
 == Macsuck
@@ -88,7 +89,7 @@ Switch Port, MAC addresses.
 
 The MAC address must be in IEEE format. The set of entries must be
 submitted for one device only. If you do not have an assigned VLAN
-number for the entry, use zero. 
+number for the entry, use zero.
 
 Netdisco will deduplicate on the unique (required) fields and also skip
 entries with invalid data (MAC address format/type, VLAN number, etc).
@@ -98,12 +99,26 @@ entries with invalid data (MAC address format/type, VLAN number, etc).
 fwtable:
   0:
     'Ethernet2/10':
-      'aa:bb:cc:00:11:11':   1 # can be any positive integer value
+      'aa:bb:cc:00:11:11':   1 # can be any positive integer value
       'aa:bb:cc:00:11:22':   1
   123:
     'Ethernet1/2':
       'dd:ee:ff:00:11:11':   1
       'dd:ee:ff:00:11:22':   1
     'Ethernet2/10':
-      'aa:bb:cc:00:11:11':   1 # will override the "VLAN 0" entry
+      'aa:bb:cc:00:11:11':   1 # will override the "VLAN 0" entry
+----
+
+Data passed by the user is a flat list instead, one entry per MAC address,
+which Netdisco turns into `fwtable`. `port` and `mac` are required; a missing
+`vlan` counts as zero.
+
+[source,yaml,indent=0]
+----
+- mac:  'aa:bb:cc:00:11:11'   # required
+  port: 'Ethernet2/10'        # required
+  vlan: 0                     # optional
+- mac:  'dd:ee:ff:00:11:11'
+  port: 'Ethernet1/2'
+  vlan: 123
 ----
