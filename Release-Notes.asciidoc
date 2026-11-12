@@ -84,6 +84,29 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.118000
+
+This release changes the database schema (version 105), so run
+`netdisco-deploy` as usual. It needs SNMP::Info 3.985002.
+
+Netdisco can now record the VRF of device addresses, subnets and ARP entries,
+which supports overlapping address space: the same address can be stored once
+in each VRF. VRFs on different routers are grouped into L3 domains from how the
+routers are configured, and the subnet and address reports count each domain
+separately. Two new reports, L3 Domains and VRF Naming Inconsistencies, show the
+grouping. This is off by default; see the
+https://github.com/netdisco/netdisco/wiki/Configuration#store_vrfs[`store_vrfs`]
+setting.
+
+With SNMP::Info 3.985002, VRFs are read from Arista EOS, Cisco IOS-XE, IOS-XR
+and NX-OS, Juniper, Extreme VOSS and HPE Comware, and from other routers that
+serve MPLS-L3VPN-STD-MIB, including FRR. Extreme EXOS is not read per VRF yet.
+
+The EOS, VOSS, IOS-XE, NX-OS and IOS-XR SSH collectors store ARP entries under
+their VRF, and the EOS and NX-OS collectors also store connected subnets under
+their VRF. Other SSH collectors that read several VRFs, such as OS10, still
+store everything in the default table.
+
 == 2.117000
 
 This release changes the database schema (version 104), so run
