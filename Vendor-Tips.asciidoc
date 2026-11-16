@@ -79,6 +79,36 @@ named like the VRF.
 The NXOS SSH collector also stores ARP entries and connected subnets under
 their VRF, so it is an alternative where SNMPv3 is not available.
 
+== VRFs and Arista EOS
+
+With `store_vrfs` on, Netdisco reads each EOS VRF in its own SNMP context:
+`community@VRF` over SNMPv2c, and the context named like the VRF over SNMPv3.
+No per-VRF configuration is needed: reading a VRF needs no `snmp-server vrf`
+line for it, and an SNMPv3 group needs no per-context grant.
+
+EOS serves a VRF's route distinguisher over SNMP but not its route targets, so
+Netdisco stores no route targets for EOS.
+
+== VRFs and Junos
+
+With `store_vrfs` on, Netdisco reads each Junos routing instance in its own
+SNMP context: `instance@community` over SNMPv2c (the instance comes first), and
+the context named like the instance over SNMPv3.
+
+Over SNMPv3, grant the group each instance's context. `default-context-prefix`
+grants only the default context:
+
+ set snmp v3 vacm access group GROUP context-prefix INSTANCE security-model usm security-level privacy read-view VIEW
+
+When Netdisco reaches the device through a routing instance other than the
+default, such as `mgmt_junos`, Junos answers only with
+`routing-instance-access` set, for SNMPv2c and SNMPv3 alike. The statement
+alone is enough; no access list is needed. Over SNMPv2c, the community must
+also be bound to that instance:
+
+ set snmp routing-instance-access
+ set snmp community COMMUNITY routing-instance mgmt_junos
+
 == stackable cisco switches (2960/3750/9300/9400) series giving incomplete results
 
 stacked cisco switches (3750, 2960, as well as the 9300/9400 series) sometimes give incomplete or incorrect results. this could be due to snmp polling timeouts. while single switches tend to reply in less than a second to most requests, stacks can take their time to get a reply back. polling power values seems to be the best way to reproduce this.
