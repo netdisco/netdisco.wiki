@@ -11,7 +11,7 @@ We suggest you [create an issue](../issues/new) describing the feature request. 
 - [ ] [Manage host_groups and displaynames from webui](../issues/377)
 - [x] [Device Domains](../issues/1)
 - [ ] [Role Based Access Control](../issues/2)
-- [ ] [Utilize PostgreSQL ip4r contrib module](../issues/5)
+- [x] [Utilize PostgreSQL ip4r contrib module](../issues/5)
 - [ ] [Nagios config generation with parent relations](../issues/6)
 - [ ] [OpenNMS provisioning requisition XML export](../issues/7)
 - [ ] [Spanning tree root discovery](../issues/8)
