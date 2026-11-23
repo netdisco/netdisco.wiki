@@ -24,7 +24,7 @@ more information.
 
 == Minimum PostgreSQL version
 
-Netdisco works with PostgreSQL 9.6 or newer.
+Netdisco 2.120000 needs PostgreSQL 10 or newer. Earlier releases work with 9.6.
 
 [WARNING]
 A future release will need PostgreSQL 14 or newer, so plan your upgrade now.
@@ -83,6 +83,22 @@ continue to use the cron jobs (poller) from Netdisco 1.
 daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
+
+== 2.120000
+
+This release changes the database schema (version 108), so run
+`netdisco-deploy` as usual. It needs PostgreSQL 10 or newer.
+
+The Subnet Utilization report now reads the addresses in each subnet through an
+index. On PostgreSQL 11 and newer, it and node search by address or prefix also
+run with JIT compilation off, which took longer than the queries themselves.
+
+ARP and MAC jobs wait while `netdisco-deploy` builds the new indexes. On a very
+large database you may prefer to stop the backend while it runs.
+
+On PostgreSQL older than 10, `netdisco-db-deploy` stops before it changes the
+database. Upgrade PostgreSQL first, or stay on 2.119001, the last release that
+runs on 9.6.
 
 == 2.118000
 
