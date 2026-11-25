@@ -1181,6 +1181,78 @@ See also `metrics_path` and `metrics_token`.
 
 ''''
 
+==== `metrics_job_duration_per_device`
+
+Value: Boolean. Default: `false`.
+
+Adds two series to the `metrics_path` endpoint for the most recent finished
+job of each device and action: `netdisco_device_last_job_timestamp_seconds`
+(when it started) and `netdisco_device_last_job_duration_seconds` (how long
+it took). Both carry the job status (`done`, `info`, `defer` or `error`) as a
+label. Running jobs are left out.
+
+This is one series per device and action, so it is off by default.
+`metrics_job_duration_actions` picks the actions, and `metrics_per_device_no`
+and `metrics_per_device_only` limit which devices get series.
+
+Each series carries the device address as a label, so anyone who can read the
+metrics page sees every device address. Restrict the page with
+https://github.com/netdisco/netdisco/wiki/Configuration#metrics_allow[`metrics_allow`] or
+https://github.com/netdisco/netdisco/wiki/Configuration#metrics_token[`metrics_token`].
+
+[source,yaml,indent=0]
+----
+metrics_job_duration_per_device: true
+----
+
+''''
+
+==== `metrics_job_duration_actions`
+
+Value: List of job actions. Default: `[discover, macsuck, arpnip]`.
+
+The actions that `metrics_job_duration_per_device` reports.
+
+[source,yaml,indent=0]
+----
+metrics_job_duration_actions: [discover, macsuck, arpnip]
+----
+
+''''
+
+==== `metrics_per_device_no`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: Empty List.
+
+Devices that get no per-device series on the `metrics_path` endpoint, such as
+those from `metrics_job_duration_per_device`. See <<access-control-lists>>
+for what you can use here.
+
+[source,yaml,indent=0]
+----
+metrics_per_device_no:
+  - 'vendor:examplevendor'
+----
+
+''''
+
+==== `metrics_per_device_only`
+
+Value: Single item or list of Network Identifiers or Device Properties.
+Default: Empty List.
+
+If set, only these devices get per-device series on the `metrics_path`
+endpoint. See <<access-control-lists>> for what you can use here.
+
+[source,yaml,indent=0]
+----
+metrics_per_device_only:
+  - '192.0.2.0/24'
+----
+
+''''
+
 ==== `netmap`
 
 Value: Settings tree.
