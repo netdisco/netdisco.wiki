@@ -1220,6 +1220,73 @@ metrics_job_duration_actions: [discover, macsuck, arpnip]
 
 ''''
 
+==== `metrics_ports_per_device`
+
+Value: Boolean. Default: `false`.
+
+Adds four series per device to the `metrics_path` endpoint:
+`netdisco_device_ports_total`, `netdisco_device_ports_oper_up`,
+`netdisco_device_ports_oper_down` and `netdisco_device_ports_admin_down`. A
+port with no status counts as down, so up and down add up to the total.
+
+Like the other per-device switches, this is one series per device, so it is
+off by default. Every device gets a sample, 0 when there is nothing to count.
+See `metrics_job_duration_per_device` about protecting the metrics page, and
+`metrics_per_device_no` and `metrics_per_device_only` to limit which devices
+get series.
+
+[source,yaml,indent=0]
+----
+metrics_ports_per_device: true
+----
+
+''''
+
+==== `metrics_macs_per_device`
+
+Value: Boolean. Default: `false`.
+
+Adds `netdisco_device_macs` to the `metrics_path` endpoint: the number of
+active MAC address entries on each device's ports. See
+`metrics_ports_per_device` for what applies to every per-device switch.
+
+[source,yaml,indent=0]
+----
+metrics_macs_per_device: true
+----
+
+''''
+
+==== `metrics_neighbors_per_device`
+
+Value: Boolean. Default: `false`.
+
+Adds `netdisco_device_neighbors` to the `metrics_path` endpoint: the number of
+distinct CDP or LLDP neighbors each device reports. See
+`metrics_ports_per_device` for what applies to every per-device switch.
+
+[source,yaml,indent=0]
+----
+metrics_neighbors_per_device: true
+----
+
+''''
+
+==== `metrics_vlans_per_device`
+
+Value: Boolean. Default: `false`.
+
+Adds `netdisco_device_vlans` to the `metrics_path` endpoint: the number of
+VLANs on each device. See `metrics_ports_per_device` for what applies to
+every per-device switch.
+
+[source,yaml,indent=0]
+----
+metrics_vlans_per_device: true
+----
+
+''''
+
 ==== `metrics_per_device_no`
 
 Value: Single item or list of Network Identifiers or Device Properties.
