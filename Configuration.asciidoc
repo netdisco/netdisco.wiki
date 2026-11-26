@@ -2883,6 +2883,11 @@ Set to true to skip macsucking on VLANs which have no name set. This option
 may be useful on Cisco Catalyst family devices where ports are a member of a
 VLAN which is not defined in the VLAN database.
 
+It also helps on platforms that allocate an internal VLAN for each routed
+port, such as the Catalyst 6500 and 6800. Those VLANs have no name and no
+SNMP context, so macsuck times out on each of them. Before 2.119001 this
+option dropped every VLAN's entries when macsuck stored them.
+
 '''
 
 ==== `macsuck_no_vlan`
