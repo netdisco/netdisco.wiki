@@ -3899,12 +3899,18 @@ schedule:
     when: '20 * * * *'
     no: '192.0.2.1'
 
-A couple of caveats with use of ACLs: First, it's usually  best to use the
-global "no" and "only" settings like `discover_no` (etc), and leave the
-default schedule alone. Second, if you run multiple backend poller servers
-which can access the same devices, you must keep any `schedule` config using
-ACLs synchronized (i.e., the same) on these backends including any action alias
-names (otherwise the job runs for all devices and ignores the ACL).
+It's usually best to use the global "no" and "only" settings like
+`discover_no` (etc), and leave the default schedule alone.
+
+An entry with `only` or `no` may also have a `device` prefix, and then runs on
+known devices in that prefix which the ACLs allow. A `device` of `0.0.0.0/0`,
+or a list, does not limit such an entry.
+
+Before 2.121000, if you ran multiple backend poller servers which can access
+the same devices, you had to keep any `schedule` config using ACLs
+synchronized (i.e., the same) on these backends including any action alias
+names (otherwise the job ran for all devices and ignored the ACL). Since
+2.121000 the ACLs hold on every backend.
 
 This setting used to be called `housekeeping`. The `expire` action used to be
 called `expiry`.
