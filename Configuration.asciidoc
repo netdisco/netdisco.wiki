@@ -3414,6 +3414,11 @@ such as a VRRP address, may resolve to another device, or to none.
 groups with this one automatically (the same I-SID, route targets or name)
 moves into the domain with it.
 
+A device's default routing table is always in the network-wide default
+domain, and `vrf_domains` cannot move it. So a router with no VRFs whose
+global table carries one customer's traffic, such as a managed CE, is not
+placed in that customer's domain.
+
 Entries naming the same domain build it up together. The examples below show
 the three common corrections.
 
