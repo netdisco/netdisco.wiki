@@ -71,13 +71,20 @@ discovered automatically.
 
 == VRFs and NXOS
 
-With `store_vrfs` on, NX-OS VRFs are read only over SNMPv3; over SNMPv2c they
-are skipped. Netdisco reads each VRF in the context mapped to it
-(`snmp-server context NAME vrf VRF`), or, with none mapped, in the context
-named like the VRF.
+With `store_vrfs` on, Netdisco reads each NX-OS VRF in its own SNMP context:
+`community@VRF` over SNMPv2c, and the context named like the VRF over SNMPv3.
+SNMPv2c needs SNMP::Info 3.985006, which Netdisco requires from 2.122000.
+
+NX-OS lists a VRF over SNMP only when an SNMP context is mapped to it, so add
+one for each VRF, named like the VRF:
+
+ snmp-server context VRF vrf VRF
+
+A community or SNMPv3 user in the `network-operator` group reads every VRF's
+context. No per-VRF community or `snmp-server mib community-map` is needed.
 
 The NXOS SSH collector also stores ARP entries and connected subnets under
-their VRF, so it is an alternative where SNMPv3 is not available.
+their VRF, so it is an alternative where SNMP contexts are not an option.
 
 == VRFs and Arista EOS
 
