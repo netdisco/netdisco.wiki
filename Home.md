@@ -9,7 +9,7 @@
 * Turn off a switch port, or change the VLAN or PoE status of a port
 * Inventory your network hardware by model, vendor, software and operating system
 * Keep historic data of system IPs and locations
-* Search and retrieve data via the [API](https://netdisco2-demo.herokuapp.com/swagger-ui)
+* Search and retrieve data via the [API](https://netdisco-demo-jyxhs.ondigitalocean.app/swagger-ui/)
 * View pretty pictures of your network
 
 [[[https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png|alt="Device Search"|width=200px]]](https://raw.githubusercontent.com/netdisco/upstream-sources/master/screenshots/nd2-shot-2.png)
