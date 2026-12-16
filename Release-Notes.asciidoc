@@ -84,6 +84,32 @@ daemon of Netdisco 2 replaces the cron jobs of Netdisco 1.
 
 = Netdisco 2 Notable Changes
 
+== 2.122001
+
+=== Security
+
+> [CAUTION]
+> This release fixes a security issue, and upgrade is recommended.
+
+With `tls_opts` set, an LDAP login no longer goes ahead unencrypted when
+StartTLS fails. That server is skipped and the reason is logged. Thanks to
+Josh Bazar of Anvil Point Security for reporting it.
+
+=== Changed Behaviors
+
+If LDAP logins fail after upgrading and the log shows `LDAP StartTLS with ...
+failed`, check that Net::LDAP is 0.65 or newer. Older versions offer only TLS
+1.0 for StartTLS, which many servers now refuse; earlier Netdisco releases then
+sent the login unencrypted.
+
+=== General Notices
+
+A future release checks LDAP server certificates by default, by shipping
+`verify: require` under `opts` in the `ldap` setting. Until then Netdisco logs
+a warning at startup when LDAP uses StartTLS or `ldaps://` and `verify` is not
+set, saying which line to add. See
+https://github.com/netdisco/netdisco/wiki/Configuration#ldap[`ldap`].
+
 == 2.120000
 
 This release changes the database schema (version 108), so run
