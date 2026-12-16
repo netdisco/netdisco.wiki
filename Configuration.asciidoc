@@ -890,20 +890,48 @@ Proxy user password. Ignored if proxy user defined as anonymous.
 
 ===== `opts`
 
-Dictionary of options to add to the connect string. Normally only needed if
-server does not support LDAPv3, or to enable debugging as in the example
-above.
+Dictionary of options passed to Net::LDAP when connecting. Normally only
+needed if the server does not support LDAPv3, or to enable debugging as in the
+example above.
+
+`verify` sets whether the LDAP server's certificate is checked: `require` to
+check it, `none` to skip the check. It applies to `ldaps://` servers, and to
+StartTLS unless `tls_opts` sets its own. When it is not set, the certificate
+is not checked and Netdisco logs a warning at startup. A future release makes
+`require` the default.
+
+Certificates are checked against the system CA store. If the server's
+certificate comes from a CA that is not there, such as an internal Active
+Directory CA, also set `cafile` to that CA's certificate: under `opts` for
+`ldaps://` servers, under `tls_opts` for StartTLS.
+
+[source,yaml,indent=0]
+ ldap:
+   servers:
+     - 'ad.example.com'
+   user_string: 'MYDOMAIN\%USER%'
+   opts:
+     verify: require
+   tls_opts:
+     cafile: /etc/ssl/certs/internal-ca.pem
 
 ===== `tls_opts`
 
-A hash which, when defined, causes the connection to use Transport Layer
-Security (TLS) which provides an encrypted connection. TLS is the preferred
-method of encryption, ldaps (port 636) is not supported.
+A hash which, when defined, makes Netdisco start TLS (StartTLS) on each
+connection before sending a password. If StartTLS fails, that server is
+skipped and the reason is logged. This needs LDAPv3 and a server that supports
+StartTLS. Servers given as `ldaps://` use TLS from the start and do not use
+StartTLS.
 
-This is only possible if using LDAPv3 and the server supports it. These are
-the options for the TLS connection. See the
-https://metacpan.org/pod/Net::LDAP[Net::LDAP] documentation under start_tls
-for options, but the defaults should work in most cases.
+To use StartTLS with no options, write `tls_opts: {}`. To set an option,
+write `tls_opts:` on its own line and indent the options beneath it: a line
+indented under `tls_opts: {}` will not load.
+
+The options are those of start_tls in the
+https://metacpan.org/pod/Net::LDAP[Net::LDAP] documentation, such as
+`cafile`, `sslserver` (the name to check in the server's certificate; a
+wildcard is not matched), and `clientcert` with `clientkey`. A `verify` set
+here overrides the one under `opts` for StartTLS.
 
 '''
 
